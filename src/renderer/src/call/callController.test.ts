@@ -71,7 +71,7 @@ describe("the dictation key on a call", () => {
   beforeEach(() => {
     now = 1_000;
     vi.spyOn(performance, "now").mockImplementation(() => now);
-    useShellStore.setState({ dictation: { enabled: true, key: "AltRight" } });
+    useShellStore.setState({ dictation: { enabled: true, key: "AltRight", autoSend: false } });
   });
 
   it("mutes and unmutes with a tap, and opens a muted microphone only while held", async () => {

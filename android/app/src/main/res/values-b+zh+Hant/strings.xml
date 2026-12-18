@@ -6117,6 +6117,8 @@
     <string name="settingsGeneralDictationKey">聽寫鍵</string>
     <string name="settingsGeneralDictationPicking">按下 %1$s 設為按住聽寫的鍵。按 Esc 保留 %2$s。</string>
     <string name="settingsGeneralDictationRight">右側</string>
+    <string name="settingsGeneralDictationSend">聽寫結束後送出</string>
+    <string name="settingsGeneralDictationSendDescription">說完後，文字進入訊息框，就送出訊息。聽寫到回覆或筆記裡的內容不會送出。</string>
     <string name="settingsGeneralFirstMateModel">大副的模型</string>
     <string name="settingsGeneralFirstMateModelAccount">大副的模型和帳號</string>
     <string name="settingsGeneralHeading">一般</string>

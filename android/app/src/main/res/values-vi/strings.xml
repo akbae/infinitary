@@ -6117,6 +6117,8 @@
     <string name="settingsGeneralDictationKey">Phím đọc chính tả</string>
     <string name="settingsGeneralDictationPicking">Nhấn %1$s để giữ khi đọc chính tả. Esc giữ nguyên %2$s.</string>
     <string name="settingsGeneralDictationRight">bên phải</string>
+    <string name="settingsGeneralDictationSend">Gửi khi đọc chính tả xong</string>
+    <string name="settingsGeneralDictationSendDescription">Gửi tin nhắn của bạn khi bạn nói xong và chữ đã vào ô. Nội dung đọc vào một phản hồi hoặc ghi chú không bao giờ được gửi.</string>
     <string name="settingsGeneralFirstMateModel">Mô hình của thuyền phó</string>
     <string name="settingsGeneralFirstMateModelAccount">Mô hình và tài khoản của thuyền phó</string>
     <string name="settingsGeneralHeading">Chung</string>

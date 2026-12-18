@@ -973,6 +973,8 @@
   "settingsGeneralDictationKey": "Phím đọc chính tả",
   "settingsGeneralDictationPicking": "Nhấn {choices} để giữ khi đọc chính tả. Esc giữ nguyên {key}.",
   "settingsGeneralDictationRight": "bên phải",
+  "settingsGeneralDictationSend": "Gửi khi đọc chính tả xong",
+  "settingsGeneralDictationSendDescription": "Gửi tin nhắn của bạn khi bạn nói xong và chữ đã vào ô. Nội dung đọc vào một phản hồi hoặc ghi chú không bao giờ được gửi.",
   "settingsGeneralFirstMateModel": "Mô hình của thuyền phó",
   "settingsGeneralFirstMateModelAccount": "Mô hình và tài khoản của thuyền phó",
   "settingsGeneralHeading": "Chung",

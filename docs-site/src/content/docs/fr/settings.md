@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "af3fed8fcc0759e7"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -75,6 +75,10 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Dictée** vous permet d’appuyer sur une touche ou de la maintenir pour parler au lieu de taper, transformé en mots sur votre ordinateur.
   Désactivée, elle laisse la touche et le micro aux autres apps.
   Voir [Le second](/fr/the-first-mate/#talk-instead-of-typing).
+- **Envoyer à la fin de la dictée** est désactivé au début.
+  Activé, le message que vous avez dicté dans la zone de message part vers votre second dès que les mots sont en place : quand vous relâchez la touche, que vous la pressez de nouveau ou que vous appuyez sur le bouton d’acceptation.
+  Rien n’est envoyé si vous n’avez rien dit, si une partie n’a pas pu être transformée en mots, si vous vous êtes arrêté avec Échap ou si vous avez dicté dans la réponse d’une carte ou dans une note.
+  Il faut que la dictée soit activée.
 - **Vos panneaux** retire chaque panneau que votre second a construit pour vous, et ceux que vous avez ajoutés, jusqu’à ce que vous le réactiviez.
 - **Garder les fichiers de travail d’une tâche close** choisit combien de temps les preuves, le dossier temporaire et les brouillons d’un équipier restent après la clôture de sa tâche : **Une semaine**, **30 jours**, **90 jours**, **Un an** ou **Jusqu’à ce que je les retire**.
   Une durée plus longue les déplace dans un dossier de fichiers de travail gardés, à part de la fiche de la tâche, et les supprime quand la durée se termine.

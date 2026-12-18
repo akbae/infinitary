@@ -973,6 +973,8 @@
   "settingsGeneralDictationKey": "音声入力のキー",
   "settingsGeneralDictationPicking": "{choices} を押して、音声入力で押し続けるキーにします。Esc で {key} のままにします。",
   "settingsGeneralDictationRight": "右",
+  "settingsGeneralDictationSend": "音声入力が終わったら送信",
+  "settingsGeneralDictationSendDescription": "話し終えて文字が入ると、メッセージを送信します。返信やメモへの音声入力は送信されません。",
   "settingsGeneralFirstMateModel": "一等航海士のモデル",
   "settingsGeneralFirstMateModelAccount": "一等航海士のモデルとアカウント",
   "settingsGeneralHeading": "一般",

@@ -13,7 +13,7 @@ source:
   "#add-pictures-and-files":
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "9a6b257c6e313d75"
   "#call-your-first-mate":
     "46c8283e108c757a"
   "#answer-it-on-a-card":
@@ -100,7 +100,7 @@ PDF 같은 다른 종류의 파일이나 5MB를 넘는 텍스트 파일은 합�
 Linux와 Windows에서는 오른쪽 Ctrl 키예요.
 말한 내용은 컴퓨터 안에서 텍스트로 바뀌고, 보내기 전에 고칠 수 있어요.
 필요한 만큼 길게 말할 수 있어요. 약 2분마다 그때까지 한 말이 메시지에 들어가고, Infinitary는 계속 들어요. 20분이 지나면 듣기를 멈추고 모든 말을 남긴 뒤 메시지 칸 아래에 알려 줘요. 멈추려고 누른 키로 새 녹음이 시작되지 않아요.
-키를 바꾸거나 받아쓰기를 끄려면 [설정 → 일반](/ko/settings/#general)의 **받아쓰기**를 쓰세요.
+키를 바꾸거나 받아쓰기를 끄거나 말을 멈추자마자 메시지를 보내려면 [설정 → 일반](/ko/settings/#general)의 **받아쓰기**와 **받아쓰기가 끝나면 보내기**를 쓰세요.
 
 ### 일등항해사에게 전화하기 {#call-your-first-mate}
 

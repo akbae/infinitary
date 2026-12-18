@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "af3fed8fcc0759e7"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -75,6 +75,10 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Ditado** permite pressionar ou segurar uma tecla para falar em vez de digitar, e a fala vira texto no seu computador.
   Desligado, ele deixa a tecla e o microfone para outros apps.
   Veja [O imediato](/pt-br/the-first-mate/#talk-instead-of-typing).
+- **Enviar ao terminar o ditado** vem desligado.
+  Ligado, a mensagem que você ditou na caixa de mensagem vai para o seu imediato assim que as palavras entram: ao soltar a tecla, ao pressioná-la de novo ou ao pressionar o botão de aceitar.
+  Nada é enviado se você não disse nada, se uma parte não pôde virar texto, se você parou com Esc ou se ditou na resposta de um cartão ou em uma nota.
+  Precisa do ditado ligado.
 - **Seus painéis** tira do ar todos os painéis que seu imediato criou para você, e os que você adicionou, até você ligá-lo de novo.
 - **Manter os arquivos de trabalho de uma tarefa fechada** define por quanto tempo as evidências, a pasta temporária e os rascunhos de um tripulante ficam depois que a tarefa fecha: **Uma semana**, **30 dias**, **90 dias**, **Um ano** ou **Até eu removê-los**.
   Um tempo maior os move para uma pasta de arquivos de trabalho mantidos, separada do registro da tarefa, e os exclui quando o tempo acaba.

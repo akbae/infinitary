@@ -6750,6 +6750,8 @@
     <string name="settingsGeneralDictationKey">Klawisz dyktowania</string>
     <string name="settingsGeneralDictationPicking">Naciśnij %1$s – ten klawisz będzie przytrzymywany do dyktowania. Esc zostawia %2$s.</string>
     <string name="settingsGeneralDictationRight">prawy</string>
+    <string name="settingsGeneralDictationSend">Wysyłaj po zakończeniu dyktowania</string>
+    <string name="settingsGeneralDictationSendDescription">Wysyła wiadomość, gdy przestaniesz mówić i słowa już się pojawią. To, co dyktujesz w odpowiedzi lub notatce, nigdy nie jest wysyłane.</string>
     <string name="settingsGeneralFirstMateModel">Model pierwszego oficera</string>
     <string name="settingsGeneralFirstMateModelAccount">Model i konto pierwszego oficera</string>
     <string name="settingsGeneralHeading">Ogólne</string>

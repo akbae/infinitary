@@ -124827,11 +124827,16 @@
               "MetaRight",
               "ControlRight"
             ]
+          },
+          "autoSend": {
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
           "enabled",
-          "key"
+          "key",
+          "autoSend"
         ]
       }
     },
@@ -124854,6 +124859,10 @@
                   "MetaRight",
                   "ControlRight"
                 ]
+              },
+              "autoSend": {
+                "default": false,
+                "type": "boolean"
               }
             },
             "required": [
@@ -124879,11 +124888,16 @@
               "MetaRight",
               "ControlRight"
             ]
+          },
+          "autoSend": {
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
           "enabled",
-          "key"
+          "key",
+          "autoSend"
         ]
       }
     },
@@ -179009,11 +179023,16 @@
               "MetaRight",
               "ControlRight"
             ]
+          },
+          "autoSend": {
+            "default": false,
+            "type": "boolean"
           }
         },
         "required": [
           "enabled",
-          "key"
+          "key",
+          "autoSend"
         ]
       }
     },

@@ -5481,6 +5481,8 @@
 "settingsGeneralDictationKey" = "听写键";
 "settingsGeneralDictationPicking" = "按 %1$@ 设为按住听写的键。按 Esc 保留 %2$@。";
 "settingsGeneralDictationRight" = "右侧";
+"settingsGeneralDictationSend" = "听写结束后发送";
+"settingsGeneralDictationSendDescription" = "说完后，文字进入消息框，就发送消息。听写到回复或批注里的内容不会发送。";
 "settingsGeneralFirstMateModel" = "大副模型";
 "settingsGeneralFirstMateModelAccount" = "大副模型和账户";
 "settingsGeneralHeading" = "通用";

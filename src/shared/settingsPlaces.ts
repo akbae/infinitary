@@ -120,6 +120,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     words: m.settingsPlaceWordsDictation,
     drawnOn: "home",
   },
+  {
+    section: "general",
+    item: "dictation-send",
+    title: m.settingsGeneralDictationSend,
+    drawnOn: "home",
+  },
   { section: "general", item: "your-panels", title: m.settingsGeneralYourPanels, drawnOn: "home" },
   { section: "general", item: "kept-working-files", title: m.settingsGeneralKeptFiles },
   {

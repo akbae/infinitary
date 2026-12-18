@@ -4716,6 +4716,8 @@
   {"said":{"m":"settingsGeneralDictationKey"},"words":"Dictation key"},
   {"said":{"m":"settingsGeneralDictationPicking","a":{"choices":"‹choices›","key":"‹key›"}},"words":"Press ‹choices› to hold for dictation. Esc keeps ‹key›."},
   {"said":{"m":"settingsGeneralDictationRight"},"words":"right"},
+  {"said":{"m":"settingsGeneralDictationSend"},"words":"Send when dictation ends"},
+  {"said":{"m":"settingsGeneralDictationSendDescription"},"words":"Sends your message when you stop talking, once the words are in. A reply or note you dictate into is never sent."},
   {"said":{"m":"settingsGeneralFirstMateModel"},"words":"First mate model"},
   {"said":{"m":"settingsGeneralFirstMateModelAccount"},"words":"First mate model and account"},
   {"said":{"m":"settingsGeneralHeading"},"words":"General"},

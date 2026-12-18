@@ -6539,6 +6539,8 @@
     <string name="settingsGeneralDictationKey">Touche de dictée</string>
     <string name="settingsGeneralDictationPicking">Appuyez sur %1$s pour choisir la touche à maintenir pendant la dictée. Esc conserve %2$s.</string>
     <string name="settingsGeneralDictationRight">droite</string>
+    <string name="settingsGeneralDictationSend">Envoyer à la fin de la dictée</string>
+    <string name="settingsGeneralDictationSendDescription">Envoie votre message quand vous arrêtez de parler, une fois les mots en place. Ce que vous dictez dans une réponse ou une note n’est jamais envoyé.</string>
     <string name="settingsGeneralFirstMateModel">Modèle du second</string>
     <string name="settingsGeneralFirstMateModelAccount">Modèle et compte du second</string>
     <string name="settingsGeneralHeading">Général</string>

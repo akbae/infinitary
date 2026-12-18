@@ -1124,28 +1124,35 @@ const actionLines = {
     done: (v) => `panels ${v.enabled ? "on" : "off"}`,
   },
   dictation: {
-    fields: ["enabled", "key"],
+    fields: ["enabled", "key", "autoSend"],
     area: "general",
     tier: "own-words",
     change: "inf:settings:dictation:set",
     current: "inf:settings:dictation:get",
     value: z
-      .strictObject({ enabled: z.boolean().optional(), key: dictationKeySchema.optional() })
-      .refine((v) => v.enabled !== undefined || v.key !== undefined, {
-        message: "dictation needs enabled or key",
+      .strictObject({
+        enabled: z.boolean().optional(),
+        key: dictationKeySchema.optional(),
+        autoSend: z.boolean().optional(),
+      })
+      .refine((v) => v.enabled !== undefined || v.key !== undefined || v.autoSend !== undefined, {
+        message: "dictation needs enabled, key or autoSend",
       }),
-    line: "Turn hold-to-talk dictation on or off, or choose its key (AltRight, MetaRight or ControlRight: the right-hand Option, Command or Control on a Mac), on the captain's typed words.",
+    line: "Turn hold-to-talk dictation on or off, choose its key (AltRight, MetaRight or ControlRight: the right-hand Option, Command or Control on a Mac), or turn on or off sending the message when a recording ends, on the captain's typed words.",
     toRequest: (v, c) => [
       {
         enabled: (v.enabled as boolean | undefined) ?? (c as DictationSettings).enabled,
         key: (v.key as DictationKey | undefined) ?? (c as DictationSettings).key,
+        autoSend: (v.autoSend as boolean | undefined) ?? (c as DictationSettings).autoSend,
       },
     ],
     readValue: (c) => ({
       enabled: (c as DictationSettings).enabled,
       key: (c as DictationSettings).key,
+      autoSend: (c as DictationSettings).autoSend,
     }),
-    done: (v) => `dictation ${v.enabled ? "on" : "off"}, ${v.key}`,
+    done: (v) =>
+      `dictation ${v.enabled ? "on" : "off"}, ${v.key}, send when it ends ${v.autoSend ? "on" : "off"}`,
   },
   "firstmate-model": {
     area: "intelligence",

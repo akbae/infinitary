@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { offerDictationField } from "../voice/dictationFields";
-import { voiceController } from "../voice/voiceController";
+import { type Listening, voiceController } from "../voice/voiceController";
 import { TRANSCRIBE_FAILED } from "./composer";
 import { useShellStore } from "./store";
 import { resetShell, settle } from "./storeTestKit";
@@ -18,7 +18,7 @@ const state = () => useShellStore.getState();
 
 const READY = {
   view: "home" as const,
-  dictation: { enabled: true, key: "AltRight" as const },
+  dictation: { enabled: true, key: "AltRight" as const, autoSend: false },
   voiceSupported: true,
   voiceModelReady: true,
   firstRun: null,
@@ -77,14 +77,14 @@ describe('the voice model\'s download (docs/composer.md, "Voice")', () => {
     });
 
     state().startVoiceDownload();
-    useShellStore.setState({ dictation: { enabled: false, key: "AltRight" } });
+    useShellStore.setState({ dictation: { enabled: false, key: "AltRight", autoSend: false } });
     finishDownload.reject(new Error("offline"));
     await settle();
     expect(state().voiceNotice).toEqual({ kind: "download", fraction: 0 });
   });
 
   it("downloads nothing while dictation is off", () => {
-    useShellStore.setState({ dictation: { enabled: false, key: "AltRight" } });
+    useShellStore.setState({ dictation: { enabled: false, key: "AltRight", autoSend: false } });
     state().startVoiceDownload();
     expect(ensureModel).not.toHaveBeenCalled();
     expect(state().voiceNotice).toBeNull();
@@ -289,6 +289,182 @@ describe("a recording into the field that has focus", () => {
       voiceField: null,
       inputText: "Fix the build and the docs ",
       focusRequest: 3,
+    });
+  });
+});
+
+// Send when dictation ends (docs/composer.md, "Send when dictation ends"): a
+// recording begun in the main message sends once its words have landed.
+describe("a recording that sends when it ends", () => {
+  let listening: Listening;
+  let transcribed: { resolve: (text: string | null) => void; reject: (error: Error) => void };
+  let send: ReturnType<typeof vi.fn>;
+  const reply = { tagName: "TEXTAREA" };
+  const insert = vi.fn();
+
+  beforeEach(() => {
+    send = vi.fn(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", {
+      infinitary: {
+        voice: { micAccess: async () => ({ access: "granted" }) },
+        conversation: { send },
+      },
+    });
+    vi.spyOn(voiceController, "start").mockImplementation(async (opened) => {
+      listening = opened;
+    });
+    vi.spyOn(voiceController, "finish").mockImplementation(
+      () =>
+        new Promise<string | null>((resolve, reject) => {
+          transcribed = { resolve, reject };
+        }),
+    );
+    vi.spyOn(voiceController, "abandon").mockImplementation(() => {});
+    insert.mockReset();
+    useShellStore.setState({
+      ...READY,
+      dictation: { enabled: true, key: "AltRight", autoSend: true },
+    });
+  });
+
+  const record = async () => {
+    state().startRecording();
+    await settle();
+    expect(state().recording).toBe(true);
+  };
+
+  it("sends the message once the words of a released recording are in", async () => {
+    await record();
+    state().acceptRecording(true);
+    expect(send).not.toHaveBeenCalled();
+    transcribed.resolve("ship it");
+    await settle();
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith("ship it");
+    expect(state().inputText).toBe("");
+  });
+
+  it("keeps the words and sends nothing while the setting is off", async () => {
+    useShellStore.setState({ dictation: { enabled: true, key: "AltRight", autoSend: false } });
+    await record();
+    state().acceptRecording(true);
+    transcribed.resolve("ship it");
+    await settle();
+
+    expect(send).not.toHaveBeenCalled();
+    expect(state().inputText).toBe("ship it ");
+  });
+
+  it("sends a recording whose pieces landed while it ran, though the last piece is empty", async () => {
+    await record();
+    listening.onPiece("first part");
+    state().acceptRecording();
+    transcribed.resolve(null);
+    await settle();
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith("first part");
+  });
+
+  it("sends nothing when the recording produced no words", async () => {
+    await record();
+    state().acceptRecording();
+    transcribed.resolve("");
+    await settle();
+
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("sends nothing, and keeps the words, when a piece could not be transcribed", async () => {
+    await record();
+    listening.onPiece("first part");
+    listening.onPieceFailed();
+    state().acceptRecording();
+    transcribed.resolve("last part");
+    await settle();
+
+    expect(send).not.toHaveBeenCalled();
+    expect(state().inputText).toBe("first part last part ");
+  });
+
+  it("sends nothing when the transcription fails", async () => {
+    await record();
+    listening.onPiece("first part");
+    state().acceptRecording();
+    transcribed.reject(new Error("whisper failed"));
+    await settle();
+
+    expect(send).not.toHaveBeenCalled();
+    expect(state().inputText).toBe("first part ");
+  });
+
+  it("sends nothing for an abandoned recording or one a newer recording replaced", async () => {
+    await record();
+    listening.onPiece("dropped");
+    state().abandonRecording();
+    await settle();
+    expect(send).not.toHaveBeenCalled();
+
+    await record();
+    state().acceptRecording();
+    const first = transcribed;
+    await record();
+    first.resolve("old words");
+    await settle();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("lands the words of a recording the 20 minute guard ended, and sends nothing", async () => {
+    await record();
+    listening.onPiece("early");
+    listening.onLimit();
+    transcribed.resolve("late");
+    await settle();
+
+    expect(send).not.toHaveBeenCalled();
+    expect(state().inputText).toBe("early late ");
+  });
+
+  it("sends once when the message is sent by hand while the recording runs or transcribes", async () => {
+    useShellStore.setState({ inputText: "Look at", inputCaret: 7 });
+    await record();
+    state().submit();
+    state().acceptRecording();
+    transcribed.resolve("the check");
+    await settle();
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith("Look at the check");
+
+    send.mockClear();
+    useShellStore.setState({ inputText: "Again", inputCaret: 5 });
+    await record();
+    state().acceptRecording();
+    state().submit();
+    transcribed.resolve("late words");
+    await settle();
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith("Again");
+  });
+
+  describe("begun in another field", () => {
+    let withdraw: () => void;
+    beforeEach(() => {
+      vi.stubGlobal("document", { activeElement: reply });
+      withdraw = offerDictationField({ element: () => reply as unknown as HTMLElement, insert });
+    });
+    afterEach(() => withdraw());
+
+    it("sends nothing, even once the field left and its words moved to the main message", async () => {
+      await record();
+      state().acceptRecording(true);
+      const field = state().voiceField;
+      if (field) state().dropVoiceField(field);
+      transcribed.resolve("and the docs");
+      await settle();
+
+      expect(send).not.toHaveBeenCalled();
+      expect(state().inputText).toBe("and the docs ");
     });
   });
 });

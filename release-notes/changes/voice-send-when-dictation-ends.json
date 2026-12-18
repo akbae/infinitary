@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "voice-send-when-dictation-ends",
+      "kind": "feature",
+      "area": "message-box",
+      "title": "Send your message as soon as you stop talking",
+      "body": "A new switch in Settings, General, Send when dictation ends, sends the message you talked into the message box as soon as its words are in. It is off until you turn it on. Nothing is sent if you said nothing, if part of it could not be turned into words, if you stopped with Esc, or if you talked into a card's reply or a note.",
+      "noPicture": "A new switch under Dictation in Settings; the message box looks the same.",
+      "docsSite": ["settings", "the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

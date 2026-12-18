@@ -988,6 +988,8 @@
   "settingsGeneralDictationKey": "Dictation key",
   "settingsGeneralDictationPicking": "Press {choices} to hold for dictation. Esc keeps {key}.",
   "settingsGeneralDictationRight": "right",
+  "settingsGeneralDictationSend": "Send when dictation ends",
+  "settingsGeneralDictationSendDescription": "Sends your message when you stop talking, once the words are in. A reply or note you dictate into is never sent.",
   "settingsGeneralFirstMateModel": "First mate model",
   "settingsGeneralFirstMateModelAccount": "First mate model and account",
   "settingsGeneralHeading": "General",

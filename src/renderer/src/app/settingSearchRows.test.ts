@@ -51,6 +51,7 @@ it("finds a row by the extra words its title lacks, naming its section", () => {
   ]);
   expect(items("spending")).toEqual(["cost-limit"]);
   expect(items("voice")).toEqual(["dictation"]);
+  expect(items("send when dictation ends")).toEqual(["dictation-send"]);
   expect(items("quantum")).toEqual([]);
 });
 
@@ -82,7 +83,13 @@ it("lists only the rows this kind of window draws", () => {
   });
 
   const onAView = items("", facts({ thisMac: VIEW }));
-  for (const item of ["start-at-login", "show-in-dock", "dictation", "your-panels"])
+  for (const item of [
+    "start-at-login",
+    "show-in-dock",
+    "dictation",
+    "dictation-send",
+    "your-panels",
+  ])
     expect(onAView).not.toContain(item);
   expect(onAView).toContain("notifications");
   expect(onAView).not.toContain("reset-infinitary");

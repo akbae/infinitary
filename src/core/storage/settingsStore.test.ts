@@ -815,8 +815,26 @@ describe("dictation", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     expect(settings.getDictation()).toEqual(DEFAULT_DICTATION);
-    settings.setDictation({ enabled: false, key: "ControlRight" });
-    expect(new SettingsStore(db).getDictation()).toEqual({ enabled: false, key: "ControlRight" });
+    settings.setDictation({ enabled: false, key: "ControlRight", autoSend: true });
+    expect(new SettingsStore(db).getDictation()).toEqual({
+      enabled: false,
+      key: "ControlRight",
+      autoSend: true,
+    });
+    db.close();
+  });
+
+  it("keeps a choice saved before Send when dictation ends, with it off", () => {
+    const db = openInMemoryDatabase();
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "dictation",
+      JSON.stringify({ enabled: false, key: "MetaRight" }),
+    );
+    expect(new SettingsStore(db).getDictation()).toEqual({
+      enabled: false,
+      key: "MetaRight",
+      autoSend: false,
+    });
     db.close();
   });
 });

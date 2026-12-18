@@ -17,7 +17,7 @@ const state = () => useShellStore.getState();
 
 const READY = {
   view: "home" as const,
-  dictation: { enabled: true, key: "AltRight" as const },
+  dictation: { enabled: true, key: "AltRight", autoSend: false } as const,
   voiceSupported: true,
   voiceModelReady: true,
   firstRun: null,

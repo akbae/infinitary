@@ -1003,6 +1003,8 @@
   "settingsGeneralDictationKey": "Touche de dictée",
   "settingsGeneralDictationPicking": "Appuyez sur {choices} pour choisir la touche à maintenir pendant la dictée. Esc conserve {key}.",
   "settingsGeneralDictationRight": "droite",
+  "settingsGeneralDictationSend": "Envoyer à la fin de la dictée",
+  "settingsGeneralDictationSendDescription": "Envoie votre message quand vous arrêtez de parler, une fois les mots en place. Ce que vous dictez dans une réponse ou une note n’est jamais envoyé.",
   "settingsGeneralFirstMateModel": "Modèle du second",
   "settingsGeneralFirstMateModelAccount": "Modèle et compte du second",
   "settingsGeneralHeading": "Général",

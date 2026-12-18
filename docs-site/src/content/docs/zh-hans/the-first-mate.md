@@ -13,7 +13,7 @@ source:
   "#add-pictures-and-files":
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "9a6b257c6e313d75"
   "#call-your-first-mate":
     "46c8283e108c757a"
   "#answer-it-on-a-card":
@@ -100,7 +100,7 @@ description: 你的大副是谁，它做什么、不做什么，如何与它交�
 在 Linux 和 Windows 上，这个键是右侧 Ctrl。
 你说的话会在你的电脑上转成文字，发送前你可以编辑它。
 你想说多久都可以：大约每两分钟，已说的话就会填入消息，Infinitary 继续听。20 分钟后它停止聆听，保留你说的每句话，并在消息框下方说明；你本想用来停止的那次按键不会开始新的录音。
-要更改这个键或关闭听写，请使用[设置 → 通用](/zh-hans/settings/#general)中的“**听写**”。
+要更改这个键、关闭听写，或在你停止说话后立刻发送消息，请使用[设置 → 通用](/zh-hans/settings/#general)中的“**听写**”和“**听写结束后发送**”。
 
 ### 呼叫你的大副 {#call-your-first-mate}
 

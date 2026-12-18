@@ -6117,6 +6117,8 @@
     <string name="settingsGeneralDictationKey">音声入力のキー</string>
     <string name="settingsGeneralDictationPicking">%1$s を押して、音声入力で押し続けるキーにします。Esc で %2$s のままにします。</string>
     <string name="settingsGeneralDictationRight">右</string>
+    <string name="settingsGeneralDictationSend">音声入力が終わったら送信</string>
+    <string name="settingsGeneralDictationSendDescription">話し終えて文字が入ると、メッセージを送信します。返信やメモへの音声入力は送信されません。</string>
     <string name="settingsGeneralFirstMateModel">一等航海士のモデル</string>
     <string name="settingsGeneralFirstMateModelAccount">一等航海士のモデルとアカウント</string>
     <string name="settingsGeneralHeading">一般</string>

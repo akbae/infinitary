@@ -988,6 +988,8 @@
   "settingsGeneralDictationKey": "Diktiertaste",
   "settingsGeneralDictationPicking": "Drück {choices} als Taste, die du fürs Diktat hältst. Esc behält {key}.",
   "settingsGeneralDictationRight": "rechts",
+  "settingsGeneralDictationSend": "Senden, wenn das Diktat endet",
+  "settingsGeneralDictationSendDescription": "Sendet deine Nachricht, sobald du aufhörst zu sprechen und die Wörter da sind. Was du in eine Antwort oder Notiz diktierst, wird nie gesendet.",
   "settingsGeneralFirstMateModel": "Modell des ersten Offiziers",
   "settingsGeneralFirstMateModelAccount": "Modell und Konto des ersten Offiziers",
   "settingsGeneralHeading": "Allgemein",

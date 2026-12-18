@@ -3,9 +3,18 @@ import type { KeySystem } from "./platform";
 
 export const dictationKeySchema = z.enum(["AltRight", "MetaRight", "ControlRight"]);
 export type DictationKey = z.infer<typeof dictationKeySchema>;
-export const dictationSettingsSchema = z.object({ enabled: z.boolean(), key: dictationKeySchema });
+export const dictationSettingsSchema = z.object({
+  enabled: z.boolean(),
+  key: dictationKeySchema,
+  /** Send the main message when a recording ends; absent in settings saved before it, so off. */
+  autoSend: z.boolean().default(false),
+});
 export type DictationSettings = z.infer<typeof dictationSettingsSchema>;
-export const DEFAULT_DICTATION: DictationSettings = { enabled: true, key: "AltRight" };
+export const DEFAULT_DICTATION: DictationSettings = {
+  enabled: true,
+  key: "AltRight",
+  autoSend: false,
+};
 
 export function dictationKeyCap(key: DictationKey, words: KeySystem = "mac"): string {
   return words === "mac"

@@ -428,6 +428,14 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       enabled: !was.enabled,
     });
     expect(turned.lines).toHaveLength(1);
+    await asked("dictation", { autoSend: true }, "Send when dictation ends.");
+    expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
+      ...was,
+      enabled: !was.enabled,
+      autoSend: true,
+    });
+    await asked("dictation", { key: "MetaRight" }, "Use right Command.");
+    expect((await core.dispatch("inf:settings:dictation:get", [])).autoSend).toBe(true);
     await core.dispatch("inf:settings:dictation:set", [was]);
   });
 

@@ -378,7 +378,7 @@ A home lists `sent-files` before a view gets `files` and `words` on a thread lin
 
 ## Voice
 
-Settings → General has one **Dictation** row: the key button, then the switch.
+Settings → General has a **Dictation** row, the key button then the switch, and a **Send when dictation ends** row under it (below).
 Dictation defaults on with right ⌥, and with right Ctrl on Linux, where right Alt types accented letters.
 Click the key and press right ⌥, right ⌘ or right ⌃ (right Alt, right Super or right Ctrl on Linux); Esc cancels.
 The hint follows the saved key.
@@ -416,6 +416,15 @@ Development and e2e runs stand in for macOS's answer with `INFINITARY_MIC_ACCESS
   The caret lands after it through `focusCaret`, a caret position tied to one focus request (a card closing keeps the selection instead).
   A submit from the recording inserts the same way, then sends.
 - Typing still holds the listening state; Esc abandons a recording and never clears a draft.
+
+### Send when dictation ends
+
+**Send when dictation ends** (`autoSend` in `DictationSettings`, `src/shared/dictation.ts`) is off by default, and a choice saved before it keeps its key and switch with it off.
+Its switch is disabled while dictation is off, and the first mate can set it with the `dictation` action, which keeps the fields it leaves out.
+With it on, a recording begun in the main message that ends by release, a second tap or the accept button sends the message once its words have landed, through the same `submit()` a hand send uses, so an empty message and a held input send nothing (`acceptRecording`, `src/renderer/src/app/voice.ts`).
+A recording whose pieces landed while it ran still sends when its last piece comes back empty.
+Nothing is sent when the recording produced no words, when the transcription or any piece failed, when it was abandoned or replaced, when the 20 minute guard ended it, or when it began in another field, even if that field left the page and its words moved to the main message; the words land as they always did.
+A send by hand while the recording runs or transcribes sends once, and the recording's own end adds none.
 
 ### Talking for a long time
 

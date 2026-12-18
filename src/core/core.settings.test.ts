@@ -91,8 +91,9 @@ describe("the core, driven with no Electron in the process", () => {
     expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
       enabled: true,
       key: "AltRight",
+      autoSend: false,
     });
-    const off = { enabled: false, key: "MetaRight" };
+    const off = { enabled: false, key: "MetaRight", autoSend: true };
     await expect(
       core.dispatch("inf:settings:dictation:set", [off], {
         kind: "firstmate",
@@ -103,6 +104,7 @@ describe("the core, driven with no Electron in the process", () => {
     expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
       enabled: true,
       key: "AltRight",
+      autoSend: false,
     });
     expect(await core.dispatch("inf:settings:dictation:set", [off])).toEqual(off);
     expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual(off);

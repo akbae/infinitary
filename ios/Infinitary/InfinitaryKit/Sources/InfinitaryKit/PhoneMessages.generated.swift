@@ -5697,6 +5697,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralDictationKey`() -> String { PhoneWords.format("settingsGeneralDictationKey", []) }
     public static func `settingsGeneralDictationPicking`(`choices`: String, `key`: String) -> String { PhoneWords.format("settingsGeneralDictationPicking", [`choices`, `key`]) }
     public static func `settingsGeneralDictationRight`() -> String { PhoneWords.format("settingsGeneralDictationRight", []) }
+    public static func `settingsGeneralDictationSend`() -> String { PhoneWords.format("settingsGeneralDictationSend", []) }
+    public static func `settingsGeneralDictationSendDescription`() -> String { PhoneWords.format("settingsGeneralDictationSendDescription", []) }
     public static func `settingsGeneralFirstMateModel`() -> String { PhoneWords.format("settingsGeneralFirstMateModel", []) }
     public static func `settingsGeneralFirstMateModelAccount`() -> String { PhoneWords.format("settingsGeneralFirstMateModelAccount", []) }
     public static func `settingsGeneralHeading`() -> String { PhoneWords.format("settingsGeneralHeading", []) }
@@ -13888,6 +13890,8 @@ extension PhoneWords {
         "settingsGeneralDictationKey": [],
         "settingsGeneralDictationPicking": ["choices", "key"],
         "settingsGeneralDictationRight": [],
+        "settingsGeneralDictationSend": [],
+        "settingsGeneralDictationSendDescription": [],
         "settingsGeneralFirstMateModel": [],
         "settingsGeneralFirstMateModelAccount": [],
         "settingsGeneralHeading": [],

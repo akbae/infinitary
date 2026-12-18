@@ -6328,6 +6328,8 @@
     <string name="settingsGeneralDictationKey">Dictation key</string>
     <string name="settingsGeneralDictationPicking">Press %1$s to hold for dictation. Esc keeps %2$s.</string>
     <string name="settingsGeneralDictationRight">right</string>
+    <string name="settingsGeneralDictationSend">Send when dictation ends</string>
+    <string name="settingsGeneralDictationSendDescription">Sends your message when you stop talking, once the words are in. A reply or note you dictate into is never sent.</string>
     <string name="settingsGeneralFirstMateModel">First mate model</string>
     <string name="settingsGeneralFirstMateModelAccount">First mate model and account</string>
     <string name="settingsGeneralHeading">General</string>

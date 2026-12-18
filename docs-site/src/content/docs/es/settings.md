@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "af3fed8fcc0759e7"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -75,6 +75,10 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Dictado** te deja presionar o mantener una tecla para hablar en lugar de escribir, y lo convierte en palabras en tu computadora.
   Desactivado deja la tecla y el micrófono a otras apps.
   Consulta [El primer oficial](/es/the-first-mate/#talk-instead-of-typing).
+- **Enviar al terminar el dictado** está desactivado al principio.
+  Activado, el mensaje que dictaste en el cuadro de mensaje llega a tu primer oficial en cuanto las palabras están dentro: al soltar la tecla, al presionarla de nuevo o al presionar el botón de aceptar.
+  No se envía nada si no dijiste nada, si una parte no se pudo convertir en palabras, si paraste con Esc o si dictaste en la respuesta de una tarjeta o en una nota.
+  Necesita el dictado activado.
 - **Tus paneles** retira todos los paneles que tu primer oficial construyó para ti, y los que agregaste, hasta que lo vuelvas a activar.
 - **Conservar los archivos de trabajo de una tarea cerrada** elige cuánto tiempo se conservan las pruebas, la carpeta temporal y los borradores de un tripulante después de que su tarea se cierra: **Una semana**, **30 días**, **90 días**, **Un año** o **Hasta que los elimine**.
   Un tiempo más largo los mueve a una carpeta de archivos de trabajo conservados, aparte del registro de la tarea, y los elimina cuando termina el tiempo.

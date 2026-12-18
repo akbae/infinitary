@@ -29,7 +29,7 @@ describe("dictation off", () => {
       recording: true,
       voiceNotice: { kind: "consent" },
     });
-    useShellStore.getState().applyDictation({ enabled: false, key: "MetaRight" });
+    useShellStore.getState().applyDictation({ enabled: false, key: "MetaRight", autoSend: false });
     useShellStore.getState().startRecording();
     expect(useShellStore.getState()).toMatchObject({
       inputText: "keep my draft",
@@ -53,11 +53,11 @@ describe("dictation off", () => {
     useShellStore.setState({
       inputText: "keep",
       recording: true,
-      dictation: { enabled: true, key: "AltRight" },
+      dictation: { enabled: true, key: "AltRight", autoSend: false },
     });
     useShellStore.getState().submit();
-    useShellStore.getState().applyDictation({ enabled: false, key: "AltRight" });
-    useShellStore.getState().applyDictation({ enabled: true, key: "AltRight" });
+    useShellStore.getState().applyDictation({ enabled: false, key: "AltRight", autoSend: false });
+    useShellStore.getState().applyDictation({ enabled: true, key: "AltRight", autoSend: false });
     resolve("discard me");
     await pending;
     await Promise.resolve();
@@ -67,16 +67,27 @@ describe("dictation off", () => {
 
   it("hides the voice hint while off and names the saved key in every form while on", () => {
     const base = { firstRun: null, voiceSupported: true, transcribing: false };
-    expect(inputPlaceholder({ ...base, dictation: { enabled: false, key: "MetaRight" } })).toEqual([
-      "message your first mate",
-    ]);
-    expect(inputPlaceholder({ ...base, dictation: { enabled: true, key: "MetaRight" } })).toEqual([
+    expect(
+      inputPlaceholder({
+        ...base,
+        dictation: { enabled: false, key: "MetaRight", autoSend: false },
+      }),
+    ).toEqual(["message your first mate"]);
+    expect(
+      inputPlaceholder({
+        ...base,
+        dictation: { enabled: true, key: "MetaRight", autoSend: false },
+      }),
+    ).toEqual([
       "type, or press/hold right ⌘ to talk",
       "press/hold right ⌘ to talk",
       "hold right ⌘ to talk",
     ]);
     expect(
-      inputPlaceholder({ ...base, dictation: { enabled: true, key: "ControlRight" } }),
+      inputPlaceholder({
+        ...base,
+        dictation: { enabled: true, key: "ControlRight", autoSend: false },
+      }),
     ).toEqual([
       "type, or press/hold right ⌃ to talk",
       "press/hold right ⌃ to talk",
@@ -90,7 +101,7 @@ describe("dictation off", () => {
     const input = {
       firstRun: null,
       voiceSupported: true,
-      dictation: { enabled: true, key: "AltRight" } as const,
+      dictation: { enabled: true, key: "AltRight", autoSend: false } as const,
       transcribing: true,
     };
     expect(inputPlaceholder({ ...input, returnToMessageKey })).toEqual(inputPlaceholder(input));
@@ -121,7 +132,7 @@ describe("dictation off", () => {
   });
 
   it("gives every hint a shorter form for a narrow input, except the gated line", () => {
-    const dictation = { enabled: true, key: "AltRight" } as const;
+    const dictation = { enabled: true, key: "AltRight", autoSend: false } as const;
     const base = { firstRun: null, voiceSupported: true, dictation, transcribing: false };
     const view: FirstRunView = { ...EMPTY_FIRST_RUN, welcomedAt: 1, gateOpen: false };
     expect(inputPlaceholder({ ...base, firstRun: view })).toEqual([
@@ -152,7 +163,7 @@ describe("dictation off", () => {
 
   // INF-7321: with German chosen, the voice, first-run and gated hints read English.
   it("words every hint in the window's language, with the saved key's cap in its place", () => {
-    const dictation = { enabled: true, key: "MetaRight" } as const;
+    const dictation = { enabled: true, key: "MetaRight", autoSend: false } as const;
     const base = { firstRun: null, voiceSupported: true, dictation, transcribing: false };
     const view: FirstRunView = { ...EMPTY_FIRST_RUN, welcomedAt: 1, gateOpen: false };
     const freshCheck = { accountId: "acct_1", label: "Operator gateway", models: ["m"] };

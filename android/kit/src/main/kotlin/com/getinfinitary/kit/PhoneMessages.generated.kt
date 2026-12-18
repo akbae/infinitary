@@ -5697,6 +5697,8 @@ object PhoneMessages {
     fun `settingsGeneralDictationKey`(): String = PhoneWords.format("settingsGeneralDictationKey", listOf())
     fun `settingsGeneralDictationPicking`(`choices`: String, `key`: String): String = PhoneWords.format("settingsGeneralDictationPicking", listOf(`choices`, `key`))
     fun `settingsGeneralDictationRight`(): String = PhoneWords.format("settingsGeneralDictationRight", listOf())
+    fun `settingsGeneralDictationSend`(): String = PhoneWords.format("settingsGeneralDictationSend", listOf())
+    fun `settingsGeneralDictationSendDescription`(): String = PhoneWords.format("settingsGeneralDictationSendDescription", listOf())
     fun `settingsGeneralFirstMateModel`(): String = PhoneWords.format("settingsGeneralFirstMateModel", listOf())
     fun `settingsGeneralFirstMateModelAccount`(): String = PhoneWords.format("settingsGeneralFirstMateModelAccount", listOf())
     fun `settingsGeneralHeading`(): String = PhoneWords.format("settingsGeneralHeading", listOf())

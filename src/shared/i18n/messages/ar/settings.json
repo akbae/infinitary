@@ -1048,6 +1048,8 @@
   "settingsGeneralDictationKey": "مفتاح الإملاء",
   "settingsGeneralDictationPicking": "اضغط {choices} ليصبح المفتاح الذي تضغط عليه مطولًا للإملاء. Esc يُبقي {key}.",
   "settingsGeneralDictationRight": "الأيمن",
+  "settingsGeneralDictationSend": "الإرسال عند انتهاء الإملاء",
+  "settingsGeneralDictationSendDescription": "يُرسَل رسالتك عندما تنتهي من الكلام، بعد وصول الكلمات. ما تُمليه في رد أو ملاحظة لا يُرسَل أبدًا.",
   "settingsGeneralFirstMateModel": "نموذج نائب القبطان",
   "settingsGeneralFirstMateModelAccount": "نموذج نائب القبطان وحسابه",
   "settingsGeneralHeading": "عام",

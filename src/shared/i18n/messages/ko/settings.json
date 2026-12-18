@@ -973,6 +973,8 @@
   "settingsGeneralDictationKey": "받아쓰기 키",
   "settingsGeneralDictationPicking": "받아쓰기 때 누르고 있을 키로 {choices} 중 하나를 누르세요. Esc를 누르면 {key} 키를 그대로 써요.",
   "settingsGeneralDictationRight": "오른쪽",
+  "settingsGeneralDictationSend": "받아쓰기가 끝나면 보내기",
+  "settingsGeneralDictationSendDescription": "말을 마치고 글이 들어오면 메시지를 보내요. 답장이나 메모에 받아쓴 내용은 보내지 않아요.",
   "settingsGeneralFirstMateModel": "일등항해사 모델",
   "settingsGeneralFirstMateModelAccount": "일등항해사 모델과 계정",
   "settingsGeneralHeading": "일반",

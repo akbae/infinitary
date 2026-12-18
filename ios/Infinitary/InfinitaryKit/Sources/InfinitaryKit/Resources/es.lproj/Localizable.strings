@@ -5481,6 +5481,8 @@
 "settingsGeneralDictationKey" = "Tecla de dictado";
 "settingsGeneralDictationPicking" = "Presiona %1$@ para elegir la tecla que mantendrás para dictar. Esc conserva %2$@.";
 "settingsGeneralDictationRight" = "derecha";
+"settingsGeneralDictationSend" = "Enviar al terminar el dictado";
+"settingsGeneralDictationSendDescription" = "Envía tu mensaje cuando dejas de hablar, una vez que las palabras están en el cuadro. Lo que dictas en una respuesta o una nota nunca se envía.";
 "settingsGeneralFirstMateModel" = "Modelo del primer oficial";
 "settingsGeneralFirstMateModelAccount" = "Modelo y cuenta del primer oficial";
 "settingsGeneralHeading" = "General";

@@ -548,7 +548,7 @@ describe("the main input before the first read of the gate (docs/first-launch.md
       view: "home",
       recording: false,
       pickingDictationKey: false,
-      dictation: { enabled: true, key: "AltRight" },
+      dictation: { enabled: true, key: "AltRight", autoSend: false },
       voiceSupported: true,
       voiceModelReady: true,
       firstRun: null,

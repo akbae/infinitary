@@ -6750,6 +6750,8 @@
     <string name="settingsGeneralDictationKey">Клавиша диктовки</string>
     <string name="settingsGeneralDictationPicking">Нажмите %1$s — эту клавишу вы будете удерживать для диктовки. Esc оставит %2$s.</string>
     <string name="settingsGeneralDictationRight">правый</string>
+    <string name="settingsGeneralDictationSend">Отправлять после диктовки</string>
+    <string name="settingsGeneralDictationSendDescription">Отправляет сообщение, когда вы закончили говорить и слова появились. Диктовка в ответ или пометку ничего не отправляет.</string>
     <string name="settingsGeneralFirstMateModel">Модель старпома</string>
     <string name="settingsGeneralFirstMateModelAccount">Модель и аккаунт старпома</string>
     <string name="settingsGeneralHeading">Основные</string>

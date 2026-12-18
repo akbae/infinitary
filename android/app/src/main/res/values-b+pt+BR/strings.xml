@@ -6539,6 +6539,8 @@
     <string name="settingsGeneralDictationKey">Tecla de ditado</string>
     <string name="settingsGeneralDictationPicking">Pressione %1$s para escolher a tecla a segurar no ditado. Esc mantém %2$s.</string>
     <string name="settingsGeneralDictationRight">direita</string>
+    <string name="settingsGeneralDictationSend">Enviar ao terminar o ditado</string>
+    <string name="settingsGeneralDictationSendDescription">Envia sua mensagem quando você para de falar, depois que as palavras entram. O que você dita em uma resposta ou nota nunca é enviado.</string>
     <string name="settingsGeneralFirstMateModel">Modelo do imediato</string>
     <string name="settingsGeneralFirstMateModelAccount">Modelo e conta do imediato</string>
     <string name="settingsGeneralHeading">Geral</string>

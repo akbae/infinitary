@@ -70,6 +70,8 @@ export type VoiceSlice = {
 };
 
 export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
+  // What the latest recording did, for the send when it ends (`autoSend`).
+  let run = { intoMain: false, landed: false, failed: false, limited: false };
   return {
     recording: false,
     dictation: null,
@@ -156,6 +158,12 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         voiceNotice: s.voiceNotice?.kind === "mic" ? s.voiceNotice : null,
       }));
       const generation = get().voiceGeneration;
+      run = {
+        intoMain: voiceField === null,
+        landed: false,
+        failed: false,
+        limited: false,
+      };
       const current = () => generation === get().voiceGeneration && get().dictation?.enabled;
       const stopWith = (voiceNotice: ShellState["voiceNotice"]) =>
         set({ recording: false, voiceNotice });
@@ -172,15 +180,19 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         try {
           await voiceController.start({
             onPiece: (text) => {
-              if (current()) insertWords(set, get, text);
+              if (!current()) return;
+              run.landed = true;
+              insertWords(set, get, text);
             },
             onPieceFailed: () => {
-              if (current())
-                set({ voiceNotice: { kind: "error", message: m.shellTranscribeFailed() } });
+              if (!current()) return;
+              run.failed = true;
+              set({ voiceNotice: { kind: "error", message: m.shellTranscribeFailed() } });
             },
             // The guard finishes the capture like a release, and says so.
             onLimit: () => {
               if (!current() || !get().recording) return;
+              run.limited = true;
               set({
                 voiceLimitStop: true,
                 voiceNotice: { kind: "limit", minutes: RECORDING_LIMIT_SECONDS / 60 },
@@ -205,8 +217,14 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
     },
     acceptRecording: (held = false) => {
       if (!get().recording) return;
+      // Only a release, a second tap or accept, of a recording begun in the main message.
+      const sends = get().dictation?.autoSend === true && run.intoMain && !run.limited;
+      const submitted = get().submitted;
       transcribeRecording(set, get, held, (text) => {
         if (text) insertWords(set, get, text);
+        // Pieces may have landed the words already; a hand send since ends it.
+        if (sends && !run.failed && (text || run.landed) && get().submitted === submitted)
+          get().submit();
       });
     },
     abandonRecording: () => {

@@ -28,7 +28,7 @@ describe('microphone access lines under the input (docs/composer.md, "Voice")', 
       view: "home",
       recording: false,
       pickingDictationKey: false,
-      dictation: { enabled: true, key: "AltRight" },
+      dictation: { enabled: true, key: "AltRight", autoSend: false },
       voiceSupported: true,
       voiceModelReady: true,
       firstRun: null,
@@ -132,7 +132,7 @@ describe('microphone access lines under the input (docs/composer.md, "Voice")', 
     access = "not-determined";
     state().startRecording();
     await settle();
-    state().applyDictation({ enabled: false, key: "AltRight" });
+    state().applyDictation({ enabled: false, key: "AltRight", autoSend: false });
     access = "denied";
     opening.reject(new DOMException("Permission denied", "NotAllowedError"));
     await settle();

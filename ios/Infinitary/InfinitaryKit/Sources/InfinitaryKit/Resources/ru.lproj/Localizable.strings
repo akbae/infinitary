@@ -5481,6 +5481,8 @@
 "settingsGeneralDictationKey" = "Клавиша диктовки";
 "settingsGeneralDictationPicking" = "Нажмите %1$@ — эту клавишу вы будете удерживать для диктовки. Esc оставит %2$@.";
 "settingsGeneralDictationRight" = "правый";
+"settingsGeneralDictationSend" = "Отправлять после диктовки";
+"settingsGeneralDictationSendDescription" = "Отправляет сообщение, когда вы закончили говорить и слова появились. Диктовка в ответ или пометку ничего не отправляет.";
 "settingsGeneralFirstMateModel" = "Модель старпома";
 "settingsGeneralFirstMateModelAccount" = "Модель и аккаунт старпома";
 "settingsGeneralHeading" = "Основные";

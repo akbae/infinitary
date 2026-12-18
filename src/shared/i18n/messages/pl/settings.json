@@ -1018,6 +1018,8 @@
   "settingsGeneralDictationKey": "Klawisz dyktowania",
   "settingsGeneralDictationPicking": "Naciśnij {choices} – ten klawisz będzie przytrzymywany do dyktowania. Esc zostawia {key}.",
   "settingsGeneralDictationRight": "prawy",
+  "settingsGeneralDictationSend": "Wysyłaj po zakończeniu dyktowania",
+  "settingsGeneralDictationSendDescription": "Wysyła wiadomość, gdy przestaniesz mówić i słowa już się pojawią. To, co dyktujesz w odpowiedzi lub notatce, nigdy nie jest wysyłane.",
   "settingsGeneralFirstMateModel": "Model pierwszego oficera",
   "settingsGeneralFirstMateModelAccount": "Model i konto pierwszego oficera",
   "settingsGeneralHeading": "Ogólne",

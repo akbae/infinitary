@@ -229,7 +229,11 @@ describe("the window beside a command's first mate", () => {
     const at = besideShell(command.doorDir);
     await at.start();
     expect(at.shell.dictationEnabled()).toBe(true);
-    command.run.core.events.emit("inf:settings:dictation", { enabled: false, key: "AltRight" });
+    command.run.core.events.emit("inf:settings:dictation", {
+      enabled: false,
+      key: "AltRight",
+      autoSend: false,
+    });
     await expect.poll(() => at.shell.dictationEnabled()).toBe(false);
   });
 

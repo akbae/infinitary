@@ -13,7 +13,7 @@ source:
   "#add-pictures-and-files":
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "9a6b257c6e313d75"
   "#call-your-first-mate":
     "46c8283e108c757a"
   "#answer-it-on-a-card":
@@ -100,7 +100,7 @@ La indicación del cuadro de mensaje la nombra: «escribe, o presiona o mantén 
 En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.
 Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Infinitary sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
-Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuración → General](/es/settings/#general).
+Para cambiar la tecla, desactivar el dictado o enviar el mensaje en cuanto dejas de hablar, usa **Dictado** y **Enviar al terminar el dictado** en [Configuración → General](/es/settings/#general).
 
 ### Llamar a tu primer oficial {#call-your-first-mate}
 

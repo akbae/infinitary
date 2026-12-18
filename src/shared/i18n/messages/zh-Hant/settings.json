@@ -973,6 +973,8 @@
   "settingsGeneralDictationKey": "聽寫鍵",
   "settingsGeneralDictationPicking": "按下 {choices} 設為按住聽寫的鍵。按 Esc 保留 {key}。",
   "settingsGeneralDictationRight": "右側",
+  "settingsGeneralDictationSend": "聽寫結束後送出",
+  "settingsGeneralDictationSendDescription": "說完後，文字進入訊息框，就送出訊息。聽寫到回覆或筆記裡的內容不會送出。",
   "settingsGeneralFirstMateModel": "大副的模型",
   "settingsGeneralFirstMateModelAccount": "大副的模型和帳號",
   "settingsGeneralHeading": "一般",

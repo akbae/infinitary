@@ -7172,6 +7172,8 @@
     <string name="settingsGeneralDictationKey">مفتاح الإملاء</string>
     <string name="settingsGeneralDictationPicking">اضغط %1$s ليصبح المفتاح الذي تضغط عليه مطولًا للإملاء. Esc يُبقي %2$s.</string>
     <string name="settingsGeneralDictationRight">الأيمن</string>
+    <string name="settingsGeneralDictationSend">الإرسال عند انتهاء الإملاء</string>
+    <string name="settingsGeneralDictationSendDescription">يُرسَل رسالتك عندما تنتهي من الكلام، بعد وصول الكلمات. ما تُمليه في رد أو ملاحظة لا يُرسَل أبدًا.</string>
     <string name="settingsGeneralFirstMateModel">نموذج نائب القبطان</string>
     <string name="settingsGeneralFirstMateModelAccount">نموذج نائب القبطان وحسابه</string>
     <string name="settingsGeneralHeading">عام</string>

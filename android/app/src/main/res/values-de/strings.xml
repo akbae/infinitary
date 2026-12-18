@@ -6328,6 +6328,8 @@
     <string name="settingsGeneralDictationKey">Diktiertaste</string>
     <string name="settingsGeneralDictationPicking">Drück %1$s als Taste, die du fürs Diktat hältst. Esc behält %2$s.</string>
     <string name="settingsGeneralDictationRight">rechts</string>
+    <string name="settingsGeneralDictationSend">Senden, wenn das Diktat endet</string>
+    <string name="settingsGeneralDictationSendDescription">Sendet deine Nachricht, sobald du aufhörst zu sprechen und die Wörter da sind. Was du in eine Antwort oder Notiz diktierst, wird nie gesendet.</string>
     <string name="settingsGeneralFirstMateModel">Modell des ersten Offiziers</string>
     <string name="settingsGeneralFirstMateModelAccount">Modell und Konto des ersten Offiziers</string>
     <string name="settingsGeneralHeading">Allgemein</string>

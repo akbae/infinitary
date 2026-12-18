@@ -439,47 +439,62 @@ function DictationRow() {
   }, [picking, dictation, write]);
 
   return (
-    <SettingRow
-      id="dictation"
-      title={m.settingsGeneralDictation()}
-      error={save.error}
-      description={
-        picking
-          ? m.settingsGeneralDictationPicking({
-              choices: dictationKeyChoices(desktop.keys),
-              key: dictationKeyLabel(key, desktop.keys),
-            })
-          : m.settingsGeneralDictationDescription({ place: HERE.this })
-      }
-      control={
-        <div
-          style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexShrink: 0 }}
-        >
-          <Button
-            variant="secondary"
-            size="sm"
-            aria-label={m.settingsGeneralDictationKey()}
-            disabled={!dictation?.enabled || save.saving}
-            onClick={() => useShellStore.setState({ pickingDictationKey: true })}
+    <>
+      <SettingRow
+        id="dictation"
+        title={m.settingsGeneralDictation()}
+        error={save.error}
+        description={
+          picking
+            ? m.settingsGeneralDictationPicking({
+                choices: dictationKeyChoices(desktop.keys),
+                key: dictationKeyLabel(key, desktop.keys),
+              })
+            : m.settingsGeneralDictationDescription({ place: HERE.this })
+        }
+        control={
+          <div
+            style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexShrink: 0 }}
           >
-            {picking ? (
-              DICTATION_KEY_PICKING
-            ) : (
-              <>
-                {m.settingsGeneralDictationRight()}{" "}
-                <KeyCap size="sm">{dictationKeyCap(key, desktop.keys)}</KeyCap>
-              </>
-            )}
-          </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-label={m.settingsGeneralDictationKey()}
+              disabled={!dictation?.enabled || save.saving}
+              onClick={() => useShellStore.setState({ pickingDictationKey: true })}
+            >
+              {picking ? (
+                DICTATION_KEY_PICKING
+              ) : (
+                <>
+                  {m.settingsGeneralDictationRight()}{" "}
+                  <KeyCap size="sm">{dictationKeyCap(key, desktop.keys)}</KeyCap>
+                </>
+              )}
+            </Button>
+            <Switch
+              aria-label={m.settingsGeneralDictation()}
+              checked={dictation?.enabled ?? true}
+              disabled={!dictation || save.saving}
+              onChange={(enabled) => dictation && write({ ...dictation, enabled })}
+            />
+          </div>
+        }
+      />
+      <SettingRow
+        id="dictation-send"
+        title={m.settingsGeneralDictationSend()}
+        description={m.settingsGeneralDictationSendDescription()}
+        control={
           <Switch
-            aria-label={m.settingsGeneralDictation()}
-            checked={dictation?.enabled ?? true}
-            disabled={!dictation || save.saving}
-            onChange={(enabled) => dictation && write({ ...dictation, enabled })}
+            aria-label={m.settingsGeneralDictationSend()}
+            checked={dictation?.autoSend ?? false}
+            disabled={!dictation?.enabled || save.saving}
+            onChange={(autoSend) => dictation && write({ ...dictation, autoSend })}
           />
-        </div>
-      }
-    />
+        }
+      />
+    </>
   );
 }
 

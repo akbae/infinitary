@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "af3fed8fcc0759e7"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -75,6 +75,10 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Diktat** lässt dich eine Taste drücken oder halten, um zu sprechen statt zu tippen, auf deinem Computer in Text umgewandelt.
   Aus lässt die Taste und das Mikrofon anderen Apps.
   Siehe [Der erste Offizier](/de/the-first-mate/#talk-instead-of-typing).
+- **Senden, wenn das Diktat endet** ist zunächst aus.
+  Eingeschaltet geht die Nachricht, die du ins Nachrichtenfeld gesprochen hast, an deinen ersten Offizier, sobald die Wörter da sind: wenn du die Taste loslässt, sie noch einmal drückst oder den Annehmen-Knopf drückst.
+  Nichts wird gesendet, wenn du nichts gesagt hast, ein Teil nicht in Text umgewandelt werden konnte, du mit Esc aufgehört hast oder du in die Antwort einer Karte oder eine Notiz diktiert hast.
+  Es braucht eingeschaltetes Diktat.
 - **Deine Panels** nimmt jedes Panel weg, das dein erster Offizier für dich gebaut hat, und die, die du hinzugefügt hast, bis du es wieder einschaltest.
 - **Arbeitsdateien abgeschlossener Aufgaben behalten** legt fest, wie lange die Belege, der temporäre Ordner und die Entwürfe eines Crewmitglieds nach dem Abschluss seiner Aufgabe bleiben: **Eine Woche**, **30 Tage**, **90 Tage**, **Ein Jahr** oder **Bis ich sie entferne**.
   Eine längere Zeit verschiebt sie in einen Ordner für behaltene Arbeitsdateien, getrennt vom Verlauf der Aufgabe, und löscht sie, wenn die Zeit abläuft.

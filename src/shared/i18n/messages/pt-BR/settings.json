@@ -1003,6 +1003,8 @@
   "settingsGeneralDictationKey": "Tecla de ditado",
   "settingsGeneralDictationPicking": "Pressione {choices} para escolher a tecla a segurar no ditado. Esc mantém {key}.",
   "settingsGeneralDictationRight": "direita",
+  "settingsGeneralDictationSend": "Enviar ao terminar o ditado",
+  "settingsGeneralDictationSendDescription": "Envia sua mensagem quando você para de falar, depois que as palavras entram. O que você dita em uma resposta ou nota nunca é enviado.",
   "settingsGeneralFirstMateModel": "Modelo do imediato",
   "settingsGeneralFirstMateModelAccount": "Modelo e conta do imediato",
   "settingsGeneralHeading": "Geral",
