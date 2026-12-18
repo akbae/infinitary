@@ -364,6 +364,28 @@ function templateOf(parts: Part[]): string {
   return `\`${body}\``;
 }
 
+/** A fork's name for the first mate (`INFINITARY_FIRST_MATE_NAME`), put in the desktop's English only so the catalog stays upstream's. */
+export function firstMateWorded(message: Message, name = process.env.INFINITARY_FIRST_MATE_NAME): Message {
+  if (!name) return message;
+  const reword = (parts: Part[]): Part[] =>
+    parts.map((part) =>
+      "text" in part
+        ? {
+            text: part.text.replace(/\bfirst mate/gi, (match) =>
+              match === match.toUpperCase()
+                ? name.toUpperCase()
+                : match.startsWith("F")
+                  ? name.charAt(0).toUpperCase() + name.slice(1)
+                  : name,
+            ),
+          }
+        : part,
+    );
+  return message.kind === "text"
+    ? { kind: "text", parts: reword(message.parts) }
+    : { ...message, forms: new Map([...message.forms].map(([category, parts]) => [category, reword(parts)])) };
+}
+
 /** The return statement of one language's form of a message. */
 function answerOf(message: Message, pluralLocale: string | undefined, count = "number"): string {
   if (message.kind === "text") return `return ${templateOf(message.parts)};`;
@@ -408,7 +430,7 @@ function compiledFunction(id: string, english: Message, languages: [string, Cata
     `export function ${id}(${signature}): string {`,
     ...fills,
     ...(branches.length ? ["  switch (currentLanguage()) {", ...branches, "  }"] : []),
-    `  ${answerOf(english, undefined)}`,
+    `  ${answerOf(firstMateWorded(english), undefined)}`,
     "}",
   ].join("\n");
 }
@@ -430,7 +452,7 @@ function sharedFunction(id: string, english: Message): string {
     `  const translation = translated(currentLanguage())?.${id};`,
     `  if (translation) return translation(${names.length ? "input" : "NO_FILLS"});`,
     ...fills,
-    `  ${answerOf(english, undefined)}`,
+    `  ${answerOf(firstMateWorded(english), undefined)}`,
     "}",
   ].join("\n");
 }
@@ -1294,6 +1316,8 @@ async function main(): Promise<void> {
   } else {
     const checking = process.argv.includes("--check");
     const phoneOnly = process.argv.includes("--phone");
+    // This run writes the committed phone fixtures from the desktop's English, so it words upstream's.
+    delete process.env.INFINITARY_FIRST_MATE_NAME;
     let { files, strays } = readCatalogFiles();
     let glossaries = readGlossaries();
     if (!checking) {

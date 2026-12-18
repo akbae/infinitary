@@ -4,6 +4,7 @@ import {
   CATALOG_DIR,
   catalogLayout,
   compileCatalogs,
+  firstMateWorded,
   glossaryProblems,
   layoutProblems,
   PHONE_INFO_PLIST,
@@ -231,5 +232,37 @@ describe("the phone's own messages", () => {
     expect(compileCatalogs(catalogs, missing).problems).toEqual([
       expect.stringContaining("CFBundleLocalizations must list"),
     ]);
+  });
+});
+
+describe("the first mate's name in the desktop's English", () => {
+  it.each([
+    ["first mate", "brain"],
+    ["First mate", "Brain"],
+    ["first mate's", "brain's"],
+    ["first mates", "brains"],
+    ["First mates", "Brains"],
+    ["FIRST MATE", "BRAIN"],
+    ["firstmate", "firstmate"],
+  ])("words %j as %j", (text, want) => {
+    expect(
+      firstMateWorded({ kind: "text", parts: [{ text }, { placeholder: "first mate" }] }, "brain"),
+    ).toEqual({
+      kind: "text",
+      parts: [{ text: want }, { placeholder: "first mate" }],
+    });
+  });
+
+  it("words each form of a plural message, and none when no name is set", () => {
+    const plural = {
+      kind: "plural" as const,
+      selector: "count",
+      forms: new Map([["one", [{ text: "{count} first mate" }]]]),
+    };
+    expect(firstMateWorded(plural, "brain")).toEqual({
+      ...plural,
+      forms: new Map([["one", [{ text: "{count} brain" }]]]),
+    });
+    expect(firstMateWorded(plural, "")).toBe(plural);
   });
 });
