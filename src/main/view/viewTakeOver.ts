@@ -21,7 +21,7 @@ export const VIEW_TAKE_OVER_WORDS = {
     "This Mac cannot confirm it is you, with Touch ID or your password, so it cannot take over.",
   notConfirmed: "Nothing was taken over.",
   /** Follows macOS's own "Infinitary is trying to" in its dialog. */
-  reason: (name: string) => `run your first mate here instead of on ${name}`,
+  reason: (name: string) => `run your brain here instead of on ${name}`,
   stoppedWaiting:
     "This window stopped waiting before this Mac answered. Taking over may still go on, and its answer shows here.",
 };
@@ -36,7 +36,7 @@ export const VIEW_TAKE_OVER_WORDS_WINDOWS: typeof VIEW_TAKE_OVER_WORDS = {
   noConfirm:
     "This PC cannot confirm it is you, with Windows Hello or your Windows password, so it cannot take over.",
   notConfirmed: "Nothing was taken over.",
-  reason: (name: string) => `Run your first mate here instead of on ${name}.`,
+  reason: (name: string) => `Run your brain here instead of on ${name}.`,
   stoppedWaiting:
     "This window stopped waiting before this PC answered. Taking over may still go on, and its answer shows here.",
 };

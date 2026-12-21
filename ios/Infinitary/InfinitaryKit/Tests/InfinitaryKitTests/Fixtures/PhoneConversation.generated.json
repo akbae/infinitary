@@ -367,7 +367,7 @@
         "takenBack": true,
         "you": "chart the open tasks",
         "reply": {
-          "text": "Reverted before your first mate read it",
+          "text": "Reverted before your brain read it",
           "eligibility": "completed",
           "withdrawn": true
         }
@@ -390,7 +390,7 @@
           "kind": "message",
           "you": "chart the open tasks",
           "reply": {
-            "text": "Reverted before your first mate read it",
+            "text": "Reverted before your brain read it",
             "eligibility": "completed",
             "withdrawn": true
           },

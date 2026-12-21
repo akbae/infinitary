@@ -335,7 +335,7 @@ export function leftLine(left: NonNullable<Extract<ThisMac, { role: "home" }>["l
 
 /** The question before joining, either side of the address the link names. */
 export const JOIN_CONFIRM_WORDS = {
-  before: `Your first mate stays on the ${COMPUTER.one} at`,
+  before: `Your brain stays on the ${COMPUTER.one} at`,
   after: ". Control it from here?",
   orPrivate: ", or on your private network",
 };

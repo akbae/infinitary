@@ -1985,7 +1985,7 @@
           },
           "start-task": {
             "ok": false,
-            "text": "It is with your first mate."
+            "text": "It is with your brain."
           },
           "start-again": {
             "ok": false,
@@ -2004,11 +2004,11 @@
           },
           "queue-task": {
             "ok": false,
-            "text": "It is with your first mate."
+            "text": "It is with your brain."
           },
           "unqueue-task": {
             "ok": false,
-            "text": "It is with your first mate."
+            "text": "It is with your brain."
           },
           "show-card": {
             "ok": false,
@@ -2069,7 +2069,7 @@
       },
       "rowStart": {
         "label": "Start",
-        "reason": "It is with your first mate."
+        "reason": "It is with your brain."
       },
       "group": "working",
       "home": null,

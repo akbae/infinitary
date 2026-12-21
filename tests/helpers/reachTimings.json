@@ -501,8 +501,6 @@
   "tests/browser/card-visual-trust.test.tsx": 8,
   "tests/browser/card-width.test.tsx": 8.5,
   "tests/browser/caret-steady-idle.test.tsx": 38.3,
-  "tests/browser/character-supernova.test.tsx": 13.6,
-  "tests/browser/character-warp.test.tsx": 24.2,
   "tests/browser/collapsed-line-focus-swap.test.tsx": 0.1,
   "tests/browser/composer-caret-in-view.test.tsx": 7.6,
   "tests/browser/composer-overlay-kept.test.tsx": 2.8,

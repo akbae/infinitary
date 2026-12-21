@@ -4,10 +4,6 @@ import type React from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { useThemeColorsDrawn } from "../app/colorTheme";
 import { readLiveVoiceLevel } from "../voice/liveVoiceLevel";
-import { crewMeteors } from "./crew/meteors";
-import { crewRush } from "./crew/rush";
-import { crewSupernova } from "./crew/supernova";
-import { crewWarp } from "./crew/warp";
 import {
   takeCharacterEmote,
   takeCharacterNotice,
@@ -18,7 +14,6 @@ import {
 import {
   createSim,
   drawFrame,
-  FM_WINDING_RANK,
   fitBacking,
   type PointerGazeConfig,
   resolvePointerSetup,
@@ -26,18 +21,15 @@ import {
 } from "./firstmatePainter";
 import { flickerMerge, takeFirstmateFlicker } from "./flicker";
 import {
-  FIDGET_DURATION_MS,
   FirstmateMachine,
   type FirstmateState,
   type MachineSnapshot,
 } from "./machine";
-import { isMeteor } from "./meteors";
 import { useAnimationLoop } from "./motion";
 import { onPixelRatioChange } from "./pixelRatio";
 import { prefersReducedMotion } from "./reducedMotion";
 import { onCharacterRequest } from "./requests";
 import { stageClock, stageNow } from "./stageClock";
-import { isWarp } from "./warp";
 
 // The Firstmate on the home stage: the painter (./firstmatePainter) draws it,
 // and this component feeds it the machine, the app's signals, the pointer
@@ -248,33 +240,6 @@ export function Firstmate({
         sim.flickerAt = now;
       }
       const snap = machine.update(now);
-      // The black hole sends the crew racing (./crew/rush.ts) on this fidget's
-      // own clock; ended or cut short, they settle back. A still frame plays
-      // nothing.
-      if (snap.state === "fidget" && snap.variant === "blackhole" && !prefersReducedMotion()) {
-        crewRush.playing(now - snap.phase, FIDGET_DURATION_MS.blackhole, now);
-      } else crewRush.stopped(now);
-      // A warp takes the crew along (./crew/warp.ts) on the same clock.
-      if (snap.state === "fidget" && isWarp(snap.variant) && !prefersReducedMotion()) {
-        const sim = simRef.current;
-        crewWarp.playing(snap.variant, now - snap.phase, size * 0.27, sim.heat);
-      } else crewWarp.stopped(now);
-      // The supernova's blast reaches through the crew (./crew/supernova.ts).
-      if (snap.state === "fidget" && snap.variant === "supernova" && !prefersReducedMotion()) {
-        crewSupernova.playing(now - snap.phase, size * 0.27, simRef.current.heat);
-      } else crewSupernova.stopped(now);
-      // A meteor fidget's sky reaches the crew too (./crew/meteors.ts).
-      if (snap.state === "fidget" && isMeteor(snap.variant) && !prefersReducedMotion()) {
-        const sim = simRef.current;
-        crewMeteors.playing(
-          snap.variant,
-          now - snap.phase,
-          size * 0.27,
-          sim.heat,
-          sim.stormHome,
-          FM_WINDING_RANK,
-        );
-      } else crewMeteors.stopped(now);
       if (snap.state !== ariaState.current) ariaState.current = snap.state;
       const drawn = {
         now,
@@ -396,7 +361,9 @@ export function Firstmate({
       ref={ref}
       role="img"
       aria-label={m.crewFirstmateLabel({ state: "idle" })}
-      style={{ width: size, height: size, display: "block", ...style }}
+      // Drawn but never seen: the canvas and its label still carry the state to a
+      // screen reader, and its fidgets reach nothing else on the stage.
+      style={{ width: size, height: size, display: "block", opacity: 0, ...style }}
     />
   );
 }

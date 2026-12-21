@@ -263,7 +263,7 @@ SELECT
   u.at AS at,
   u.task_id AS task_id,
   CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'FIRSTMATE' ELSE t.key END AS key,
-  CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'First mate' ELSE t.title END AS title,
+  CASE WHEN u.task_id = '${FIRSTMATE_TASK_ID}' THEN 'Brain' ELSE t.title END AS title,
   t.status AS status,
   t.activity AS activity,
   u.provider AS provider,

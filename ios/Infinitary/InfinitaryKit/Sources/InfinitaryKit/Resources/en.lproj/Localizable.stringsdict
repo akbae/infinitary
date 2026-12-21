@@ -1230,9 +1230,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%2$ld more step not started · your first mate keeps running on %1$@</string>
+      <string>%2$ld more step not started · your brain keeps running on %1$@</string>
       <key>other</key>
-      <string>%2$ld more steps not started · your first mate keeps running on %1$@</string>
+      <string>%2$ld more steps not started · your brain keeps running on %1$@</string>
     </dict>
   </dict>
   <key>devicesMoveStepAboutFiles</key>
@@ -1342,9 +1342,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld repairs did not get the checks to pass - your first mate will ask you what to do</string>
+      <string>%1$ld repairs did not get the checks to pass - your brain will ask you what to do</string>
       <key>other</key>
-      <string>%1$ld repairs did not get the checks to pass - your first mate will ask you what to do</string>
+      <string>%1$ld repairs did not get the checks to pass - your brain will ask you what to do</string>
     </dict>
   </dict>
   <key>feedTagCheckFinished</key>
@@ -2510,9 +2510,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Your first mate asks to move this repository. Nothing moves until you click Apply move.</string>
+      <string>Your brain asks to move this repository. Nothing moves until you click Apply move.</string>
       <key>other</key>
-      <string>Your first mate asks to move these repositories. Nothing moves until you click Apply move.</string>
+      <string>Your brain asks to move these repositories. Nothing moves until you click Apply move.</string>
     </dict>
   </dict>
   <key>projectsMoveAutomations</key>
@@ -3614,9 +3614,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>The first mate’s computer. Your first mate and your crew on every computer reach %2$@ through this sign-in.</string>
+      <string>The brain’s computer. Your brain and your crew on every computer reach %2$@ through this sign-in.</string>
       <key>other</key>
-      <string>The first mate’s computer. Your first mate and your crew on every computer reach %2$@ through these sign-ins.</string>
+      <string>The brain’s computer. Your brain and your crew on every computer reach %2$@ through these sign-ins.</string>
     </dict>
   </dict>
   <key>settingsPhoneAutomationActive</key>
@@ -4190,9 +4190,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Your first mate answers from %2$@, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
+      <string>Your brain answers from %2$@, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
       <key>other</key>
-      <string>Your first mate answers from %2$@, and its %1$ld models need one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
+      <string>Your brain answers from %2$@, and its %1$ld models need one fresh check. Checking may use billable tokens and sends only test text, never your work.</string>
     </dict>
   </dict>
   <key>shellProjectMoreCount</key>
