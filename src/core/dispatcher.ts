@@ -1348,8 +1348,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // the orchestrator to an account its seat cannot stand on.
       if (accountId !== null && !services.flagship.isEligible(accountId)) {
         throw new Error(
-          services.flagship.ineligibilityReason(accountId) ??
-            "That account cannot run your brain.",
+          services.flagship.ineligibilityReason(accountId) ?? "That account cannot run your brain.",
         );
       }
       // The seat stands on an account of its model's provider; any other

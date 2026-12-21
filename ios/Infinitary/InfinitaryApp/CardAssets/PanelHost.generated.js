@@ -287222,7 +287222,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
         "start-again": captainOwns,
         "stop-task": captainOwns,
         "continue-task": captainOwns,
-        "drop-task": no("Ask your first mate to cancel this action with a reason."),
+        "drop-task": no("Ask your brain to cancel this action with a reason."),
         "queue-task": captainOwns,
         "unqueue-task": captainOwns,
         "show-card": task.requiredAction.state === "blocked" ? no("Its prerequisites have not finished.") : OK

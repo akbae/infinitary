@@ -3501,7 +3501,7 @@
           },
           "drop-task": {
             "ok": false,
-            "text": "Ask your first mate to cancel this action with a reason."
+            "text": "Ask your brain to cancel this action with a reason."
           },
           "queue-task": {
             "ok": false,

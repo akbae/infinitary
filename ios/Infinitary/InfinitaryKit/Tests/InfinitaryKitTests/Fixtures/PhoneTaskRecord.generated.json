@@ -5297,7 +5297,7 @@
       "crew": "idle",
       "attention": {
         "title": "A task it waits on was dropped",
-        "guidance": "Ask your first mate about its dependencies before starting.",
+        "guidance": "Ask your brain about its dependencies before starting.",
         "urgent": false,
         "danger": false
       },
@@ -8424,7 +8424,7 @@
       "crew": "idle",
       "attention": {
         "title": "Work was interrupted",
-        "guidance": "Ask your first mate how to continue.",
+        "guidance": "Ask your brain how to continue.",
         "urgent": true,
         "danger": true
       },

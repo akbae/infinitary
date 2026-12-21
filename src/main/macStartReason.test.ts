@@ -57,9 +57,7 @@ describe("the stopped notice's macOS reason", () => {
         byWindow: true,
         ...(unreadable ? { macStartDiagnostic: unreadable } : {}),
       }),
-    ).toBe(
-      "Your brain could not start. This account cannot read the macOS log that may say why.",
-    );
+    ).toBe("Your brain could not start. This account cannot read the macOS log that may say why.");
   });
 
   it("shows launchd's on-demand-only hold in the stopped notice (issue #198)", () => {

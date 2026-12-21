@@ -90,9 +90,7 @@ describe("CardService", () => {
       "card-fm-move-back",
     ];
     for (const id of ids) gatedOn(id);
-    expect(cards.get("card-fm-no-headroom")?.title).toBe(
-      "Your brain needs you to sign in again",
-    );
+    expect(cards.get("card-fm-no-headroom")?.title).toBe("Your brain needs you to sign in again");
 
     // The pause is over: its three cards and their rows go; the way back's card stays.
     cards.hostCards.withdrawFirstmatePauseCards("serves again");
