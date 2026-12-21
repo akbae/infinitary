@@ -20,11 +20,7 @@ import {
   type Sim,
 } from "./firstmatePainter";
 import { flickerMerge, takeFirstmateFlicker } from "./flicker";
-import {
-  FirstmateMachine,
-  type FirstmateState,
-  type MachineSnapshot,
-} from "./machine";
+import { FirstmateMachine, type FirstmateState, type MachineSnapshot } from "./machine";
 import { useAnimationLoop } from "./motion";
 import { onPixelRatioChange } from "./pixelRatio";
 import { prefersReducedMotion } from "./reducedMotion";
