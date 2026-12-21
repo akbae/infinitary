@@ -52,7 +52,7 @@ const ENTRIES = [
   }),
   entry("past-cards", "feature", "Read a closed card again", {
     highlight: 2,
-    body: "Ask your first mate for an earlier card and it comes forward as it was.",
+    body: "Ask your brain for an earlier card and it comes forward as it was.",
   }),
   entry("task-facts", "improvement", "Task status reads the same everywhere", {
     highlight: 3,

@@ -180,7 +180,7 @@ describe("a switch to another model asked mid-turn", () => {
     });
     expect(kept.ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toBeUndefined();
-    expect(lines(h).at(-1)).toBe("your first mate kept Grok 5; the switch to GPT-6.1 Sol ended");
+    expect(lines(h).at(-1)).toBe("your brain kept Grok 5; the switch to GPT-6.1 Sol ended");
   });
 
   // The task's goal: "Let a move take a level as well as a model ... a later

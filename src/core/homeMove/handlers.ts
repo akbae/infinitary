@@ -8,7 +8,7 @@ type HomeMoveHandlers = {
 };
 
 /** A core started without a move of its own (a test's) refuses one in plain words. */
-const NO_MOVE = "This first mate cannot move to another computer.";
+const NO_MOVE = "This brain cannot move to another computer.";
 
 /** Settings -> Devices' requests about moving the first mate (docs/devices.md, "Moving the first mate"). */
 export function homeMoveHandlers(

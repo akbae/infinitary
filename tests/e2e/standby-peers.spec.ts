@@ -110,7 +110,7 @@ test("computers that keep a copy reach each other, refuse a stranger, and still 
   const studio = await computer(pro, "Mac Studio");
   const rowOf = (there: Computer) => selectDevice(pro.page, there.deviceId);
 
-  await test.step("Can run your first mate turned on in both rows, by keys: each Ready to take over list says it reaches the other copy", async () => {
+  await test.step("Can run your brain turned on in both rows, by keys: each Ready to take over list says it reaches the other copy", async () => {
     await openDevices(pro.page);
     for (const there of [mini, studio]) {
       await rowOf(there);

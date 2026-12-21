@@ -165,7 +165,7 @@ describe("Settings -> Devices", () => {
     expect(render({ selection: null }).indexOf("This computer")).toBeLessThan(
       render({ selection: null }).indexOf("MacBook Air"),
     );
-    expect(render({ selection: null })).toContain("Your first mate lives here");
+    expect(render({ selection: null })).toContain("Your brain lives here");
     expect(words(html)).toContain(
       `a computer · joined today ${new Date(AIR.pairedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
     );
@@ -410,7 +410,7 @@ describe("Settings -> Devices", () => {
       );
     const workOnly = panel(`${LINK.replace("as=view", "as=mac")}&can=work`, "link");
     expect(workOnly).toContain(
-      "It adds a computer that takes work only and cannot control your first mate.",
+      "It adds a computer that takes work only and cannot control your brain.",
     );
     expect(workOnly).not.toContain("can run work for it");
     expect(panel(`${LINK.replace("as=view", "as=mac")}&can=control`, "command")).toContain(
@@ -1398,7 +1398,7 @@ describe("Settings -> Devices", () => {
       ssh: { state: "stopped", reason: "other-home" },
     };
     expect(sshStoppedLine(left)).toBe(
-      "sam@mini.local runs work for another brain now. Remove Mac mini here. Nothing changes there for the other first mate.",
+      "sam@mini.local runs work for another brain now. Remove Mac mini here. Nothing changes there for the other brain.",
     );
     const row = render({ devices: [left] });
     expect(row).not.toContain("reaches a computer that is not");
@@ -1408,7 +1408,7 @@ describe("Settings -> Devices", () => {
     // Its work never comes to this computer, so Remove asks nothing about waiting for it.
     expect(removeLines(left)).toEqual([
       "Remove Mac mini? It runs work for another brain now.",
-      "Its unmerged work on website and api stays there. Nothing changes there for the other first mate.",
+      "Its unmerged work on website and api stays there. Nothing changes there for the other brain.",
     ]);
     const asking = render({ devices: [left], removing: "mini" });
     expect(asking).not.toContain("Remove when it is back");
@@ -1601,7 +1601,7 @@ describe("Settings -> Devices", () => {
         onThisMac: false,
         again: true,
       })?.text,
-    ).toBe("Kun's iPhone found this computer again. It can control your first mate.");
+    ).toBe("Kun's iPhone found this computer again. It can control your brain.");
   });
 });
 

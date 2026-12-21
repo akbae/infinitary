@@ -129,7 +129,7 @@ export const POLICY_DELIVERY_WORDS = {
   "local-only": "Local merge",
 } as const;
 export const POLICY_MERGING_WORDS = { on: "Merges on its own", off: "Asks first" } as const;
-export const POLICY_HELPER = "Ask your first mate to change these for this task.";
+export const POLICY_HELPER = "Ask your brain to change these for this task.";
 
 /**
  * The policies' words as a person reads them on a task's record, in the process's language. The tables above keep

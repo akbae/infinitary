@@ -316,7 +316,7 @@ export function retriedProblemLine(
   const what = withoutTryAgain(problem);
   const tries = `${retry.failures} ${retry.failures === 1 ? "try" : "tries"}`;
   return retry.stuck
-    ? `Stuck at its provider: ${what}, ${tries} in a row since ${feedClock(retry.since)} - the app stopped retrying, and your first mate is choosing what to do`
+    ? `Stuck at its provider: ${what}, ${tries} in a row since ${feedClock(retry.since)} - the app stopped retrying, and your brain is choosing what to do`
     : `Problem: ${what} - the app tries again on its own (${tries} failed since ${feedClock(retry.since)})`;
 }
 

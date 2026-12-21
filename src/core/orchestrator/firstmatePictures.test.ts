@@ -93,9 +93,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     expect(t.card(FIRSTMATE_FAILURE_CARD_ID)).toBeUndefined();
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
     expect(card?.title).toBe("Your brain's model cannot read pictures");
-    expect(card?.body).toContain(
-      "your first mate answers on DeepSeek V4 Pro, which reads words only",
-    );
+    expect(card?.body).toContain("your brain answers on DeepSeek V4 Pro, which reads words only");
     expect(card?.body).toContain("Move to Gemini 3.5 Flash puts your brain on a model");
     expect(card?.actions.map((action) => [action.label, action.default, action.effect])).toEqual([
       [
@@ -178,7 +176,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     expect(t.sessions.at(-1)?.prompts).toEqual([]);
     expect(t.waitingWords()).toEqual(["what does this dialog say?"]);
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
-    expect(card?.body).toContain("your first mate answers on Kimi K3, which reads words only");
+    expect(card?.body).toContain("your brain answers on Kimi K3, which reads words only");
     expect(card?.actions[0]?.label).toBe("Move to Gemini 3.5 Flash");
   });
 
@@ -203,9 +201,7 @@ describe("a message with pictures for a first mate whose model reads words only"
     await tick();
 
     const card = t.card(FIRSTMATE_PICTURES_CARD_ID);
-    expect(card?.body).toContain(
-      "None of your models that can answer your brain reads pictures.",
-    );
+    expect(card?.body).toContain("None of your models that can answer your brain reads pictures.");
     expect(card?.actions.map((action) => [action.label, action.default, action.effect])).toEqual([
       ["Open settings", true, { kind: "open", target: "settings" }],
     ]);

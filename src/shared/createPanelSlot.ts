@@ -16,7 +16,7 @@ export const CREATE_PANEL_SLOT_ID = "create-panel";
 
 /** What the slot says, and its name in the captain's surfaces. */
 export const CREATE_PANEL_SLOT_TITLE = "Create your own panel";
-export const CREATE_PANEL_SLOT_HINT = "Tell your first mate what this should show";
+export const CREATE_PANEL_SLOT_HINT = "Tell your brain what this should show";
 
 /** The words a click puts at the head of the message box, for the captain to finish. */
 export const CREATE_PANEL_DRAFT = "Make me a panel that shows ";

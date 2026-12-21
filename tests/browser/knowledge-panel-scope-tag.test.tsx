@@ -39,7 +39,7 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     text: "Write every card in plain words, with no technical terms.",
     scope: "captain",
     // What the core names the captain scope for the first mate, in English.
-    scopeName: "First mate only",
+    scopeName: "Brain only",
     origin: "captain-turn",
     authority: "instruction",
     revision: 1,
@@ -102,13 +102,11 @@ function tagOf(host: HTMLElement, id: string): string | null | undefined {
 
 test("a First mate only direction carries its tag, as a project direction carries its project", async () => {
   const host = mount("en");
-  await expect.poll(() => tagOf(host, "plain-words")).toBe("First mate only");
+  await expect.poll(() => tagOf(host, "plain-words")).toBe("Brain only");
   expect(tagOf(host, "harbor-release")).toBe("harbor");
   expect(
     host.querySelector('[data-knowledge-direction="plain-words"]')?.getAttribute("aria-label"),
-  ).toBe(
-    "Write every card in plain words, with no technical terms. · First mate only · Open Knowledge",
-  );
+  ).toBe("Write every card in plain words, with no technical terms. · Brain only · Open Knowledge");
 });
 
 test("the First mate only tag speaks the window's language, whole", async () => {

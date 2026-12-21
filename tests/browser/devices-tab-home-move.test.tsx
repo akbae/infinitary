@@ -46,7 +46,7 @@ test("Start my first mate here again asks first under a warning, and Enter there
   bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
   bridge.answer("inf:home-move:start-here", {
     ok: true,
-    text: "Your first mate starts here again.",
+    text: "Your brain starts here again.",
   });
   await openSize();
   await openWindow(bridge);

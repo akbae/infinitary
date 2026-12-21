@@ -50,7 +50,7 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     kind: "direction",
     text: "Write every card in plain words, with no technical terms.",
     scope: "captain",
-    scopeName: "First mate only",
+    scopeName: "Brain only",
     origin: "captain-turn",
     authority: "instruction",
     revision: 1,
@@ -127,7 +127,7 @@ test("an Everywhere direction carries no tag in the panel, while the others keep
     .poll(() => host.querySelector('[data-knowledge-direction="secrets-storage"]'))
     .not.toBeNull();
   expect(tagOf(host, "secrets-storage")).toBeNull();
-  expect(tagOf(host, "plain-words")).toBe("First mate only");
+  expect(tagOf(host, "plain-words")).toBe("Brain only");
   expect(tagOf(host, "harbor-release")).toBe("harbor");
   expect(
     host.querySelector('[data-knowledge-direction="secrets-storage"]')?.getAttribute("aria-label"),
@@ -148,7 +148,7 @@ test("the Project filter lists Everywhere, First mate only, then the projects, i
   expect(await options("en")).toEqual([
     ["all", "All projects"],
     ["everywhere", "Everywhere"],
-    ["captain", "First mate only"],
+    ["captain", "Brain only"],
     ["b84e77d0", "dock"],
     ["3f9a0c12", "harbor"],
   ]);

@@ -953,7 +953,7 @@ describe("a full copy of a database larger than one read holds", () => {
     at.knowledge.transaction(() => {
       for (let index = 0; index < 4_000; index++)
         note.run(
-          `Note ${index}: ${"what the captain told the first mate about the project. ".repeat(70)}`,
+          `Note ${index}: ${"what the captain told the brain about the project. ".repeat(70)}`,
         );
     })();
     const pages = Number(at.knowledge.pragma("page_count", { simple: true }));
@@ -1192,10 +1192,10 @@ describe("taking over from a copy", () => {
       () =>
         readTakeOverAnswer(one.workDir)?.id === second &&
         readTakeOverAnswer(one.workDir)?.state === "refused",
-      "refused for the first mate here",
+      "refused for the brain here",
     );
     expect(readTakeOverAnswer(one.workDir)?.text).toBe(
-      "A first mate of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.",
+      "A brain of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.",
     );
     expect(arrived).toEqual([]);
 

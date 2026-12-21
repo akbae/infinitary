@@ -335,7 +335,7 @@ export class Flagship {
     const account = this.options.vault.get(accountId);
     if (!account) return "That account no longer exists.";
     if (!providerServesRole(account.providerId, "firstmate")) {
-      return `${this.providerNameOf(account.providerId)} accounts cannot run your first mate.`;
+      return `${this.providerNameOf(account.providerId)} accounts cannot run your brain.`;
     }
     if (!account.enabled) return `${account.label} is paused.`;
     if (
@@ -351,7 +351,7 @@ export class Flagship {
     if (pause && pause.class !== "no_headroom" && pause.class !== "unavailable") {
       return this.pauseSentence(accountId, pause);
     }
-    return this.isEligible(accountId) ? undefined : `${account.label} cannot run your first mate.`;
+    return this.isEligible(accountId) ? undefined : `${account.label} cannot run your brain.`;
   }
 
   /**
@@ -460,13 +460,13 @@ export class Flagship {
         return `${allowanceSpentWords(label)}${reset ? ` (${reset})` : ""}.`;
       }
       case "refused":
-        return `${provider} is not answering your first mate right now.`;
+        return `${provider} is not answering your brain right now.`;
       case "client":
         return (
           this.options.vault.withheldDetail(accountId) ?? `${provider} cannot run on ${HERE.this}.`
         );
       case "unavailable":
-        return account ? `${label} cannot run your first mate.` : "That account no longer exists.";
+        return account ? `${label} cannot run your brain.` : "That account no longer exists.";
     }
   }
 

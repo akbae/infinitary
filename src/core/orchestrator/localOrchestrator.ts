@@ -48,7 +48,7 @@ export const LOCAL_ORCHESTRATOR_KEY_SETTING = "LOCAL_ORCHESTRATOR_KEY";
 
 /** The one feed line when the seat goes: the pin was never touched, so the usual model is back. */
 export const LOCAL_ORCHESTRATOR_OFF_LINE =
-  "Your first mate is back on its usual model; the local seat is off.";
+  "Your brain is back on its usual model; the local seat is off.";
 /** What a packaged build answers a write with; the view says `available: false` first. */
 export const LOCAL_ORCHESTRATOR_PACKAGED_REFUSAL =
   "The local seat is a dev-checkout control; a packaged build has none.";
@@ -245,7 +245,7 @@ export function localOrchestratorLine(seat: {
   model: Pick<LocalOrchestratorSeat["model"], "id">;
   host: string;
 }): string {
-  return `Your first mate is running on ${seat.model.id} at ${seat.host} for this dev checkout; crewmates route as usual.`;
+  return `Your brain is running on ${seat.model.id} at ${seat.host} for this dev checkout; crewmates route as usual.`;
 }
 
 export type LocalOrchestratorServiceOptions = {

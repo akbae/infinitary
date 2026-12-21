@@ -487,7 +487,7 @@ describe("CardService evidence", () => {
     expect(
       cardStore.forTask("t1").map((row) => [row.id, row.state, row.kind, row.ending ?? null]),
     ).toEqual([
-      [scripted, "closed", "decision", "Your first mate chose Left"],
+      [scripted, "closed", "decision", "Your brain chose Left"],
       [open, "open", "decision", null],
       [withdrawn, "closed", "decision", "Withdrawn by its author"],
       [dismissed, "closed", "note", "You chose Got it"],

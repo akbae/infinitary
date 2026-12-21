@@ -74,7 +74,7 @@ describe("action permissions and channel parity", () => {
       ).toMatchObject({
         title: "Add your Mac mini to only take work",
         paragraphs: [
-          "Your brain stays on this computer. That computer runs only the projects you give it and cannot control your first mate.",
+          "Your brain stays on this computer. That computer runs only the projects you give it and cannot control your brain.",
           "Open the form here with only that switch on, then add it by its address, a link or a command.",
         ],
         label: "Open the form",
@@ -82,7 +82,7 @@ describe("action permissions and channel parity", () => {
       });
     }
     expect(invite.offer?.({ can: "control" }, [], { platform: "win32" })).toMatchObject({
-      title: "Add a computer that only controls your first mate",
+      title: "Add a computer that only controls your brain",
       arrival: { addFormCan: "control" },
     });
     for (const how of ["phone", "another-user"] as const)

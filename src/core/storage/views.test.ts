@@ -329,7 +329,7 @@ describe("the published views", () => {
       expect.objectContaining({
         task_id: "firstmate",
         key: "FIRSTMATE",
-        title: "First mate",
+        title: "Brain",
         status: null,
         // An account the latest reading does not name has no label - never its id.
         account_label: null,

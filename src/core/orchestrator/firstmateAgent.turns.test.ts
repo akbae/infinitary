@@ -1221,7 +1221,7 @@ describe("FirstmateAgent", () => {
     await agent.converse({ text: "why was this kept?", pastCardId: id });
     expect(decodeContext(session.prompts.at(-1) as string).about).toMatch(
       new RegExp(
-        `^past card ${id} "Read the harbour chart" \\(Your first mate chose Keep this chart\\) - `,
+        `^past card ${id} "Read the harbour chart" \\(Your brain chose Keep this chart\\) - `,
       ),
     );
   });

@@ -140,7 +140,7 @@ test("Secrets kept with a copy: confirmed once there, sealed with each change, a
   const rowOf = (there: Computer) => selectDevice(home.page, there.deviceId);
   const lineOf = async (there: Computer) => (await rowOf(there)).locator("[data-standby]");
 
-  await test.step("Can run your first mate turned on in each row, by keys: both read in sync", async () => {
+  await test.step("Can run your brain turned on in each row, by keys: both read in sync", async () => {
     await openDevices(home.page);
     for (const there of [mini, studio]) {
       await rowOf(there);

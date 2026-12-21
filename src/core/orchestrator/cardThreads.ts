@@ -736,7 +736,7 @@ export class CardThreads {
 
   /** The host's words for a writer, the same on every view and receipt. */
   contributorOf(caller: CardCaller): CardContributor {
-    if (caller.actor === "firstmate") return { actor: "firstmate", label: "your first mate" };
+    if (caller.actor === "firstmate") return { actor: "firstmate", label: "your brain" };
     const key = this.host.tasks.get(caller.taskId)?.key || caller.taskId;
     return { actor: "crewmate", taskId: caller.taskId, label: `the crewmate on ${key}` };
   }

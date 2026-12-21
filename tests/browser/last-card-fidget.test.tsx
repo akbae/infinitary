@@ -28,16 +28,16 @@ test("closing the last card plays a fidget, closing one of two does not", async 
   answerStack(bridge, home);
   await openWindow(bridge);
   // The opening greeting ends behind the cards.
-  await expect.poll(firstmate, { timeout: 10_000 }).toBe("First mate - idle");
+  await expect.poll(firstmate, { timeout: 10_000 }).toBe("Brain - idle");
 
   // One of two: a card is still up, so the first mate stays as it was.
   await putAside("fidget-0");
   await stageAtRest();
-  expect(firstmate()).toBe("First mate - idle");
+  expect(firstmate()).toBe("Brain - idle");
 
   // The last card: the stage empties and the first mate fidgets.
   await putAside("fidget-1");
   expect(document.querySelectorAll(SHOWN_ENTRY)).toHaveLength(0);
-  await expect.poll(firstmate, { timeout: 2_000 }).toBe("First mate - fidget");
+  await expect.poll(firstmate, { timeout: 2_000 }).toBe("Brain - fidget");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

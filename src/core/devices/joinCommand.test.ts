@@ -462,7 +462,7 @@ describe("the command that adds another Mac", () => {
       );
     }
     expect(macAsk("MacBook Pro", ME, "work")).toContain(
-      "It takes work only and cannot control your first mate.",
+      "It takes work only and cannot control your brain.",
     );
     expect(at.fetched()).toBe(0);
   });

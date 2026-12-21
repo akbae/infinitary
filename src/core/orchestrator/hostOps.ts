@@ -1169,10 +1169,10 @@ export class HostOps {
       this.startPendingAsIs(
         taskId,
         outcome === "clean"
-          ? "your first mate finished its turn without starting it"
+          ? "your brain finished its turn without starting it"
           : outcome === "failed"
-            ? "your first mate's turn failed"
-            : "your first mate's turn broke",
+            ? "your brain's turn failed"
+            : "your brain's turn broke",
       );
     }
     return handled;
@@ -1187,7 +1187,7 @@ export class HostOps {
     this.restoreSavedStarts();
     for (const [taskId, pending] of [...this.pendingStarts]) {
       if (this.core.options.inbox.get(pending.rowId)) continue;
-      this.startPendingAsIs(taskId, "your first mate's request for it was lost");
+      this.startPendingAsIs(taskId, "your brain's request for it was lost");
     }
   }
 

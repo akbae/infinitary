@@ -191,7 +191,7 @@ test("a refusal pauses the seat on its own card, and Try Claude again answers th
         .catch((error: Error) => error.message),
     CLAUDE_SEAT_MODEL,
   );
-  expect(refusal).toContain("Claude is not answering your first mate right now.");
+  expect(refusal).toContain("Claude is not answering your brain right now.");
 
   // Claude answers again, and the captain says so: the kept words go through.
   mock.cutClaudeSeat(null);

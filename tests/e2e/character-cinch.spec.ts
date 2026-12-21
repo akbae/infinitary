@@ -46,9 +46,7 @@ async function watch(page: Page): Promise<void> {
     let frame = 0;
     const sample = () => {
       frame += 1;
-      const canvas = document.querySelector<HTMLCanvasElement>(
-        'canvas[aria-label^="First mate - "]',
-      );
+      const canvas = document.querySelector<HTMLCanvasElement>('canvas[aria-label^="Brain - "]');
       const ctx = canvas?.getContext("2d");
       if (canvas && ctx && frame % 3 === 0 && canvas.width > 0) {
         const { width, height } = canvas;
@@ -102,7 +100,7 @@ test("the first mate draws itself tight while it shortens its conversation", asy
     await turnEnded(page);
     await closeOpenCards(page);
     await restart(page);
-    const character = page.getByRole("img", { name: /^First mate - / });
+    const character = page.getByRole("img", { name: /^Brain - / });
 
     await say(page, `hello ${CONTEXT_OVERFLOW_PROMPT_MARKER} ${ANSWER_PROMPT_MARKER}`);
     // The shortening starts inside the turn, and the stand-in holds its summary.

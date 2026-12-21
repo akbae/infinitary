@@ -44,7 +44,7 @@ export function interruptedJobNote(
 ): Extract<FmEvent, { type: "firstmate_note" }> {
   const owner =
     interrupted.ownerId === "firstmate"
-      ? "Your first mate's"
+      ? "Your brain's"
       : `"${taskTitle(interrupted.ownerId) ?? interrupted.ownerId}"'s`;
   const job = `${owner} background job "${cutText(interrupted.command, 80)}"`;
   return {

@@ -1325,11 +1325,11 @@ export const deviceWords = {
  */
 export const LINK_SAY = {
   computer: [
-    `Your first mate stays on ${HERE.this}. Your other ${COMPUTER.one} will show it and can run work for it.`,
+    `Your brain stays on ${HERE.this}. Your other ${COMPUTER.one} will show it and can run work for it.`,
     `Paste this link into Infinitary on your other ${COMPUTER.one}, at its first launch.`,
   ],
   phone: [
-    `Your first mate stays on ${HERE.this}. Your phone shows its cards and Activity.`,
+    `Your brain stays on ${HERE.this}. Your phone shows its cards and Activity.`,
     "Scan the code inside Infinitary on your phone, or paste this link there.",
   ],
 } as const;

@@ -128,7 +128,7 @@ it("admits a new Antigravity session only with a compatible home and serving own
     await expect(open("disabled")).rejects.toThrow(/not signed in/i);
     accounts.vault.setEnabled(account.id, true);
     compatible = false;
-    await expect(open("older-home")).rejects.toThrow(/update the first mate/i);
+    await expect(open("older-home")).rejects.toThrow(/update the brain/i);
     compatible = true;
     const first = await open("open");
     expect(first).toMatchObject({ state: { backend: "antigravity", accountId: account.id } });
@@ -155,13 +155,13 @@ it("admits a new Antigravity session only with a compatible home and serving own
     expect(attached).toMatchObject({ state: { streaming: true, accountId: account.id } });
     compatible = false;
     expect(await open("older-reattach", true)).toEqual({ needsOpen: true });
-    await expect(host.answer(WORK_SAVE_ORDER, [])).rejects.toThrow(/update the first mate/i);
+    await expect(host.answer(WORK_SAVE_ORDER, [])).rejects.toThrow(/update the brain/i);
     await host.answer("inf:session:abort", [{ orderId: "stop", task }]);
     await expect
       .poll(() => tasks.outbox(task, 0).find(({ event }) => event.type === "turn_ended")?.seq)
       .toEqual(expect.any(Number));
     expect(events.some(({ event }) => event.type === "turn_ended")).toBe(false);
-    await expect(host.answer(WORK_SAVE_ORDER, [])).rejects.toThrow(/update the first mate/i);
+    await expect(host.answer(WORK_SAVE_ORDER, [])).rejects.toThrow(/update the brain/i);
     expect(incompatible).toEqual([]);
     compatible = true;
     host.reached();

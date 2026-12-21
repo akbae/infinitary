@@ -86,7 +86,7 @@ describe("the follow-up rows on a merge card", () => {
       "It waits for this to merge, then for your Start. It does not hold this merge up. Your brain has not looked at it yet.",
     );
     expect(titles["SCR-2"]).toBe(
-      "It waits for your word to start. It does not hold this merge up. Your first mate’s verdict: Worth a look after the meter rewrite.",
+      "It waits for your word to start. It does not hold this merge up. Your brain’s verdict: Worth a look after the meter rewrite.",
     );
     // A when-ready filing has no filing state, so its hover adds nothing.
     expect(titles["SCR-6"]).toBe(

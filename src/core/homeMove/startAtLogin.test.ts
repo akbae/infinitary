@@ -43,9 +43,9 @@ function macLogin(homeData: string, homeDir: string): HomeAtLogin {
   };
 }
 
-const ON = "Your first mate moved from MacBook Pro to Mac mini, and starts when Mac mini signs in";
+const ON = "Your brain moved from MacBook Pro to Mac mini, and starts when Mac mini signs in";
 const OFF =
-  "Your first mate moved from MacBook Pro to Mac mini, and does not start when Mac mini signs in. To change that, turn on Start at login in Settings → General on Mac mini";
+  "Your brain moved from MacBook Pro to Mac mini, and does not start when Mac mini signs in. To change that, turn on Start at login in Settings → General on Mac mini";
 
 /** What Activity says of the move there, or null with nothing to say. */
 function line(homeData: string): string | null {

@@ -72,7 +72,7 @@ export function movePush(
     deviceId: "mini",
     name: label,
     stage: "copying",
-    text: `Copying your first mate's record to ${label}.`,
+    text: `Copying your brain's record to ${label}.`,
     done: COPIED,
     total: RECORD,
     ...over,

@@ -370,7 +370,7 @@ export function forgeCliProblemText(
 
 /** The refused sign-in card's opening words when the sign-in is GitHub CLI's. */
 export function forgeCliRefusedText(name: string): string {
-  return `${name} no longer accepts GitHub CLI's sign-in on ${HERE.this}, so your first mate cannot open, check or merge pull requests there. Sign in to GitHub CLI again, then choose Check now in Integrations.`;
+  return `${name} no longer accepts GitHub CLI's sign-in on ${HERE.this}, so your brain cannot open, check or merge pull requests there. Sign in to GitHub CLI again, then choose Check now in Integrations.`;
 }
 
 /** GitHub on the person's own server, as the chip and the row call it. */
@@ -488,7 +488,7 @@ export function forgeSignInTitle(name: string, reauth = true, where?: string): s
 
 /** The refused sign-in card's opening words: what the host stopped accepting, and what that stops. */
 export function forgeRefusedText(name: string): string {
-  return `${name} no longer accepts the sign-in on ${HERE.this}, so your first mate cannot open, check or merge pull requests there.`;
+  return `${name} no longer accepts the sign-in on ${HERE.this}, so your brain cannot open, check or merge pull requests there.`;
 }
 
 /** Every sign-in card's last words: a project kept on this Mac never needs the sign-in. */

@@ -219,7 +219,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       /^Remind me to send the release notes\. It is \w+, \w+ \d+, \d{4} /,
     );
     // A rule that ran once names that one time in its prompt, with nothing left to fill in.
-    expect(fact(rules["Release notes reminder"], "Your first mate gets")).toBe(run?.prompt);
+    expect(fact(rules["Release notes reminder"], "Your brain gets")).toBe(run?.prompt);
     expect(rules["Morning summary"]?.history.runs).toEqual([]);
 
     const { tokens, dollars } = pages;
@@ -230,7 +230,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(tokens.empty).toBeUndefined();
     expect(tokens.daily.bars).toHaveLength(30);
     expect(tokens.where.rows.filter((row) => row.depth === 0).map((row) => row.name)).toEqual([
-      "First mate",
+      "Brain",
       "Field notes",
       "Website",
       "Other work",

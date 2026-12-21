@@ -127,7 +127,7 @@ export const COMMAND_NOTICE_WORDS = {
       case "start-failed":
         return "Infinitary started by a command could not start. Start it here to carry on in this window.";
       default:
-        return "Infinitary started by a command was stopped, so your first mate is not running. Start it here to carry on in this window.";
+        return "Infinitary started by a command was stopped, so your brain is not running. Start it here to carry on in this window.";
     }
   },
   startHere: "Start it here",

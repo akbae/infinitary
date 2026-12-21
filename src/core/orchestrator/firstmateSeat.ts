@@ -93,7 +93,7 @@ export function formatFlagshipError(
  * and why.
  */
 export function seatSiblingLine(to: string, why: string): string {
-  return `Your first mate moved to ${to} - ${why}`;
+  return `Your brain moved to ${to} - ${why}`;
 }
 
 /**
@@ -942,7 +942,7 @@ export class FirstmateSeat {
       // One account (Claude has one login ever) is named, never counted.
       const spent =
         providerId && !pause.model && flagship.accountCount(providerId) > 1
-          ? `Your first mate's ${providerName} accounts have used up their allowance (${summary}).`
+          ? `Your brain's ${providerName} accounts have used up their allowance (${summary}).`
           : flagship.pauseSentence(accountId, pause);
       const checked = `${this.allowanceCheckWords(accountId)}${
         this.offersAttempt(accountId, pause)
@@ -952,33 +952,33 @@ export class FirstmateSeat {
       const resets = this.savedResetsWords(accountId, providerName);
       const offer = flagship.creditsOffer(accountId);
       if (offer)
-        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${checked}${resets}`;
+        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your brain and crew wait until then unless you keep going on credits.${checked}${resets}`;
       if (pause.model)
         return moveTo
           ? `${spent} ${m.cardModelCreditsOthers()}${checked} ${m.cardModelCreditsMove({ model: moveTo })}`
           : `${spent} ${m.cardModelCreditsWaits()}${checked}`;
       return moveTo
-        ? `${spent} Your messages are kept.${checked}${resets} Move your first mate to ${moveTo} until then?`
-        : `No connected account has allowance left for your first mate right now${
+        ? `${spent} Your messages are kept.${checked}${resets} Move your brain to ${moveTo} until then?`
+        : `No connected account has allowance left for your brain right now${
             summary ? ` (${summary})` : ""
           }. Your messages are kept. It will resume when one resets.${checked}${resets}`;
     }
     if (pause.class === "unavailable" && !moveTo) {
-      return "Your first mate's account was disconnected and no other account can serve it. Connect an account to continue.";
+      return "Your brain's account was disconnected and no other account can serve it. Connect an account to continue.";
     }
     const said =
       pause.class === "refused"
-        ? `${providerName} is not answering your first mate right now, and your messages are kept. If something on your ${providerName} account needed fixing, such as billing, fix it there first.`
+        ? `${providerName} is not answering your brain right now, and your messages are kept. If something on your ${providerName} account needed fixing, such as billing, fix it there first.`
         : `${flagship.pauseSentence(accountId, pause)} Your messages are kept.`;
-    if (moveTo) return `${said} Move your first mate to ${moveTo} in the meantime?`;
+    if (moveTo) return `${said} Move your brain to ${moveTo} in the meantime?`;
     if (pause.class === "refused") return `${said} Then choose Try ${providerName} again.`;
     if (pause.class === "signed_out") {
       const access = flagship.accessOf(accountId);
       return access
         ? `${said} ${CLAUDE_ACCESS_RENEW_WORDS[access]}`
-        : `${said} Your first mate picks them up once you sign in.`;
+        : `${said} Your brain picks them up once you sign in.`;
     }
-    return `${said} Your first mate picks them up once it can run.`;
+    return `${said} Your brain picks them up once it can run.`;
   }
 
   /**
@@ -1041,7 +1041,7 @@ export class FirstmateSeat {
     flagship.record("serves-again", paused.accountId, [`${label}: no longer ${paused.class}`]);
     this.options.broadcastEvent({
       type: "firstmate_note",
-      text: `Your first mate is answering again on ${label}.`,
+      text: `Your brain is answering again on ${label}.`,
     });
   }
 
@@ -1422,15 +1422,15 @@ export class FirstmateSeat {
           ? flagship.labelOf(account)
           : undefined;
       const connection = label ? `${label}, your custom connection` : "its custom connection";
-      return `Your first mate could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}, then Save to check it again.`;
+      return `Your brain could not reach ${connection}. In Settings → Intelligence, press Edit on ${label ? "it" : "that connection"}, then Save to check it again.`;
     }
     // Claude access set up for Claude Code is renewed where the person
     // renews it for Claude Code, never with a sign-in here.
     const access = account ? flagship?.accessOf(account) : undefined;
-    if (access) return claudeAccessRefusedText("Your first mate", access);
+    if (access) return claudeAccessRefusedText("Your brain", access);
     const name = provider ? catalogEntry(provider)?.name : undefined;
     return name
-      ? `Your first mate could not reach ${name}, which needs you to sign in again.`
+      ? `Your brain could not reach ${name}, which needs you to sign in again.`
       : FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS;
   }
 

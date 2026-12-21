@@ -110,7 +110,7 @@ export class RequestedStarts {
       !options.direct &&
       this.core.hostOps.askFirstmateFirst(record, from, panel)
     ) {
-      return `${handle} is starting. Your first mate applies your standing directions first.`;
+      return `${handle} is starting. Your brain applies your standing directions first.`;
     }
     const asCaptain = audience === "captain" || (pending !== undefined && !pending.ready);
     // A refused or deferred start above changes nothing (INF-7712 part 1).

@@ -62,7 +62,7 @@ test("typing a sentence in the message box does not render the stage again for e
   await openWindow(fakeBridge(subscribed(freshHome())));
   await expect.poll(() => messageBox()?.disabled).toBe(false);
   // The stage HomeMate draws, with the character in it.
-  await expect.element(page.getByRole("img", { name: /^First mate - / })).toBeVisible();
+  await expect.element(page.getByRole("img", { name: /^Brain - / })).toBeVisible();
   const session = cdp();
   await session.send("Profiler.enable");
   await session.send("Profiler.startPreciseCoverage", { callCount: true, detailed: false });

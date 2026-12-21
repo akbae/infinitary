@@ -85,7 +85,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(board.ordinary).not.toHaveProperty("firstmate");
     expect(board.handed?.moves?.["start-task"]).toEqual({
       ok: false,
-      text: "It is with your first mate.",
+      text: "It is with your brain.",
     });
   });
 

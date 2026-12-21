@@ -260,14 +260,14 @@ test("a refused Settings save keeps what is saved, says why, and saves when trie
     await openSettings("Intelligence");
     const picker = () =>
       row("firstmate-model")?.querySelector<HTMLSelectElement>(
-        'select[aria-label="First mate model"]',
+        'select[aria-label="Brain model"]',
       ) ?? null;
     await expect.poll(() => picker()?.disabled).toBe(false);
     await expect.poll(() => picker()?.options.length ?? 0).toBeGreaterThan(1);
     const pick = [...(picker()?.options ?? [])].find(
       (option) => option.value && !option.value.startsWith("\u0000"),
     )?.value;
-    if (!pick) throw new Error("The account offers no first mate model");
+    if (!pick) throw new Error("The account offers no brain model");
     expect(picker()?.value).toBe("");
     refuse.refuseNext("inf:settings:firstmate-model:set", REFUSAL, true);
     await userEvent.selectOptions(picker() as HTMLSelectElement, pick);

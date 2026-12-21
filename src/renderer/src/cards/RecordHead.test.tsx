@@ -125,7 +125,7 @@ describe("the goal and the fold under it", () => {
     const live = goal(task({ filing: { ...filing, verdict: "still real on main" } }));
     expect(textOf(find(live, "data-record-words-fold"))).toBe("Why it was filed");
     expect(textOf(find(live, "data-record-filed-why"))).toBe(filing.why);
-    expect(textOf(find(live, "data-record-filed-verdict"))).toBe("First mate: still real on main");
+    expect(textOf(find(live, "data-record-filed-verdict"))).toBe("Brain: still real on main");
     const closed = goal(task({ status: "done", closedReason: "finished", filing }));
     expect(find(closed, "data-record-filed-why")).toBeDefined();
     expect(find(closed, "data-record-filed-verdict")).toBeUndefined();
@@ -198,7 +198,7 @@ describe("the head above the goal", () => {
       { basis: "checked" as const, text: "Its own pull request #55 is still open" },
       {
         basis: "stated" as const,
-        text: "Result named by the first mate: The meter reads on time.",
+        text: "Result named by the brain: The meter reads on time.",
       },
       { basis: "unread" as const, text: "Its working copy could not be read" },
     ];

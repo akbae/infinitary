@@ -33,13 +33,13 @@ export class FirstmateQuiet {
     if (quietFor >= QUIET_CARD_MS && this.level < 2) {
       this.level = 2;
       this.cards.addFirstmateQuietCard(
-        `Your first mate has said nothing for ${minutes} minutes while working. It may be stuck; it recovers on its own when it finishes.`,
+        `Your brain has said nothing for ${minutes} minutes while working. It may be stuck; it recovers on its own when it finishes.`,
       );
     } else if (quietFor >= QUIET_FEED_MS && this.level < 1) {
       this.level = 1;
       this.note({
         type: "firstmate_note",
-        text: `Your first mate has been quiet for ${minutes} minutes while working.`,
+        text: `Your brain has been quiet for ${minutes} minutes while working.`,
       });
     }
   }

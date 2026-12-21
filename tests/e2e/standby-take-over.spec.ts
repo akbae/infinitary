@@ -213,7 +213,7 @@ test("a copy's window takes over once the home is gone, bringing in the newer co
       .toBe("in-reach");
   const rowOf = (id: string) => selectDevice(pro.page, id);
 
-  await test.step("Can run your first mate turned on in both rows, by keys: each copy reads in sync", async () => {
+  await test.step("Can run your brain turned on in both rows, by keys: each copy reads in sync", async () => {
     await openDevices(pro.page);
     for (const [id, name] of [
       [deviceId, "Mac Studio"],

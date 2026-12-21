@@ -67,7 +67,7 @@ export function threadWait(
 }
 
 /** The way on while a hold stands, beside the line the hold's class gives. */
-const SOONER = "To go on sooner, ask your first mate to move the work to another model.";
+const SOONER = "To go on sooner, ask your brain to move the work to another model.";
 
 /**
  * The way on while the author answers (INF-770): a reply never moves its

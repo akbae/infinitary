@@ -162,7 +162,7 @@ describe("the one notice", () => {
     expect(words(card.body)).toEqual([
       "Your message, 9:58 AM",
       "for the apps repo",
-      "Your first mate showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
+      "Your brain showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
       "Leave it if you already have what you need. Ask again sends it once more as a new message.",
     ]);
   });

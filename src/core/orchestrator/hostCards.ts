@@ -63,7 +63,7 @@ export const FIRSTMATE_DOWN_CARD_IDS: readonly string[] = [
   FIRSTMATE_FAILURE_CARD_ID,
   FIRSTMATE_SIGN_IN_CARD_ID,
 ];
-export const FIRSTMATE_FAILURE_TITLE = "Your first mate hit a problem";
+export const FIRSTMATE_FAILURE_TITLE = "Your brain hit a problem";
 /** A message with pictures waits because the first mate's model reads words only. */
 export const FIRSTMATE_PICTURES_CARD_ID = "card-fm-pictures-unread";
 
@@ -190,7 +190,7 @@ export function autoResetsAction(accountKey: string): CardAction {
 export const PROVIDER_SIGN_IN_TITLE = "A provider needs sign in";
 
 export const FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS =
-  "Your first mate needs a signed-in subscription to answer - Codex, Grok, Claude, Kimi Code, Copilot or OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.";
+  "Your brain needs a signed-in subscription to answer - Codex, Grok, Claude, Kimi Code, Copilot or OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.";
 
 /** A move's button: a paused seat's names a provider, a crewmate's sign-in card the model. */
 export function moveLabel(to: string): string {
@@ -201,15 +201,15 @@ export function moveLabel(to: string): string {
 export function firstmatePauseTitle(pause: SeatPauseClass, providerName: string): string {
   switch (pause) {
     case "no_headroom":
-      return "Your first mate has used up its allowance";
+      return "Your brain has used up its allowance";
     case "signed_out":
-      return "Your first mate needs you to sign in again";
+      return "Your brain needs you to sign in again";
     case "refused":
-      return `${providerName} is not answering your first mate right now`;
+      return `${providerName} is not answering your brain right now`;
     case "client":
-      return `Your first mate cannot run on ${HERE.this} right now`;
+      return `Your brain cannot run on ${HERE.this} right now`;
     case "unavailable":
-      return "Your first mate needs an account";
+      return "Your brain needs an account";
   }
 }
 
@@ -516,7 +516,7 @@ export function creditsOfferCard(input: {
       ? `${waits}${resets}`
       : computer
         ? `${creditsOfferSentence(credits)} Crew work ${computer.where} drops to a weaker model or waits until then unless you keep going on credits. Crew work there would then spend them only after every included allowance.${resets}`
-        : `${creditsOfferSentence(credits)} Crew work drops to a weaker model or waits until then unless you keep going on credits. Your first mate and crew would then spend them only after every included allowance.${resets}`,
+        : `${creditsOfferSentence(credits)} Crew work drops to a weaker model or waits until then unless you keep going on credits. Your brain and crew would then spend them only after every included allowance.${resets}`,
     actions: [
       ...(credits ? [keepGoingAction(key, true)] : []),
       ...(resetsPage ? [redeemSavedResetAction(key, !credits)] : []),
@@ -730,7 +730,7 @@ export function firstmateQuietCard(body: string): HostCard {
   return hostCard(
     {
       id: FIRSTMATE_QUIET_CARD_ID,
-      title: "Your first mate has gone quiet",
+      title: "Your brain has gone quiet",
       meta: FIRSTMATE_CARD_META,
       body,
       actions: [],
@@ -843,7 +843,7 @@ export function signInAgainCard(
     title: `Sign in to ${signIn.name} on ${HERE.this}`,
     meta: signIn.name,
     body: [
-      `<p>Your first mate moved to ${HERE.this} from ${escapeHtml(from)}, which keeps its own sign-ins. Sign in to ${name} on ${HERE.this} so your first mate and crew can use it.</p>`,
+      `<p>Your brain moved to ${HERE.this} from ${escapeHtml(from)}, which keeps its own sign-ins. Sign in to ${name} on ${HERE.this} so your brain and crew can use it.</p>`,
       cardWordsMark([SIGN_IN_AGAIN_NOT_NOW]),
     ].join(""),
     actions: [

@@ -80,7 +80,7 @@ describe("task feed updates", () => {
       "Moved to a stronger model: Hard; continues as FM3K-43",
     ],
     ["escalated", null, "Updated: The update itself."],
-    ["note", { ledger: "verdict" }, "First mate: The update itself."],
+    ["note", { ledger: "verdict" }, "Brain: The update itself."],
     [
       "note",
       { undelivered: 1, why: "the task finished" },

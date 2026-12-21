@@ -101,17 +101,17 @@ function deviceReachNone(
  */
 export const HOME_MOVE_WORDS = {
   notWork: (name: string) =>
-    `${name} does not run work for your first mate, so your first mate cannot move there. Add it as a computer that runs work first.`,
+    `${name} does not run work for your brain, so your brain cannot move there. Add it as a computer that runs work first.`,
   outOfReach: (name: string) =>
-    `${name} is out of reach or runs an older Infinitary that cannot take your first mate. Open Infinitary there and update it.`,
-  alreadyMoving: "Your first mate is already moving.",
-  notMoving: "Your first mate is not moving.",
+    `${name} is out of reach or runs an older Infinitary that cannot take your brain. Open Infinitary there and update it.`,
+  alreadyMoving: "Your brain is already moving.",
+  notMoving: "Your brain is not moving.",
   version: (name: string, there: string | null, here: string | null) =>
     `${name} runs Infinitary ${there ?? "of an unknown version"} and ${HERE.this} runs ${here ?? "an unknown version"}. Update both to the same version first.`,
   firstMateThere: (name: string) =>
     `A first mate of its own already runs on ${name}. Quit Infinitary there first, or open it there as a window of this one.`,
   noBackground: (name: string) =>
-    `${name} cannot start your first mate in the background. Open Infinitary there once and try again.`,
+    `${name} cannot start your brain in the background. Open Infinitary there once and try again.`,
   noAddresses: (name: string) =>
     `${name} has no network address your other devices could reach it at.`,
   /** The destination answered at none of its addresses: the Ready list's line, and its tried addresses and firewall command. */
@@ -151,20 +151,19 @@ export const HOME_MOVE_WORDS = {
   lookRoom: (name: string) => m.devicesMoveLookRoom({ computer: name }),
   lookOff: () => m.devicesMoveLookOff(),
   /** `refusal` is the task's own reason it cannot move, which names it. */
-  taskStays: (refusal: string) =>
-    `${refusal} Let it finish or stop it before moving your first mate.`,
+  taskStays: (refusal: string) => `${refusal} Let it finish or stop it before moving your brain.`,
   tasksMoveFirst: (count: number, name: string) =>
     `${count === 1 ? "One started task moves" : `${count} started tasks move`} to ${name} first, keeping ${count === 1 ? "its" : "their"} key, branch, files and record.`,
   ownRecord: (name: string) =>
     `${name} keeps a first mate's record of its own. The move sets it aside there and deletes nothing.`,
   signInAgain: (name: string, signIns: readonly string[]) =>
-    `You sign in to ${list(signIns)} again on ${name}. The move copies no sign-in, and your first mate there asks you for each one.`,
+    `You sign in to ${list(signIns)} again on ${name}. The move copies no sign-in, and your brain there asks you for each one.`,
   /** `providers` are each one the first mate could run on there, any one of which is enough. */
   firstMateStops: (name: string, providers: readonly string[]) =>
     m.devicesMoveFirstMateStops({ computer: name, provider: formatList(providers, "or") }),
   destinationSsh: (computer: string) => m.devicesMoveDestinationSsh({ computer }),
   overSsh: (computer: string, name: string) =>
-    `${computer} reaches your first mate only through ${HERE.this}'s SSH connection, so it is out of reach once your first mate runs on ${name}. Add it again from there after the move.`,
+    `${computer} reaches your brain only through ${HERE.this}'s SSH connection, so it is out of reach once your brain runs on ${name}. Add it again from there after the move.`,
   secrets: (name: string) =>
     `Your Secrets stay on ${HERE.this}, sealed by its own keychain. Add them again on ${name} after the move.`,
   secretsGo: (name: string) =>
@@ -209,12 +208,12 @@ export const HOME_MOVE_WORDS = {
   uncommitted: (path: string) =>
     `${path} has changes that are not committed. The move carries every commit and branch, and leaves these changes in the folder on ${HERE.this}.`,
   dictation: (name: string) =>
-    `Dictation stays off in ${HERE.this}'s window once your first mate runs on ${name}. Dictate from ${name}'s own window.`,
-  started: (name: string) => `Moving your first mate to ${name}.`,
+    `Dictation stays off in ${HERE.this}'s window once your brain runs on ${name}. Dictate from ${name}'s own window.`,
+  started: (name: string) => `Moving your brain to ${name}.`,
   cancelling: "Cancelling the move.",
-  cancelled: `The move was cancelled. Your first mate stays on ${HERE.this}.`,
+  cancelled: `The move was cancelled. Your brain stays on ${HERE.this}.`,
   tooLate: (name: string) =>
-    `Your first mate has already stopped to move to ${name}, so the move can no longer be cancelled.`,
+    `Your brain has already stopped to move to ${name}, so the move can no longer be cancelled.`,
   /**
    * Started tasks moving first: how many of those asked have moved, said in
    * words so it never reads as the move's own step number.
@@ -241,24 +240,24 @@ export const HOME_MOVE_WORDS = {
     found === undefined
       ? m.devicesMoveListing({ computer: name })
       : m.devicesMoveListed({ computer: name, count: formatNumber(found) }),
-  copying: (name: string) => `Copying your first mate's record to ${name}.`,
-  stopping: "Your first mate stopped for the last copy.",
-  holding: (name: string) => `Your first mate is moving to ${name}. Try again once it has.`,
-  arriving: (name: string) => `Starting your first mate on ${name}.`,
-  moved: (name: string) => `Your first mate now runs on ${name}.`,
+  copying: (name: string) => `Copying your brain's record to ${name}.`,
+  stopping: "Your brain stopped for the last copy.",
+  holding: (name: string) => `Your brain is moving to ${name}. Try again once it has.`,
+  arriving: (name: string) => `Starting your brain on ${name}.`,
+  moved: (name: string) => `Your brain now runs on ${name}.`,
   failed: (name: string, why: string) =>
-    `Your first mate could not move to ${name}, and stays on ${HERE.this}. ${why}`,
+    `Your brain could not move to ${name}, and stays on ${HERE.this}. ${why}`,
   waitingFor: (name: string) =>
-    `Waiting for ${name} to answer. Your first mate starts again on one computer only, once ${name} says where it is.`,
+    `Waiting for ${name} to answer. Your brain starts again on one computer only, once ${name} says where it is.`,
   notDropped: (name: string, why: string) =>
-    `${name} has not dropped the move yet, so your first mate stays stopped on ${HERE.this} and asks again. ${why}`,
+    `${name} has not dropped the move yet, so your brain stays stopped on ${HERE.this} and asks again. ${why}`,
   stillAsking: (name: string) =>
-    `${HERE.This} is still asking ${name}. Your first mate can start on ${HERE.this} again only once ${name} has been out of reach for a while.`,
+    `${HERE.This} is still asking ${name}. Your brain can start on ${HERE.this} again only once ${name} has been out of reach for a while.`,
   startedHere: (name: string) =>
-    `Your first mate starts on ${HERE.this} again. If ${name} comes back running it too, your devices stay with ${HERE.this} and refuse ${name}.`,
-  notStarted: (name: string) => `${name} could not start your first mate.`,
+    `Your brain starts on ${HERE.this} again. If ${name} comes back running it too, your devices stay with ${HERE.this} and refuse ${name}.`,
+  notStarted: (name: string) => `${name} could not start your brain.`,
   taskStopped: (handle: string) =>
     `The move of ${handle} stopped before it reached the other computer.`,
   failedAfterStop: (name: string, why: string) =>
-    `Your first mate could not move to ${name}. It starts again on ${HERE.this} with nothing lost. ${why}`,
+    `Your brain could not move to ${name}. It starts again on ${HERE.this} with nothing lost. ${why}`,
 };

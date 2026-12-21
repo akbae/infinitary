@@ -294,7 +294,7 @@ export const APP_READS = {
     run: (dispatch, _args, host) => keyboardKeys(dispatch, host),
   },
   "devices.copies": overChannel(
-    "Where each computer's copy of the record stands, and another first mate answering with this one's number.",
+    "Where each computer's copy of the record stands, and another brain answering with this one's number.",
     "inf:standby:list",
     z.strictObject({}),
     () => [],

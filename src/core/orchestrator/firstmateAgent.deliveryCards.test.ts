@@ -563,7 +563,7 @@ describe("FirstmateAgent answer delivery", () => {
     await finish(f);
     await vi.waitFor(() => expect(noticeOf(f)).toBeDefined());
     expect(noticeOf(f)?.body).toContain(
-      "Your first mate showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
+      "Your brain showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
     );
     expect(retries(f)).toHaveLength(1);
   });
@@ -752,7 +752,7 @@ describe("FirstmateAgent answer delivery", () => {
           answers_message: asked,
         });
       expect(again?.content[0]?.text).toContain(
-        `added as a comment: your first mate had already answered the captain's message ${asked} ("It is more than cosmetic, but nothing is blocked.")`,
+        `added as a comment: your brain had already answered the captain's message ${asked} ("It is more than cosmetic, but nothing is blocked.")`,
       );
     });
 

@@ -79,7 +79,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "info",
-      text: "First mate · remembered: Always squash-merge when landing work.",
+      text: "Brain · remembered: Always squash-merge when landing work.",
     });
     expect(english(feedLineFrom({ type: "user_turn", text: "hello" }))).toEqual({
       kind: "you",
@@ -97,7 +97,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "danger",
-      text: "First mate · problem: could not reach the provider - try again",
+      text: "Brain · problem: could not reach the provider - try again",
     });
     // A cut-off the seat paused on is not a problem: its pause line speaks.
     expect(
@@ -124,7 +124,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       ),
     ).toEqual({
       kind: "danger",
-      text: expect.stringMatching(/^First mate · problem: /),
+      text: expect.stringMatching(/^Brain · problem: /),
     });
   });
 

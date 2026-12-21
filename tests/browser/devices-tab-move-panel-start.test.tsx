@@ -36,7 +36,7 @@ test("the start's row says what the computer it moves to does, with its count, a
   const atStart = (start: Partial<HomeMoveStep>) =>
     push(label, {
       stage: "arriving",
-      text: `Starting your first mate on ${label}.`,
+      text: `Starting your brain on ${label}.`,
       move: {
         startedAt: STARTED,
         pausedAt: STARTED + 40 * 60_000,

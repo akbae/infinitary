@@ -34,7 +34,7 @@ export async function crewPlaneCounts(): Promise<number[]> {
 
 /** The first mate's character canvases, hidden ones included. */
 export const characters = () => [
-  ...document.querySelectorAll<HTMLCanvasElement>('canvas[aria-label^="First mate - "]'),
+  ...document.querySelectorAll<HTMLCanvasElement>('canvas[aria-label^="Brain - "]'),
 ];
 
 /**
@@ -56,7 +56,7 @@ export async function firstmateIdle(timeout = 30_000): Promise<void> {
         }),
       { timeout, interval: 100 },
     )
-    .toEqual(["First mate - idle"]);
+    .toEqual(["Brain - idle"]);
 }
 
 /** The summary beside the crewmate being read; DOM, never canvas text. */

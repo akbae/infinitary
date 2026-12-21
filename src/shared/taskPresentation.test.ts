@@ -123,7 +123,7 @@ describe("one task status", () => {
   // Start off", since starting it means asking the first mate to work on it
   // (the captain's message 7874).
   it("reads a task handed to the first mate as Working with it, and one not yet handed as its Start", () => {
-    expect(taskStatusLabel(read({ firstmate: "handed" }))).toBe("Working · With your first mate");
+    expect(taskStatusLabel(read({ firstmate: "handed" }))).toBe("Working · With your brain");
     expect(taskStatusLabel(read({ firstmate: "assigned" }))).toBe(
       "Backlog · Your brain does it when you press Start",
     );

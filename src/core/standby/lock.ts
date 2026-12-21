@@ -23,7 +23,7 @@ export type StandbyLockHost = { custody: SecretCustody; authentication: FreshAut
 
 /** What the computer's own confirmation dialog says. */
 export const STANDBY_LOCK_REASON =
-  "Keep your first mate's secrets on this computer, sealed with its own lock.";
+  "Keep your brain's secrets on this computer, sealed with its own lock.";
 
 /**
  * A computer's side of keeping the first mate's secrets sealed with a copy:

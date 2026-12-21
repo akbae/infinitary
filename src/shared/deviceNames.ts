@@ -156,8 +156,8 @@ export function placesAs(fact: Said, name: string): Said {
 
 /** The computer where your first mate lives, named from another one that does not know its name. */
 export const HOME = {
-  the: "the computer where your first mate lives",
-  The: "The computer where your first mate lives",
+  the: "the computer where your brain lives",
+  The: "The computer where your brain lives",
 } as const;
 
 /** Every other computer, by its noun. */
