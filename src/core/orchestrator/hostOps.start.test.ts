@@ -1,6 +1,6 @@
 /**
  * The host's Start and task board buttons as `HostOps` runs them
- * (docs/task-board.md): a Start that goes through the first mate first, the
+ * (docs/task-board.md): a Start that goes through the brain first, the
  * task board's queue, the record's Drop task and Continue run, and every
  * task card click written to the history as the captain's.
  * Each case drives a real CrewSupervisor through the crew harness
@@ -80,12 +80,12 @@ describe("the task graph (R1)", () => {
     });
 
     it("starts at once, and says why, when the Firstmate's seat cannot answer", async () => {
-      const { supervisor, tasks, task, notes, inbox } = hooked("your first mate is paused");
+      const { supervisor, tasks, task, notes, inbox } = hooked("your brain is paused");
       expect(supervisor.hostOps.runTaskOp(task.id, "start-task")).toBeUndefined();
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(notes()).toContain(
-        "started without applying your standing directions: your first mate is paused",
+        "started without applying your standing directions: your brain is paused",
       );
       expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(0);
     });
@@ -98,7 +98,7 @@ describe("the task graph (R1)", () => {
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(notes()).toContain(
-        "started without applying your standing directions: your first mate's turn failed",
+        "started without applying your standing directions: your brain's turn failed",
       );
 
       const lost = supervisor.intake.plan({
@@ -120,10 +120,10 @@ describe("the task graph (R1)", () => {
     // The quit stops the start either where it next reads, or by failing
     // what it waited on, as a computer that is stopping does.
     it.each([
-      ["the first mate's start_now", "where it next reads", false, false],
-      ["the first mate's start_now", "by failing its wait", false, true],
-      ["the captain's Start the first mate finishes", "where it next reads", true, false],
-      ["the captain's Start the first mate finishes", "by failing its wait", true, true],
+      ["the brain's start_now", "where it next reads", false, false],
+      ["the brain's start_now", "by failing its wait", false, true],
+      ["the captain's Start the brain finishes", "where it next reads", true, false],
+      ["the captain's Start the brain finishes", "by failing its wait", true, true],
     ])(
       "leaves %s on a backlog task that a quit stopped %s for the next launch",
       async (_name, _how, captain, fails) => {
@@ -165,7 +165,7 @@ describe("the task graph (R1)", () => {
           expect(wakes()).toEqual(["captain-start"]);
         }
         expect(await ctx.supervisor.starts.startQueuedNow(task.id)).toContain("is starting.");
-        // The first mate's turn that read the Start ended: its wake is spent.
+        // The brain's turn that read the Start ended: its wake is spent.
         ctx.inbox.ack(ctx.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
         await classifying;
         const stopping = ctx.supervisor.disposeAll();
@@ -237,11 +237,11 @@ describe("the task graph (R1)", () => {
     });
   });
 
-  // Intent: the captain's "shouldn't queued starts still go through first mate?" and their
+  // Intent: the captain's "shouldn't queued starts still go through brain?" and their
   // answer "Start as is, with Activity saying no directions were applied" (INF-9500's plan,
   // part queued-start-go): the ready sweep's first start of a queued task waits for the first
   // mate's go, which may hold it; anything that leaves it unanswered starts it as it is.
-  describe("the ready sweep's first start waits for the first mate's go", () => {
+  describe("the ready sweep's first start waits for the brain's go", () => {
     const AS_IS = "started without applying your standing directions: ";
     const ready = (cannot?: string, cards: Card[] = []) => {
       const ctx = setup(fakeCrewmate());
@@ -266,7 +266,7 @@ describe("the task graph (R1)", () => {
       return { ...ctx, task, rows, notes, sweep, shown };
     };
 
-    it("holds Starting with one saved wake across sweeps, and starts on the first mate's start_now as the crew's", async () => {
+    it("holds Starting with one saved wake across sweeps, and starts on the brain's start_now as the crew's", async () => {
       const { supervisor, tasks, task, rows, notes, sweep, sessions } = ready();
       await sweep();
       await sweep();
@@ -284,12 +284,12 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(tasks.starts.hadGo(task.id)).toBe(true);
       expect(notes().some((text) => text.startsWith(AS_IS))).toBe(false);
-      // The first mate's go is no press of the captain's.
+      // The brain's go is no press of the captain's.
       expect(tasks.taskCardClicksSince(0)).toEqual([]);
       expect(supervisor.hostOps.firstmateTurnEnded([rows()[0]?.id ?? 0], "clean")).toEqual([]);
     });
 
-    it("leaves a task the first mate held unstarted when its turn ends", async () => {
+    it("leaves a task the brain held unstarted when its turn ends", async () => {
       const { supervisor, tasks, task, rows, notes, sweep } = ready();
       await sweep();
       const [row] = rows();
@@ -302,9 +302,9 @@ describe("the task graph (R1)", () => {
     });
 
     it.each([
-      ["clean", "your first mate finished its turn without starting it"],
-      ["failed", "your first mate's turn failed"],
-      ["broke", "your first mate's turn broke"],
+      ["clean", "your brain finished its turn without starting it"],
+      ["failed", "your brain's turn failed"],
+      ["broke", "your brain's turn broke"],
     ] as const)(
       "starts as it is, said on Activity, when a %s turn neither started nor held it",
       async (outcome, why) => {
@@ -318,12 +318,12 @@ describe("the task graph (R1)", () => {
       },
     );
 
-    it("starts at once as it is, said on Activity, when the first mate cannot answer", async () => {
-      const { tasks, task, rows, notes, sweep } = ready("your first mate is paused");
+    it("starts at once as it is, said on Activity, when the brain cannot answer", async () => {
+      const { tasks, task, rows, notes, sweep } = ready("your brain is paused");
       await sweep();
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
-      expect(notes()).toContain(`${AS_IS}your first mate is paused`);
+      expect(notes()).toContain(`${AS_IS}your brain is paused`);
       expect(rows()).toEqual([]);
     });
 
@@ -364,12 +364,12 @@ describe("the task graph (R1)", () => {
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(tasks.timeline(task.id).map((event) => event.text)).toContain(
-        `${AS_IS}your first mate's request for it was lost`,
+        `${AS_IS}your brain's request for it was lost`,
       );
     });
 
     // INF-9572's review, f6: a go asked for keeps when its start waits short of its claim.
-    it("asks the first mate once when its start_now waits for an update before the claim", async () => {
+    it("asks the brain once when its start_now waits for an update before the claim", async () => {
       const { supervisor, tasks, task, rows, sweep } = ready();
       await sweep();
       const [row] = rows();
@@ -390,8 +390,8 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(task.id)?.status).toBe("active");
     });
 
-    // INF-9572's review, f7: the first mate's link before a quit is still its hold after.
-    it("keeps a link the first mate added before a quit as its hold, read from the saved wake", async () => {
+    // INF-9572's review, f7: the brain's link before a quit is still its hold after.
+    it("keeps a link the brain added before a quit as its hold, read from the saved wake", async () => {
       const { supervisor, tasks, inbox } = setup(fakeCrewmate());
       supervisor.setFirstmateHooks({
         notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
@@ -486,7 +486,7 @@ describe("the task graph (R1)", () => {
       ["start policy", "on-request"],
       ["link", "link"],
     ] as const)(
-      "keeps a set start time's first start held by the first mate's %s, asked about once",
+      "keeps a set start time's first start held by the brain's %s, asked about once",
       async (_hold, how) => {
         const { supervisor, tasks, task, asks, sweep } = gated(opened);
         await sweep();
@@ -511,7 +511,7 @@ describe("the task graph (R1)", () => {
       ["a set start time", opened],
       ["a quota reset", quota],
     ] as const)(
-      "starts %s's first start as it is when the first mate's turn neither started nor held it",
+      "starts %s's first start as it is when the brain's turn neither started nor held it",
       async (_gate, gate) => {
         const { supervisor, tasks, task, asks, sweep } = gated(gate, true);
         await sweep();
@@ -525,9 +525,9 @@ describe("the task graph (R1)", () => {
     );
 
     // INF-9572's review, finding 3, the captain's pick "Keep it queued until your
-    // answer is read or the card withdrawn": the first mate's own open card asking
+    // answer is read or the card withdrawn": the brain's own open card asking
     // about the task holds its ready start, asking nothing, until it is withdrawn.
-    it("keeps a first start queued while the first mate's own card asks about it", async () => {
+    it("keeps a first start queued while the brain's own card asks about it", async () => {
       const ctx = setup(fakeCrewmate());
       const { supervisor, tasks, inbox } = ctx;
       supervisor.setFirstmateHooks({
@@ -563,7 +563,7 @@ describe("the task graph (R1)", () => {
       expect(asks().map((row) => row.facts?.kind)).toEqual(["ready-start"]);
     });
 
-    it("leaves a ready start queued when the first mate's turn ends with its card asking", async () => {
+    it("leaves a ready start queued when the brain's turn ends with its card asking", async () => {
       const cards: Card[] = [];
       const { supervisor, tasks, task, rows, notes, sweep } = ready(undefined, cards);
       await sweep();
@@ -579,7 +579,7 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(task.id)).toMatchObject({ status: "open", startedAt: null });
       expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
       expect(notes().some((text) => text.startsWith(AS_IS))).toBe(false);
-      // Withdrawn, the card no longer holds it: a later sweep asks the first mate again.
+      // Withdrawn, the card no longer holds it: a later sweep asks the brain again.
       cards.length = 0;
       vi.setSystemTime(Date.now() + 60_000);
       await sweep();

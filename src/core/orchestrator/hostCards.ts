@@ -709,7 +709,7 @@ export function forgeSignInCard(
     meta: name,
     body: reauth
       ? `<p>${cli ? forgeCliRefusedText(name) : forgeRefusedText(name)}${waiting}</p><p>${LOCAL_PROJECTS_UNAFFECTED}</p>`
-      : `<p>A task for a project on ${name} is waiting for your sign-in.${waiting}</p><p>Once you sign in, your first mate will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
+      : `<p>A task for a project on ${name} is waiting for your sign-in.${waiting}</p><p>Once you sign in, your brain will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
 
     actions: [
       {

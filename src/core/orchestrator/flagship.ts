@@ -170,7 +170,7 @@ export class Flagship {
         );
       if (modelProvider && backendForProvider(modelProvider) !== "pi") {
         throw new Error(
-          `No signed-in model is available for your first mate: ${this.providerNameOf(modelProvider)} is not connected.`,
+          `No signed-in model is available for your brain: ${this.providerNameOf(modelProvider)} is not connected.`,
         );
       }
       return this.binder.base();

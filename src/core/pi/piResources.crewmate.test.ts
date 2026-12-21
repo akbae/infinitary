@@ -300,7 +300,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     const mini = { name: "Kun's Mac mini" };
     const atHome = prompt({ workers: [mini] });
     expect(atHome).toContain(
-      "The captain's computers: the computer where your first mate lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work. This task runs on the computer where your first mate lives.",
+      "The captain's computers: the computer where your brain lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work. This task runs on the computer where your brain lives.",
     );
     expect(atHome).toContain(
       "A file, folder, program or action on another of these computers is out of your reach: report it with needs_firstmate",
@@ -318,7 +318,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
       "This task runs on Kun's Mac mini, so a project folder's path names nothing on Kun's Mac mini.",
     );
     expect(prompt({ workers: [{ name: "Builder", sameComputer: true }] })).toContain(
-      "Builder, another user on the computer where your first mate lives, which runs work.",
+      "Builder, another user on the computer where your brain lives, which runs work.",
     );
   });
 

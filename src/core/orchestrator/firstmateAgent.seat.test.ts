@@ -166,9 +166,9 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(`${card.title} ${card.body} ${kept}`).not.toMatch(/sign in/i);
   });
 
-  // The same plan: the first mate's sign-in card, raised when a failure
+  // The same plan: the brain's sign-in card, raised when a failure
   // carries no cut-off class, names the refused access in its title too.
-  it("titles the first mate's sign-in card for a refused Claude access, never a sign-in", async () => {
+  it("titles the brain's sign-in card for a refused Claude access, never a sign-in", async () => {
     const t = await claudeLoginSeat();
     t.account(CLAUDE_ACCOUNT).access = "claude-settings";
     await t.agent.converse("hello");
@@ -747,8 +747,8 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
   });
 
   // INF-13003's finding 1: after a move, "A provider needs sign in" stayed up for hours though
-  // the first mate was answering again. A turn that ends clean takes it down.
-  it("takes the first mate's sign-in card down once a turn ends clean", async () => {
+  // the brain was answering again. A turn that ends clean takes it down.
+  it("takes the brain's sign-in card down once a turn ends clean", async () => {
     const t = setupWithFlagship({
       accounts: [
         { id: "acct_codex", providerId: "openai-codex", label: "Personal", enabled: true },
@@ -794,7 +794,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
   });
 });
 
-// Guardrails before the first mate's split (INF-2625's plan, the seat's
+// Guardrails before the brain's split (INF-2625's plan, the seat's
 // row): the seat's own test reached 78% of its branches and no other test
 // reaches the seat, so each branch the split moves is pinned here first.
 describe("the seat's other ways: Settings, the way back, holds and moves (INF-2625 guardrails)", () => {
@@ -849,9 +849,9 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     return { t, back };
   }
 
-  // INF-6693's plan: each Settings choice reaches the first mate's session spec,
+  // INF-6693's plan: each Settings choice reaches the brain's session spec,
   // read again at each use, so a changed choice needs no new session.
-  it("the first mate's session takes the saved summary point at each read", async () => {
+  it("the brain's session takes the saved summary point at each read", async () => {
     const f = setup();
     await f.agent.converse("first");
     const rule = () => compactionNow(f.specs[0]?.compaction);
@@ -1086,7 +1086,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
 
   // Formal verification (bounded check, INF-9313 part 1):
   // Rule: After Stay, no move-back offer is raised until the person moves the
-  // first mate off a paused account again.
+  // brain off a paused account again.
   // Its 258 sequences each move a fresh seat: 7.5 s on Linux when the 5 s default
   // ended it, 2.1 s at the fastest on a Mac (docs/test-cohorts.md, "Budgets").
   it("bounded check: after Stay, no move-back offer is raised until a new move off a paused account", async () => {
@@ -1499,7 +1499,7 @@ describe("a quit while the seat attaches: nothing it started writes after the qu
   // after its cleanup, holding firstmate/home and firstmate/sessions. The core's
   // quit let go of the seat but not of an attach still in flight, which made
   // those folders once its wait ended.
-  it("a quit while the local model is still starting makes no first mate folders and opens no session", async () => {
+  it("a quit while the local model is still starting makes no brain folders and opens no session", async () => {
     const f = setup();
     let started!: () => void;
     const starting = new Promise<void>((resolve) => {

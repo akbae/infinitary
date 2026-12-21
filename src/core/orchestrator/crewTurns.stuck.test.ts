@@ -1,11 +1,11 @@
 /**
  * A crewmate stuck at its provider (INF-3714's direction A, approved by the
- * captain with "Approve and build": "Ask the first mate, and stop the retry
+ * captain with "Approve and build": "Ask the brain, and stop the retry
  * after three identical refusals"; docs/inbox.md, "Stuck at its provider").
  * Each case replays INF-3570's shape - a stand-in provider answering 400
  * "Bad Request" to every request - through a real CrewSupervisor and its
  * inbox (tests/helpers/idleLadderHarness.ts), and reads the feed, the
- * status, the first mate's wakes and the prompts the crewmate was sent.
+ * status, the brain's wakes and the prompts the crewmate was sent.
  */
 import { AT_PROVIDER_WORDS, workPostureLabel } from "@shared/workPosture";
 import { describe, expect, it } from "vitest";
@@ -58,7 +58,7 @@ describe("a crewmate stuck at its provider", () => {
     }
   }
 
-  it("retries in plain words, stops at the third identical refusal and tells the first mate once", async () => {
+  it("retries in plain words, stops at the third identical refusal and tells the brain once", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, taskId, tasks, inbox, ops } = harness;
     await supervisor.steer.steerCrewmate(taskId, "carry on with the handoff");
@@ -83,12 +83,12 @@ describe("a crewmate stuck at its provider", () => {
     expect(crewmate.promptCalls).toHaveLength(prompts + 2);
 
     // Stuck: the status and one updated feed line say so, the timeline keeps
-    // each refusal in the provider's own words, and the first mate hears once.
+    // each refusal in the provider's own words, and the brain hears once.
     expect(statusOf(harness)).toBe(AT_PROVIDER_WORDS.stuck);
     const outageLines = feedOf(harness).filter((line) => line.includes("provider refused"));
     expect(outageLines).toHaveLength(1);
     expect(outageLines[0]).toMatch(
-      /^Stuck at its provider: the provider refused the crewmate's request, 3 tries in a row since .+ - the app stopped retrying, and your first mate is choosing what to do$/,
+      /^Stuck at its provider: the provider refused the crewmate's request, 3 tries in a row since .+ - the app stopped retrying, and your brain is choosing what to do$/,
     );
     expect(
       tasks.timeline(taskId).filter((event) => event.text === `hit a problem: ${REFUSAL}`),
@@ -196,7 +196,7 @@ describe("a crewmate stuck at its provider", () => {
     ).toEqual([tooLarge.serverReason, bound.serverReason, bound.serverReason, bound.serverReason]);
     // The outage counts every failed try; the stuck count only the alike ones.
     expect(feedOf(harness).at(-1)).toMatch(
-      /^Stuck at its provider: the provider refused the crewmate's request, 4 tries in a row since .+ - the app stopped retrying, and your first mate is choosing what to do · The server said: The block is bound to a different conversation\.$/,
+      /^Stuck at its provider: the provider refused the crewmate's request, 4 tries in a row since .+ - the app stopped retrying, and your brain is choosing what to do · The server said: The block is bound to a different conversation\.$/,
     );
     expect(stuckWakes(ops)).toHaveLength(1);
     expect(stuckWakes(ops)[0]).toContain(
@@ -219,10 +219,10 @@ describe("a crewmate stuck at its provider", () => {
     // The feed names the refusal as a stuck 400 refusal's line does.
     expect(feedOf(harness).filter((line) => line.startsWith("Stuck at its provider"))).toEqual([
       expect.stringMatching(
-        /^Stuck at its provider: the provider refused the crewmate's request, 3 tries in a row since .+ - the app stopped retrying, and your first mate is choosing what to do$/,
+        /^Stuck at its provider: the provider refused the crewmate's request, 3 tries in a row since .+ - the app stopped retrying, and your brain is choosing what to do$/,
       ),
     ]);
-    // The first mate hears once, with the refusal's own words, which name
+    // The brain hears once, with the refusal's own words, which name
     // the two ways out, and both answers that take them.
     expect(stuckWakes(ops)).toHaveLength(1);
     expect(stuckWakes(ops)[0]).toContain("in a new session or change your model");
@@ -243,7 +243,7 @@ describe("a crewmate stuck at its provider", () => {
   // claude-policy-unblock narrows it: a Claude Code policy that leaves a
   // crewmate neither permission bypass nor auto mode stops every turn alike
   // until someone changes it, and the feed line says so.
-  it("stops at the first turn a policy leaving neither permission bypass nor auto mode refused, and tells the first mate its words", async () => {
+  it("stops at the first turn a policy leaving neither permission bypass nor auto mode refused, and tells the brain its words", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, taskId, tasks, inbox, ops } = harness;
     await supervisor.steer.steerCrewmate(taskId, "carry on with the handoff");
@@ -253,7 +253,7 @@ describe("a crewmate stuck at its provider", () => {
     expect(inbox.stuck(taskId)).toMatchObject({ refusals: 1 });
     expect(statusOf(harness)).toBe(AT_PROVIDER_WORDS.stuck);
     expect(feedOf(harness).at(-1)).toMatch(
-      /^Stuck at its provider: a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files, 1 try in a row since .+ - the app stopped retrying, and your first mate is choosing what to do$/,
+      /^Stuck at its provider: a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files, 1 try in a row since .+ - the app stopped retrying, and your brain is choosing what to do$/,
     );
     expect(stuckWakes(ops)).toHaveLength(1);
     expect(stuckWakes(ops)[0]).toContain("turns permission bypass off");
@@ -340,7 +340,7 @@ describe("a crewmate stuck at its provider", () => {
     expect(statusOf(harness)).not.toMatch(/at its provider/);
   });
 
-  it("takes a steer as the answer, and tells the first mate at once when it meets the same refusal", async () => {
+  it("takes a steer as the answer, and tells the brain at once when it meets the same refusal", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, taskId, inbox, ops } = harness;
     await supervisor.steer.steerCrewmate(taskId, "carry on with the handoff");
@@ -369,7 +369,7 @@ describe("a crewmate stuck at its provider", () => {
     expect(feedOf(harness)).toContain("Answering again after 4 failed tries at its provider");
   });
 
-  it("restarts in a fresh conversation on the first mate's answer, delivering the kept guidance", async () => {
+  it("restarts in a fresh conversation on the brain's answer, delivering the kept guidance", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, taskId, inbox, specs } = harness;
     await supervisor.steer.steerCrewmate(taskId, "carry on with the handoff");
@@ -396,7 +396,7 @@ describe("a crewmate stuck at its provider", () => {
     expect(statusOf(harness)).not.toMatch(/at its provider/);
   });
 
-  it("moves to the app's pick off the refusing provider on the first mate's answer", async () => {
+  it("moves to the app's pick off the refusing provider on the brain's answer", async () => {
     const codex = { provider: "openai-codex", id: "gpt-6.1-sol" };
     const claude = { provider: "anthropic-claude", id: "claude-opus-5-5" };
     const moved = fakeCrewmate({ model: claude });

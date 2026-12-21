@@ -297,7 +297,7 @@ describe("the connection serves the core to paired devices", () => {
     for (const channel of reads) await view.invoke(channel, []);
 
     // INF-1352's plan, piece 2 (the captain's one_rule=every-view): a paired
-    // view lists, links and removes the first mate's devices, as the captain
+    // view lists, links and removes the brain's devices, as the captain
     // at another computer, while this computer's own voice stays here.
     expect((await view.invoke("inf:devices:list", [])).map((device) => device.id)).toContain(
       grant.deviceId,
@@ -306,7 +306,7 @@ describe("the connection serves the core to paired devices", () => {
     expect(invite.link.startsWith(PAIRING_LINK_PREFIX)).toBe(true);
     await view.invoke("inf:devices:stop", [invite.id]);
     await expect(view.invoke("inf:voice:status", [])).rejects.toThrow(
-      "answered only on the computer where your first mate lives",
+      "answered only on the computer where your brain lives",
     );
     await expect(view.invoke("inf:app:choose-folder", [])).rejects.toThrow(
       "not a request this home answers",
@@ -406,7 +406,7 @@ describe("the connection serves the core to paired devices", () => {
       await view.invoke("inf:plugins:files", [{ ...asked, version: "0123456789abcdef" }]),
     ).toBeNull();
 
-    // Where a view drew the panel is its own: the first mate keeps its own window's word.
+    // Where a view drew the panel is its own: the brain keeps its own window's word.
     const drawn = {
       id: "shaky",
       kind: "personal",
@@ -419,7 +419,7 @@ describe("the connection serves the core to paired devices", () => {
     expect(core.services.panelMounts.of("shaky", "personal")).toBeUndefined();
     await core.dispatch("inf:plugins:personal:mounts", [{ panels: [drawn] }]);
     expect(core.services.panelMounts.of("shaky", "personal")?.state).toBe("drawn");
-    // Removed, as each test here leaves the first mate with no device.
+    // Removed, as each test here leaves the brain with no device.
     await core.dispatch("inf:devices:remove", [grant.deviceId]);
     expect(await view.closed).toBe(CONNECTION_CLOSE.unpaired);
   });
@@ -502,7 +502,7 @@ describe("the connection serves the core to paired devices", () => {
       ]),
     ).toEqual({ value: ["milk"] });
 
-    // Removed, as each test here leaves the first mate with no device.
+    // Removed, as each test here leaves the brain with no device.
     rmSync(join(core.paths.personalWorkspaceDir, "open-items"), { recursive: true, force: true });
     await core.dispatch("inf:devices:remove", [grant.deviceId]);
     expect(await phone.closed).toBe(CONNECTION_CLOSE.unpaired);
@@ -679,7 +679,7 @@ describe("the connection serves the core to paired devices", () => {
           cardId: "app-device-invite",
           title: "Connect your MacBook Air",
           paragraphs: [
-            "Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.",
+            "Your brain stays on this computer. Your MacBook Air will show it and can run work for it.",
             "Make a link here, then paste it into Infinitary on your MacBook Air.",
             "It works once, for ten minutes. Only your click can make it, so I never see it.",
           ],
@@ -805,12 +805,12 @@ describe("the connection serves the core to paired devices", () => {
  * as the app wires it; a packaged build ignores it.
  */
 /**
- * INF-1228, the captain's answer control=all: a first mate started by a
+ * INF-1228, the captain's answer control=all: a brain started by a
  * command has no window, so the computer that controls it does everything
  * that window would, its sign-ins included, and a page it would open in a
  * browser opens there (docs/run.md, "Control from another computer").
  */
-describe("a first mate started by a command, controlled from another computer", () => {
+describe("a brain started by a command, controlled from another computer", () => {
   let userDataDir: string;
   let core: Core;
   let shell: ReturnType<typeof fakeHost>;
@@ -848,7 +848,7 @@ describe("a first mate started by a command, controlled from another computer", 
   });
 
   /**
-   * This computer's window as that first mate knows it: one connection that
+   * This computer's window as that brain knows it: one connection that
    * said it is the window, answering what it is asked from its own program.
    * `leave` drops that connection.
    */
@@ -878,9 +878,9 @@ describe("a first mate started by a command, controlled from another computer", 
   };
 
   // The captain's answer on the plan for the window opened beside a first
-  // mate a command started (dock=split): "The first mate keeps Show in Dock
+  // mate a command started (dock=split): "The brain keeps Show in Dock
   // and this window applies it; this window changes Start at login itself",
-  // and with no window open the first mate says plainly it cannot.
+  // and with no window open the brain says plainly it cannot.
   it("keeps Show in Dock itself, and reads and changes Start at login only through this computer's window", async () => {
     const dock: unknown[] = [];
     const detach = core.events.subscribe((channel, payload) => {
@@ -889,7 +889,7 @@ describe("a first mate started by a command, controlled from another computer", 
     const before = await core.dispatch("inf:presence:get", []);
     expect(before.startAtLogin).toBe(false);
 
-    // No window is open: a Dock change is the first mate's own to keep and
+    // No window is open: a Dock change is the brain's own to keep and
     // push, and a Start at login change has nobody to make it.
     await expect(
       core.dispatch("inf:presence:set", [{ startAtLogin: true, showInDock: before.showInDock }]),
@@ -910,10 +910,10 @@ describe("a first mate started by a command, controlled from another computer", 
     ).toEqual({ startAtLogin: true, showInDock: !before.showInDock });
     expect(window.desktop.startAtLogin).toBe(true);
     expect((await core.dispatch("inf:presence:get", [])).startAtLogin).toBe(true);
-    // The first mate's own program, which the system starts by its entry, is never the one set.
+    // The brain's own program, which the system starts by its entry, is never the one set.
     expect(shell.loginItem()).toBe(false);
 
-    // The window closes: the first mate answers what the window last said, and still cannot change it.
+    // The window closes: the brain answers what the window last said, and still cannot change it.
     window.leave();
     expect((await core.dispatch("inf:presence:get", [])).startAtLogin).toBe(true);
     await expect(
@@ -946,7 +946,7 @@ describe("a first mate started by a command, controlled from another computer", 
       "inf:voice:primed",
     ] as const)
       await expect(view.invoke(channel, [])).rejects.toThrow(
-        "answered only on the computer where your first mate lives",
+        "answered only on the computer where your brain lives",
       );
   });
 
@@ -989,7 +989,7 @@ describe("a first mate started by a command, controlled from another computer", 
     });
     core.services.supervisor.cards.hostCards.addSystemNoteCard(
       "card-command-note",
-      "A note from a command's first mate",
+      "A note from a command's brain",
       "A note body.",
     );
     await waitFor(() =>
@@ -1000,8 +1000,8 @@ describe("a first mate started by a command, controlled from another computer", 
   });
 });
 
-describe("a first mate with its window, asked from another computer", () => {
-  // INF-1352's plan, the captain's answer one_rule=every-view: a page the first mate opens for
+describe("a brain with its window, asked from another computer", () => {
+  // INF-1352's plan, the captain's answer one_rule=every-view: a page the brain opens for
   // a view opens where the person is, and one its own window asks opens on its own computer.
   let userDataDir: string;
   let core: Core;
@@ -1135,13 +1135,13 @@ describe("a Google sign-in asked from another computer", () => {
       (integration) => integration.kind === "google",
     );
     expect(row?.account).toBe(STAND_IN_ACCOUNT);
-    // Once: the same return is not handed on again, and nothing opened on the first mate's computer.
+    // Once: the same return is not handed on again, and nothing opened on the brain's computer.
     await expect(
       newer.invoke("inf:integrations:sign-in-return", [{ id: page.id, address: back.href }]),
     ).rejects.toThrow(SIGN_IN_RETURN_WORDS.gone);
     expect(shell.opened).toEqual([]);
 
-    // The first mate's own window signs in as before: its page opens on its own computer.
+    // The brain's own window signs in as before: its page opens on its own computer.
     const atHome = core.dispatch("inf:integrations:sign-in", ["google", NOTICE_ACCEPTED]);
     atHome.catch(() => {});
     await waitFor(() => shell.opened.length === 1, 10_000);

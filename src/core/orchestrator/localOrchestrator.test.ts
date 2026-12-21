@@ -184,7 +184,7 @@ describe("LocalOrchestratorService", () => {
       problem: null,
     });
     expect(lines).toEqual([
-      "Your first mate is running on qwen3:8b at localhost:11434 for this dev checkout; crewmates route as usual.",
+      "Your brain is running on qwen3:8b at localhost:11434 for this dev checkout; crewmates route as usual.",
     ]);
     const on = await seatService.set(ROW_ON);
     expect(on.active).toEqual({ model: "gemma4:12b", host: "127.0.0.1:8080", source: "setting" });
@@ -193,7 +193,7 @@ describe("LocalOrchestratorService", () => {
       id: "gemma4:12b",
     });
     expect(lines.at(-1)).toBe(
-      "Your first mate is running on gemma4:12b at 127.0.0.1:8080 for this dev checkout; crewmates route as usual.",
+      "Your brain is running on gemma4:12b at 127.0.0.1:8080 for this dev checkout; crewmates route as usual.",
     );
     // The same row again is not a change: no seat handed over, no line.
     await seatService.set(ROW_ON);
@@ -274,7 +274,7 @@ describe("createLocalOrchestratorSeat", () => {
       providers: { local: { baseUrl: "http://localhost:11434/v1", models: [{ id: "qwen3:8b" }] } },
     });
     expect(localOrchestratorLine(seat)).toBe(
-      "Your first mate is running on qwen3:8b at localhost:11434 for this dev checkout; crewmates route as usual.",
+      "Your brain is running on qwen3:8b at localhost:11434 for this dev checkout; crewmates route as usual.",
     );
   });
 });

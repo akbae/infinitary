@@ -368,7 +368,7 @@ describe("a started task's move", () => {
       },
     });
     h.tasks.placement.setComputerMove("t1", move({ phase: "waiting" }), {
-      text: "the first mate asked to move it",
+      text: "the brain asked to move it",
       actor: "firstmate",
     });
     expect(await h.supervisor.moves.cancelComputerMove("t1", "firstmate")).toEqual({
@@ -387,10 +387,10 @@ describe("a started task's move", () => {
   });
 
   // INF-10198 finding 1: the captain chose "Move INF-10094 to this computer" on a
-  // card, the first mate cancelled the move later, and nothing in that card's
-  // thread said so. A move asked from a card keeps it, and the first mate's
+  // card, the brain cancelled the move later, and nothing in that card's
+  // thread said so. A move asked from a card keeps it, and the brain's
   // cancel says why there, as its own line.
-  it("writes the first mate's why for cancelling a move the captain chose on a card in that card's thread", async () => {
+  it("writes the brain's why for cancelling a move the captain chose on a card in that card's thread", async () => {
     const h = await withComputers();
     const record = started(h, "t1");
     // Its open review holds the move at its safe pause, as INF-10165 held INF-10094's.
@@ -458,7 +458,7 @@ describe("a started task's move", () => {
   });
 
   // #1112: a review that passed but stays open waits for something else than its reading.
-  it("says what a passed independent review still waits for: its live validation read, or the first mate's answer", async () => {
+  it("says what a passed independent review still waits for: its live validation read, or the brain's answer", async () => {
     const h = await withComputers();
     started(h, "t1");
     seedTask(h.tasks, {
@@ -650,7 +650,7 @@ describe("a started task's move", () => {
   });
 
   /**
-   * INF-3714's piece 2, approved by the captain ("Ask the first mate, and
+   * INF-3714's piece 2, approved by the captain ("Ask the brain, and
    * stop the retry after three identical refusals"): a started task on a
    * computer that runs work moves in place to another model among that
    * computer's own sign-ins, so the sign-in card's Move and the first
@@ -912,7 +912,7 @@ describe("CrewSupervisor", () => {
 
 /**
  * INF-13042 (INF-13035's plan, part 1): a task the work service on this
- * computer handed to the first mate arriving here reopens from its own
+ * computer handed to the brain arriving here reopens from its own
  * conversation file, and only a file that cannot be read here opens a new one.
  */
 describe("a task this computer's work service handed over", () => {
@@ -967,7 +967,7 @@ describe("a task this computer's work service handed over", () => {
     await h.supervisor.steer.steerCrewmate("t1", "Check the header too.");
     await vi.waitFor(() => expect(reopened.promptCalls).toHaveLength(1));
     expect(reopened.promptCalls[0]).toContain(
-      "your first mate moved to this computer, the computer your task already ran on",
+      "your brain moved to this computer, the computer your task already ran on",
     );
     expect(notices()).toEqual([]);
   });

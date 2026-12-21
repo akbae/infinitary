@@ -559,7 +559,7 @@ describe("a card places the captain gate (cards as tasks)", () => {
     expect(row).toMatchObject({
       kind: "operation",
       status: "open",
-      title: "Your first mate has used up its allowance",
+      title: "Your brain has used up its allowance",
       gate: { kind: "captain", ref: "card-fm-flagship-move" },
     });
     supervisor.cards.hostCards.addFirstmatePauseCard({
@@ -1110,16 +1110,16 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       body: old,
       actions: [],
     });
-    harness.supervisor.cardActions.replyToCard(cardId, "wake the first mate instead?");
+    harness.supervisor.cardActions.replyToCard(cardId, "wake the brain instead?");
     await tick();
     const asked = askedOn(harness.supervisor, cardId);
     const spec = harness.specs[0];
     const revision = {
       id: stable,
       title: "Merging through the swept batch",
-      body: "<h2>Gaps</h2><p>Wake the first mate to plan a queue workflow.</p>",
+      body: "<h2>Gaps</h2><p>Wake the brain to plan a queue workflow.</p>",
       actions: [],
-      reply: "Under Gaps the starter workflow is now waking the first mate.",
+      reply: "Under Gaps the starter workflow is now waking the brain.",
     };
     const before = harness.supervisor.cards.thread(cardId).messages.map((m) => m.who);
     expect(() => spec?.onCard?.(revision)).toThrow(`answers_message ${asked}`);
@@ -1207,7 +1207,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     await tick();
     harness.supervisor.cards.setMinimized(cardId, true);
     const spec = harness.specs[0];
-    spec?.onReply?.({ cardId, text: "I'm asking the first mate which copies count as warm." });
+    spec?.onReply?.({ cardId, text: "I'm asking the brain which copies count as warm." });
     syncCardId(
       spec?.onCard?.({
         id: stable,

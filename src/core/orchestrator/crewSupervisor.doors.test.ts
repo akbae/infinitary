@@ -3,7 +3,7 @@
  * settling, pinned at the caller (INF-2625's plan, the crew supervisor's
  * first step: its card and settle forwards go, and every caller reaches
  * the card service and the settle owners directly). Each case drives a
- * production caller - the first mate's tools, the window's card channels,
+ * production caller - the brain's tools, the window's card channels,
  * the ready sweep - and reads what it did to the record and the stack, so
  * a caller wired to the wrong owner method fails here, not only in the
  * type check. None calls a forward the step deletes.
@@ -18,7 +18,7 @@ import type { HostCapabilities } from "../host";
 import type { BoundTool } from "../session/tools";
 import { seedTask } from "../tasks/seedTask";
 
-/** A supervisor over an in-memory record with no first mate attached, and the window's dispatch over it. */
+/** A supervisor over an in-memory record with no brain attached, and the window's dispatch over it. */
 function crew(saved: Card[] = []) {
   const { supervisor, tasks } = toolsCrew(saved);
   // The window's card channels read the supervisor, the event sink, and
@@ -33,7 +33,7 @@ function crew(saved: Card[] = []) {
   return { supervisor, tasks, dispatch };
 }
 
-/** A first mate note saved on the stack, as an earlier run left it. */
+/** A brain note saved on the stack, as an earlier run left it. */
 function savedNote(id: string, title: string): Card {
   return {
     id,
@@ -50,7 +50,7 @@ function savedNote(id: string, title: string): Card {
 
 function toolOf(tools: BoundTool[], name: string): BoundTool {
   const tool = tools.find((candidate) => candidate.name === name);
-  if (!tool) throw new Error(`the first mate has no ${name}`);
+  if (!tool) throw new Error(`the brain has no ${name}`);
   return tool;
 }
 
@@ -60,7 +60,7 @@ async function said(tool: BoundTool, params: Record<string, unknown>): Promise<s
   return text.replace(/^read_at: .*\n/, "");
 }
 
-describe("the first mate's settle_task reaches the close each mode names", () => {
+describe("the brain's settle_task reaches the close each mode names", () => {
   it("closes an internal step's answer as done, why answered", async () => {
     const { tools, tasks } = await firstmateSeat();
     seedTask(tasks, {
@@ -139,7 +139,7 @@ describe("the first mate's settle_task reaches the close each mode names", () =>
   });
 });
 
-describe("the first mate reads and changes cards through its tools", () => {
+describe("the brain reads and changes cards through its tools", () => {
   it("open_work reads an open card, the same card once closed, a row never on the stack and an unknown id", async () => {
     const { tools, cardStore } = await firstmateSeat();
     const openWork = toolOf(tools, "open_work");
@@ -180,7 +180,7 @@ describe("the first mate reads and changes cards through its tools", () => {
   });
 
   // INF-10798: open_work served a card the stack held back as plain "open",
-  // so the first mate pointed the captain to a card they could not see.
+  // so the brain pointed the captain to a card they could not see.
   it("open_work names why the stack does not show a crewmate's card, on its index row and its read", async () => {
     const { tools, tasks, supervisor } = await firstmateSeat();
     seedTask(tasks, { id: "meter", title: "Fix the meter", status: "running" });
@@ -258,7 +258,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       },
     });
     expect(text).toContain(
-      `Revised card "Remove the job host from the shell PC" (${cardId}) as your first mate.`,
+      `Revised card "Remove the job host from the shell PC" (${cardId}) as your brain.`,
     );
     const cards = cardStore.listOpen();
     expect(cards.map((card) => card.id)).toEqual([cardId]);
@@ -266,7 +266,7 @@ describe("the first mate reads and changes cards through its tools", () => {
       "Run the remover in the FleetCheckSetup folder as an administrator.",
     );
     expect(cards[0]?.body).toContain(
-      "Corrected by your first mate: The remover lives under FleetCheckSetup",
+      "Corrected by your brain: The remover lives under FleetCheckSetup",
     );
   });
 });

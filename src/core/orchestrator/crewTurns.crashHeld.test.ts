@@ -2,7 +2,7 @@
  * INF-9988 part 6, the crash breaker (docs/inbox.md, "A turn the app stops
  * under twice"), as the crew keeps a task's lane: a turn the app, or the
  * computer that runs work it ran on, stopped under twice in a row with no
- * turn ending between is held with its message kept, and the first mate is
+ * turn ending between is held with its message kept, and the brain is
  * told once with the ways on; a stop, or a turn that ends between, keeps
  * today's replay. Each case drives a real CrewSupervisor through the crew
  * harness (tests/helpers/crewHarness.ts).
@@ -33,7 +33,7 @@ describe("a crewmate turn the app stops under twice", () => {
   const passGrace = () => {
     clock.now += 120_000;
   };
-  /** The first mate's wakes, as the supervisor hands them over. */
+  /** The brain's wakes, as the supervisor hands them over. */
   const told = (supervisor: CrewSupervisor) => {
     const wakes: TypedWake[] = [];
     supervisor.setFirstmateHooks({
@@ -75,7 +75,7 @@ describe("a crewmate turn the app stops under twice", () => {
     await settle();
   }
 
-  it("holds the lane when the computer running its turn ended unexpectedly twice, and tells the first mate once", async () => {
+  it("holds the lane when the computer running its turn ended unexpectedly twice, and tells the brain once", async () => {
     const crewmate = fakeCrewmate();
     const { supervisor, db, tasks, wakes, taskId } = await serving(crewmate);
 
@@ -128,7 +128,7 @@ describe("a crewmate turn the app stops under twice", () => {
     const prompts = crewmate.promptCalls.length;
     const key = tasks.get(taskId)?.key || taskId;
     expect(await supervisor.starts.startQueuedNow(taskId)).toBe(
-      `${key} "Suite" left the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`,
+      `${key} "Suite" left the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`,
     );
     await settle();
     expect(tasks.get(taskId)?.backlogSince).toBeNull();
@@ -141,8 +141,8 @@ describe("a crewmate turn the app stops under twice", () => {
     await supervisor.disposeAll();
   });
 
-  // The same rule beside the first mate's start basis (docs/task-board.md): its line names the basis and still says the turn stays held.
-  it("names the first mate's start basis on a held turn's line and says the turn stays held", async () => {
+  // The same rule beside the brain's start basis (docs/task-board.md): its line names the basis and still says the turn stays held.
+  it("names the brain's start basis on a held turn's line and says the turn stays held", async () => {
     const crewmate = fakeCrewmate();
     const { supervisor, db, tasks, taskId } = await serving(crewmate);
     for (let end = 0; end < 2; end += 1) {
@@ -210,7 +210,7 @@ describe("a crewmate turn the app stops under twice", () => {
     await supervisor.disposeAll();
   });
 
-  it("holds the lane after the app itself ended unexpectedly twice under its turn, and tells the first mate at boot", async () => {
+  it("holds the lane after the app itself ended unexpectedly twice under its turn, and tells the brain at boot", async () => {
     const crewmate = fakeCrewmate();
     const { supervisor, db, tasks, paths, workspace, cardStore } = clockedSetup(crewmate);
     const { taskId } = await supervisor.intake.commission({
@@ -273,7 +273,7 @@ describe("a crewmate turn the app stops under twice", () => {
     expect(bootCrewmate.promptCalls).toEqual([]);
     expect(new InboxStore(db).allFor(taskId)).toHaveLength(2);
     expect(new InboxStore(db).stuck(taskId)).toMatchObject({ crashes: 2 });
-    // Each boot's ask names the same hold, which the first mate's lane keeps once.
+    // Each boot's ask names the same hold, which the brain's lane keeps once.
     const onces = crashHeld(wakes).map((wake) => wake.once);
     expect(onces[0]).toMatch(/^crash-held:\d+$/);
     expect(new Set(onces).size).toBe(1);

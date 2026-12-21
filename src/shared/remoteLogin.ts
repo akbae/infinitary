@@ -882,15 +882,15 @@ export const remoteLoginWords = {
     name?: string | undefined;
   }): [string, string, string] => [
     `${asked.address} runs work for another brain.`,
-    `If that first mate is gone for good, adding ${asked.name ?? "it"} leaves it: Infinitary removes what it set up there for that one, with its sign-ins.`,
-    "Work that never merged stays there. If that first mate still answers, nothing changes.",
+    `If that brain is gone for good, adding ${asked.name ?? "it"} leaves it: Infinitary removes what it set up there for that one, with its sign-ins.`,
+    "Work that never merged stays there. If that brain still answers, nothing changes.",
   ],
 
-  /** Said once a Mac added this way left the other first mate it ran work for. */
+  /** Said once a Mac added this way left the other brain it ran work for. */
   leftOther: (device: Named, left: { kept: number; unremoved: number }): string[] => [
     left.kept === 0
-      ? `${deviceLabel(device)} left the other first mate it ran work for.`
-      : `${deviceLabel(device)} left the other first mate it ran work for. Its unmerged work stays there.`,
+      ? `${deviceLabel(device)} left the other brain it ran work for.`
+      : `${deviceLabel(device)} left the other brain it ran work for. Its unmerged work stays there.`,
     ...(left.unremoved > 0
       ? [`Infinitary could not remove all it set up on ${deviceLabel(device)} for the other one.`]
       : []),
@@ -1028,12 +1028,12 @@ export const remoteLoginWords = {
       case "already-joined":
         return [
           `${address} already runs work for another brain.`,
-          "Remove it from that first mate, then ask again.",
+          "Remove it from that brain, then ask again.",
         ];
       case "still-answers":
         return [
           `${address} runs work for another brain, which still answers.`,
-          "Remove it from that first mate, then ask again.",
+          "Remove it from that brain, then ask again.",
         ];
       case "in-reach":
         return [

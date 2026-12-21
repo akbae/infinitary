@@ -361,7 +361,7 @@ describe("Settings -> Devices", () => {
     ).not.toContain("data-device-other-ways");
   });
 
-  // INF-9920's spec, part 2: "a What it can do group with Can control your first mate and
+  // INF-9920's spec, part 2: "a What it can do group with Can control your brain and
   // Can take work above the link, command and address field".
   it("asks what the computer can do above the address field, the link and the command", () => {
     const html = render({
@@ -1023,15 +1023,15 @@ describe("Settings -> Devices", () => {
     expect(followed).not.toContain("out of reach");
   });
 
-  // INF-13043: a work service whose join into the first mate beside it was taken back keeps running,
+  // INF-13043: a work service whose join into the brain beside it was taken back keeps running,
   // and its row says so; a row of a service that joined, or never tried, says nothing.
-  it("says on a computer's row when its work could not join the first mate beside it, offering no switch to run it there", () => {
+  it("says on a computer's row when its work could not join the brain beside it, offering no switch to run it there", () => {
     const abilities = { control: { on: false }, work: { on: true } };
     const html = render({ devices: [{ ...BUILDER, abilities, joinFailed: true }] });
     expect(html).toMatch(
       /data-notice="join-failed"[^>]*><span[^>]*>Its work could not join your brain on the same computer, so it keeps running as before\. Your brain tries again after its next update\.<\/span>/,
     );
-    // The first mate already runs on that computer: Can run and Runs your first mate are not its row's.
+    // The brain already runs on that computer: Can run and Runs your brain are not its row's.
     const row = (markup: string) => markup.slice(markup.indexOf('data-device-row="builder"'));
     expect(row(html)).toMatch(/data-ability="work"/);
     expect(row(html)).not.toMatch(/data-ability="runs?"/);

@@ -1,5 +1,5 @@
 /**
- * What the first mate is reminded of once an idle crewmate's request or
+ * What the brain is reminded of once an idle crewmate's request or
  * finished report sits unanswered (`IdleLadder`; docs/report-sort.md): the
  * work built on the task, the quiet reminders and the provider's still-down wake.
  * Each case drives a real CrewSupervisor through the crew harness
@@ -39,7 +39,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   // INF-976: INF-926 had already built INF-797's answer and merged when
   // INF-797 asked again, and the reminders said only that nothing was
   // started since, so the same build was filed again as INF-971.
-  describe("a request the first mate is reminded of reads the work built on its task (INF-976)", () => {
+  describe("a request the brain is reminded of reads the work built on its task (INF-976)", () => {
     const ASK = "Build the plan the captain approved.";
     const askedWakes = (ops: string[]) => ops.filter((line) => line.includes("ago to act:"));
 
@@ -96,7 +96,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(reminder).toContain(`no task built on it or under it was created or started.${built}`);
     });
 
-    it("keeps a build started after the request as the first mate's act once it merged and closed, by id or key", async () => {
+    it("keeps a build started after the request as the brain's act once it merged and closed, by id or key", async () => {
       for (const by of ["id", "key"] as const) {
         const harness = await stopped();
         const { supervisor, ops, tasks, taskId } = harness;
@@ -117,11 +117,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     });
   });
 
-  // INF-8303's finding 2: INF-8104 asked the first mate to start INF-8107,
-  // naming it in waits_on, and the first mate started it within a minute;
+  // INF-8303's finding 2: INF-8104 asked the brain to start INF-8107,
+  // naming it in waits_on, and the brain started it within a minute;
   // the 30-minute reminder still came, because the start landed on the
   // waited-on task's row, not the asker's.
-  describe("a request whose waits_on names a task counts that task's start as the first mate's act", () => {
+  describe("a request whose waits_on names a task counts that task's start as the brain's act", () => {
     const ASK = "Start the builder this plan waits on.";
     const askedWakes = (ops: string[]) => ops.filter((line) => line.includes("ago to act:"));
 
@@ -171,8 +171,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
   // INF-1428, built as INF-1670's piece 2: work declared finished with no
   // card of its own up leaves its crewmate nothing to do, so the ladder
-  // never nudges it; the first mate's close is raised as its request.
-  it("never nudges a crewmate that reported finished with no card up, and reminds the first mate to close it (INF-1428)", async () => {
+  // never nudges it; the brain's close is raised as its request.
+  it("never nudges a crewmate that reported finished with no card up, and reminds the brain to close it (INF-1428)", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, specs, ops, sorts, ledgerFacts, tasks, taskId } = harness;
     await supervisor.steer.steerCrewmate(taskId, "the captain closed your card");
@@ -207,7 +207,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ),
     ]);
 
-    // The first mate acts without closing it: the reminders end, and the
+    // The brain acts without closing it: the reminders end, and the
     // crewmate is never nudged.
     const next = seedTask(tasks, {
       id: "next",
@@ -223,7 +223,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     expect(stillOpen()).toEqual([]);
     // INF-4072, finding 4 (the captain started "one wake for a task that
     // reported finished and is still open an hour later"): an hour after
-    // the finish, the first mate hears once that the task is still open.
+    // the finish, the brain hears once that the task is still open.
     for (const idle of [61, 120, 240]) {
       clock.now = finishedAt + minutes(idle);
       supervisor.watch.reconcileIdle(clock.now);
@@ -308,7 +308,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   });
 
   // INF-5142: a lane waiting for its computer's update waits for that, not
-  // for its provider, so the first mate is not told the provider is still
+  // for its provider, so the brain is not told the provider is still
   // down; the outage stays on the lane for when it goes on. The hold is
   // stood in here: its computer side is placedReach.test.ts's.
   it("tells nothing of a provider outage while its lane waits for its computer's update, and keeps the outage", async () => {
@@ -373,7 +373,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     expect(idleWakes(ops)[1]).not.toContain("nudge");
     await at(minutes(81));
     const card = cards().find((entry) => entry.id.startsWith("card-stall-"));
-    expect(card?.body).toContain("Your first mate was told twice");
+    expect(card?.body).toContain("Your brain was told twice");
     expect(card?.body).not.toContain("nudged");
   });
 

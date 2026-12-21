@@ -612,7 +612,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
       // INF-5297's review: that steer stands for the drop, so a replacement linked later is
       // named once (INF-1826's wait-moved), as for a waiter told of the drop the usual way.
-      await endTurn(crewmate, later.id, "Reported to the first mate.");
+      await endTurn(crewmate, later.id, "Reported to the brain.");
       const carrier = seedTask(tasks, {
         id: "carrier",
         title: "Add the CSV export again",
@@ -1072,7 +1072,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
     // INF-7250 finding 3, which the captain chose to start: a plan's step only
     // the captain can do is its own task with its own card, and a part waiting
-    // on it waits on them, not on a start the first mate owes.
+    // on it waits on them, not on a start the brain owes.
     it("a wait only on a step only the captain can do is theirs: no nudge or wake past every rung", async () => {
       const { crewmate, ops, tasks, taskId, at } = await stopped();
       seedTask(tasks, {
@@ -1180,9 +1180,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(idleWakes(ops)).toEqual([]);
     });
 
-    // INF-5145 part 1: the first mate holds a started task that only waits on
+    // INF-5145 part 1: the brain holds a started task that only waits on
     // something no message speeds, past every rung's time, with no card.
-    it("the first mate's hold keeps a started task quiet past every rung, then ends it with one steer", async () => {
+    it("the brain's hold keeps a started task quiet past every rung, then ends it with one steer", async () => {
       const { supervisor, crewmate, ops, cards, taskId, tasks, idleSince, at } = await stopped();
       const until = idleSince + minutes(6 * 60);
       const reason = "the Windows run installing the alpha";
@@ -1517,10 +1517,10 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     // INF-731, from the captain's words "Send the 'crewmate finished' wake
     // once per task, not once per reply" (INF-721 friction 5): INF-694's
     // crewmate declared its answer finished after each of eleven replies
-    // under its note, and each report woke the first mate for a close the
-    // note still held. INF-8358's chosen fix wakes the first mate once, on
+    // under its note, and each report woke the brain for a close the
+    // note still held. INF-8358's chosen fix wakes the brain once, on
     // the first finish, to read what it found.
-    it("a finished report with its own card still up wakes the first mate once to read it, however often the captain replies; his close wakes the first mate once and restarts no turn (INF-731, INF-2718, INF-8358)", async () => {
+    it("a finished report with its own card still up wakes the brain once to read it, however often the captain replies; his close wakes the brain once and restarts no turn (INF-731, INF-2718, INF-8358)", async () => {
       const { supervisor, crewmate, ops, sorts, specs, tasks, taskId, note } =
         await withOutcomeNote();
       const receipt = specs[0]?.onReport?.(
@@ -1558,7 +1558,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(readWakes()).toHaveLength(1);
 
       // Reading this ordinary note is the next move: while it stays up,
-      // nothing nudges the crewmate or wakes the first mate.
+      // nothing nudges the crewmate or wakes the brain.
       const prompts = crewmate.promptCalls.length;
       const opsBefore = ops.length;
       await idleFor({ supervisor, tasks }, taskId, [minutes(10), minutes(20), minutes(90)]);
@@ -1569,7 +1569,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       // task": reading the note of a crewmate that declared its work
       // finished starts no turn for it - after an update, that turn ran in
       // a fresh conversation that raised the closed note again (INF-2662).
-      // The first mate is woken once, now, for the close only it makes.
+      // The brain is woken once, now, for the close only it makes.
       supervisor.pressNote(note.id);
       await settle();
       expect(crewmate.promptCalls).toHaveLength(prompts);
@@ -1584,7 +1584,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     // INF-4439's review, settled by the captain's report that typed words must
     // reach their reader: words left in the field of a finished crewmate's
     // note ride its Got it, so the read and the words reach the crewmate in one
-    // turn, and the first mate is asked to close only once that turn ends.
+    // turn, and the brain is asked to close only once that turn ends.
     it("a finished crewmate's note read with words starts its turn first, then the close is asked (INF-4439)", async () => {
       const { supervisor, crewmate, ops, specs, tasks, taskId, note } = await withOutcomeNote();
       specs[0]?.onReport?.("Version 1.2 is released and the note says so.", undefined, {
@@ -1611,9 +1611,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
     // INF-11, from the captain's words "make this missed escalation
     // structurally impossible" (2026-10-18): a wait on the captain with no
-    // card on his screen is a question he cannot see, so the first mate owes
+    // card on his screen is a question he cannot see, so the brain owes
     // it - the report wakes it, and the ladder reminds it, never the crewmate.
-    it("a declared wait with no card up is the first mate's to put to the captain, and a steer releases it (INF-11)", async () => {
+    it("a declared wait with no card up is the brain's to put to the captain, and a steer releases it (INF-11)", async () => {
       const { supervisor, crewmate, ops, sorts, specs, tasks, taskId, note, cards } =
         await withOutcomeNote();
       // A note still owed its author's turn stays open when put away.
@@ -1648,7 +1648,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(crewmate.promptCalls).toHaveLength(prompts);
       const stall = cards().find((entry) => entry.id === `card-stall-${taskId}`);
       expect(stall?.body).toContain(
-        "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your first mate was told twice, and nothing has moved since.</p>",
+        "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your brain was told twice, and nothing has moved since.</p>",
       );
 
       await supervisor.steer.steerCrewmate(taskId, "The captain keeps the old build.");

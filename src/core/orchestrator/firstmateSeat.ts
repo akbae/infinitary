@@ -349,7 +349,7 @@ export class FirstmateSeat {
     const left = this.localSeat ? undefined : crewOnlyFirstmate(this.options);
     const model = resolveModel(this.options, this.localSeat);
     if (!model) {
-      throw new Error("No signed-in model is available for your first mate.");
+      throw new Error("No signed-in model is available for your brain.");
     }
     if (left) this.leaveCrewOnly(left, model);
     // The flagship binding is a property of this ATTACHMENT: resolved here
@@ -370,7 +370,7 @@ export class FirstmateSeat {
       const flagship = this.options.flagship;
       throw new Error(
         (accountId ? flagship?.ineligibilityReason(accountId) : undefined) ??
-          `${(accountId ? flagship?.labelOf(accountId) : undefined) ?? "That account"} cannot run your first mate.`,
+          `${(accountId ? flagship?.labelOf(accountId) : undefined) ?? "That account"} cannot run your brain.`,
       );
     }
     this.boundAccountId = binding.accountId;

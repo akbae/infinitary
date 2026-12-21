@@ -38,7 +38,7 @@ import {
 } from "./hostCards";
 
 /**
- * The first mate's spent allowance when its Claude login changed where
+ * The brain's spent allowance when its Claude login changed where
  * Infinitary does not read it: a launcher passes the client a token for
  * another login, while the sign-in store Infinitary reads still names the
  * spent one. Real parts: the Claude account backend over a stand-in store,
@@ -438,7 +438,7 @@ describe("a spent allowance on a login Infinitary does not read", () => {
     await refusedTurn(run);
     expect(run.settings.getFirstmatePaused()).toMatchObject({ class: "no_headroom" });
     expect(pauseCard(run)?.body).toContain(
-      `No connected account has allowance left for your first mate right now (first@example.invalid ${formatResetText(WEEKLY_RESET, START)}).`,
+      `No connected account has allowance left for your brain right now (first@example.invalid ${formatResetText(WEEKLY_RESET, START)}).`,
     );
     run.agent.dispose();
   });
@@ -455,7 +455,7 @@ describe("a spent allowance on a login Infinitary does not read", () => {
     await refusedTurn(run);
     expect(run.settings.getFirstmatePaused()).toMatchObject({ class: "no_headroom" });
     expect(pauseCard(run)?.body).toContain(
-      `No connected account has allowance left for your first mate right now (first@example.invalid ${formatResetText(WEEKLY_RESET, START)}).`,
+      `No connected account has allowance left for your brain right now (first@example.invalid ${formatResetText(WEEKLY_RESET, START)}).`,
     );
     run.agent.dispose();
   });
@@ -482,7 +482,7 @@ describe("a spent allowance on a login Infinitary does not read", () => {
 
 // Reported: with Claude's extra usage spent, the client refused Fable, a
 // model that needs usage credits, while five-hour and weekly use had room,
-// and the whole account paused for the first mate until the extra-usage
+// and the whole account paused for the brain until the extra-usage
 // reset; Recheck allowance could not end it.
 describe("a credits-only model refused while the plan has room", () => {
   const FABLE = { provider: "anthropic-claude", id: "claude-fable-5-2" };
@@ -508,7 +508,7 @@ describe("a credits-only model refused while the plan has room", () => {
     if (savedConfigDir !== undefined) process.env.CLAUDE_CONFIG_DIR = savedConfigDir;
   });
 
-  /** The first mate on Fable; the client refuses its turn for usage credits, as `claudeEvents` types it. */
+  /** The brain on Fable; the client refuses its turn for usage credits, as `claudeEvents` types it. */
   async function refusedFable() {
     const root = scratchDir("credits-model-app-");
     const db = freshDatabase();
@@ -545,7 +545,7 @@ describe("a credits-only model refused while the plan has room", () => {
   const moveCard = (run: Run) =>
     run.supervisor.cards.snapshot().find((card: Card) => card.id === FIRSTMATE_MOVE_CARD_ID);
 
-  it("holds only that model: the account serves on, and the first mate's card offers one click to another Claude model", async () => {
+  it("holds only that model: the account serves on, and the brain's card offers one click to another Claude model", async () => {
     const run = await refusedFable();
     // The account is not cut off, so the crew's lanes on it keep going.
     expect(run.vault.cutOff(ACCOUNT)).toBeUndefined();

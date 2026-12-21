@@ -287,7 +287,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(h.ops.at(-1)).toContain('"needsConsent":false');
       expect(h.ops.at(-1)).toContain('"needsConsent":true');
       expect(h.ops.at(-1)).toContain("Recovery ways");
-      console.info("[recovery] findings to first mate:", h.ops.at(-1));
+      console.info("[recovery] findings to brain:", h.ops.at(-1));
       expect(h.cards()).toEqual([]);
     });
 
@@ -358,10 +358,10 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         await h.at(h.base + minutes(80));
         const body = backstop(h)?.body;
         expect(body).toContain(
-          "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>",
+          "<p>It stopped with nothing running and no question for you. It was nudged once, and your brain was told twice, and nothing has moved since.</p>",
         );
         expect(body).toContain(
-          "<p>It is still waiting: No alpha is being cut</p><p>Your first mate recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
+          "<p>It is still waiting: No alpha is being cut</p><p>Your brain recorded one attempt to get around it since then; the latest: Started the takeover check; the wait did not move.</p>",
         );
         expect(body).not.toContain("Let the crewmate finish step one.");
         expect(backstop(h)?.actions.map((action) => action.label)).toEqual([
@@ -500,7 +500,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
             "The time this task was waiting for has come (the release to publish). Carry on from where you stopped.",
           ),
         ]);
-        // The wait's end opened a new idle episode, and the first mate heard nothing.
+        // The wait's end opened a new idle episode, and the brain heard nothing.
         expect(h.tasks.get(h.taskId)?.idleSince).toBeNull();
         expect(h.ops).toHaveLength(ops);
       },
@@ -511,7 +511,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     // climbs, and its nudge starts a turn, which ends every wait the task
     // held (docs/report-sort.md): the timer's former time sends nothing. A
     // timer still standing at its time is steered (the case above at 150).
-    it("INF-7775 B: a timer with nothing running past two hours is named to the first mate once, the ladder climbs, and the nudge's turn ends the timer", async () => {
+    it("INF-7775 B: a timer with nothing running past two hours is named to the brain once, the ladder climbs, and the nudge's turn ends the timer", async () => {
       const h = await stopped();
       clock.now += 1;
       await h.supervisor.steer.steerCrewmate(h.taskId, "Look again when the vendor resets.");
@@ -610,7 +610,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(h.crewmate.promptCalls).toHaveLength(prompts);
       expect(h.sorts.map(({ rule }) => rule)).not.toContain("idle-nudge");
 
-      // The first mate's wake keeps its time and says why no nudge went.
+      // The brain's wake keeps its time and says why no nudge went.
       await h.at(base + minutes(20) - 1);
       expect(idleWakes(h.ops)).toHaveLength(0);
       await h.at(base + minutes(20));
@@ -688,7 +688,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     await at(minutes(80));
     // Rung 3: the host's own card, in place of any further wake.
     const card = cards().find((entry) => entry.id === `card-stall-${taskId}`);
-    // INF-1670: the first mate answers a reply under it, and Drop task is gone.
+    // INF-1670: the brain answers a reply under it, and Drop task is gone.
     expect(card).toMatchObject({
       taskId,
       author: "host",
@@ -703,9 +703,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       "Discard",
     ]);
     expect(card?.body).toBe(
-      "<p>It stopped with nothing running and no question for you. It was nudged once, and your first mate was told twice, and nothing has moved since.</p>" +
+      "<p>It stopped with nothing running and no question for you. It was nudged once, and your brain was told twice, and nothing has moved since.</p>" +
         "<p>What it last said: Done with step one.</p>" +
-        "<p>Nudge tells it to finish or say what is in its way. Back to backlog parks it with its work kept until you start it, and your first mate hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>",
+        "<p>Nudge tells it to finish or say what is in its way. Back to backlog parks it with its work kept until you start it, and your brain hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>",
     );
     expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "idle-card" });
     // The card's row records what went up, a line with no wake to type.
@@ -740,7 +740,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ["Discard", false],
     ]);
     expect(card?.body).toContain(
-      "<p>It stopped with nothing running and no question for you. Your first mate was told twice, and nothing has moved since.</p>",
+      "<p>It stopped with nothing running and no question for you. Your brain was told twice, and nothing has moved since.</p>",
     );
     expect(card?.body).toContain("there is no Nudge");
 
@@ -866,7 +866,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(h.cards()).toEqual([]);
     });
 
-    it("the first mate's move to the backlog takes the stuck card down too", async () => {
+    it("the brain's move to the backlog takes the stuck card down too", async () => {
       const h = await stopped();
       await h.at(minutes(10));
       await endTurn(h.crewmate, h.taskId);
@@ -882,7 +882,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(h.cards().some((card) => card.id === `card-stall-${h.taskId}`)).toBe(false);
     });
 
-    it("news from the app wakes the first mate once per stay, and the parked crewmate takes no turn for it", async () => {
+    it("news from the app wakes the brain once per stay, and the parked crewmate takes no turn for it", async () => {
       const h = await stopped();
       await h.at(minutes(10));
       await endTurn(h.crewmate, h.taskId);
@@ -911,7 +911,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(h.inbox.allFor(h.taskId).length).toBeGreaterThanOrEqual(3);
     });
 
-    it("the first mate's own words to a parked task are not news", async () => {
+    it("the brain's own words to a parked task are not news", async () => {
       const h = await stopped();
       await endTurn(h.crewmate, h.taskId);
       h.supervisor.hostOps.moveToBacklog(h.taskId, {
@@ -927,8 +927,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
   });
 
   // INF-1670: the captain's "why is there no reply box to ask questions?",
-  // answered by the first mate (question 3, A).
-  it("sends a reply under the card to the first mate, never owed by the crewmate, and keeps the card up until it answers", async () => {
+  // answered by the brain (question 3, A).
+  it("sends a reply under the card to the brain, never owed by the crewmate, and keeps the card up until it answers", async () => {
     const harness = await stopped();
     const { supervisor, crewmate, ops, taskId, at, cards } = harness;
     const converseAboutCard = vi.fn();
@@ -962,7 +962,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     await settle();
     expect(cards().some((card) => card.id === stall)).toBe(true);
     await endTurn(crewmate, taskId, "Step two done.");
-    // The first mate's closing words are its line, naming no message: their
+    // The brain's closing words are its line, naming no message: their
     // question stays open (the captain's "a handoff stays open").
     expect(supervisor.cards.recordFirstmateThreadAnswer(stall, "Reading PR #496 now.")).toBe(true);
     expect(

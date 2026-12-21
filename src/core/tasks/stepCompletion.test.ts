@@ -51,7 +51,7 @@ function finishes(kinds: readonly Kind[], mode: Mode, shown: boolean): boolean {
 const RESULT: Record<Mode, string> = {
   confirmed: "Confirmed by you",
   ran: "Ran in your terminal",
-  checked: "Checked by your first mate",
+  checked: "Checked by your brain",
 };
 
 // A shared step's parts keep one completion, which its filing enforces.

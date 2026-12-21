@@ -414,9 +414,9 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
   });
 
   // INF-3307's audit, row 15: a model picked while the seat is still
-  // attaching was saved and shown, but the first mate kept answering on the
+  // attaching was saved and shown, but the brain kept answering on the
   // model the attach had already resolved.
-  it("runs on a model picked while the first mate is still attaching", async () => {
+  it("runs on a model picked while the brain is still attaching", async () => {
     const entered = deferred<void>();
     const attach = deferred<void>();
     const t = setupWithFlagship({
@@ -1210,11 +1210,11 @@ describe("Firstmate Auto shares one allowance-ranked pool across serving backend
   });
 });
 
-// The ask: remove the first mate's Antigravity seat; Antigravity runs
-// crewmates only. A first mate saved on an Antigravity model moves at the
+// The ask: remove the brain's Antigravity seat; Antigravity runs
+// crewmates only. A brain saved on an Antigravity model moves at the
 // next start to the Auto pick among the other subscriptions, saved, named on
 // one card, and its first turn gets the seat-moved wake with the digest.
-describe("a first mate saved on Antigravity", () => {
+describe("a brain saved on Antigravity", () => {
   const SAVED = { provider: "google-antigravity", id: "gemini-3-pro" };
 
   it("moves to the Auto pick at the next start, names it on one card and tells its first turn", async () => {
@@ -1289,7 +1289,7 @@ describe("a first mate saved on Antigravity", () => {
 
   // Signing in again to a provider whose catalog roles leave out the first
   // mate cannot seat it, so the card asks for a subscription that can.
-  it("with no other subscription, asks for one that can serve the first mate, naming no sign-in to Antigravity", async () => {
+  it("with no other subscription, asks for one that can serve the brain, naming no sign-in to Antigravity", async () => {
     const t = setupWithFlagship({
       accounts: [
         { id: "acct_agy", providerId: "google-antigravity", label: "Personal", enabled: true },

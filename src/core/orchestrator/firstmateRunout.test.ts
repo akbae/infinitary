@@ -1,4 +1,4 @@
-// The first mate's own move when its account runs out (INF-8296's approved
+// The brain's own move when its account runs out (INF-8296's approved
 // plan, the captain's words: "it should be based on an account actually
 // running out", "personal vs work are separate still").
 import type { CutOff } from "@shared/authFailure";
@@ -26,7 +26,7 @@ async function cutOffTurn(session: FakeSession, cutOff: CutOff): Promise<void> {
   await tick();
 }
 
-describe("the first mate's move when its account runs out mid-turn", () => {
+describe("the brain's move when its account runs out mid-turn", () => {
   // The plan's reproduction: before this change the wake the cut-off turn
   // read waited for the spent account's reset on the new account.
   it("moves to the sibling by itself and serves the wake the cut-off turn read", async () => {
@@ -54,7 +54,7 @@ describe("the first mate's move when its account runs out mid-turn", () => {
     // The note follows the new session's opening, which the fake clock does not drive.
     await vi.waitFor(() =>
       expect(notes(t.events)).toContain(
-        "Your first mate moved to Personal 2 - Personal has used up its allowance (resets Fri).",
+        "Your brain moved to Personal 2 - Personal has used up its allowance (resets Fri).",
       ),
     );
     vi.setSystemTime(Date.now() + 20 * 60_000);
@@ -97,7 +97,7 @@ function serves(id: string, spent: ReadonlySet<string>, reading: number | undefi
 // The plan's rules R1-R4, checked over generated runs of the real seat:
 // readings, cut-off turns and resets on two to four accounts, some limited
 // to a project by Use on.
-describe("the first mate's automatic moves, over generated runs", () => {
+describe("the brain's automatic moves, over generated runs", () => {
   const SEED = 8296;
   const RUNS = 60;
   const STEPS = 8;
@@ -196,7 +196,7 @@ describe("the first mate's automatic moves, over generated runs", () => {
         if (now !== bound && bound !== undefined && now !== undefined) {
           // R1: it moved only off an account that could not serve.
           expect(serves(bound, spent, readings.get(bound)), context).toBe(false);
-          // R4: nothing for the first mate waits for the old account's
+          // R4: nothing for the brain waits for the old account's
           // reset - while the account it moved to still serves; one that ran
           // out in turn holds the rows for its own reset.
           if (serves(now, spent, readings.get(now)))

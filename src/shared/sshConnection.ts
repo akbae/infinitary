@@ -235,7 +235,7 @@ export const sshConnectionWords = {
       case "other-home":
         return [
           `${address} runs work for another brain now.`,
-          `Remove ${name} here. Nothing changes there for the other first mate.`,
+          `Remove ${name} here. Nothing changes there for the other brain.`,
         ];
     }
   },

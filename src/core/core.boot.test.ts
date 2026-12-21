@@ -77,7 +77,7 @@ vi.mock("./devices/dnsSd", async (importOriginal) => ({
 
 describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   const LINE =
-    "Your first mate is running on local-test at 127.0.0.1:9 for this dev checkout; crewmates route as usual.";
+    "Your brain is running on local-test at 127.0.0.1:9 for this dev checkout; crewmates route as usual.";
   let core: Core | undefined;
   let userDataDir: string;
   let quotaDir: string;
@@ -189,7 +189,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     const booted = await boot(false);
     const feed = await booted.dispatch("inf:feed:recent", []);
     expect(feed.map((line) => line.text)).toContain(LINE);
-    expect(feed.map((line) => line.text)).not.toContain(`First mate · note: ${LINE}`);
+    expect(feed.map((line) => line.text)).not.toContain(`Brain · note: ${LINE}`);
     // No account, no custom provider in the app's own models.json - only
     // the seat can answer, and that closes the first-run gate.
     expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(false);
@@ -393,7 +393,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         "Only the command for another user on this computer adds one that only runs work",
       );
       await expect(booted.dispatch("inf:devices:invite", [{ kind: "view" }])).rejects.toThrow(
-        "A new link adds a computer that can control your first mate and run work",
+        "A new link adds a computer that can control your brain and run work",
       );
       expect(await booted.dispatch("inf:devices:list", [])).toEqual([]);
       expect(booted.services.appBundle()).toBeNull();
@@ -723,7 +723,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator", "models.json"))).toBe(true);
     const feedOn = await booted.dispatch("inf:feed:recent", []);
     expect(feedOn.map((line) => line.text)).toContain(LINE);
-    expect(feedOn.map((line) => line.text)).not.toContain(`First mate · note: ${LINE}`);
+    expect(feedOn.map((line) => line.text)).not.toContain(`Brain · note: ${LINE}`);
     const off = await booted.dispatch("inf:settings:local-orchestrator:set", [
       { enabled: false, baseUrl: "http://127.0.0.1:9/v1/", model: "local-test" },
     ]);
@@ -731,7 +731,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
     const feedOff = await booted.dispatch("inf:feed:recent", []);
     expect(feedOff.map((line) => line.text)).toContain(
-      "Your first mate is back on its usual model; the local seat is off.",
+      "Your brain is back on its usual model; the local seat is off.",
     );
   }, 60_000);
 });
@@ -826,7 +826,7 @@ describe("calls, offered by every build", () => {
   });
 
   it.each(["0.2.0", "0.2.0-alpha.1"])(
-    "an installed %s offers calls, to the window and in the keys its first mate reads",
+    "an installed %s offers calls, to the window and in the keys its brain reads",
     async (version) => {
       userDataDir = scratchDir("infinitary-core-calls-");
       quotaFixture("infinitary-core-calls-quota-");
@@ -897,7 +897,7 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
     });
     for (const [channel, args] of READS) {
       await expect(booted.dispatch(channel, [...args] as never)).resolves.toHaveProperty("state");
-      // A view of this first mate asks them too (INF-1352's plan, piece 2).
+      // A view of this brain asks them too (INF-1352's plan, piece 2).
       expect(invokeContract[channel].reach).toBe("views");
     }
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
@@ -974,7 +974,7 @@ describe("directions saved before heard marks", () => {
     delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
   });
 
-  it("ask the first mate to confirm them at the first start, and not after a restart", async () => {
+  it("ask the brain to confirm them at the first start, and not after a restart", async () => {
     userDataDir = scratchDir("infinitary-core-heard-");
     quotaDir = quotaFixture("infinitary-core-heard-quota-");
     process.env.PI_OFFLINE = "1";
@@ -1127,7 +1127,7 @@ describe("the idle ladder across a restart", () => {
   // sweep asks whether work on a cut-off account moves by itself, which reads
   // each computer's accounts through the computer port, so the port is there
   // before boot recovery runs.
-  it("boots with work open on a home account a cut-off still holds, and tells the first mate once", async () => {
+  it("boots with work open on a home account a cut-off still holds, and tells the brain once", async () => {
     userDataDir = scratchDir("infinitary-core-cut-off-");
     quotaDir = scratchDir("infinitary-core-cut-off-quota-");
     writeFileSync(
@@ -1227,7 +1227,7 @@ describe("a microphone card an earlier version left", () => {
 /**
  * The review of the language choice (docs/i18n.md, "The language choice"):
  * the captain's saved choice is the language from the moment the settings
- * open, so boot recovery and the first mate's inbox word their turns in it,
+ * open, so boot recovery and the brain's inbox word their turns in it,
  * never in the computer's own.
  */
 describe("the captain's language choice at boot", () => {
@@ -1375,7 +1375,7 @@ describe("unsupported saved work stops before services start", () => {
 
 // INF-13043 (INF-13035's approved plan, part 2): the record never opens over a join of this
 // computer's work service a step of which could not be taken back yet; the next start tries again.
-describe("a join of the work beside the first mate held part way", () => {
+describe("a join of the work beside the brain held part way", () => {
   it("stops before the record opens, keeping the step for the next start", async () => {
     const userData = scratchDir("fm-core-join-held-");
     mkdirSync(join(userData, "work"), { mode: 0o700 });
@@ -1400,7 +1400,7 @@ describe("a join of the work beside the first mate held part way", () => {
   });
 });
 
-// INF-14072: a computer whose work an earlier version handed over to its first mate keeps the
+// INF-14072: a computer whose work an earlier version handed over to its brain keeps the
 // project folders that version left short, so the start after the update repairs them.
 describe("a project folder an earlier hand-over left short", () => {
   it("holds what its working copy names after the next start", async () => {

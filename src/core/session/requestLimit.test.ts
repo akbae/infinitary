@@ -68,7 +68,7 @@ describe("RequestLimit", () => {
     ]);
     await vi.advanceTimersByTimeAsync(1);
     expect(out.error).toBe(
-      "The computer where your first mate lives had no progress for 5 minutes while checking this change (its last step: reading the default branch's run of each failed check), so its results may already be recorded. Check your task with tasks before checking the change again.",
+      "The computer where your brain lives had no progress for 5 minutes while checking this change (its last step: reading the default branch's run of each failed check), so its results may already be recorded. Check your task with tasks before checking the change again.",
     );
     expect(limited).toEqual([
       {
@@ -88,7 +88,7 @@ describe("RequestLimit", () => {
     const out = heard(requests.run("t1", "github_read", "inf:work:github-read", never));
     await vi.advanceTimersByTimeAsync(REQUEST_QUIET_MS);
     expect(out.error).toBe(
-      "The computer where your first mate lives had no progress on this github_read call for 5 minutes (its last step: starting), so it stopped waiting. It is a read, so nothing was changed. Ask for it again if you still need it.",
+      "The computer where your brain lives had no progress on this github_read call for 5 minutes (its last step: starting), so it stopped waiting. It is a read, so nothing was changed. Ask for it again if you still need it.",
     );
   });
 
