@@ -14,7 +14,7 @@ describe("ReducedMotionPanel", () => {
 
   it("says the Mac causes it and that Firstmate holds still", () => {
     expect(text).toContain(
-      "Your computer is set to reduce motion, so your first mate holds still.",
+      "Your computer is set to reduce motion, so your brain holds still.",
     );
   });
 

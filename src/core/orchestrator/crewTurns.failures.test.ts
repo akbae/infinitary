@@ -783,7 +783,7 @@ describe("CrewSupervisor", () => {
       ],
       // INF-14709: a refusal stands on its account, whose wake tells the first
       // mate once (`AccountHolds.checkCutOffs`), so nobody is asked to try again.
-      [{ class: "refused" }, "Problem: something went wrong - your first mate is told"],
+      [{ class: "refused" }, "Problem: something went wrong - your brain is told"],
     ] as const) {
       await supervisor.steer.steerCrewmate(taskId, "again");
       await tick();
@@ -816,7 +816,7 @@ describe("CrewSupervisor", () => {
       failureSignals: "typed",
     });
     expect(taskFeedLine(tasks.get(taskId) as TaskRecord, closed as TaskEvent)?.text).toBe(
-      "Failed: something went wrong - your first mate is told",
+      "Failed: something went wrong - your brain is told",
     );
   });
 });

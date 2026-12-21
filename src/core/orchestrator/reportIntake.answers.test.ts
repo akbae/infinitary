@@ -254,7 +254,7 @@ describe("the truthful report channel (interaction P0, WI-1)", () => {
     expect(wake?.payload).toContain("failed: its report was set aside because");
     // INF-14709: Activity says what the wake above did, never asking anyone to try again.
     expect(taskFeedLine(tasks.get(taskId) as TaskRecord, failed[0] as TaskEvent)?.text).toBe(
-      "Problem: something went wrong - your first mate is told",
+      "Problem: something went wrong - your brain is told",
     );
     expect(wake?.payload).toContain("still steerable");
     expect(wake?.payload).not.toContain("to=functions");

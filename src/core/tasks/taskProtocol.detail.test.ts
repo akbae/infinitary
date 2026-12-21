@@ -790,7 +790,7 @@ describe("the task protocol (task-system P3)", () => {
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.");
     expect(protocol.detail("a").problem).toBe(
-      "Could not reach the provider - your first mate is told.",
+      "Could not reach the provider - your brain is told.",
     );
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.", undefined, {

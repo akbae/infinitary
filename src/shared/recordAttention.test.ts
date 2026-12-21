@@ -115,7 +115,7 @@ describe("the record's attention sentence", () => {
     ).toEqual({
       title: "The app stopped unexpectedly twice during its turn",
       guidance:
-        "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.",
+        "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your brain is choosing whether to steer it, restart it in a new conversation or move it to another model.",
       urgent: true,
       danger: false,
     });
@@ -132,7 +132,7 @@ describe("the record's attention sentence", () => {
       ),
     ).toEqual({
       title: "A task it waits on was dropped",
-      guidance: "Ask your first mate about its dependencies before starting.",
+      guidance: "Ask your brain about its dependencies before starting.",
       urgent: false,
       danger: false,
     });

@@ -81,7 +81,7 @@ describe("CardService", () => {
     cards.hostCards.addFirstmateMoveBackCard({
       providerId: "anthropic-claude",
       providerName: "Claude",
-      body: "Claude can serve your first mate again.",
+      body: "Claude can serve your brain again.",
     });
     const ids = [
       "card-fm-refused",
@@ -176,10 +176,10 @@ describe("CardService", () => {
       providerId: "openai-codex",
       providerName: "Codex",
       currentProviderName: "Claude",
-      body: "Codex can serve your first mate again. Your first mate stays on Claude until you choose.",
+      body: "Codex can serve your brain again. Your brain stays on Claude until you choose.",
     });
     const card = cards.get("card-fm-move-back");
-    expect(card?.title).toBe("Move your first mate back to Codex?");
+    expect(card?.title).toBe("Move your brain back to Codex?");
     expect(card?.actions).toEqual([
       {
         id: "move-flagship",
@@ -201,7 +201,7 @@ describe("CardService", () => {
     cards.hostCards.addFirstmateMoveBackCard({
       providerId: "openai-codex",
       providerName: "Codex",
-      body: "Codex can serve your first mate again.",
+      body: "Codex can serve your brain again.",
     });
     expect(cards.get("card-fm-move-back")?.actions[1]?.label).toBe("Stay on current provider");
   });

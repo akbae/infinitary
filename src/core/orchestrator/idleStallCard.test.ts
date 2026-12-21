@@ -78,7 +78,7 @@ describe("the host's stall card", () => {
       tasks.turns.recordTurnFailure(id, "Connection error."),
     );
     expect(card?.body).toContain(
-      "<p>Its last try ended in a problem: could not reach the provider - your first mate is told.</p>",
+      "<p>Its last try ended in a problem: could not reach the provider - your brain is told.</p>",
     );
   });
 

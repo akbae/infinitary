@@ -125,7 +125,7 @@ describe("one task status", () => {
   it("reads a task handed to the first mate as Working with it, and one not yet handed as its Start", () => {
     expect(taskStatusLabel(read({ firstmate: "handed" }))).toBe("Working · With your first mate");
     expect(taskStatusLabel(read({ firstmate: "assigned" }))).toBe(
-      "Backlog · Your first mate does it when you press Start",
+      "Backlog · Your brain does it when you press Start",
     );
   });
   // The task's goal (INF-11647, part waiting-model-move): "while it runs,

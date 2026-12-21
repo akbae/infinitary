@@ -105,7 +105,7 @@ describe("where a task runs", () => {
     await supervisor.starts.dispatchQueuedTask("t-older");
     expect(feed(events).slice(1)).toEqual([
       noNewWorkDayLine(MINI_NAME, '"Footer"'),
-      `To run it here instead, ask your first mate to run "Footer" on ${HERE.this}.`,
+      `To run it here instead, ask your brain to run "Footer" on ${HERE.this}.`,
     ]);
     expect(recallUpdateCard).toHaveBeenCalledTimes(1);
   });

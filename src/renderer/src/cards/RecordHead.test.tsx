@@ -171,7 +171,7 @@ describe("the head above the goal", () => {
       />,
     );
     expect(textOf(find(html, "data-record-why"))).toBe(filing.why);
-    expect(textOf(find(html, "data-record-verdict"))).toBe("Your first mate has not said yet.");
+    expect(textOf(find(html, "data-record-verdict"))).toBe("Your brain has not said yet.");
   });
 
   it("puts a failure's sentence first and says nothing when nothing needs saying", () => {

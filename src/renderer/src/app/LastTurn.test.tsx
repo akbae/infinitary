@@ -238,16 +238,16 @@ describe("a round of the last turn above the input", () => {
   it("marks a taken-back message, and says so in its line when no turn read it", () => {
     const unread = render({
       you: "Delete the old logs",
-      reply: { text: "Taken back before your first mate read it.", withdrawn: true },
+      reply: { text: "Taken back before your brain read it.", withdrawn: true },
       takenBack: true,
     });
     expect(unread.html).toMatch(/data-taken-back=""/);
     expect(unread.html).toMatch(/data-last-turn-reverted="">Reverted</);
-    expect(unread.mate?.words).toBe("Reverted before your first mate read it");
+    expect(unread.mate?.words).toBe("Reverted before your brain read it");
     // The review of the desktop take back: a message a turn was reading
     // has no line yet, and is never called unread for that.
     const reading = render({ you: "Delete the old logs", reply: null, takenBack: true });
-    expect(reading.html).not.toContain("before your first mate read it");
+    expect(reading.html).not.toContain("before your brain read it");
     const undone = render({
       you: "Delete the old logs",
       reply: { text: "Took it back: dropped its task." },

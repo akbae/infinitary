@@ -46,7 +46,7 @@ describe("FirstmateAgent", () => {
       .snapshot()
       .find((card) => card.title === "Connect your MacBook Air") as Card;
     expect(connect.body).toBe(
-      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Infinitary on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
+      "<p>Your brain stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Infinitary on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
     );
     expect(connect.actions.find((action) => action.default)).toMatchObject({
       label: "Make a link",

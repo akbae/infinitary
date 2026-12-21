@@ -128,12 +128,12 @@ describe("a crewmate turn the app stops under twice", () => {
     const prompts = crewmate.promptCalls.length;
     const key = tasks.get(taskId)?.key || taskId;
     expect(await supervisor.starts.startQueuedNow(taskId)).toBe(
-      `${key} "Suite" left the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`,
+      `${key} "Suite" left the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`,
     );
     await settle();
     expect(tasks.get(taskId)?.backlogSince).toBeNull();
     expect(tasks.timeline(taskId).at(-1)).toMatchObject({
-      text: "Your first mate started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.",
+      text: "Your brain started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.",
       data: { said: { m: "taskRecordLeftBacklogHeldFirstmate" } },
     });
     expect(crewmate.promptCalls).toHaveLength(prompts);
@@ -159,7 +159,7 @@ describe("a crewmate turn the app stops under twice", () => {
     });
     await settle();
     expect(tasks.timeline(taskId).at(-1)).toMatchObject({
-      text: "Your first mate started this task again from the backlog: the maintainer replied that the release checklist can run. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.",
+      text: "Your brain started this task again from the backlog: the maintainer replied that the release checklist can run. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.",
       data: {
         said: { m: "taskBacklogStartedOnReasonHeld" },
         basis: { reason: "the maintainer replied that the release checklist can run" },

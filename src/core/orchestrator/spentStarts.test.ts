@@ -192,7 +192,7 @@ describe("a start a spent allowance stops", () => {
     const first = await commission("Rework the sync engine");
     await first.started;
     await tick();
-    expect(card()?.body).toContain("then your first mate starts them.");
+    expect(card()?.body).toContain("then your brain starts them.");
     supervisor.cardActions.act(CARD, "wait");
     await tick();
     const later = await commission("Port the settings screen");

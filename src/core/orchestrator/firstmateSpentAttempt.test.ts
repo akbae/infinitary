@@ -554,7 +554,7 @@ describe("a credits-only model refused while the plan has room", () => {
     // The plan's five-hour window is not laid at 0% for the model's refusal.
     expect(refusals(run)).toEqual([]);
     expect(run.settings.getFirstmatePaused()).toMatchObject({ class: "no_headroom" });
-    expect(moveCard(run)?.title).toBe("Your first mate's model needs extra usage");
+    expect(moveCard(run)?.title).toBe("Your brain's model needs extra usage");
     expect(
       moveCard(run)?.actions.map(
         (action) => `${action.label}${action.default ? " (default)" : ""}`,

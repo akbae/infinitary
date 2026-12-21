@@ -94,7 +94,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const card = t.cards()[0] as Card;
     expect(card.title).toBe("Your first mate needs you to sign in again");
     expect(card.body).toBe(
-      "Claude needs you to sign in again. Your messages are kept. Your first mate picks them up once you sign in.",
+      "Claude needs you to sign in again. Your messages are kept. Your brain picks them up once you sign in.",
     );
     expect(JSON.stringify(card)).not.toContain("/login");
     expect(card.actions).toEqual([
@@ -119,7 +119,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     await ticksPass(t.agent, 1);
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(t.cards()).toEqual([]);
     expect(seat.prompts).toHaveLength(2);
     expect(seat.prompts[1]).toContain("hello");
@@ -190,7 +190,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const card = t.cards()[0] as Card;
     expect(card.title).toBe("Your first mate cannot run on this computer right now");
     expect(card.body).toBe(
-      `${missing} Your messages are kept. Your first mate picks them up once it can run.`,
+      `${missing} Your messages are kept. Your brain picks them up once it can run.`,
     );
     expect(captainRows(t.inbox)).toEqual(["hello"]);
 
@@ -213,7 +213,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     t.agent.onCutOffChanged();
     await tick();
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(2);
     expect(seat.prompts[1]).toContain("hello");
   });
@@ -253,7 +253,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     await ticksPass(t.agent, 1);
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(3);
     expect(seat.prompts[2]).toContain("check the build");
   });
@@ -337,7 +337,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     read();
     await tick();
     expect(card()).toBeUndefined();
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(2);
     expect(seat.prompts[1]).toContain("hello");
     t.agent.onQuotaRefreshed();
@@ -439,11 +439,11 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     await ticksPass(t.agent, 1);
-    expect(notes(t.events)).toContain("Claude can serve your first mate again.");
+    expect(notes(t.events)).toContain("Claude can serve your brain again.");
     const back = t.cards().find((entry) => entry.id === "card-fm-move-back") as Card;
-    expect(back.title).toBe("Move your first mate back to Claude?");
+    expect(back.title).toBe("Move your brain back to Claude?");
     expect(back.body).toBe(
-      "Claude can serve your first mate again. Your first mate stays on Codex until you choose.",
+      "Claude can serve your brain again. Your brain stays on Codex until you choose.",
     );
     expect(back.actions.map((action) => action.effect)).toEqual([
       { kind: "host", op: "move-flagship", arg: "anthropic-claude" },
@@ -552,7 +552,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     t.agent.onCutOffChanged();
     await tick();
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(2);
   });
 
@@ -698,7 +698,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     after.account(CLAUDE_ACCOUNT).cutOff = undefined;
     after.agent.pokeInbox();
     await tick();
-    expect(notes(after.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(after.events)).toContain("Your brain is answering again on Claude.");
     expect(after.supervisor.cards.snapshot()).toEqual([]);
     expect((after.sessions[0] as FakeSession).prompts[0]).toContain("hello");
   });
@@ -1019,7 +1019,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
 
   it("offers the way back before a seat attaches without naming where it stays, and a Settings pick withdraws it", async () => {
     const { t, back } = await movedOffClaude();
-    expect(back()?.body).toBe("Claude can serve your first mate again.");
+    expect(back()?.body).toBe("Claude can serve your brain again.");
     expect(t.settings.getFirstmateMovedFrom()).toMatchObject({ offered: true });
 
     await t.agent.applyModelSetting(CODEX_MODEL);

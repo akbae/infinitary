@@ -136,7 +136,7 @@ describe("the one notice", () => {
       { at: sent },
     );
     expect(card.id).toBe(noticeCardId("abc12345"));
-    expect(card.title).toBe("Your first mate may have missed your message");
+    expect(card.title).toBe("Your brain may have missed your message");
     expect(card.body).toContain(
       "ship it &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; go",
     );
@@ -176,7 +176,7 @@ describe("the one notice", () => {
     [
       "no card or reply at all",
       [did("close", "close_card")],
-      "The app saw no card or reply from your first mate for it.",
+      "The app saw no card or reply from your brain for it.",
     ],
   ])("gives its reason from %s", (_, entries, reason) => {
     expect(noticeCard("a", "hello", entries, { at: sent }).body).toContain(reason);

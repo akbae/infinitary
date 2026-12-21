@@ -323,10 +323,10 @@ describe("a task that runs on a computer that runs work", () => {
       event.type === "firstmate_note" && event.text.startsWith("Mac mini") ? [event.text] : [],
     );
     expect(lines).toEqual([
-      "Mac mini runs work for another first mate now. Its work on website stops when you remove it here.",
+      "Mac mini runs work for another brain now. Its work on website stops when you remove it here.",
     ]);
     expect(feedNamedThere(home, "another first mate", "MacBook Pro")).toBe(
-      "Mac mini runs work for another first mate now. Its work on website stops when you remove it on MacBook Pro.",
+      "Mac mini runs work for another brain now. Its work on website stops when you remove it on MacBook Pro.",
     );
   });
 

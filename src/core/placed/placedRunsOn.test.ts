@@ -376,10 +376,10 @@ describe("a task's own Runs on", () => {
     await home.supervisor.starts.dispatchQueuedTask("t-own");
     expect(waits().slice(1)).toEqual([
       'Running as Builder has been out of reach for a day. "footer" still waits.',
-      'To run it here instead, ask your first mate to run "footer" on this computer.',
+      'To run it here instead, ask your brain to run "footer" on this computer.',
     ]);
     expect(feedNamedThere(home, '"footer" on this computer', "MacBook Pro")).toBe(
-      'To run it on MacBook Pro instead, ask your first mate to run "footer" on MacBook Pro.',
+      'To run it on MacBook Pro instead, ask your brain to run "footer" on MacBook Pro.',
     );
 
     home.repos.setRunsOn(repo.id, at.deviceId);

@@ -1087,7 +1087,7 @@ describe("the Claude seat starts over when its instructions change (docs/claude-
       },
     ]);
     expect(notes(t.events)).toContain(
-      "Your first mate's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
+      "Your brain's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
     );
     expect(seatMovedRows(t)).toEqual({ n: 1 });
     // This very turn is told, with the turns the new session has not seen.
@@ -1154,7 +1154,7 @@ describe("the Claude seat starts over when its instructions change (docs/claude-
     expect(after.settings.getFirstmateClaudeSession()).toBe("claude-renewed");
     expect(after.ledger.map((row) => row.reasons[0])).toEqual(["seat renewed"]);
     expect(notes(after.events)).toContain(
-      "Your first mate's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
+      "Your brain's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
     );
     const prompt = (after.sessions[0] as FakeSession).prompts[0];
     expect(prompt).toContain("[fm-op] Your instructions changed");
@@ -1249,8 +1249,8 @@ describe("a first mate saved on Antigravity", () => {
     expect(moved).toHaveLength(1);
     expect(moved[0]?.title).toBe("Your first mate moved to gpt-5.5");
     expect(moved[0]?.body).toBe(
-      "<p>Antigravity now runs only your crew, so Infinitary moved your first mate to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
-        "<p>To choose another model for your first mate, open Settings → Intelligence.</p>",
+      "<p>Antigravity now runs only your crew, so Infinitary moved your brain to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
+        "<p>To choose another model for your brain, open Settings → Intelligence.</p>",
     );
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM inbox WHERE ref = 'seat-moved'").get()).toEqual({
       n: 1,

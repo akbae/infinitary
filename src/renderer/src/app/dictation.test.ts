@@ -125,9 +125,9 @@ describe("dictation off", () => {
     const base = { firstRun: null, voiceSupported: true, dictation, transcribing: false };
     const view: FirstRunView = { ...EMPTY_FIRST_RUN, welcomedAt: 1, gateOpen: false };
     expect(inputPlaceholder({ ...base, firstRun: view })).toEqual([
-      "give your first mate a task, or press/hold right ⌥ to talk",
-      "give your first mate a task, or hold right ⌥ to talk",
-      "give your first mate a task",
+      "give your brain a task, or press/hold right ⌥ to talk",
+      "give your brain a task, or hold right ⌥ to talk",
+      "give your brain a task",
       "message your first mate",
     ]);
     expect(inputPlaceholder({ ...base, firstRun: { ...view, gateOpen: true } })).toEqual([

@@ -157,7 +157,7 @@ describe("a crewmate session that fails to launch", () => {
     // INF-14709: its Activity line says who hears it, as the wake below does, never to try again.
     const record = h.tasks.get(taskId) as TaskRecord;
     expect(failures.map((event) => taskFeedLine(record, event)?.text)).toEqual([
-      `${merged ? "Problem" : "Failed"}: something went wrong - your first mate is told`,
+      `${merged ? "Problem" : "Failed"}: something went wrong - your brain is told`,
     ]);
     // The first mate hears the failure either way, and whether the task closed as its merge.
     expect(
