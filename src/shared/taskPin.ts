@@ -31,7 +31,7 @@ export function pinActionLabel(pinned: boolean, key: string): string {
 
 /** The record's Activity line for a pin or an unpin. */
 export function pinActivity(actor: "captain" | "firstmate", pinned: boolean): string {
-  const who = actor === "captain" ? "You" : "Your first mate";
+  const who = actor === "captain" ? "You" : "Your brain";
   return pinned
     ? `${who} pinned this task to the top of Tasks.`
     : `${who} unpinned this task from the top of Tasks.`;

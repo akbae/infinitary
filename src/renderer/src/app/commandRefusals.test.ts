@@ -166,7 +166,7 @@ describe("why a window command cannot run now", () => {
     }
   });
 
-  // INF-1228, the captain's answer control=all: of a first mate started by a
+  // INF-1228, the captain's answer control=all: of a brain started by a
   // command, the tabs nobody could open there open here. INF-1352's plan, piece 2
   // (INF-1339): Automation and Pause all automations run from a view too.
   it("opens Usage, Integrations and Automation on a computer that controls another", () => {
@@ -181,7 +181,7 @@ describe("why a window command cannot run now", () => {
       caughtUp: 1,
     } as const;
     const windowed = { ...HOME, thisMac: view };
-    // INF-2344: the arrangement is saved where the first mate lives, so Arrange panels is too.
+    // INF-2344: the arrangement is saved where the brain lives, so Arrange panels is too.
     for (const command of [
       "settings.usage",
       "usage.unit",
@@ -191,7 +191,7 @@ describe("why a window command cannot run now", () => {
       "automation.pause-all",
     ] as const)
       expect(commandRefusal(command, windowed, CLEAR)).toBeNull();
-    // The captain's answer on the review: an older first mate is told apart before it is asked.
+    // The captain's answer on the review: an older brain is told apart before it is asked.
     for (const command of ["usage.unit", "allowance.recheck"] as const)
       expect(
         commandRefusal(command, { ...HOME, thisMac: { ...view, needsUpdateThere: true } }, CLEAR),
@@ -304,7 +304,7 @@ describe("why a window command cannot run now", () => {
   it("refuses Try again where Devices is not offered", () => {
     expect(commandRefusal("devices.try-again", HOME, CLEAR)).toBeNull();
     expect(commandRefusal("devices.try-again", { ...HOME, devicesShown: false }, CLEAR)).toBe(
-      "Devices is on the computer where your first mate lives",
+      "Devices is on the computer where your brain lives",
     );
   });
 
@@ -314,8 +314,8 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("updates.later", HOME, CLEAR)).toBe("No update is saving work now");
   });
 
-  // INF-4012 direction 1: the first mate's computer's update row is offered only where it answers it from here.
-  it("opens the first mate's computer's update only where it answers it from here", () => {
+  // INF-4012 direction 1: the brain's computer's update row is offered only where it answers it from here.
+  it("opens the brain's computer's update only where it answers it from here", () => {
     const view = {
       role: "view",
       name: "Mac mini",
@@ -335,8 +335,8 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("updates.home", HOME, CLEAR)).toBe("No update is available");
   });
 
-  // INF-14651's plan: these commands act on the first mate's computer, so their refusal names it.
-  it("says the first mate's computer is out of reach where its update cannot be checked or shown", () => {
+  // INF-14651's plan: these commands act on the brain's computer, so their refusal names it.
+  it("says the brain's computer is out of reach where its update cannot be checked or shown", () => {
     const away = { ...CLEAR, checksUpdates: false, updateAvailable: false, updateAway: "Mac mini" };
     for (const command of ["updates.check", "updates.show"] as const)
       expect(commandRefusal(command, HOME, away)).toBe("Mac mini is out of reach");
@@ -713,7 +713,7 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("cards.minimize-all", { ...HOME, recordingKeys: true }, CLEAR)).toBe(
       "Settings is recording a key",
     );
-    // Each card's put aside is a change on the first mate's computer.
+    // Each card's put aside is a change on the brain's computer.
     const closed = {
       role: "view",
       name: "Mac mini",

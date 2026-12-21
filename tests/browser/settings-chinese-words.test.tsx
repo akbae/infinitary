@@ -20,7 +20,7 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
   subscriptions: [
     "Task classification",
     "Propose standing direction",
-    "When you tell your first mate",
+    "When you tell your brain",
     "Choose a computer for new work",
     "When more than one computer",
     "Choose a model for reviews",
@@ -62,7 +62,7 @@ const ENGLISH_LEFT: Record<Tab, readonly string[]> = {
   ],
   integrations: [
     "Integrations",
-    "What your first mate and your crew reach outside your projects",
+    "What your brain and your crew reach outside your projects",
     "Where your projects live",
     "Connections",
     "Nothing connected yet.",

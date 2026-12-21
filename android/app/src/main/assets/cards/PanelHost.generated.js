@@ -7467,11 +7467,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Antigravity 只執行船員，不執行大副，也不執行 App 的單次提問。`;
       case "en-XA":
-        return `[Åñţîĝŕáṽîţý ŕûñš çŕéŵɱáţéš öñļý, ñöţ ţĥé ƒîŕšţ ɱáţé öŕ ţĥé áþþ'š öñé-öƒƒ ǫûéšţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñţîĝŕáṽîţý ŕûñš çŕéŵɱáţéš öñļý, ñöţ ţĥé ƀŕáîñ öŕ ţĥé áþþ'š öñé-öƒƒ ǫûéšţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Antigravity runs crewmates only, not the first mate or the app's one-off questions.‬`;
+        return `‮Antigravity runs crewmates only, not the brain or the app's one-off questions.‬`;
     }
-    return `Antigravity runs crewmates only, not the first mate or the app's one-off questions.`;
+    return `Antigravity runs crewmates only, not the brain or the app's one-off questions.`;
   }
   function accountsAntigravityNoReader() {
     switch (currentLanguage()) {
@@ -8105,11 +8105,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Antigravity 上只執行船員，每位船員接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的大副在另一個訂閱方案上執行。`;
       case "en-XA":
-        return `[Öñļý çŕéŵɱáţéš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý çŕéŵɱáţéš ŕûñ öñ Åñţîĝŕáṽîţý, éáçĥ ĥáñðéð á ŵĥöļé ţášķ, áš Ĝööĝļé'š ŕéþļý öñ îţš îššûé ţŕáçķéŕ áļļöŵš. Ýöûŕ ƀŕáîñ ŕûñš öñ áñöţĥéŕ šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your first mate runs on another subscription.‬`;
+        return `‮Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your brain runs on another subscription.‬`;
     }
-    return `Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your first mate runs on another subscription.`;
+    return `Only crewmates run on Antigravity, each handed a whole task, as Google's reply on its issue tracker allows. Your brain runs on another subscription.`;
   }
   function accountsAntigravityWarningFaq() {
     switch (currentLanguage()) {
@@ -11757,11 +11757,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副要用哪個模型來回應？`;
       case "en-XA":
-        return `[Ŵĥîçĥ ɱöðéļ šĥöûļð ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕ ŵîţĥ? ~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîçĥ ɱöðéļ šĥöûļð ýöûŕ ƀŕáîñ áñšŵéŕ ŵîţĥ? ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Which model should your first mate answer with?‬`;
+        return `‮Which model should your brain answer with?‬`;
     }
-    return `Which model should your first mate answer with?`;
+    return `Which model should your brain answer with?`;
   }
   function accountsCustomApiColumnFirstmate() {
     switch (currentLanguage()) {
@@ -12494,11 +12494,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `中斷連線會立即停止相關的工作；如果你的大副正在使用這個連線，也會一併停止。它只會在本機移除這個連線，保留你的任務紀錄，也不會把停止的工作移到其他伺服器。它無法撤銷伺服器上的金鑰，也無法清除已經傳送的內容。`;
       case "en-XA":
-        return `[Ðîšçöññéçţ îɱɱéðîáţéļý šţöþš ɱáţçĥîñĝ ŵöŕķ áñð ýöûŕ ƒîŕšţ ɱáţé îƒ îţ ûšéš ţĥîš çöññéçţîöñ. Îţ ŕéɱöṽéš öñļý ţĥîš çöññéçţîöñ ļöçáļļý, ķééþš ýöûŕ ţášķ ĥîšţöŕý, áñð ðöéš ñöţ ɱöṽé šţöþþéð ŵöŕķ ţö áñöţĥéŕ šéŕṽéŕ. Îţ çáññöţ ŕéṽöķé ţĥé šéŕṽéŕ’š ķéý öŕ éŕášé çöñţéñţ áļŕéáðý šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðîšçöññéçţ îɱɱéðîáţéļý šţöþš ɱáţçĥîñĝ ŵöŕķ áñð ýöûŕ ƀŕáîñ îƒ îţ ûšéš ţĥîš çöññéçţîöñ. Îţ ŕéɱöṽéš öñļý ţĥîš çöññéçţîöñ ļöçáļļý, ķééþš ýöûŕ ţášķ ĥîšţöŕý, áñð ðöéš ñöţ ɱöṽé šţöþþéð ŵöŕķ ţö áñöţĥéŕ šéŕṽéŕ. Îţ çáññöţ ŕéṽöķé ţĥé šéŕṽéŕ’š ķéý öŕ éŕášé çöñţéñţ áļŕéáðý šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Disconnect immediately stops matching work and your first mate if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.‬`;
+        return `‮Disconnect immediately stops matching work and your brain if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.‬`;
     }
-    return `Disconnect immediately stops matching work and your first mate if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.`;
+    return `Disconnect immediately stops matching work and your brain if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.`;
   }
   function accountsCustomApiEdit() {
     switch (currentLanguage()) {
@@ -14175,11 +14175,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[Ɓŕáîñ ~~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮Brain‬`;
     }
-    return `First mate`;
+    return `Brain`;
   }
   function accountsCustomApiFootHint(input2) {
     const sent = input2.sent;
@@ -16304,11 +16304,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副無法準備這個連線。請再試一次。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ þŕéþáŕé ţĥîš çöññéçţîöñ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çöûļð ñöţ þŕéþáŕé ţĥîš çöññéçţîöñ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate could not prepare this connection. Try again.‬`;
+        return `‮Your brain could not prepare this connection. Try again.‬`;
     }
-    return `Your first mate could not prepare this connection. Try again.`;
+    return `Your brain could not prepare this connection. Try again.`;
   }
   function accountsCustomApiPriceCacheRead() {
     switch (currentLanguage()) {
@@ -19501,11 +19501,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讓你的大副使用 ${model}`;
       case "en-XA":
-        return `[Ûšé ${model} ƒöŕ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+        return `[Ûšé ${model} ƒöŕ ýöûŕ ƀŕáîñ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Use ‬${model}‮ for your first mate‬`;
+        return `‮Use ‬${model}‮ for your brain‬`;
     }
-    return `Use ${model} for your first mate`;
+    return `Use ${model} for your brain`;
   }
   function accountsCustomApiUseModel(input2) {
     const model = input2.model;
@@ -21229,11 +21229,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `自 ${since} 起，每次查看新事件都失敗了，因此大副收不到任何新內容。一旦查看成功，它會自動恢復執行。`;
       case "en-XA":
-        return `[Éṽéŕý ļööķ ƒöŕ ñéŵ éṽéñţš ĥáš ƒáîļéð šîñçé ${since}, šö ñöţĥîñĝ ñéŵ ŕéáçĥéš ýöûŕ ƒîŕšţ ɱáţé. Îţ ŕûñš áĝáîñ ƀý îţšéļƒ öñçé á ļööķ ŵöŕķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕý ļööķ ƒöŕ ñéŵ éṽéñţš ĥáš ƒáîļéð šîñçé ${since}, šö ñöţĥîñĝ ñéŵ ŕéáçĥéš ýöûŕ ƀŕáîñ. Îţ ŕûñš áĝáîñ ƀý îţšéļƒ öñçé á ļööķ ŵöŕķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Every look for new events has failed since ‬${since}‮, so nothing new reaches your first mate. It runs again by itself once a look works.‬`;
+        return `‮Every look for new events has failed since ‬${since}‮, so nothing new reaches your brain. It runs again by itself once a look works.‬`;
     }
-    return `Every look for new events has failed since ${since}, so nothing new reaches your first mate. It runs again by itself once a look works.`;
+    return `Every look for new events has failed since ${since}, so nothing new reaches your brain. It runs again by itself once a look works.`;
   }
   function automationLooksFailingAnswer(input2) {
     const reason = input2.reason;
@@ -21553,11 +21553,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `未傳送給你的大副：判斷模型認為這些事件明顯不符合此自動化的「僅當」條件。`;
       case "en-XA":
-        return `[Ñöţ šéñţ ţö ýöûŕ ƒîŕšţ ɱáţé: ţĥé ðéçîšîöñ ɱöðéļ ŕéáð ţĥéšé éṽéñţš áš þļáîñļý ñöţ ɱééţîñĝ ţĥîš áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ šéñţ ţö ýöûŕ ƀŕáîñ: ţĥé ðéçîšîöñ ɱöðéļ ŕéáð ţĥéšé éṽéñţš áš þļáîñļý ñöţ ɱééţîñĝ ţĥîš áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.‬`;
+        return `‮Not sent to your brain: the decision model read these events as plainly not meeting this automation's Only if condition.‬`;
     }
-    return `Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.`;
+    return `Not sent to your brain: the decision model read these events as plainly not meeting this automation's Only if condition.`;
   }
   function automationStateCompleted() {
     switch (currentLanguage()) {
@@ -21784,11 +21784,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副只會處理符合此條件的事件。在設定中開啟事件篩選時，明顯不符合此條件的事件不會交給你的大副，但仍列在此自動化的紀錄中。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áçţš öñļý öñ éṽéñţš ţĥáţ ɱééţ ţĥîš. Ŵĥîļé ţĥé éṽéñţ šçŕééñ îš öñ îñ Šéţţîñĝš, áñ éṽéñţ ţĥáţ þļáîñļý ðöéš ñöţ ɱééţ ţĥîš šķîþš ýöûŕ ƒîŕšţ ɱáţé áñð îš šţîļļ ļîšţéð îñ ţĥîš áûţöɱáţîöñ'š ĥîšţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áçţš öñļý öñ éṽéñţš ţĥáţ ɱééţ ţĥîš. Ŵĥîļé ţĥé éṽéñţ šçŕééñ îš öñ îñ Šéţţîñĝš, áñ éṽéñţ ţĥáţ þļáîñļý ðöéš ñöţ ɱééţ ţĥîš šķîþš ýöûŕ ƀŕáîñ áñð îš šţîļļ ļîšţéð îñ ţĥîš áûţöɱáţîöñ'š ĥîšţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.‬`;
+        return `‮Your brain acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your brain and is still listed in this automation's history.‬`;
     }
-    return `Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.`;
+    return `Your brain acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your brain and is still listed in this automation's history.`;
   }
   function automationWaitsForPlaceholder() {
     switch (currentLanguage()) {
@@ -23711,11 +23711,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由你的大副在程式中進行；不會啟動船員`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ðöéš ţĥîš îñ ţĥé áþþ; ñö çŕéŵɱáţé šţáŕţš ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ðöéš ţĥîš îñ ţĥé áþþ; ñö çŕéŵɱáţé šţáŕţš ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate does this in the app; no crewmate starts‬`;
+        return `‮Your brain does this in the app; no crewmate starts‬`;
     }
-    return `Your first mate does this in the app; no crewmate starts`;
+    return `Your brain does this in the app; no crewmate starts`;
   }
   function cardAfterMergeLead() {
     switch (currentLanguage()) {
@@ -24784,11 +24784,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副試圖用一張被程式拒絕的卡片回答。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ţŕîéð ţö áñšŵéŕ ŵîţĥ á çáŕð ţĥé áþþ ŕéƒûšéð. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ţŕîéð ţö áñšŵéŕ ŵîţĥ á çáŕð ţĥé áþþ ŕéƒûšéð. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate tried to answer with a card the app refused.‬`;
+        return `‮Your brain tried to answer with a card the app refused.‬`;
     }
-    return `Your first mate tried to answer with a card the app refused.`;
+    return `Your brain tried to answer with a card the app refused.`;
   }
   function cardAskNoticeClosedCard(input2) {
     const title = input2.title;
@@ -24818,11 +24818,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副為它給你看了「${title}」，然後在你選擇前關閉了那張卡片。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šĥöŵéð ýöû “${title}” ƒöŕ îţ, ţĥéñ çļöšéð ţĥáţ çáŕð ƀéƒöŕé ýöû çĥöšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šĥöŵéð ýöû “${title}” ƒöŕ îţ, ţĥéñ çļöšéð ţĥáţ çáŕð ƀéƒöŕé ýöû çĥöšé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate showed you “‬${title}‮” for it, then closed that card before you chose.‬`;
+        return `‮Your brain showed you “‬${title}‮” for it, then closed that card before you chose.‬`;
     }
-    return `Your first mate showed you “${title}” for it, then closed that card before you chose.`;
+    return `Your brain showed you “${title}” for it, then closed that card before you chose.`;
   }
   function cardAskNoticeClosing() {
     switch (currentLanguage()) {
@@ -24884,11 +24884,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `處理它的船員已經擁有它的卡片，所以你的大副的卡片被拒絕了。`;
       case "en-XA":
-        return `[Ţĥé çŕéŵɱáţé ŵöŕķîñĝ öñ îţ áļŕéáðý öŵñš ţĥé çáŕð ƒöŕ îţ, šö ýöûŕ ƒîŕšţ ɱáţé'š çáŕð ŵáš ŕéƒûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çŕéŵɱáţé ŵöŕķîñĝ öñ îţ áļŕéáðý öŵñš ţĥé çáŕð ƒöŕ îţ, šö ýöûŕ ƀŕáîñ'š çáŕð ŵáš ŕéƒûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The crewmate working on it already owns the card for it, so your first mate's card was refused.‬`;
+        return `‮The crewmate working on it already owns the card for it, so your brain's card was refused.‬`;
     }
-    return `The crewmate working on it already owns the card for it, so your first mate's card was refused.`;
+    return `The crewmate working on it already owns the card for it, so your brain's card was refused.`;
   }
   function cardAskNoticeLeaveIt() {
     switch (currentLanguage()) {
@@ -24950,11 +24950,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `程式沒有看到你的大副為它發出的卡片或回覆。`;
       case "en-XA":
-        return `[Ţĥé áþþ šáŵ ñö çáŕð öŕ ŕéþļý ƒŕöɱ ýöûŕ ƒîŕšţ ɱáţé ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ šáŵ ñö çáŕð öŕ ŕéþļý ƒŕöɱ ýöûŕ ƀŕáîñ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app saw no card or reply from your first mate for it.‬`;
+        return `‮The app saw no card or reply from your brain for it.‬`;
     }
-    return `The app saw no card or reply from your first mate for it.`;
+    return `The app saw no card or reply from your brain for it.`;
   }
   function cardAskNoticeQuoteLabel(input2) {
     const time2 = input2.time;
@@ -25017,11 +25017,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副可能漏看了你的訊息`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱáý ĥáṽé ɱîššéð ýöûŕ ɱéššáĝé ~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ɱáý ĥáṽé ɱîššéð ýöûŕ ɱéššáĝé ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate may have missed your message‬`;
+        return `‮Your brain may have missed your message‬`;
     }
-    return `Your first mate may have missed your message`;
+    return `Your brain may have missed your message`;
   }
   function cardAskedAutomation() {
     switch (currentLanguage()) {
@@ -29336,11 +29336,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦上或你的 Claude 組織設定的一項 Claude Code 政策關閉了權限繞過，Claude Code 也不會改用自動模式執行。Infinitary 允許使用它自己的工具，因此你的大副會繼續工作，除非該政策只接受它自己的權限規則。`;
       case "en-XA":
-        return `[Å Çļáûðé Çöðé þöļîçý öñ ţĥîš çöɱþûţéŕ, öŕ ƒŕöɱ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ, ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, áñð Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé îñšţéáð. Îñƒîñîţáŕý áļļöŵš îţš öŵñ ţööļš, šö ýöûŕ ƒîŕšţ ɱáţé ķééþš ŵöŕķîñĝ ûñļéšš ţĥé þöļîçý áççéþţš öñļý îţš öŵñ þéŕɱîššîöñ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å Çļáûðé Çöðé þöļîçý öñ ţĥîš çöɱþûţéŕ, öŕ ƒŕöɱ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ, ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, áñð Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé îñšţéáð. Îñƒîñîţáŕý áļļöŵš îţš öŵñ ţööļš, šö ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ûñļéšš ţĥé þöļîçý áççéþţš öñļý îţš öŵñ þéŕɱîššîöñ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your first mate keeps working unless the policy accepts only its own permission rules.‬`;
+        return `‮A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your brain keeps working unless the policy accepts only its own permission rules.‬`;
     }
-    return `A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your first mate keeps working unless the policy accepts only its own permission rules.`;
+    return `A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your brain keeps working unless the policy accepts only its own permission rules.`;
   }
   function cardClaudeBypassBodyThere(input2) {
     const computer = input2.computer;
@@ -29403,11 +29403,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在此政策下，Claude 船員無法執行指令或編輯檔案，因此它們的任務會停止，你的大副會告訴你是哪幾項。`;
       case "en-XA":
-        return `[Çļáûðé çŕéŵɱáţéš çáññöţ ŕûñ çöɱɱáñðš öŕ éðîţ ƒîļéš ûñðéŕ îţ, šö ţĥéîŕ ţášķš šţöþ áñð ýöûŕ ƒîŕšţ ɱáţé ţéļļš ýöû ŵĥîçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé çŕéŵɱáţéš çáññöţ ŕûñ çöɱɱáñðš öŕ éðîţ ƒîļéš ûñðéŕ îţ, šö ţĥéîŕ ţášķš šţöþ áñð ýöûŕ ƀŕáîñ ţéļļš ýöû ŵĥîçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude crewmates cannot run commands or edit files under it, so their tasks stop and your first mate tells you which.‬`;
+        return `‮Claude crewmates cannot run commands or edit files under it, so their tasks stop and your brain tells you which.‬`;
     }
-    return `Claude crewmates cannot run commands or edit files under it, so their tasks stop and your first mate tells you which.`;
+    return `Claude crewmates cannot run commands or edit files under it, so their tasks stop and your brain tells you which.`;
   }
   function cardClaudeBypassSomeComputer() {
     switch (currentLanguage()) {
@@ -29503,11 +29503,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `若要繼續使用 Claude，請該政策的管理員允許自動模式或權限繞過，或至少為你的大副允許 ${rule}。否則，請在設定中為你的大副和船員選擇非 Claude 的模型。`;
       case "en-XA":
-        return `[Ţö ķééþ Çļáûðé, ášķ ţĥé þöļîçý'š áðɱîñîšţŕáţöŕ ţö áļļöŵ áûţö ɱöðé öŕ þéŕɱîššîöñ ƀýþášš, öŕ áţ ļéášţ ${rule} ƒöŕ ýöûŕ ƒîŕšţ ɱáţé. Öţĥéŕŵîšé, çĥööšé á ɱöðéļ ţĥáţ îš ñöţ Çļáûðé ƒöŕ ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ķééþ Çļáûðé, ášķ ţĥé þöļîçý'š áðɱîñîšţŕáţöŕ ţö áļļöŵ áûţö ɱöðé öŕ þéŕɱîššîöñ ƀýþášš, öŕ áţ ļéášţ ${rule} ƒöŕ ýöûŕ ƀŕáîñ. Öţĥéŕŵîšé, çĥööšé á ɱöðéļ ţĥáţ îš ñöţ Çļáûðé ƒöŕ ýöûŕ ƀŕáîñ áñð çŕéŵ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least ‬${rule}‮ for your first mate. Otherwise, choose a model that is not Claude for your first mate and crew in Settings.‬`;
+        return `‮To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least ‬${rule}‮ for your brain. Otherwise, choose a model that is not Claude for your brain and crew in Settings.‬`;
     }
-    return `To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least ${rule} for your first mate. Otherwise, choose a model that is not Claude for your first mate and crew in Settings.`;
+    return `To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least ${rule} for your brain. Otherwise, choose a model that is not Claude for your brain and crew in Settings.`;
   }
   function cardClaudeBypassWaysThere(input2) {
     const computer = input2.computer;
@@ -30390,11 +30390,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 暫時關閉了 ${provider}，因此你的 ${provider} 登入不再執行你的大副和船員。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ĥáš ţûŕñéð ${provider} öƒƒ ƒöŕ ñöŵ, šö ýöûŕ ${provider} šîĝñ-îñ ñö ļöñĝéŕ ŕûñš ýöûŕ ƒîŕšţ ɱáţé öŕ çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ĥáš ţûŕñéð ${provider} öƒƒ ƒöŕ ñöŵ, šö ýöûŕ ${provider} šîĝñ-îñ ñö ļöñĝéŕ ŕûñš ýöûŕ ƀŕáîñ öŕ çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary has turned ‬${provider}‮ off for now, so your ‬${provider}‮ sign-in no longer runs your first mate or crew.‬`;
+        return `‮Infinitary has turned ‬${provider}‮ off for now, so your ‬${provider}‮ sign-in no longer runs your brain or crew.‬`;
     }
-    return `Infinitary has turned ${provider} off for now, so your ${provider} sign-in no longer runs your first mate or crew.`;
+    return `Infinitary has turned ${provider} off for now, so your ${provider} sign-in no longer runs your brain or crew.`;
   }
   function cardComingSoonMove(input2) {
     const provider = input2.provider;
@@ -32135,11 +32135,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副把 ${task} 的報告理解為 ${provider} 拒絕了這個帳戶，並把該任務移到了另一家提供方。報告原文：`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕéáð ${task}'š ŕéþöŕţ áš ${provider} ŕéƒûšîñĝ ţĥîš áççöûñţ, áñð ɱöṽéð ţĥé ţášķ ţö áñöţĥéŕ þŕöṽîðéŕ. Ţĥé ŕéþöŕţ šáîð: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕéáð ${task}'š ŕéþöŕţ áš ${provider} ŕéƒûšîñĝ ţĥîš áççöûñţ, áñð ɱöṽéð ţĥé ţášķ ţö áñöţĥéŕ þŕöṽîðéŕ. Ţĥé ŕéþöŕţ šáîð: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate read ‬${task}‮'s report as ‬${provider}‮ refusing this account, and moved the task to another provider. The report said:‬`;
+        return `‮Your brain read ‬${task}‮'s report as ‬${provider}‮ refusing this account, and moved the task to another provider. The report said:‬`;
     }
-    return `Your first mate read ${task}'s report as ${provider} refusing this account, and moved the task to another provider. The report said:`;
+    return `Your brain read ${task}'s report as ${provider} refusing this account, and moved the task to another provider. The report said:`;
   }
   function cardCrewRefusedResume() {
     switch (currentLanguage()) {
@@ -32203,11 +32203,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副把 ${task} 的報告理解為 ${provider} 拒絕了這個帳戶。該任務暫時還沒能移到另一家提供方。報告原文：`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕéáð ${task}'š ŕéþöŕţ áš ${provider} ŕéƒûšîñĝ ţĥîš áççöûñţ. Ţĥé ţášķ çöûļð ñöţ ɱöṽé ţö áñöţĥéŕ þŕöṽîðéŕ ýéţ. Ţĥé ŕéþöŕţ šáîð: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕéáð ${task}'š ŕéþöŕţ áš ${provider} ŕéƒûšîñĝ ţĥîš áççöûñţ. Ţĥé ţášķ çöûļð ñöţ ɱöṽé ţö áñöţĥéŕ þŕöṽîðéŕ ýéţ. Ţĥé ŕéþöŕţ šáîð: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate read ‬${task}‮'s report as ‬${provider}‮ refusing this account. The task could not move to another provider yet. The report said:‬`;
+        return `‮Your brain read ‬${task}‮'s report as ‬${provider}‮ refusing this account. The task could not move to another provider yet. The report said:‬`;
     }
-    return `Your first mate read ${task}'s report as ${provider} refusing this account. The task could not move to another provider yet. The report said:`;
+    return `Your brain read ${task}'s report as ${provider} refusing this account. The task could not move to another provider yet. The report said:`;
   }
   function cardCrewRefusedTitle(input2) {
     const account = input2.account;
@@ -33385,11 +33385,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${provider} 現在只執行船員，因此 Infinitary 把你的大副換到了你另一個訂閱方案上的 ${model}。它會接著你最近的對話繼續。`;
       case "en-XA":
-        return `[${provider} ñöŵ ŕûñš öñļý ýöûŕ çŕéŵ, šö Îñƒîñîţáŕý ɱöṽéð ýöûŕ ƒîŕšţ ɱáţé ţö ${model}, öñ áñöţĥéŕ öƒ ýöûŕ šûƀšçŕîþţîöñš. Îţ çáŕŕîéš öñ ƒŕöɱ ýöûŕ ŕéçéñţ çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${provider} ñöŵ ŕûñš öñļý ýöûŕ çŕéŵ, šö Îñƒîñîţáŕý ɱöṽéð ýöûŕ ƀŕáîñ ţö ${model}, öñ áñöţĥéŕ öƒ ýöûŕ šûƀšçŕîþţîöñš. Îţ çáŕŕîéš öñ ƒŕöɱ ýöûŕ ŕéçéñţ çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${provider}‮ now runs only your crew, so Infinitary moved your first mate to ‬${model}‮, on another of your subscriptions. It carries on from your recent conversation.‬`;
+        return `${provider}‮ now runs only your crew, so Infinitary moved your brain to ‬${model}‮, on another of your subscriptions. It carries on from your recent conversation.‬`;
     }
-    return `${provider} now runs only your crew, so Infinitary moved your first mate to ${model}, on another of your subscriptions. It carries on from your recent conversation.`;
+    return `${provider} now runs only your crew, so Infinitary moved your brain to ${model}, on another of your subscriptions. It carries on from your recent conversation.`;
   }
   function cardFirstmateCrewOnlyChoose() {
     switch (currentLanguage()) {
@@ -33418,11 +33418,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要為大副選擇其他模型，請打開 設定 → 智慧等級。`;
       case "en-XA":
-        return `[Ţö çĥööšé áñöţĥéŕ ɱöðéļ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé, öþéñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö çĥööšé áñöţĥéŕ ɱöðéļ ƒöŕ ýöûŕ ƀŕáîñ, öþéñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To choose another model for your first mate, open Settings → Intelligence.‬`;
+        return `‮To choose another model for your brain, open Settings → Intelligence.‬`;
     }
-    return `To choose another model for your first mate, open Settings → Intelligence.`;
+    return `To choose another model for your brain, open Settings → Intelligence.`;
   }
   function cardFirstmateCrewOnlyOpen() {
     switch (currentLanguage()) {
@@ -33485,11 +33485,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已換到 ${model}`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţö ${model} ~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ɱöṽéð ţö ${model} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate moved to ‬${model}`;
+        return `‮Your brain moved to ‬${model}`;
     }
-    return `Your first mate moved to ${model}`;
+    return `Your brain moved to ${model}`;
   }
   function cardGateStripHeading(input2) {
     const label = input2.label;
@@ -34951,11 +34951,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那之前把你的大副改用 ${model} 嗎？`;
       case "en-XA":
-        return `[Ṁöṽé ýöûŕ ƒîŕšţ ɱáţé ţö ${model} ûñţîļ ţĥéñ? ~~~~~~~~~~~~]`;
+        return `[Ṁöṽé ýöûŕ ƀŕáîñ ţö ${model} ûñţîļ ţĥéñ? ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Move your first mate to ‬${model}‮ until then?‬`;
+        return `‮Move your brain to ‬${model}‮ until then?‬`;
     }
-    return `Move your first mate to ${model} until then?`;
+    return `Move your brain to ${model} until then?`;
   }
   function cardModelCreditsOthers() {
     switch (currentLanguage()) {
@@ -35052,11 +35052,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副所用的模型需要額外用量`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé'š ɱöðéļ ñééðš éẋţŕá ûšáĝé ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ'š ɱöðéļ ñééðš éẋţŕá ûšáĝé ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate's model needs extra usage‬`;
+        return `‮Your brain's model needs extra usage‬`;
     }
-    return `Your first mate's model needs extra usage`;
+    return `Your brain's model needs extra usage`;
   }
   function cardModelCreditsWaits() {
     switch (currentLanguage()) {
@@ -35085,11 +35085,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的訊息已儲存，等那個模型可以執行時，你的大副會接著處理。`;
       case "en-XA":
-        return `[Ýöûŕ ɱéššáĝéš áŕé ķéþţ, áñð ýöûŕ ƒîŕšţ ɱáţé þîçķš ţĥéɱ ûþ öñçé ţĥáţ ɱöðéļ çáñ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ɱéššáĝéš áŕé ķéþţ, áñð ýöûŕ ƀŕáîñ þîçķš ţĥéɱ ûþ öñçé ţĥáţ ɱöðéļ çáñ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your messages are kept, and your first mate picks them up once that model can run.‬`;
+        return `‮Your messages are kept, and your brain picks them up once that model can run.‬`;
     }
-    return `Your messages are kept, and your first mate picks them up once that model can run.`;
+    return `Your messages are kept, and your brain picks them up once that model can run.`;
   }
   function cardMoveBackBody(input2) {
     const account = input2.account;
@@ -35120,11 +35120,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${account} 又可以為你的大副服務了。在你選擇之前，大副會繼續留在 ${current}。`;
       case "en-XA":
-        return `[${account} çáñ šéŕṽé ýöûŕ ƒîŕšţ ɱáţé áĝáîñ. Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${current} ûñţîļ ýöû çĥööšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${account} çáñ šéŕṽé ýöûŕ ƀŕáîñ áĝáîñ. Ýöûŕ ƀŕáîñ šţáýš öñ ${current} ûñţîļ ýöû çĥööšé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${account}‮ can serve your first mate again. Your first mate stays on ‬${current}‮ until you choose.‬`;
+        return `${account}‮ can serve your brain again. Your brain stays on ‬${current}‮ until you choose.‬`;
     }
-    return `${account} can serve your first mate again. Your first mate stays on ${current} until you choose.`;
+    return `${account} can serve your brain again. Your brain stays on ${current} until you choose.`;
   }
   function cardMoveBackBodyNoCurrent(input2) {
     const account = input2.account;
@@ -35154,11 +35154,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${account} 又可以為你的大副服務了。`;
       case "en-XA":
-        return `[${account} çáñ šéŕṽé ýöûŕ ƒîŕšţ ɱáţé áĝáîñ. ~~~~~~~~~~~]`;
+        return `[${account} çáñ šéŕṽé ýöûŕ ƀŕáîñ áĝáîñ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `${account}‮ can serve your first mate again.‬`;
+        return `${account}‮ can serve your brain again.‬`;
     }
-    return `${account} can serve your first mate again.`;
+    return `${account} can serve your brain again.`;
   }
   function cardMoveBackDeclinedNote(input2) {
     const provider = input2.provider;
@@ -35188,11 +35188,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副會繼續留在 ${provider}。你隨時可以在 設定 → 智慧等級 中變更。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${provider}. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáýš öñ ${provider}. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stays on ‬${provider}‮. Change it any time in Settings → Intelligence.‬`;
+        return `‮Your brain stays on ‬${provider}‮. Change it any time in Settings → Intelligence.‬`;
     }
-    return `Your first mate stays on ${provider}. Change it any time in Settings → Intelligence.`;
+    return `Your brain stays on ${provider}. Change it any time in Settings → Intelligence.`;
   }
   function cardMoveBackDeclinedNoteNoCurrent() {
     switch (currentLanguage()) {
@@ -35221,11 +35221,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副會繼續留在目前提供方。你隨時可以在 設定 → 智慧等級 中變更。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš ŵĥéŕé îţ îš. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáýš ŵĥéŕé îţ îš. Çĥáñĝé îţ áñý ţîɱé îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stays where it is. Change it any time in Settings → Intelligence.‬`;
+        return `‮Your brain stays where it is. Change it any time in Settings → Intelligence.‬`;
     }
-    return `Your first mate stays where it is. Change it any time in Settings → Intelligence.`;
+    return `Your brain stays where it is. Change it any time in Settings → Intelligence.`;
   }
   function cardMoveBackMove(input2) {
     const provider = input2.provider;
@@ -35289,11 +35289,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${account} 又可以為你的大副服務了。`;
       case "en-XA":
-        return `[${account} çáñ šéŕṽé ýöûŕ ƒîŕšţ ɱáţé áĝáîñ. ~~~~~~~~~~~]`;
+        return `[${account} çáñ šéŕṽé ýöûŕ ƀŕáîñ áĝáîñ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `${account}‮ can serve your first mate again.‬`;
+        return `${account}‮ can serve your brain again.‬`;
     }
-    return `${account} can serve your first mate again.`;
+    return `${account} can serve your brain again.`;
   }
   function cardMoveBackStay(input2) {
     const provider = input2.provider;
@@ -35390,11 +35390,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把你的大副移回 ${provider}？`;
       case "en-XA":
-        return `[Ṁöṽé ýöûŕ ƒîŕšţ ɱáţé ƀáçķ ţö ${provider}? ~~~~~~~~~~]`;
+        return `[Ṁöṽé ýöûŕ ƀŕáîñ ƀáçķ ţö ${provider}? ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Move your first mate back to ‬${provider}‮?‬`;
+        return `‮Move your brain back to ‬${provider}‮?‬`;
     }
-    return `Move your first mate back to ${provider}?`;
+    return `Move your brain back to ${provider}?`;
   }
   function cardNoteAnnotate() {
     switch (currentLanguage()) {
@@ -36982,11 +36982,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你能用作大副的模型中，沒有能讀取圖片的。請在「設定」的「智慧等級」中加入含有這類模型的訂閱方案。`;
       case "en-XA":
-        return `[Ñöñé öƒ ýöûŕ ɱöðéļš ţĥáţ çáñ áñšŵéŕ ýöûŕ ƒîŕšţ ɱáţé ŕéáðš þîçţûŕéš. Åðð á šûƀšçŕîþţîöñ ŵîţĥ öñé îñ Šéţţîñĝš, ûñðéŕ Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöñé öƒ ýöûŕ ɱöðéļš ţĥáţ çáñ áñšŵéŕ ýöûŕ ƀŕáîñ ŕéáðš þîçţûŕéš. Åðð á šûƀšçŕîþţîöñ ŵîţĥ öñé îñ Šéţţîñĝš, ûñðéŕ Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮None of your models that can answer your first mate reads pictures. Add a subscription with one in Settings, under Intelligence.‬`;
+        return `‮None of your models that can answer your brain reads pictures. Add a subscription with one in Settings, under Intelligence.‬`;
     }
-    return `None of your models that can answer your first mate reads pictures. Add a subscription with one in Settings, under Intelligence.`;
+    return `None of your models that can answer your brain reads pictures. Add a subscription with one in Settings, under Intelligence.`;
   }
   function cardPicturesUnreadReader(input2) {
     const model = input2.model;
@@ -37016,11 +37016,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `改用 ${model} 會讓你的大副換到能讀取圖片的模型，並在那裡回覆你的訊息。`;
       case "en-XA":
-        return `[Ṁöṽé ţö ${model} þûţš ýöûŕ ƒîŕšţ ɱáţé öñ á ɱöðéļ ţĥáţ ŕéáðš þîçţûŕéš, áñð îţ áñšŵéŕš ýöûŕ ɱéššáĝé ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöṽé ţö ${model} þûţš ýöûŕ ƀŕáîñ öñ á ɱöðéļ ţĥáţ ŕéáðš þîçţûŕéš, áñð îţ áñšŵéŕš ýöûŕ ɱéššáĝé ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Move to ‬${model}‮ puts your first mate on a model that reads pictures, and it answers your message there.‬`;
+        return `‮Move to ‬${model}‮ puts your brain on a model that reads pictures, and it answers your message there.‬`;
     }
-    return `Move to ${model} puts your first mate on a model that reads pictures, and it answers your message there.`;
+    return `Move to ${model} puts your brain on a model that reads pictures, and it answers your message there.`;
   }
   function cardPicturesUnreadSettings() {
     switch (currentLanguage()) {
@@ -37082,11 +37082,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副所用的模型無法讀取圖片`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé'š ɱöðéļ çáññöţ ŕéáð þîçţûŕéš ~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ'š ɱöðéļ çáññöţ ŕéáð þîçţûŕéš ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate's model cannot read pictures‬`;
+        return `‮Your brain's model cannot read pictures‬`;
     }
-    return `Your first mate's model cannot read pictures`;
+    return `Your brain's model cannot read pictures`;
   }
   function cardPicturesUnreadWaits(input2) {
     const model = input2.model;
@@ -37116,11 +37116,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你附有圖片的訊息已儲存，正在等待，因為你的大副用 ${model} 回覆，而它只能讀取文字。沒有圖片的訊息仍會送達大副。`;
       case "en-XA":
-        return `[Ýöûŕ ɱéššáĝé ŵîţĥ á þîçţûŕé îš šáṽéð áñð ŵáîţš, ƀéçáûšé ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕš öñ ${model}, ŵĥîçĥ ŕéáðš ŵöŕðš öñļý. Ṁéššáĝéš ŵîţĥöûţ þîçţûŕéš šţîļļ ŕéáçĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ɱéššáĝé ŵîţĥ á þîçţûŕé îš šáṽéð áñð ŵáîţš, ƀéçáûšé ýöûŕ ƀŕáîñ áñšŵéŕš öñ ${model}, ŵĥîçĥ ŕéáðš ŵöŕðš öñļý. Ṁéššáĝéš ŵîţĥöûţ þîçţûŕéš šţîļļ ŕéáçĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your message with a picture is saved and waits, because your first mate answers on ‬${model}‮, which reads words only. Messages without pictures still reach it.‬`;
+        return `‮Your message with a picture is saved and waits, because your brain answers on ‬${model}‮, which reads words only. Messages without pictures still reach it.‬`;
     }
-    return `Your message with a picture is saved and waits, because your first mate answers on ${model}, which reads words only. Messages without pictures still reach it.`;
+    return `Your message with a picture is saved and waits, because your brain answers on ${model}, which reads words only. Messages without pictures still reach it.`;
   }
   function cardPlanCritique() {
     switch (currentLanguage()) {
@@ -38874,11 +38874,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副為什麼沒有計畫就直接建置`;
       case "en-XA":
-        return `[Ŵĥý ýöûŕ ƒîŕšţ ɱáţé ƀûîļţ ŵîţĥöûţ á þļáñ ~~~~~~~~~~~~~~]`;
+        return `[Ŵĥý ýöûŕ ƀŕáîñ ƀûîļţ ŵîţĥöûţ á þļáñ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Why your first mate built without a plan‬`;
+        return `‮Why your brain built without a plan‬`;
     }
-    return `Why your first mate built without a plan`;
+    return `Why your brain built without a plan`;
   }
   function cardRecordNoReason() {
     switch (currentLanguage()) {
@@ -38940,11 +38940,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副還沒表示意見。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš ñöţ šáîð ýéţ. ~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĥáš ñöţ šáîð ýéţ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate has not said yet.‬`;
+        return `‮Your brain has not said yet.‬`;
     }
-    return `Your first mate has not said yet.`;
+    return `Your brain has not said yet.`;
   }
   function cardRecordNotLoaded() {
     switch (currentLanguage()) {
@@ -39207,11 +39207,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副：${verdict}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé: ${verdict} ~~~~]`;
+        return `[Ɓŕáîñ: ${verdict} ~~~]`;
       case "ar-XB":
-        return `‮First mate: ‬${verdict}`;
+        return `‮Brain: ‬${verdict}`;
     }
-    return `First mate: ${verdict}`;
+    return `Brain: ${verdict}`;
   }
   function cardRecordWaitsOn() {
     switch (currentLanguage()) {
@@ -44725,11 +44725,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已根據你的話作答`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕéð îţ ƒŕöɱ ýöûŕ ŵöŕðš ~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñšŵéŕéð îţ ƒŕöɱ ýöûŕ ŵöŕðš ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate answered it from your words‬`;
+        return `‮Your brain answered it from your words‬`;
     }
-    return `Your first mate answered it from your words`;
+    return `Your brain answered it from your words`;
   }
   function cardSpentStartBack() {
     switch (currentLanguage()) {
@@ -44964,11 +44964,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡已登入的其他模型也沒有額度。額度重設時你的大副會收到通知。`;
       case "en-XA":
-        return `[Ñö öţĥéŕ ɱöðéļ šîĝñéð îñ ţĥéŕé ĥáš ŕööɱ. Ýöûŕ ƒîŕšţ ɱáţé ĥéáŕš ŵĥéñ îţ ŕéšéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö öţĥéŕ ɱöðéļ šîĝñéð îñ ţĥéŕé ĥáš ŕööɱ. Ýöûŕ ƀŕáîñ ĥéáŕš ŵĥéñ îţ ŕéšéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No other model signed in there has room. Your first mate hears when it resets.‬`;
+        return `‮No other model signed in there has room. Your brain hears when it resets.‬`;
     }
-    return `No other model signed in there has room. Your first mate hears when it resets.`;
+    return `No other model signed in there has room. Your brain hears when it resets.`;
   }
   function cardSpentStartNoRoomUnread() {
     switch (currentLanguage()) {
@@ -45165,11 +45165,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡已登入且有額度的模型：${models}。沒有讀數說明額度何時重設，所以請讓你的大副在其中一個模型上開始停下的工作。`;
       case "en-XA":
-        return `[Šîĝñéð îñ ţĥéŕé ŵîţĥ ŕööɱ: ${models}. Ñö ŕéáðîñĝ šáýš ŵĥéñ îţ ŕéšéţš, šö ášķ ýöûŕ ƒîŕšţ ɱáţé ţö šţáŕţ ţĥé šţöþþéð ŵöŕķ öñ öñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîĝñéð îñ ţĥéŕé ŵîţĥ ŕööɱ: ${models}. Ñö ŕéáðîñĝ šáýš ŵĥéñ îţ ŕéšéţš, šö ášķ ýöûŕ ƀŕáîñ ţö šţáŕţ ţĥé šţöþþéð ŵöŕķ öñ öñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Signed in there with room: ‬${models}‮. No reading says when it resets, so ask your first mate to start the stopped work on one of them.‬`;
+        return `‮Signed in there with room: ‬${models}‮. No reading says when it resets, so ask your brain to start the stopped work on one of them.‬`;
     }
-    return `Signed in there with room: ${models}. No reading says when it resets, so ask your first mate to start the stopped work on one of them.`;
+    return `Signed in there with room: ${models}. No reading says when it resets, so ask your brain to start the stopped work on one of them.`;
   }
   function cardSpentStartRoomNext(input2) {
     const models = input2.models;
@@ -45472,11 +45472,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `選擇「等待 ${provider}」後，它們會保持停止，直到額度在 ${time2} 重設，然後由你的大副啟動。`;
       case "en-XA":
-        return `[Ŵáîţ ƒöŕ ${provider} ķééþš ţĥéɱ šţöþþéð ûñţîļ îţ ŕéšéţš áţ ${time2}, ţĥéñ ýöûŕ ƒîŕšţ ɱáţé šţáŕţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţ ƒöŕ ${provider} ķééþš ţĥéɱ šţöþþéð ûñţîļ îţ ŕéšéţš áţ ${time2}, ţĥéñ ýöûŕ ƀŕáîñ šţáŕţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Wait for ‬${provider}‮ keeps them stopped until it resets at ‬${time2}‮, then your first mate starts them.‬`;
+        return `‮Wait for ‬${provider}‮ keeps them stopped until it resets at ‬${time2}‮, then your brain starts them.‬`;
     }
-    return `Wait for ${provider} keeps them stopped until it resets at ${time2}, then your first mate starts them.`;
+    return `Wait for ${provider} keeps them stopped until it resets at ${time2}, then your brain starts them.`;
   }
   function cardSpentStartWaitUnread(input2) {
     const provider = input2.provider;
@@ -45506,11 +45506,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `選擇「等待 ${provider}」後，它們會保持停止，直到讀數顯示額度恢復，然後由你的大副啟動。`;
       case "en-XA":
-        return `[Ŵáîţ ƒöŕ ${provider} ķééþš ţĥéɱ šţöþþéð ûñţîļ á ŕéáðîñĝ šĥöŵš îţš áļļöŵáñçé ƀáçķ, ţĥéñ ýöûŕ ƒîŕšţ ɱáţé šţáŕţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţ ƒöŕ ${provider} ķééþš ţĥéɱ šţöþþéð ûñţîļ á ŕéáðîñĝ šĥöŵš îţš áļļöŵáñçé ƀáçķ, ţĥéñ ýöûŕ ƀŕáîñ šţáŕţš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Wait for ‬${provider}‮ keeps them stopped until a reading shows its allowance back, then your first mate starts them.‬`;
+        return `‮Wait for ‬${provider}‮ keeps them stopped until a reading shows its allowance back, then your brain starts them.‬`;
     }
-    return `Wait for ${provider} keeps them stopped until a reading shows its allowance back, then your first mate starts them.`;
+    return `Wait for ${provider} keeps them stopped until a reading shows its allowance back, then your brain starts them.`;
   }
   function cardSpentTryOnce(input2) {
     const provider = input2.provider;
@@ -45540,11 +45540,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果你的大副透過另一個登入（例如你自己的設定傳入的權杖）連到 ${provider}，再試一次會把你的訊息送出一次；如果額度仍已用完，它會再次暫停。`;
       case "en-XA":
-        return `[Îƒ ýöûŕ ƒîŕšţ ɱáţé ŕéáçĥéš ${provider} öñ áñöţĥéŕ šîĝñ-îñ, šûçĥ áš á ţöķéñ ýöûŕ öŵñ šéţûþ þáššéš, ţŕýîñĝ áĝáîñ šéñðš ýöûŕ ɱéššáĝéš öñçé; îƒ ţĥé áļļöŵáñçé îš šţîļļ ûšéð ûþ, îţ þáûšéš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ýöûŕ ƀŕáîñ ŕéáçĥéš ${provider} öñ áñöţĥéŕ šîĝñ-îñ, šûçĥ áš á ţöķéñ ýöûŕ öŵñ šéţûþ þáššéš, ţŕýîñĝ áĝáîñ šéñðš ýöûŕ ɱéššáĝéš öñçé; îƒ ţĥé áļļöŵáñçé îš šţîļļ ûšéð ûþ, îţ þáûšéš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If your first mate reaches ‬${provider}‮ on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.‬`;
+        return `‮If your brain reaches ‬${provider}‮ on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.‬`;
     }
-    return `If your first mate reaches ${provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.`;
+    return `If your brain reaches ${provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.`;
   }
   function cardStallCrashHeld() {
     switch (currentLanguage()) {
@@ -45573,11 +45573,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `應用程式在它的回合中意外停止了兩次，所以沒有「催促」：由你的大副決定是引導它、重新開始還是移走它。`;
       case "en-XA":
-        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥéŕé îš ñö Ñûðĝé: ýöûŕ ƒîŕšţ ɱáţé çĥööšéš ŵĥéţĥéŕ ţö šţééŕ îţ, ŕéšţáŕţ îţ öŕ ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥéŕé îš ñö Ñûðĝé: ýöûŕ ƀŕáîñ çĥööšéš ŵĥéţĥéŕ ţö šţééŕ îţ, ŕéšţáŕţ îţ öŕ ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it.‬`;
+        return `‮The app stopped unexpectedly twice during its turn, so there is no Nudge: your brain chooses whether to steer it, restart it or move it.‬`;
     }
-    return `The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it.`;
+    return `The app stopped unexpectedly twice during its turn, so there is no Nudge: your brain chooses whether to steer it, restart it or move it.`;
   }
   function cardStallPullRequest(input2) {
     const pullRequest = input2.pullRequest;
@@ -45641,11 +45641,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${button}還會請你的大副把這句話保存為此專案的長期指引`;
       case "en-XA":
-        return `[${button} áļšö ášķš ýöûŕ ƒîŕšţ ɱáţé ţö ķééþ ţĥîš áš á šţáñðîñĝ ðîŕéçţîöñ ƒöŕ ţĥîš þŕöĵéçţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${button} áļšö ášķš ýöûŕ ƀŕáîñ ţö ķééþ ţĥîš áš á šţáñðîñĝ ðîŕéçţîöñ ƒöŕ ţĥîš þŕöĵéçţ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${button}‮ also asks your first mate to keep this as a standing direction for this project‬`;
+        return `${button}‮ also asks your brain to keep this as a standing direction for this project‬`;
     }
-    return `${button} also asks your first mate to keep this as a standing direction for this project`;
+    return `${button} also asks your brain to keep this as a standing direction for this project`;
   }
   function cardStandingStripNote() {
     switch (currentLanguage()) {
@@ -45674,11 +45674,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後它涵蓋的寫入會直接送出，不再問你。要收回，請告訴你的大副。`;
       case "en-XA":
-        return `[Ļáţéŕ ŵŕîţéš îţ çöṽéŕš ĝö ŵîţĥöûţ ášķîñĝ ýöû. Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö ţáķé îţ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļáţéŕ ŵŕîţéš îţ çöṽéŕš ĝö ŵîţĥöûţ ášķîñĝ ýöû. Åšķ ýöûŕ ƀŕáîñ ţö ţáķé îţ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Later writes it covers go without asking you. Ask your first mate to take it back.‬`;
+        return `‮Later writes it covers go without asking you. Ask your brain to take it back.‬`;
     }
-    return `Later writes it covers go without asking you. Ask your first mate to take it back.`;
+    return `Later writes it covers go without asking you. Ask your brain to take it back.`;
   }
   function cardStandingYes() {
     switch (currentLanguage()) {
@@ -47371,11 +47371,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副：「${sentence}」`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé: “${sentence}” ~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ: “${sentence}” ~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate: “‬${sentence}‮”‬`;
+        return `‮Your brain: “‬${sentence}‮”‬`;
     }
-    return `Your first mate: “${sentence}”`;
+    return `Your brain: “${sentence}”`;
   }
   function closedDropped(input2) {
     const key = input2.key;
@@ -48266,11 +48266,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `呼叫你的大副或結束通話`;
       case "en-XA":
-        return `[Çáļļ ýöûŕ ƒîŕšţ ɱáţé öŕ éñð ţĥé çáļļ ~~~~~~~~~~~~]`;
+        return `[Çáļļ ýöûŕ ƀŕáîñ öŕ éñð ţĥé çáļļ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Call your first mate or end the call‬`;
+        return `‮Call your brain or end the call‬`;
     }
-    return `Call your first mate or end the call`;
+    return `Call your brain or end the call`;
   }
   function commandCallToggleWords() {
     switch (currentLanguage()) {
@@ -50873,11 +50873,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員, 動畫, 軌道, 不分組, 一起, 大副`;
       case "en-XA":
-        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, ûñĝŕöûþ, ţöĝéţĥéŕ, ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~~~]`;
+        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, ûñĝŕöûþ, ţöĝéţĥéŕ, ƀŕáîñ ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮crew, animation, orbit, ungroup, together, first mate‬`;
+        return `‮crew, animation, orbit, ungroup, together, brain‬`;
     }
-    return `crew, animation, orbit, ungroup, together, first mate`;
+    return `crew, animation, orbit, ungroup, together, brain`;
   }
   function commandCrewGroupingProject() {
     switch (currentLanguage()) {
@@ -51104,11 +51104,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţéš ~~~~]`;
+        return `[Ɓŕáîñš ~~]`;
       case "ar-XB":
-        return `‮First mates‬`;
+        return `‮Brains‬`;
     }
-    return `First mates`;
+    return `Brains`;
   }
   function commandFirstMatesOpen() {
     switch (currentLanguage()) {
@@ -51137,11 +51137,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `切換大副`;
       case "en-XA":
-        return `[Šŵîţçĥ ƒîŕšţ ɱáţé ~~~~~~]`;
+        return `[Šŵîţçĥ ƀŕáîñ ~~~~]`;
       case "ar-XB":
-        return `‮Switch first mate‬`;
+        return `‮Switch brain‬`;
     }
-    return `Switch first mate`;
+    return `Switch brain`;
   }
   function commandFirstMatesOpenWords() {
     switch (currentLanguage()) {
@@ -51170,11 +51170,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副, 電腦, 切換, 其他`;
       case "en-XA":
-        return `[ƒîŕšţ ɱáţé, çöɱþûţéŕ, šŵîţçĥ, öţĥéŕ ~~~~~~~~~~~~]`;
+        return `[ƀŕáîñ, çöɱþûţéŕ, šŵîţçĥ, öţĥéŕ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮first mate, computer, switch, other‬`;
+        return `‮brain, computer, switch, other‬`;
     }
-    return `first mate, computer, switch, other`;
+    return `brain, computer, switch, other`;
   }
   function commandFirstMatesShow(input2) {
     const name = input2.name;
@@ -51204,11 +51204,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `顯示 ${name} 上的大副`;
       case "en-XA":
-        return `[Šĥöŵ ýöûŕ ƒîŕšţ ɱáţé öñ ${name} ~~~~~~~~]`;
+        return `[Šĥöŵ ýöûŕ ƀŕáîñ öñ ${name} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Show your first mate on ‬${name}`;
+        return `‮Show your brain on ‬${name}`;
     }
-    return `Show your first mate on ${name}`;
+    return `Show your brain on ${name}`;
   }
   function commandFirstmateReply() {
     switch (currentLanguage()) {
@@ -51468,11 +51468,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `更新大副所在的電腦`;
       case "en-XA":
-        return `[Ûþðáţé ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ ~~~~~~~~~~~]`;
+        return `[Ûþðáţé ţĥé ƀŕáîñ'š çöɱþûţéŕ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update the first mate's computer‬`;
+        return `‮Update the brain's computer‬`;
     }
-    return `Update the first mate's computer`;
+    return `Update the brain's computer`;
   }
   function commandHomeUpdateWords() {
     switch (currentLanguage()) {
@@ -52491,11 +52491,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法啟動你的大副。此帳號無法讀取可能說明原因的 macOS 記錄。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ šţáŕţ. Ţĥîš áççöûñţ çáññöţ ŕéáð ţĥé ɱáçÖŠ ļöĝ ţĥáţ ɱáý šáý ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çöûļð ñöţ šţáŕţ. Ţĥîš áççöûñţ çáññöţ ŕéáð ţĥé ɱáçÖŠ ļöĝ ţĥáţ ɱáý šáý ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate could not start. This account cannot read the macOS log that may say why.‬`;
+        return `‮Your brain could not start. This account cannot read the macOS log that may say why.‬`;
     }
-    return `Your first mate could not start. This account cannot read the macOS log that may say why.`;
+    return `Your brain could not start. This account cannot read the macOS log that may say why.`;
   }
   function commandNoticeMacNeverRan() {
     switch (currentLanguage()) {
@@ -52524,11 +52524,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已請求 macOS 啟動你的大副，但它從未執行。在這裡開始它，即可在此視窗中執行。`;
       case "en-XA":
-        return `[ɱáçÖŠ ŵáš ášķéð ţö šţáŕţ ýöûŕ ƒîŕšţ ɱáţé áñð ñéṽéŕ ŕáñ îţ. Šţáŕţ îţ ĥéŕé ţö ŕûñ îţ îñ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ɱáçÖŠ ŵáš ášķéð ţö šţáŕţ ýöûŕ ƀŕáîñ áñð ñéṽéŕ ŕáñ îţ. Šţáŕţ îţ ĥéŕé ţö ŕûñ îţ îñ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮macOS was asked to start your first mate and never ran it. Start it here to run it in this window.‬`;
+        return `‮macOS was asked to start your brain and never ran it. Start it here to run it in this window.‬`;
     }
-    return `macOS was asked to start your first mate and never ran it. Start it here to run it in this window.`;
+    return `macOS was asked to start your brain and never ran it. Start it here to run it in this window.`;
   }
   function commandNoticeMacReason(input2) {
     const reason = input2.reason;
@@ -52558,11 +52558,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `macOS 無法啟動你的大副：${reason}`;
       case "en-XA":
-        return `[ɱáçÖŠ çöûļð ñöţ šţáŕţ ýöûŕ ƒîŕšţ ɱáţé: ${reason} ~~~~~~~~~~~~~]`;
+        return `[ɱáçÖŠ çöûļð ñöţ šţáŕţ ýöûŕ ƀŕáîñ: ${reason} ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮macOS could not start your first mate: ‬${reason}`;
+        return `‮macOS could not start your brain: ‬${reason}`;
     }
-    return `macOS could not start your first mate: ${reason}`;
+    return `macOS could not start your brain: ${reason}`;
   }
   function commandNoticeNotAnsweringRetry() {
     switch (currentLanguage()) {
@@ -52591,11 +52591,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副正在執行，但沒有回應。等它，或者在這裡開始以重新連接它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš ŕûññîñĝ ƀûţ ñöţ áñšŵéŕîñĝ. Ŵáîţ ƒöŕ îţ, öŕ šţáŕţ îţ ĥéŕé ţö çöññéçţ ţö îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš ŕûññîñĝ ƀûţ ñöţ áñšŵéŕîñĝ. Ŵáîţ ƒöŕ îţ, öŕ šţáŕţ îţ ĥéŕé ţö çöññéçţ ţö îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is running but not answering. Wait for it, or start it here to connect to it again.‬`;
+        return `‮Your brain is running but not answering. Wait for it, or start it here to connect to it again.‬`;
     }
-    return `Your first mate is running but not answering. Wait for it, or start it here to connect to it again.`;
+    return `Your brain is running but not answering. Wait for it, or start it here to connect to it again.`;
   }
   function commandNoticeStopping() {
     switch (currentLanguage()) {
@@ -52624,11 +52624,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在停止你的大副。它停止後，這個視窗會在這裡開始它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš ƀéîñĝ šţöþþéð. Ţĥîš ŵîñðöŵ šţáŕţš îţ ĥéŕé öñçé îţ ĥáš šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš ƀéîñĝ šţöþþéð. Ţĥîš ŵîñðöŵ šţáŕţš îţ ĥéŕé öñçé îţ ĥáš šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is being stopped. This window starts it here once it has stopped.‬`;
+        return `‮Your brain is being stopped. This window starts it here once it has stopped.‬`;
     }
-    return `Your first mate is being stopped. This window starts it here once it has stopped.`;
+    return `Your brain is being stopped. This window starts it here once it has stopped.`;
   }
   function commandNoticeWindowCrashed() {
     switch (currentLanguage()) {
@@ -52657,11 +52657,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副沒有說明原因就停止了，尚未重新開始。在這裡開始它，即可讓它重新開始。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţöþþéð ŵîţĥöûţ šáýîñĝ ŵĥý áñð ĥáš ñöţ šţáŕţéð áĝáîñ. Šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţöþþéð ŵîţĥöûţ šáýîñĝ ŵĥý áñð ĥáš ñöţ šţáŕţéð áĝáîñ. Šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stopped without saying why and has not started again. Start it here to start it again.‬`;
+        return `‮Your brain stopped without saying why and has not started again. Start it here to start it again.‬`;
     }
-    return `Your first mate stopped without saying why and has not started again. Start it here to start it again.`;
+    return `Your brain stopped without saying why and has not started again. Start it here to start it again.`;
   }
   function commandNoticeWindowNotAnswering() {
     switch (currentLanguage()) {
@@ -52690,11 +52690,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副正在執行，但沒有回應。重新開始它可以停止它並再次開始，或者等它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš ŕûññîñĝ ƀûţ ñöţ áñšŵéŕîñĝ. Ŕéšţáŕţ îţ ţö šţöþ îţ áñð šţáŕţ îţ áĝáîñ, öŕ ŵáîţ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš ŕûññîñĝ ƀûţ ñöţ áñšŵéŕîñĝ. Ŕéšţáŕţ îţ ţö šţöþ îţ áñð šţáŕţ îţ áĝáîñ, öŕ ŵáîţ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is running but not answering. Restart it to stop it and start it again, or wait for it.‬`;
+        return `‮Your brain is running but not answering. Restart it to stop it and start it again, or wait for it.‬`;
     }
-    return `Your first mate is running but not answering. Restart it to stop it and start it again, or wait for it.`;
+    return `Your brain is running but not answering. Restart it to stop it and start it again, or wait for it.`;
   }
   function commandNoticeWindowRestarting() {
     switch (currentLanguage()) {
@@ -52723,11 +52723,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副停止了，正在重新開始。這個視窗在等它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţöþþéð áñð îš šţáŕţîñĝ áĝáîñ. Ţĥîš ŵîñðöŵ ŵáîţš ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţöþþéð áñð îš šţáŕţîñĝ áĝáîñ. Ţĥîš ŵîñðöŵ ŵáîţš ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stopped and is starting again. This window waits for it.‬`;
+        return `‮Your brain stopped and is starting again. This window waits for it.‬`;
     }
-    return `Your first mate stopped and is starting again. This window waits for it.`;
+    return `Your brain stopped and is starting again. This window waits for it.`;
   }
   function commandNoticeWindowStartFailed() {
     switch (currentLanguage()) {
@@ -52756,11 +52756,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副無法開始。在這裡開始它，再試一次。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ šţáŕţ. Šţáŕţ îţ ĥéŕé ţö ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çöûļð ñöţ šţáŕţ. Šţáŕţ îţ ĥéŕé ţö ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate could not start. Start it here to try again.‬`;
+        return `‮Your brain could not start. Start it here to try again.‬`;
     }
-    return `Your first mate could not start. Start it here to try again.`;
+    return `Your brain could not start. Start it here to try again.`;
   }
   function commandNoticeWindowStopped() {
     switch (currentLanguage()) {
@@ -52789,11 +52789,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員已停止。在這裡開始它，即可讓他們重新開始。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ŵéŕé šţöþþéð. Šţáŕţ îţ ĥéŕé ţö šţáŕţ ţĥéɱ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ ŵéŕé šţöþþéð. Šţáŕţ îţ ĥéŕé ţö šţáŕţ ţĥéɱ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and crew were stopped. Start it here to start them again.‬`;
+        return `‮Your brain and crew were stopped. Start it here to start them again.‬`;
     }
-    return `Your first mate and crew were stopped. Start it here to start them again.`;
+    return `Your brain and crew were stopped. Start it here to start them again.`;
   }
   function commandNoticeWindowUpdated() {
     switch (currentLanguage()) {
@@ -52822,11 +52822,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副為了更新而結束，尚未重新開始。在這裡開始它，即可讓它重新開始。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé éñðéð ƒöŕ îţš ûþðáţé áñð ĥáš ñöţ šţáŕţéð áĝáîñ. Šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ éñðéð ƒöŕ îţš ûþðáţé áñð ĥáš ñöţ šţáŕţéð áĝáîñ. Šţáŕţ îţ ĥéŕé ţö šţáŕţ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate ended for its update and has not started again. Start it here to start it again.‬`;
+        return `‮Your brain ended for its update and has not started again. Start it here to start it again.‬`;
     }
-    return `Your first mate ended for its update and has not started again. Start it here to start it again.`;
+    return `Your brain ended for its update and has not started again. Start it here to start it again.`;
   }
   function commandNoticeWindowUpdating() {
     switch (currentLanguage()) {
@@ -52855,11 +52855,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副正在以新版本重新開始。這個視窗在等它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš šţáŕţîñĝ áĝáîñ öñ îţš ñéŵ ṽéŕšîöñ. Ţĥîš ŵîñðöŵ ŵáîţš ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš šţáŕţîñĝ áĝáîñ öñ îţš ñéŵ ṽéŕšîöñ. Ţĥîš ŵîñðöŵ ŵáîţš ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is starting again on its new version. This window waits for it.‬`;
+        return `‮Your brain is starting again on its new version. This window waits for it.‬`;
     }
-    return `Your first mate is starting again on its new version. This window waits for it.`;
+    return `Your brain is starting again on its new version. This window waits for it.`;
   }
   function commandPanelBatchesPanelOpen() {
     switch (currentLanguage()) {
@@ -57111,11 +57111,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已僅為大副保存：${text}`;
       case "en-XA":
-        return `[Ķéþţ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñļý: ${text} ~~~~~~~~~~~]`;
+        return `[Ķéþţ ƒöŕ ýöûŕ ƀŕáîñ öñļý: ${text} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Kept for your first mate only: ‬${text}`;
+        return `‮Kept for your brain only: ‬${text}`;
     }
-    return `Kept for your first mate only: ${text}`;
+    return `Kept for your brain only: ${text}`;
   }
   function correctionKeptHere(input2) {
     const text = input2.text;
@@ -57311,11 +57311,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `僅為大副保存`;
       case "en-XA":
-        return `[Ķééþ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñļý ~~~~~~~~~~]`;
+        return `[Ķééþ ƒöŕ ýöûŕ ƀŕáîñ öñļý ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Keep for your first mate only‬`;
+        return `‮Keep for your brain only‬`;
     }
-    return `Keep for your first mate only`;
+    return `Keep for your brain only`;
   }
   function correctionOfferKeepFor(input2) {
     const project = input2.project;
@@ -57478,11 +57478,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要僅為大副保存這條指示嗎？`;
       case "en-XA":
-        return `[Ķééþ ţĥîš îñšţŕûçţîöñ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñļý? ~~~~~~~~~~~~~~~~]`;
+        return `[Ķééþ ţĥîš îñšţŕûçţîöñ ƒöŕ ýöûŕ ƀŕáîñ öñļý? ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Keep this instruction for your first mate only?‬`;
+        return `‮Keep this instruction for your brain only?‬`;
     }
-    return `Keep this instruction for your first mate only?`;
+    return `Keep this instruction for your brain only?`;
   }
   function correctionOfferReword() {
     switch (currentLanguage()) {
@@ -57713,11 +57713,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副 - ${state2}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé - ${state2} ~~~~~]`;
+        return `[Ɓŕáîñ - ${state2} ~~~]`;
       case "ar-XB":
-        return `‮First mate - ‬${state2}`;
+        return `‮Brain - ‬${state2}`;
     }
-    return `First mate - ${state2}`;
+    return `Brain - ${state2}`;
   }
   function crewLabelReview(input2) {
     const name = input2.name;
@@ -58247,11 +58247,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[Ɓŕáîñ ~~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮Brain‬`;
     }
-    return `First mate`;
+    return `Brain`;
   }
   function crewSummaryPartOf() {
     switch (currentLanguage()) {
@@ -59190,11 +59190,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[Ɓŕáîñ ~~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮Brain‬`;
     }
-    return `First mate`;
+    return `Brain`;
   }
   function crewmateFold() {
     switch (currentLanguage()) {
@@ -59461,11 +59461,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副要求在它這一輪結束後切換到 ${to}`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé ášķéð ţö šŵîţçĥ îţ ţö ${to} ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ ášķéð ţö šŵîţçĥ îţ ţö ${to} ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate asked to switch it to ‬${to}‮ when its turn ends‬`;
+        return `‮your brain asked to switch it to ‬${to}‮ when its turn ends‬`;
     }
-    return `your first mate asked to switch it to ${to} when its turn ends`;
+    return `your brain asked to switch it to ${to} when its turn ends`;
   }
   function crewmateModelSwitchKeptCaptain(input2) {
     const running = input2.running;
@@ -59531,11 +59531,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副保留了 ${running}；切換到 ${to} 已結束`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé ķéþţ ${running}; ţĥé šŵîţçĥ ţö ${to} éñðéð ~~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ ķéþţ ${running}; ţĥé šŵîţçĥ ţö ${to} éñðéð ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate kept ‬${running}‮; the switch to ‬${to}‮ ended‬`;
+        return `‮your brain kept ‬${running}‮; the switch to ‬${to}‮ ended‬`;
     }
-    return `your first mate kept ${running}; the switch to ${to} ended`;
+    return `your brain kept ${running}; the switch to ${to} ended`;
   }
   function crewmateModelSwitchedCaptain(input2) {
     const from = input2.from;
@@ -59601,11 +59601,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副把它從 ${from} 切換到 ${to}`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé šŵîţçĥéð îţ ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ šŵîţçĥéð îţ ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate switched it from ‬${from}‮ to ‬${to}`;
+        return `‮your brain switched it from ‬${from}‮ to ‬${to}`;
     }
-    return `your first mate switched it from ${from} to ${to}`;
+    return `your brain switched it from ${from} to ${to}`;
   }
   function crewmateModelSwitchedProviderCaptain(input2) {
     const from = input2.from;
@@ -59673,11 +59673,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副把它從 ${from} 切換到 ${provider} 上的 ${to}`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé šŵîţçĥéð îţ ƒŕöɱ ${from} ţö ${to} öñ ${provider} ~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ šŵîţçĥéð îţ ƒŕöɱ ${from} ţö ${to} öñ ${provider} ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate switched it from ‬${from}‮ to ‬${to}‮ on ‬${provider}`;
+        return `‮your brain switched it from ‬${from}‮ to ‬${to}‮ on ‬${provider}`;
     }
-    return `your first mate switched it from ${from} to ${to} on ${provider}`;
+    return `your brain switched it from ${from} to ${to} on ${provider}`;
   }
   function crewmateMoreLines(input2) {
     const count = formatNumber(input2.count);
@@ -59931,11 +59931,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副回覆獨立審查`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕš îţš îñðéþéñðéñţ ŕéṽîéŵ ~~~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ áñšŵéŕš îţš îñðéþéñðéñţ ŕéṽîéŵ ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate answers its independent review‬`;
+        return `‮your brain answers its independent review‬`;
     }
-    return `your first mate answers its independent review`;
+    return `your brain answers its independent review`;
   }
   function crewmateMoveReviewReadsValidation() {
     switch (currentLanguage()) {
@@ -60920,11 +60920,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副停止了它這一輪。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţöþþéð îţš ţûŕñ. ~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţöþþéð îţš ţûŕñ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stopped its turn.‬`;
+        return `‮Your brain stopped its turn.‬`;
     }
-    return `Your first mate stopped its turn.`;
+    return `Your brain stopped its turn.`;
   }
   function crewmateStopping() {
     switch (currentLanguage()) {
@@ -61527,11 +61527,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡開啟的 Infinitary 不再顯示你的大副。它仍會接工作。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƒîŕšţ ɱáţé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƀŕáîñ. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary open there stops showing your first mate. It keeps taking work.‬`;
+        return `‮Infinitary open there stops showing your brain. It keeps taking work.‬`;
     }
-    return `Infinitary open there stops showing your first mate. It keeps taking work.`;
+    return `Infinitary open there stops showing your brain. It keeps taking work.`;
   }
   function devicesAbilityCardControlOffTitle(input2) {
     const device = input2.device;
@@ -61561,11 +61561,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `不再允許 ${device} 控制你的大副？`;
       case "en-XA":
-        return `[Šţöþ ${device} çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé? ~~~~~~~~~~~~]`;
+        return `[Šţöþ ${device} çöñţŕöļļîñĝ ýöûŕ ƀŕáîñ? ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Stop ‬${device}‮ controlling your first mate?‬`;
+        return `‮Stop ‬${device}‮ controlling your brain?‬`;
     }
-    return `Stop ${device} controlling your first mate?`;
+    return `Stop ${device} controlling your brain?`;
   }
   function devicesAbilityCardControlOn() {
     switch (currentLanguage()) {
@@ -61594,11 +61594,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡開啟的 Infinitary 會重新顯示你的大副和它的卡片，不需要新連結。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šĥöŵš ýöûŕ ƒîŕšţ ɱáţé áñð îţš çáŕðš áĝáîñ, ŵîţĥ ñö ñéŵ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šĥöŵš ýöûŕ ƀŕáîñ áñð îţš çáŕðš áĝáîñ, ŵîţĥ ñö ñéŵ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary open there shows your first mate and its cards again, with no new link.‬`;
+        return `‮Infinitary open there shows your brain and its cards again, with no new link.‬`;
     }
-    return `Infinitary open there shows your first mate and its cards again, with no new link.`;
+    return `Infinitary open there shows your brain and its cards again, with no new link.`;
   }
   function devicesAbilityCardControlOnTitle(input2) {
     const device = input2.device;
@@ -61628,11 +61628,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `允許 ${device} 控制你的大副？`;
       case "en-XA":
-        return `[Ļéţ ${device} çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé? ~~~~~~~~~~]`;
+        return `[Ļéţ ${device} çöñţŕöļ ýöûŕ ƀŕáîñ? ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Let ‬${device}‮ control your first mate?‬`;
+        return `‮Let ‬${device}‮ control your brain?‬`;
     }
-    return `Let ${device} control your first mate?`;
+    return `Let ${device} control your brain?`;
   }
   function devicesAbilityCardOffThere() {
     switch (currentLanguage()) {
@@ -61793,11 +61793,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已在那裡的任務會在那裡完成。不會有新任務在那裡開始，它的專案會改到你大副所在的電腦上執行。`;
       case "en-XA":
-        return `[Ţášķš áļŕéáðý ţĥéŕé ƒîñîšĥ ţĥéŕé. Ñö ñéŵ ţášķ šţáŕţš ţĥéŕé, áñð îţš þŕöĵéçţš ɱöṽé ţö ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţášķš áļŕéáðý ţĥéŕé ƒîñîšĥ ţĥéŕé. Ñö ñéŵ ţášķ šţáŕţš ţĥéŕé, áñð îţš þŕöĵéçţš ɱöṽé ţö ýöûŕ ƀŕáîñ'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Tasks already there finish there. No new task starts there, and its projects move to your first mate's computer.‬`;
+        return `‮Tasks already there finish there. No new task starts there, and its projects move to your brain's computer.‬`;
     }
-    return `Tasks already there finish there. No new task starts there, and its projects move to your first mate's computer.`;
+    return `Tasks already there finish there. No new task starts there, and its projects move to your brain's computer.`;
   }
   function devicesAbilityCardWorkOffTitle(input2) {
     const device = input2.device;
@@ -61928,11 +61928,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副留在${computer}上。那台電腦可以在那裡開啟的 Infinitary 中控制它，不接工作。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ çáñ çöñţŕöļ îţ ƒŕöɱ Îñƒîñîţáŕý öþéñéð ţĥéŕé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ çáñ çöñţŕöļ îţ ƒŕöɱ Îñƒîñîţáŕý öþéñéð ţĥéŕé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stays on ‬${computer}‮. That computer can control it from Infinitary opened there and takes no work.‬`;
+        return `‮Your brain stays on ‬${computer}‮. That computer can control it from Infinitary opened there and takes no work.‬`;
     }
-    return `Your first mate stays on ${computer}. That computer can control it from Infinitary opened there and takes no work.`;
+    return `Your brain stays on ${computer}. That computer can control it from Infinitary opened there and takes no work.`;
   }
   function devicesAddControlOnlyTitle() {
     switch (currentLanguage()) {
@@ -61961,11 +61961,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `加入只控制你的大副的電腦`;
       case "en-XA":
-        return `[Åðð á çöɱþûţéŕ ţĥáţ öñļý çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~~]`;
+        return `[Åðð á çöɱþûţéŕ ţĥáţ öñļý çöñţŕöļš ýöûŕ ƀŕáîñ ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Add a computer that only controls your first mate‬`;
+        return `‮Add a computer that only controls your brain‬`;
     }
-    return `Add a computer that only controls your first mate`;
+    return `Add a computer that only controls your brain`;
   }
   function devicesAddControlOnlyTitleNamed(input2) {
     const device = input2.device;
@@ -61995,11 +61995,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `加入你的 ${device}，只用來控制你的大副`;
       case "en-XA":
-        return `[Åðð ýöûŕ ${device} ţö öñļý çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~]`;
+        return `[Åðð ýöûŕ ${device} ţö öñļý çöñţŕöļ ýöûŕ ƀŕáîñ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Add your ‬${device}‮ to only control your first mate‬`;
+        return `‮Add your ‬${device}‮ to only control your brain‬`;
     }
-    return `Add your ${device} to only control your first mate`;
+    return `Add your ${device} to only control your brain`;
   }
   function devicesAddOnlyOpen() {
     switch (currentLanguage()) {
@@ -62062,11 +62062,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副留在${computer}上。那台電腦只執行你交給它的專案，無法控制你的大副。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ ŕûñš öñļý ţĥé þŕöĵéçţš ýöû ĝîṽé îţ áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáýš öñ ${computer}. Ţĥáţ çöɱþûţéŕ ŕûñš öñļý ţĥé þŕöĵéçţš ýöû ĝîṽé îţ áñð çáññöţ çöñţŕöļ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stays on ‬${computer}‮. That computer runs only the projects you give it and cannot control your first mate.‬`;
+        return `‮Your brain stays on ‬${computer}‮. That computer runs only the projects you give it and cannot control your brain.‬`;
     }
-    return `Your first mate stays on ${computer}. That computer runs only the projects you give it and cannot control your first mate.`;
+    return `Your brain stays on ${computer}. That computer runs only the projects you give it and cannot control your brain.`;
   }
   function devicesAddWorkOnlyTitle() {
     switch (currentLanguage()) {
@@ -62297,11 +62297,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副留在${computer}上，位於 ${address} 的電腦為它執行工作。加入之後，我也可以改為把你的大副搬到那裡。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ${computer}, áñð ţĥé çöɱþûţéŕ áţ ${address} ŕûñš ŵöŕķ ƒöŕ îţ. Öñçé îţ îš áððéð, Î çáñ ɱöṽé ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáýš öñ ${computer}, áñð ţĥé çöɱþûţéŕ áţ ${address} ŕûñš ŵöŕķ ƒöŕ îţ. Öñçé îţ îš áððéð, Î çáñ ɱöṽé ýöûŕ ƀŕáîñ ţĥéŕé îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stays on ‬${computer}‮, and the computer at ‬${address}‮ runs work for it. Once it is added, I can move your first mate there instead.‬`;
+        return `‮Your brain stays on ‬${computer}‮, and the computer at ‬${address}‮ runs work for it. Once it is added, I can move your brain there instead.‬`;
     }
-    return `Your first mate stays on ${computer}, and the computer at ${address} runs work for it. Once it is added, I can move your first mate there instead.`;
+    return `Your brain stays on ${computer}, and the computer at ${address} runs work for it. Once it is added, I can move your brain there instead.`;
   }
   function devicesAddressCardSetUp() {
     switch (currentLanguage()) {
@@ -62699,11 +62699,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上開啟的應用程式是 Infinitary ${app}，而大副執行的是 Infinitary ${home}。`;
       case "en-XA":
-        return `[Ţĥé áþþ öþéñ öñ ${device} ĥáš Îñƒîñîţáŕý ${app}, áñð ţĥé ƒîŕšţ ɱáţé ŕûñš Îñƒîñîţáŕý ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ öþéñ öñ ${device} ĥáš Îñƒîñîţáŕý ${app}, áñð ţĥé ƀŕáîñ ŕûñš Îñƒîñîţáŕý ${home}. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app open on ‬${device}‮ has Infinitary ‬${app}‮, and the first mate runs Infinitary ‬${home}‮.‬`;
+        return `‮The app open on ‬${device}‮ has Infinitary ‬${app}‮, and the brain runs Infinitary ‬${home}‮.‬`;
     }
-    return `The app open on ${device} has Infinitary ${app}, and the first mate runs Infinitary ${home}.`;
+    return `The app open on ${device} has Infinitary ${app}, and the brain runs Infinitary ${home}.`;
   }
   function devicesAppCardNotNow() {
     switch (currentLanguage()) {
@@ -63529,11 +63529,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新增另一位大副`;
       case "en-XA":
-        return `[Åðð áñöţĥéŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+        return `[Åðð áñöţĥéŕ ƀŕáîñ ~~~~~~]`;
       case "ar-XB":
-        return `‮Add another first mate‬`;
+        return `‮Add another brain‬`;
     }
-    return `Add another first mate`;
+    return `Add another brain`;
   }
   function devicesFirstMatesAnswers() {
     switch (currentLanguage()) {
@@ -63662,11 +63662,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的大副`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé öñ ${name} ~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ öñ ${name} ~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate on ‬${name}`;
+        return `‮Your brain on ‬${name}`;
     }
-    return `Your first mate on ${name}`;
+    return `Your brain on ${name}`;
   }
   function devicesFirstMatesManage() {
     switch (currentLanguage()) {
@@ -63695,11 +63695,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `管理大副`;
       case "en-XA":
-        return `[Ṁáñáĝé ƒîŕšţ ɱáţéš ~~~~~~]`;
+        return `[Ṁáñáĝé ƀŕáîñš ~~~~~]`;
       case "ar-XB":
-        return `‮Manage first mates‬`;
+        return `‮Manage brains‬`;
     }
-    return `Manage first mates`;
+    return `Manage brains`;
   }
   function devicesFirstMatesMenu() {
     switch (currentLanguage()) {
@@ -63728,11 +63728,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţéš ~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñš ~~~~]`;
       case "ar-XB":
-        return `‮Your first mates‬`;
+        return `‮Your brains‬`;
     }
-    return `Your first mates`;
+    return `Your brains`;
   }
   function devicesFirstMatesNotAnswering() {
     switch (currentLanguage()) {
@@ -63827,11 +63827,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `未切換：這台電腦已不再保留這位大副。`;
       case "en-XA":
-        return `[Ñöţ šŵîţçĥéð: ţĥîš çöɱþûţéŕ ñö ļöñĝéŕ ķééþš ţĥîš ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ šŵîţçĥéð: ţĥîš çöɱþûţéŕ ñö ļöñĝéŕ ķééþš ţĥîš ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Not switched: this computer no longer keeps this first mate.‬`;
+        return `‮Not switched: this computer no longer keeps this brain.‬`;
     }
-    return `Not switched: this computer no longer keeps this first mate.`;
+    return `Not switched: this computer no longer keeps this brain.`;
   }
   function devicesFirstMatesShownNow() {
     switch (currentLanguage()) {
@@ -63893,11 +63893,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `切換大副`;
       case "en-XA":
-        return `[Šŵîţçĥ ƒîŕšţ ɱáţé ~~~~~~]`;
+        return `[Šŵîţçĥ ƀŕáîñ ~~~~]`;
       case "ar-XB":
-        return `‮Switch first mate‬`;
+        return `‮Switch brain‬`;
     }
-    return `Switch first mate`;
+    return `Switch brain`;
   }
   function devicesFirstMatesSwitchNamed(input2) {
     const name = input2.name;
@@ -63927,11 +63927,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `切換大副，正在顯示 ${name}`;
       case "en-XA":
-        return `[Šŵîţçĥ ƒîŕšţ ɱáţé, šĥöŵîñĝ ${name} ~~~~~~~~~]`;
+        return `[Šŵîţçĥ ƀŕáîñ, šĥöŵîñĝ ${name} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Switch first mate, showing ‬${name}`;
+        return `‮Switch brain, showing ‬${name}`;
     }
-    return `Switch first mate, showing ${name}`;
+    return `Switch brain, showing ${name}`;
   }
   function devicesFirstMatesThisComputer() {
     switch (currentLanguage()) {
@@ -63993,11 +63993,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `執行位置：這台電腦，現在由它執行你的大副及其工作`;
       case "en-XA":
-        return `[Ŕûñš öñ: ţĥîš çöɱþûţéŕ, ŵĥîçĥ ñöŵ ŕûñš ýöûŕ ƒîŕšţ ɱáţé áñð îţš ŵöŕķ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš öñ: ţĥîš çöɱþûţéŕ, ŵĥîçĥ ñöŵ ŕûñš ýöûŕ ƀŕáîñ áñð îţš ŵöŕķ ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs on: this computer, which now runs your first mate and its work‬`;
+        return `‮Runs on: this computer, which now runs your brain and its work‬`;
     }
-    return `Runs on: this computer, which now runs your first mate and its work`;
+    return `Runs on: this computer, which now runs your brain and its work`;
   }
   function devicesHandOverTask() {
     switch (currentLanguage()) {
@@ -64026,11 +64026,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `現在在這裡執行：你的大副來到了原本執行它的電腦，並接手了它的工作，工作副本和檔案維持不變`;
       case "en-XA":
-        return `[Ŕûñš ĥéŕé ñöŵ: ýöûŕ ƒîŕšţ ɱáţé áŕŕîṽéð öñ ţĥé çöɱþûţéŕ ţĥáţ ŕáñ îţ áñð ţööķ îţš ŵöŕķ öṽéŕ, ŵîţĥ ţĥé šáɱé ŵöŕķîñĝ çöþý áñð ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš ĥéŕé ñöŵ: ýöûŕ ƀŕáîñ áŕŕîṽéð öñ ţĥé çöɱþûţéŕ ţĥáţ ŕáñ îţ áñð ţööķ îţš ŵöŕķ öṽéŕ, ŵîţĥ ţĥé šáɱé ŵöŕķîñĝ çöþý áñð ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files‬`;
+        return `‮Runs here now: your brain arrived on the computer that ran it and took its work over, with the same working copy and files‬`;
     }
-    return `Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files`;
+    return `Runs here now: your brain arrived on the computer that ran it and took its work over, with the same working copy and files`;
   }
   function devicesHomeAccountAsk() {
     switch (currentLanguage()) {
@@ -64059,11 +64059,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要在那裡為你的大副建立一個名為 infinitary 的帳號嗎？`;
       case "en-XA":
-        return `[Ṁáķé áñ áççöûñţ ñáɱéð îñƒîñîţáŕý ţĥéŕé ƒöŕ ýöûŕ ƒîŕšţ ɱáţé? ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁáķé áñ áççöûñţ ñáɱéð îñƒîñîţáŕý ţĥéŕé ƒöŕ ýöûŕ ƀŕáîñ? ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Make an account named infinitary there for your first mate?‬`;
+        return `‮Make an account named infinitary there for your brain?‬`;
     }
-    return `Make an account named infinitary there for your first mate?`;
+    return `Make an account named infinitary there for your brain?`;
   }
   function devicesHomeAccountMake() {
     switch (currentLanguage()) {
@@ -64392,11 +64392,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已停止。你的大副會在 ${computer} 上繼續執行。`;
       case "en-XA":
-        return `[Šţöþþéð. Ýöûŕ ƒîŕšţ ɱáţé ķééþš ŕûññîñĝ öñ ${computer}. ~~~~~~~~~~~~~~~]`;
+        return `[Šţöþþéð. Ýöûŕ ƀŕáîñ ķééþš ŕûññîñĝ öñ ${computer}. ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Stopped. Your first mate keeps running on ‬${computer}‮.‬`;
+        return `‮Stopped. Your brain keeps running on ‬${computer}‮.‬`;
     }
-    return `Stopped. Your first mate keeps running on ${computer}.`;
+    return `Stopped. Your brain keeps running on ${computer}.`;
   }
   function devicesHomeKeyWay() {
     switch (currentLanguage()) {
@@ -64656,23 +64656,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[${count} ɱöŕé šţéþ ñöţ šţáŕţéð · ýöûŕ ƒîŕšţ ɱáţé ķééþš ŕûññîñĝ öñ ${computer} ~~~~~~~~~~~~~~~~~~~~]`;
+            return `[${count} ɱöŕé šţéþ ñöţ šţáŕţéð · ýöûŕ ƀŕáîñ ķééþš ŕûññîñĝ öñ ${computer} ~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[${count} ɱöŕé šţéþš ñöţ šţáŕţéð · ýöûŕ ƒîŕšţ ɱáţé ķééþš ŕûññîñĝ öñ ${computer} ~~~~~~~~~~~~~~~~~~~~]`;
+            return `[${count} ɱöŕé šţéþš ñöţ šţáŕţéð · ýöûŕ ƀŕáîñ ķééþš ŕûññîñĝ öñ ${computer} ~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `${count}‮ more step not started · your first mate keeps running on ‬${computer}`;
+            return `${count}‮ more step not started · your brain keeps running on ‬${computer}`;
           default:
-            return `${count}‮ more steps not started · your first mate keeps running on ‬${computer}`;
+            return `${count}‮ more steps not started · your brain keeps running on ‬${computer}`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `${count} more step not started · your first mate keeps running on ${computer}`;
+        return `${count} more step not started · your brain keeps running on ${computer}`;
       default:
-        return `${count} more steps not started · your first mate keeps running on ${computer}`;
+        return `${count} more steps not started · your brain keeps running on ${computer}`;
     }
   }
   function devicesHomeLinger(input2) {
@@ -64703,11 +64703,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要讓你的大副在重新開機後繼續執行，管理員需在 ${computer} 上執行一次這個指令：`;
       case "en-XA":
-        return `[Ţö ķééþ ýöûŕ ƒîŕšţ ɱáţé ŕûññîñĝ áƒţéŕ á ŕéšţáŕţ, áñ áðɱîñîšţŕáţöŕ ŕûñš ţĥîš öñ ${computer} öñçé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ķééþ ýöûŕ ƀŕáîñ ŕûññîñĝ áƒţéŕ á ŕéšţáŕţ, áñ áðɱîñîšţŕáţöŕ ŕûñš ţĥîš öñ ${computer} öñçé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To keep your first mate running after a restart, an administrator runs this on ‬${computer}‮ once:‬`;
+        return `‮To keep your brain running after a restart, an administrator runs this on ‬${computer}‮ once:‬`;
     }
-    return `To keep your first mate running after a restart, an administrator runs this on ${computer} once:`;
+    return `To keep your brain running after a restart, an administrator runs this on ${computer} once:`;
   }
   function devicesHomeNoPrivate(input2) {
     const computer = input2.computer;
@@ -64770,11 +64770,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把兩台電腦都放到 Tailscale 等私人網路上，然後再要求一次。你的大副會在那裡繼續執行。`;
       case "en-XA":
-        return `[Þûţ ƀöţĥ çöɱþûţéŕš öñ á þŕîṽáţé ñéţŵöŕķ šûçĥ áš Ţáîļšçáļé, ţĥéñ ášķ áĝáîñ. Ýöûŕ ƒîŕšţ ɱáţé ķééþš ŕûññîñĝ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þûţ ƀöţĥ çöɱþûţéŕš öñ á þŕîṽáţé ñéţŵöŕķ šûçĥ áš Ţáîļšçáļé, ţĥéñ ášķ áĝáîñ. Ýöûŕ ƀŕáîñ ķééþš ŕûññîñĝ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Put both computers on a private network such as Tailscale, then ask again. Your first mate keeps running there.‬`;
+        return `‮Put both computers on a private network such as Tailscale, then ask again. Your brain keeps running there.‬`;
     }
-    return `Put both computers on a private network such as Tailscale, then ask again. Your first mate keeps running there.`;
+    return `Put both computers on a private network such as Tailscale, then ask again. Your brain keeps running there.`;
   }
   function devicesHomeNoSystemd(input2) {
     const computer = input2.computer;
@@ -65504,11 +65504,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡啟動你的大副`;
       case "en-XA":
-        return `[Šţáŕţ ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé ~~~~~~~~~]`;
+        return `[Šţáŕţ ýöûŕ ƀŕáîñ ţĥéŕé ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start your first mate there‬`;
+        return `‮Start your brain there‬`;
     }
-    return `Start your first mate there`;
+    return `Start your brain there`;
   }
   function devicesHomeTitle(input2) {
     const computer = input2.computer;
@@ -65538,11 +65538,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在 ${computer} 上設定你的大副`;
       case "en-XA":
-        return `[Šéţţîñĝ ûþ ýöûŕ ƒîŕšţ ɱáţé öñ ${computer} ~~~~~~~~~~]`;
+        return `[Šéţţîñĝ ûþ ýöûŕ ƀŕáîñ öñ ${computer} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Setting up your first mate on ‬${computer}`;
+        return `‮Setting up your brain on ‬${computer}`;
     }
-    return `Setting up your first mate on ${computer}`;
+    return `Setting up your brain on ${computer}`;
   }
   function devicesHomeUnreachable(input2) {
     const computer = input2.computer;
@@ -65573,11 +65573,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法在連接埠 ${port} 連到 ${computer}，你的大副在那裡監聽。`;
       case "en-XA":
-        return `[Çöûļð ñöţ ŕéáçĥ ${computer} öñ þöŕţ ${port}, ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîšţéñš. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ ŕéáçĥ ${computer} öñ þöŕţ ${port}, ŵĥéŕé ýöûŕ ƀŕáîñ ļîšţéñš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Could not reach ‬${computer}‮ on port ‬${port}‮, where your first mate listens.‬`;
+        return `‮Could not reach ‬${computer}‮ on port ‬${port}‮, where your brain listens.‬`;
     }
-    return `Could not reach ${computer} on port ${port}, where your first mate listens.`;
+    return `Could not reach ${computer} on port ${port}, where your brain listens.`;
   }
   function devicesHomeUnreachableWay() {
     switch (currentLanguage()) {
@@ -65606,11 +65606,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請確認兩台電腦一直在同一網路或同一私人網路上，例如 Tailscale。你的大副會在那裡繼續執行；請再要求一次。`;
       case "en-XA":
-        return `[Çĥéçķ ţĥáţ ƀöţĥ çöɱþûţéŕš šţáý öñ ţĥé šáɱé ñéţŵöŕķ öŕ þŕîṽáţé ñéţŵöŕķ, šûçĥ áš Ţáîļšçáļé. Ýöûŕ ƒîŕšţ ɱáţé ķééþš ŕûññîñĝ ţĥéŕé; ášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çĥéçķ ţĥáţ ƀöţĥ çöɱþûţéŕš šţáý öñ ţĥé šáɱé ñéţŵöŕķ öŕ þŕîṽáţé ñéţŵöŕķ, šûçĥ áš Ţáîļšçáļé. Ýöûŕ ƀŕáîñ ķééþš ŕûññîñĝ ţĥéŕé; ášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Check that both computers stay on the same network or private network, such as Tailscale. Your first mate keeps running there; ask again.‬`;
+        return `‮Check that both computers stay on the same network or private network, such as Tailscale. Your brain keeps running there; ask again.‬`;
     }
-    return `Check that both computers stay on the same network or private network, such as Tailscale. Your first mate keeps running there; ask again.`;
+    return `Check that both computers stay on the same network or private network, such as Tailscale. Your brain keeps running there; ask again.`;
   }
   function devicesHomeWaitsLogin(input2) {
     const computer = input2.computer;
@@ -65640,11 +65640,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請在 ${computer} 上登入一次。屆時你的大副會啟動，這裡也會繼續。`;
       case "en-XA":
-        return `[Ļöĝ îñ öñ ${computer} öñçé. Ýöûŕ ƒîŕšţ ɱáţé šţáŕţš ţĥéñ, áñð ţĥîš ĝöéš öñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļöĝ îñ öñ ${computer} öñçé. Ýöûŕ ƀŕáîñ šţáŕţš ţĥéñ, áñð ţĥîš ĝöéš öñ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Log in on ‬${computer}‮ once. Your first mate starts then, and this goes on.‬`;
+        return `‮Log in on ‬${computer}‮ once. Your brain starts then, and this goes on.‬`;
     }
-    return `Log in on ${computer} once. Your first mate starts then, and this goes on.`;
+    return `Log in on ${computer} once. Your brain starts then, and this goes on.`;
   }
   function devicesJoinAddressChip() {
     switch (currentLanguage()) {
@@ -65875,11 +65875,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在另一台 ${computer} 上`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš öñ áñöţĥéŕ ${computer} ~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš öñ áñöţĥéŕ ${computer} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is on another ‬${computer}`;
+        return `‮Your brain is on another ‬${computer}`;
     }
-    return `Your first mate is on another ${computer}`;
+    return `Your brain is on another ${computer}`;
   }
   function devicesJoinKeepHere(input2) {
     const here = input2.here;
@@ -65909,11 +65909,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果想讓大副留在 ${here} 上，請取消並在這裡設定。`;
       case "en-XA":
-        return `[Ţö ķééþ ýöûŕ ƒîŕšţ ɱáţé öñ ${here} îñšţéáð, çáñçéļ áñð šéţ îţ ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ķééþ ýöûŕ ƀŕáîñ öñ ${here} îñšţéáð, çáñçéļ áñð šéţ îţ ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To keep your first mate on ‬${here}‮ instead, cancel and set it up here.‬`;
+        return `‮To keep your brain on ‬${here}‮ instead, cancel and set it up here.‬`;
     }
-    return `To keep your first mate on ${here} instead, cancel and set it up here.`;
+    return `To keep your brain on ${here} instead, cancel and set it up here.`;
   }
   function devicesJoinKeepsOthers() {
     switch (currentLanguage()) {
@@ -65942,11 +65942,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的其他大副會保留。在視窗頂部切換。`;
       case "en-XA":
-        return `[Ýöûŕ öţĥéŕ ƒîŕšţ ɱáţéš šţáý. Šŵîţçĥ ƀéţŵééñ ţĥéɱ áţ ţĥé ţöþ öƒ ţĥé ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öţĥéŕ ƀŕáîñš šţáý. Šŵîţçĥ ƀéţŵééñ ţĥéɱ áţ ţĥé ţöþ öƒ ţĥé ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your other first mates stay. Switch between them at the top of the window.‬`;
+        return `‮Your other brains stay. Switch between them at the top of the window.‬`;
     }
-    return `Your other first mates stay. Switch between them at the top of the window.`;
+    return `Your other brains stay. Switch between them at the top of the window.`;
   }
   function devicesJoinKeyYes(input2) {
     const computer = input2.computer;
@@ -66209,11 +66209,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那台電腦的「設定 → 裝置」中產生，或請你的大副產生。`;
       case "en-XA":
-        return `[Ýöû ɱáķé îţ ţĥéŕé, îñ Šéţţîñĝš → Ðéṽîçéš, öŕ ƀý ášķîñĝ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû ɱáķé îţ ţĥéŕé, îñ Šéţţîñĝš → Ðéṽîçéš, öŕ ƀý ášķîñĝ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You make it there, in Settings → Devices, or by asking your first mate.‬`;
+        return `‮You make it there, in Settings → Devices, or by asking your brain.‬`;
     }
-    return `You make it there, in Settings → Devices, or by asking your first mate.`;
+    return `You make it there, in Settings → Devices, or by asking your brain.`;
   }
   function devicesJoinPickHint(input2) {
     const computer = input2.computer;
@@ -66312,11 +66312,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個連結只接工作，而 ${here} 只控制你的大副。請在那邊建立一個開啟「可以控制你的大副」的連結。`;
       case "en-XA":
-        return `[Ţĥáţ ļîñķ öñļý ţáķéš ŵöŕķ, áñð ${here} öñļý çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé. Ṁáķé á ļîñķ ţĥéŕé ŵîţĥ Çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥáţ ļîñķ öñļý ţáķéš ŵöŕķ, áñð ${here} öñļý çöñţŕöļš ýöûŕ ƀŕáîñ. Ṁáķé á ļîñķ ţĥéŕé ŵîţĥ Çáñ çöñţŕöļ ýöûŕ ƀŕáîñ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮That link only takes work, and ‬${here}‮ only controls your first mate. Make a link there with Can control your first mate on.‬`;
+        return `‮That link only takes work, and ‬${here}‮ only controls your brain. Make a link there with Can control your brain on.‬`;
     }
-    return `That link only takes work, and ${here} only controls your first mate. Make a link there with Can control your first mate on.`;
+    return `That link only takes work, and ${here} only controls your brain. Make a link there with Can control your brain on.`;
   }
   function devicesJoinSetUpChip() {
     switch (currentLanguage()) {
@@ -66345,11 +66345,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `從你大副的電腦上設定`;
       case "en-XA":
-        return `[Šéţ ûþ ƒŕöɱ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ~~~~~~~~~~~~~]`;
+        return `[Šéţ ûþ ƒŕöɱ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Set up from your first mate’s computer‬`;
+        return `‮Set up from your brain’s computer‬`;
     }
-    return `Set up from your first mate’s computer`;
+    return `Set up from your brain’s computer`;
   }
   function devicesJoinSetUpCompare(input2) {
     const address = input2.address;
@@ -66379,11 +66379,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${address} 加入這台電腦時，你大副的電腦會請你比對這一行。`;
       case "en-XA":
-        return `[Ŵĥéñ îţ áððš ţĥîš çöɱþûţéŕ áţ ${address}, ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ášķš ýöû ţö çöɱþáŕé ţĥîš ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ îţ áððš ţĥîš çöɱþûţéŕ áţ ${address}, ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ášķš ýöû ţö çöɱþáŕé ţĥîš ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When it adds this computer at ‬${address}‮, your first mate’s computer asks you to compare this line.‬`;
+        return `‮When it adds this computer at ‬${address}‮, your brain’s computer asks you to compare this line.‬`;
     }
-    return `When it adds this computer at ${address}, your first mate’s computer asks you to compare this line.`;
+    return `When it adds this computer at ${address}, your brain’s computer asks you to compare this line.`;
   }
   function devicesJoinSetUpCopy() {
     switch (currentLanguage()) {
@@ -66478,11 +66478,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `從你大副的電腦上加入這台電腦`;
       case "en-XA":
-        return `[Åðð ţĥîš çöɱþûţéŕ ƒŕöɱ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ~~~~~~~~~~~~~~~~~]`;
+        return `[Åðð ţĥîš çöɱþûţéŕ ƒŕöɱ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Add this computer from your first mate’s computer‬`;
+        return `‮Add this computer from your brain’s computer‬`;
     }
-    return `Add this computer from your first mate’s computer`;
+    return `Add this computer from your brain’s computer`;
   }
   function devicesJoinSetUpKept() {
     switch (currentLanguage()) {
@@ -66511,11 +66511,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡已經設定過內容，所以你大副的電腦加入這台電腦後，這個視窗仍保留自己的大副。之後請用「貼上它的連結」或「用位址加入」加入。`;
       case "en-XA":
-        return `[Šöɱéţĥîñĝ îš áļŕéáðý šéţ ûþ ĥéŕé, šö ţĥîš ŵîñðöŵ ķééþš îţš öŵñ ƒîŕšţ ɱáţé öñçé ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ áððš ţĥîš öñé. Ţĥéñ ĵöîñ îţ ŵîţĥ Þášţé îţš ļîñķ öŕ Ĵöîñ ƀý îţš áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šöɱéţĥîñĝ îš áļŕéáðý šéţ ûþ ĥéŕé, šö ţĥîš ŵîñðöŵ ķééþš îţš öŵñ ƀŕáîñ öñçé ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áððš ţĥîš öñé. Ţĥéñ ĵöîñ îţ ŵîţĥ Þášţé îţš ļîñķ öŕ Ĵöîñ ƀý îţš áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Something is already set up here, so this window keeps its own first mate once your first mate’s computer adds this one. Then join it with Paste its link or Join by its address.‬`;
+        return `‮Something is already set up here, so this window keeps its own brain once your brain’s computer adds this one. Then join it with Paste its link or Join by its address.‬`;
     }
-    return `Something is already set up here, so this window keeps its own first mate once your first mate’s computer adds this one. Then join it with Paste its link or Join by its address.`;
+    return `Something is already set up here, so this window keeps its own brain once your brain’s computer adds this one. Then join it with Paste its link or Join by its address.`;
   }
   function devicesJoinSetUpLocal() {
     switch (currentLanguage()) {
@@ -66775,11 +66775,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡執行著一個在此視窗之外啟動的大副，所以你大副的電腦加入這台電腦後，這個視窗仍留在它旁邊。`;
       case "en-XA":
-        return `[Å ƒîŕšţ ɱáţé šţáŕţéð öûţšîðé ţĥîš ŵîñðöŵ ŕûñš ĥéŕé, šö ţĥîš ŵîñðöŵ šţáýš ƀéšîðé îţ öñçé ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ áððš ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ƀŕáîñ šţáŕţéð öûţšîðé ţĥîš ŵîñðöŵ ŕûñš ĥéŕé, šö ţĥîš ŵîñðöŵ šţáýš ƀéšîðé îţ öñçé ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áððš ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A first mate started outside this window runs here, so this window stays beside it once your first mate’s computer adds this one.‬`;
+        return `‮A brain started outside this window runs here, so this window stays beside it once your brain’s computer adds this one.‬`;
     }
-    return `A first mate started outside this window runs here, so this window stays beside it once your first mate’s computer adds this one.`;
+    return `A brain started outside this window runs here, so this window stays beside it once your brain’s computer adds this one.`;
   }
   function devicesJoinSetUpSub() {
     switch (currentLanguage()) {
@@ -66808,11 +66808,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡的「設定 → 裝置」中選擇「+ 一台電腦」，或請你的大副來做，然後輸入這個位址。之後它會讓這台電腦保持最新，並自己連到它。`;
       case "en-XA":
-        return `[Ţĥéŕé, çĥööšé + Å çöɱþûţéŕ îñ Šéţţîñĝš → Ðéṽîçéš, öŕ ášķ ýöûŕ ƒîŕšţ ɱáţé, áñð ţýþé ţĥîš áððŕéšš. Îţ ţĥéñ ķééþš ţĥîš çöɱþûţéŕ ûþðáţéð áñð ŕéáçĥéš îţ ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéŕé, çĥööšé + Å çöɱþûţéŕ îñ Šéţţîñĝš → Ðéṽîçéš, öŕ ášķ ýöûŕ ƀŕáîñ, áñð ţýþé ţĥîš áððŕéšš. Îţ ţĥéñ ķééþš ţĥîš çöɱþûţéŕ ûþðáţéð áñð ŕéáçĥéš îţ ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮There, choose + A computer in Settings → Devices, or ask your first mate, and type this address. It then keeps this computer updated and reaches it by itself.‬`;
+        return `‮There, choose + A computer in Settings → Devices, or ask your brain, and type this address. It then keeps this computer updated and reaches it by itself.‬`;
     }
-    return `There, choose + A computer in Settings → Devices, or ask your first mate, and type this address. It then keeps this computer updated and reaches it by itself.`;
+    return `There, choose + A computer in Settings → Devices, or ask your brain, and type this address. It then keeps this computer updated and reaches it by itself.`;
   }
   function devicesJoinSetUpUnread() {
     switch (currentLanguage()) {
@@ -66874,11 +66874,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在等待你大副的電腦加入這台電腦。之後這個視窗會自己打開你的大副。`;
       case "en-XA":
-        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ţö áðð ţĥîš öñé. Ţĥîš ŵîñðöŵ ţĥéñ öþéñš ýöûŕ ƒîŕšţ ɱáţé ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ţö áðð ţĥîš öñé. Ţĥîš ŵîñðöŵ ţĥéñ öþéñš ýöûŕ ƀŕáîñ ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting for your first mate’s computer to add this one. This window then opens your first mate by itself.‬`;
+        return `‮Waiting for your brain’s computer to add this one. This window then opens your brain by itself.‬`;
     }
-    return `Waiting for your first mate’s computer to add this one. This window then opens your first mate by itself.`;
+    return `Waiting for your brain’s computer to add this one. This window then opens your brain by itself.`;
   }
   function devicesJoinShows(input2) {
     const computer = input2.computer;
@@ -66909,11 +66909,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${here} 會顯示你的大副。它的卡片、任務和對話都留在那台 ${computer} 上。`;
       case "en-XA":
-        return `[${here} šĥöŵš ýöûŕ ƒîŕšţ ɱáţé. Îţš çáŕðš, ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ţĥáţ ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${here} šĥöŵš ýöûŕ ƀŕáîñ. Îţš çáŕðš, ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ţĥáţ ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${here}‮ shows your first mate. Its cards, tasks and conversation stay on that ‬${computer}‮.‬`;
+        return `${here}‮ shows your brain. Its cards, tasks and conversation stay on that ‬${computer}‮.‬`;
     }
-    return `${here} shows your first mate. Its cards, tasks and conversation stay on that ${computer}.`;
+    return `${here} shows your brain. Its cards, tasks and conversation stay on that ${computer}.`;
   }
   function devicesJoinStaysBeside() {
     switch (currentLanguage()) {
@@ -66942,11 +66942,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡執行著一個在此視窗之外啟動的大副。要從此視窗加入另一台電腦，請先停止它。`;
       case "en-XA":
-        return `[Å ƒîŕšţ ɱáţé šţáŕţéð öûţšîðé ţĥîš ŵîñðöŵ ŕûñš ĥéŕé. Šţöþ îţ ƒîŕšţ ţö ĵöîñ áñöţĥéŕ çöɱþûţéŕ ƒŕöɱ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ƀŕáîñ šţáŕţéð öûţšîðé ţĥîš ŵîñðöŵ ŕûñš ĥéŕé. Šţöþ îţ ƒîŕšţ ţö ĵöîñ áñöţĥéŕ çöɱþûţéŕ ƒŕöɱ ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A first mate started outside this window runs here. Stop it first to join another computer from this window.‬`;
+        return `‮A brain started outside this window runs here. Stop it first to join another computer from this window.‬`;
     }
-    return `A first mate started outside this window runs here. Stop it first to join another computer from this window.`;
+    return `A brain started outside this window runs here. Stop it first to join another computer from this window.`;
   }
   function devicesJoinTakeWork() {
     switch (currentLanguage()) {
@@ -67044,11 +67044,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個連結讓 ${here} 為位於 ${address} 的 ${computer} 上的大副接工作。它無法控制該大副。`;
       case "en-XA":
-        return `[Ţĥîš ļîñķ ļéţš ${here} ţáķé ŵöŕķ ƒöŕ ţĥé ƒîŕšţ ɱáţé öñ ţĥé ${computer} áţ ${address}. Îţ çáññöţ çöñţŕöļ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ļîñķ ļéţš ${here} ţáķé ŵöŕķ ƒöŕ ţĥé ƀŕáîñ öñ ţĥé ${computer} áţ ${address}. Îţ çáññöţ çöñţŕöļ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This link lets ‬${here}‮ take work for the first mate on the ‬${computer}‮ at ‬${address}‮. It cannot control it.‬`;
+        return `‮This link lets ‬${here}‮ take work for the brain on the ‬${computer}‮ at ‬${address}‮. It cannot control it.‬`;
     }
-    return `This link lets ${here} take work for the first mate on the ${computer} at ${address}. It cannot control it.`;
+    return `This link lets ${here} take work for the brain on the ${computer} at ${address}. It cannot control it.`;
   }
   function devicesJoinWorkOnlySay() {
     switch (currentLanguage()) {
@@ -67278,11 +67278,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 目前使用 SSH。移動後，那裡的大副會接手它的工作，不再需要連到它的 SSH 連線。`;
       case "en-XA":
-        return `[${computer} ûšéš ŠŠĤ ñöŵ. Åƒţéŕ ţĥé ɱöṽé, ţĥé ƒîŕšţ ɱáţé ţĥéŕé ţáķéš öṽéŕ îţš ŵöŕķ áñð ñééðš ñö ŠŠĤ çöññéçţîöñ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} ûšéš ŠŠĤ ñöŵ. Åƒţéŕ ţĥé ɱöṽé, ţĥé ƀŕáîñ ţĥéŕé ţáķéš öṽéŕ îţš ŵöŕķ áñð ñééðš ñö ŠŠĤ çöññéçţîöñ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${computer}‮ uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.‬`;
+        return `${computer}‮ uses SSH now. After the move, the brain there takes over its work and needs no SSH connection to it.‬`;
     }
-    return `${computer} uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.`;
+    return `${computer} uses SSH now. After the move, the brain there takes over its work and needs no SSH connection to it.`;
   }
   function devicesMoveFirstMateStops(input2) {
     const computer = input2.computer;
@@ -67313,11 +67313,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你於 ${computer} 上登入 ${provider} 之前，你的大副無法在那裡回覆，所以請在搬移前先在那裡登入。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çáññöţ áñšŵéŕ öñ ${computer} ûñţîļ ýöû šîĝñ îñ ţö ${provider} ţĥéŕé, šö šîĝñ îñ ţĥéŕé ƀéƒöŕé ýöû ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çáññöţ áñšŵéŕ öñ ${computer} ûñţîļ ýöû šîĝñ îñ ţö ${provider} ţĥéŕé, šö šîĝñ îñ ţĥéŕé ƀéƒöŕé ýöû ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate cannot answer on ‬${computer}‮ until you sign in to ‬${provider}‮ there, so sign in there before you move it.‬`;
+        return `‮Your brain cannot answer on ‬${computer}‮ until you sign in to ‬${provider}‮ there, so sign in there before you move it.‬`;
     }
-    return `Your first mate cannot answer on ${computer} until you sign in to ${provider} there, so sign in there before you move it.`;
+    return `Your brain cannot answer on ${computer} until you sign in to ${provider} there, so sign in there before you move it.`;
   }
   function devicesMoveGiveAddress() {
     switch (currentLanguage()) {
@@ -67416,11 +67416,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在列出你的大副的紀錄中的檔案，以複製到 ${computer}：目前已找到 ${count} 個。`;
       case "en-XA":
-        return `[Ļîšţîñĝ ţĥé ƒîļéš öƒ ýöûŕ ƒîŕšţ ɱáţé'š ŕéçöŕð ţö çöþý ţö ${computer}: ${count} ƒöûñð šö ƒáŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļîšţîñĝ ţĥé ƒîļéš öƒ ýöûŕ ƀŕáîñ'š ŕéçöŕð ţö çöþý ţö ${computer}: ${count} ƒöûñð šö ƒáŕ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Listing the files of your first mate's record to copy to ‬${computer}‮: ‬${count}‮ found so far.‬`;
+        return `‮Listing the files of your brain's record to copy to ‬${computer}‮: ‬${count}‮ found so far.‬`;
     }
-    return `Listing the files of your first mate's record to copy to ${computer}: ${count} found so far.`;
+    return `Listing the files of your brain's record to copy to ${computer}: ${count} found so far.`;
   }
   function devicesMoveListing(input2) {
     const computer = input2.computer;
@@ -67450,11 +67450,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在列出你的大副的紀錄中的檔案，以複製到 ${computer}。`;
       case "en-XA":
-        return `[Ļîšţîñĝ ţĥé ƒîļéš öƒ ýöûŕ ƒîŕšţ ɱáţé'š ŕéçöŕð ţö çöþý ţö ${computer}. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļîšţîñĝ ţĥé ƒîļéš öƒ ýöûŕ ƀŕáîñ'š ŕéçöŕð ţö çöþý ţö ${computer}. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Listing the files of your first mate's record to copy to ‬${computer}‮.‬`;
+        return `‮Listing the files of your brain's record to copy to ‬${computer}‮.‬`;
     }
-    return `Listing the files of your first mate's record to copy to ${computer}.`;
+    return `Listing the files of your brain's record to copy to ${computer}.`;
   }
   function devicesMoveLookOff() {
     switch (currentLanguage()) {
@@ -67483,11 +67483,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Computer cleanup 作業手冊關閉時，你的大副無法查找可騰出的空間。請先在 設定、作業手冊 中開啟它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çáññöţ ļööķ ƒöŕ šþáçé ŵĥîļé ţĥé Çöɱþûţéŕ çļéáñûþ ŕûñƀööķ îš öƒƒ. Ţûŕñ îţ öñ îñ Šéţţîñĝš, Ŕûñƀööķš, ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çáññöţ ļööķ ƒöŕ šþáçé ŵĥîļé ţĥé Çöɱþûţéŕ çļéáñûþ ŕûñƀööķ îš öƒƒ. Ţûŕñ îţ öñ îñ Šéţţîñĝš, Ŕûñƀööķš, ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.‬`;
+        return `‮Your brain cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.‬`;
     }
-    return `Your first mate cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.`;
+    return `Your brain cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.`;
   }
   function devicesMoveLookRoom(input2) {
     const computer = input2.computer;
@@ -67551,11 +67551,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副正在 ${computer} 上開始查看。它的卡片會列出可以刪除的內容。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš šţáŕţîñĝ á ļööķ öñ ${computer}. Îţš çáŕð ŵîļļ ļîšţ ŵĥáţ çáñ ĝö. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš šţáŕţîñĝ á ļööķ öñ ${computer}. Îţš çáŕð ŵîļļ ļîšţ ŵĥáţ çáñ ĝö. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is starting a look on ‬${computer}‮. Its card will list what can go.‬`;
+        return `‮Your brain is starting a look on ‬${computer}‮. Its card will list what can go.‬`;
     }
-    return `Your first mate is starting a look on ${computer}. Its card will list what can go.`;
+    return `Your brain is starting a look on ${computer}. Its card will list what can go.`;
   }
   function devicesMovePanelBarLabel(input2) {
     const computer = input2.computer;
@@ -67689,11 +67689,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副會一直工作到最後一次複製。任一台電腦睡眠時，搬移會暫停。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ķééþš ŵöŕķîñĝ ûñţîļ ţĥé ļášţ çöþý. Ţĥé ɱöṽé þáûšéš ŵĥîļé éîţĥéŕ çöɱþûţéŕ šļééþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ûñţîļ ţĥé ļášţ çöþý. Ţĥé ɱöṽé þáûšéš ŵĥîļé éîţĥéŕ çöɱþûţéŕ šļééþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate keeps working until the last copy. The move pauses while either computer sleeps.‬`;
+        return `‮Your brain keeps working until the last copy. The move pauses while either computer sleeps.‬`;
     }
-    return `Your first mate keeps working until the last copy. The move pauses while either computer sleeps.`;
+    return `Your brain keeps working until the last copy. The move pauses while either computer sleeps.`;
   }
   function devicesMovePanelFootMoved() {
     switch (currentLanguage()) {
@@ -67755,11 +67755,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已為最後一次複製停下，所以搬移不能再取消。任一台電腦睡眠時，搬移會暫停。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţöþþéð ƒöŕ ţĥé ļášţ çöþý, šö ţĥé ɱöṽé çáñ ñö ļöñĝéŕ ƀé çáñçéļļéð. Ţĥé ɱöṽé þáûšéš ŵĥîļé éîţĥéŕ çöɱþûţéŕ šļééþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţöþþéð ƒöŕ ţĥé ļášţ çöþý, šö ţĥé ɱöṽé çáñ ñö ļöñĝéŕ ƀé çáñçéļļéð. Ţĥé ɱöṽé þáûšéš ŵĥîļé éîţĥéŕ çöɱþûţéŕ šļééþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate stopped for the last copy, so the move can no longer be cancelled. The move pauses while either computer sleeps.‬`;
+        return `‮Your brain stopped for the last copy, so the move can no longer be cancelled. The move pauses while either computer sleeps.‬`;
     }
-    return `Your first mate stopped for the last copy, so the move can no longer be cancelled. The move pauses while either computer sleeps.`;
+    return `Your brain stopped for the last copy, so the move can no longer be cancelled. The move pauses while either computer sleeps.`;
   }
   function devicesMovePanelLeft(input2) {
     const duration2 = input2.duration;
@@ -67789,11 +67789,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `約 ${duration2} 後你的大副暫停`;
       case "en-XA":
-        return `[Åƀöûţ ${duration2} ûñţîļ ýöûŕ ƒîŕšţ ɱáţé þáûšéš ~~~~~~~~~~~~]`;
+        return `[Åƀöûţ ${duration2} ûñţîļ ýöûŕ ƀŕáîñ þáûšéš ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮About ‬${duration2}‮ until your first mate pauses‬`;
+        return `‮About ‬${duration2}‮ until your brain pauses‬`;
     }
-    return `About ${duration2} until your first mate pauses`;
+    return `About ${duration2} until your brain pauses`;
   }
   function devicesMovePanelLeftLater() {
     switch (currentLanguage()) {
@@ -68061,11 +68061,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在把你的大副搬移到 ${computer}`;
       case "en-XA":
-        return `[Ṁöṽîñĝ ýöûŕ ƒîŕšţ ɱáţé ţö ${computer} ~~~~~~~~~]`;
+        return `[Ṁöṽîñĝ ýöûŕ ƀŕáîñ ţö ${computer} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Moving your first mate to ‬${computer}`;
+        return `‮Moving your brain to ‬${computer}`;
     }
-    return `Moving your first mate to ${computer}`;
+    return `Moving your brain to ${computer}`;
   }
   function devicesMovePanelTook(input2) {
     const duration2 = input2.duration;
@@ -68305,11 +68305,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 在它會提供給你裝置的所有位址上都沒能連線到 ${computer}，所以搬移後可能無法在那裡連線到你的大副。立即搬移仍然可用。`;
       case "en-XA":
-        return `[${device} çöûļð ñöţ ŕéáçĥ ${computer} áţ áñý áððŕéšš îţ ŵöûļð ĝîṽé ýöûŕ ðéṽîçéš, šö îţ ɱáý ñöţ ŕéáçĥ ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé áƒţéŕ ţĥé ɱöṽé. Ṁöṽé ñöŵ šţîļļ ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} çöûļð ñöţ ŕéáçĥ ${computer} áţ áñý áððŕéšš îţ ŵöûļð ĝîṽé ýöûŕ ðéṽîçéš, šö îţ ɱáý ñöţ ŕéáçĥ ýöûŕ ƀŕáîñ ţĥéŕé áƒţéŕ ţĥé ɱöṽé. Ṁöṽé ñöŵ šţîļļ ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ could not reach ‬${computer}‮ at any address it would give your devices, so it may not reach your first mate there after the move. Move now still goes.‬`;
+        return `${device}‮ could not reach ‬${computer}‮ at any address it would give your devices, so it may not reach your brain there after the move. Move now still goes.‬`;
     }
-    return `${device} could not reach ${computer} at any address it would give your devices, so it may not reach your first mate there after the move. Move now still goes.`;
+    return `${device} could not reach ${computer} at any address it would give your devices, so it may not reach your brain there after the move. Move now still goes.`;
   }
   function devicesMoveReachDevices(input2) {
     const computer = input2.computer;
@@ -68340,11 +68340,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${devices} 已連線到 ${computer}，搬移後也能在那裡連線到你的大副。`;
       case "en-XA":
-        return `[${devices} ŕéáçĥéð ${computer}, šö ţĥéý çáñ ŕéáçĥ ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${devices} ŕéáçĥéð ${computer}, šö ţĥéý çáñ ŕéáçĥ ýöûŕ ƀŕáîñ ţĥéŕé áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${devices}‮ reached ‬${computer}‮, so they can reach your first mate there after the move.‬`;
+        return `${devices}‮ reached ‬${computer}‮, so they can reach your brain there after the move.‬`;
     }
-    return `${devices} reached ${computer}, so they can reach your first mate there after the move.`;
+    return `${devices} reached ${computer}, so they can reach your brain there after the move.`;
   }
   function devicesMoveReachFailed(input2) {
     const computer = input2.computer;
@@ -68509,11 +68509,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 在它會提供給你裝置的所有位址上都沒有回應，所以你的裝置無法在那裡連線到你的大副。在有位址回應之前，你的大副會留在這裡。`;
       case "en-XA":
-        return `[${computer} áñšŵéŕéð áţ ñöñé öƒ ţĥé áððŕéššéš îţ ŵöûļð ĝîṽé ýöûŕ ðéṽîçéš, šö ţĥéý çöûļð ñöţ ŕéáçĥ ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé. Ýöûŕ ƒîŕšţ ɱáţé šţáýš ĥéŕé ûñţîļ öñé áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} áñšŵéŕéð áţ ñöñé öƒ ţĥé áððŕéššéš îţ ŵöûļð ĝîṽé ýöûŕ ðéṽîçéš, šö ţĥéý çöûļð ñöţ ŕéáçĥ ýöûŕ ƀŕáîñ ţĥéŕé. Ýöûŕ ƀŕáîñ šţáýš ĥéŕé ûñţîļ öñé áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${computer}‮ answered at none of the addresses it would give your devices, so they could not reach your first mate there. Your first mate stays here until one answers.‬`;
+        return `${computer}‮ answered at none of the addresses it would give your devices, so they could not reach your brain there. Your brain stays here until one answers.‬`;
     }
-    return `${computer} answered at none of the addresses it would give your devices, so they could not reach your first mate there. Your first mate stays here until one answers.`;
+    return `${computer} answered at none of the addresses it would give your devices, so they could not reach your brain there. Your brain stays here until one answers.`;
   }
   function devicesMoveReachNotHere(input2) {
     const computer = input2.computer;
@@ -69405,11 +69405,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從這裡開始暫停`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé þáûšéš ƒŕöɱ ĥéŕé ~~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ þáûšéš ƒŕöɱ ĥéŕé ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate pauses from here‬`;
+        return `‮your brain pauses from here‬`;
     }
-    return `your first mate pauses from here`;
+    return `your brain pauses from here`;
   }
   function devicesMoveStepLaunching() {
     switch (currentLanguage()) {
@@ -69438,11 +69438,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在那邊啟動你的大副`;
       case "en-XA":
-        return `[šţáŕţîñĝ ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé ~~~~~~~~~~]`;
+        return `[šţáŕţîñĝ ýöûŕ ƀŕáîñ ţĥéŕé ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮starting your first mate there‬`;
+        return `‮starting your brain there‬`;
     }
-    return `starting your first mate there`;
+    return `starting your brain there`;
   }
   function devicesMoveStepList() {
     switch (currentLanguage()) {
@@ -69899,11 +69899,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在那邊安置你的大副`;
       case "en-XA":
-        return `[þûţţîñĝ ýöûŕ ƒîŕšţ ɱáţé îñ þļáçé ţĥéŕé ~~~~~~~~~~~~~]`;
+        return `[þûţţîñĝ ýöûŕ ƀŕáîñ îñ þļáçé ţĥéŕé ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮putting your first mate in place there‬`;
+        return `‮putting your brain in place there‬`;
     }
-    return `putting your first mate in place there`;
+    return `putting your brain in place there`;
   }
   function devicesMoveStepTasks() {
     switch (currentLanguage()) {
@@ -70138,11 +70138,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已從 ${from} 搬到 ${computer}，會在登入 ${computer} 時啟動`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð šţáŕţš ŵĥéñ ${computer} šîĝñš îñ ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð šţáŕţš ŵĥéñ ${computer} šîĝñš îñ ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate moved from ‬${from}‮ to ‬${computer}‮, and starts when ‬${computer}‮ signs in‬`;
+        return `‮Your brain moved from ‬${from}‮ to ‬${computer}‮, and starts when ‬${computer}‮ signs in‬`;
     }
-    return `Your first mate moved from ${from} to ${computer}, and starts when ${computer} signs in`;
+    return `Your brain moved from ${from} to ${computer}, and starts when ${computer} signs in`;
   }
   function devicesMovedNotAtLogin(input2) {
     const computer = input2.computer;
@@ -70173,11 +70173,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已從 ${from} 搬到 ${computer}，不會在登入 ${computer} 時啟動。如要變更，請在 ${computer} 的 設定 → 一般 中開啟「登入時啟動」`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð ðöéš ñöţ šţáŕţ ŵĥéñ ${computer} šîĝñš îñ. Ţö çĥáñĝé ţĥáţ, ţûŕñ öñ Šţáŕţ áţ ļöĝîñ îñ Šéţţîñĝš → Ĝéñéŕáļ öñ ${computer} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð ðöéš ñöţ šţáŕţ ŵĥéñ ${computer} šîĝñš îñ. Ţö çĥáñĝé ţĥáţ, ţûŕñ öñ Šţáŕţ áţ ļöĝîñ îñ Šéţţîñĝš → Ĝéñéŕáļ öñ ${computer} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate moved from ‬${from}‮ to ‬${computer}‮, and does not start when ‬${computer}‮ signs in. To change that, turn on Start at login in Settings → General on ‬${computer}`;
+        return `‮Your brain moved from ‬${from}‮ to ‬${computer}‮, and does not start when ‬${computer}‮ signs in. To change that, turn on Start at login in Settings → General on ‬${computer}`;
     }
-    return `Your first mate moved from ${from} to ${computer}, and does not start when ${computer} signs in. To change that, turn on Start at login in Settings → General on ${computer}`;
+    return `Your brain moved from ${from} to ${computer}, and does not start when ${computer} signs in. To change that, turn on Start at login in Settings → General on ${computer}`;
   }
   function devicesNearbyPort() {
     switch (currentLanguage()) {
@@ -70770,11 +70770,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，請在你的大副所在電腦的「裝置」中透過「遠端登入」更新它。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, ûþðáţé îţ öṽéŕ Ŕéɱöţé Ļöĝîñ îñ Ðéṽîçéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, ûþðáţé îţ öṽéŕ Ŕéɱöţé Ļöĝîñ îñ Ðéṽîçéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
+        return `‮If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your brain lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
     }
-    return `If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
+    return `If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your brain lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
   }
   function devicesPackageOrderCard() {
     switch (currentLanguage()) {
@@ -72216,11 +72216,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 現在為另一位大副工作。`;
       case "en-XA":
-        return `[${device} ŕûñš ŵöŕķ ƒöŕ áñöţĥéŕ ƒîŕšţ ɱáţé ñöŵ. ~~~~~~~~~~~~~]`;
+        return `[${device} ŕûñš ŵöŕķ ƒöŕ áñöţĥéŕ ƀŕáîñ ñöŵ. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ runs work for another first mate now.‬`;
+        return `${device}‮ runs work for another brain now.‬`;
     }
-    return `${device} runs work for another first mate now.`;
+    return `${device} runs work for another brain now.`;
   }
   function devicesRestartOtherFirstmateNext() {
     switch (currentLanguage()) {
@@ -73399,11 +73399,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它可以在 ${here} 上開啟的 Infinitary 中控制你的大副，不接工作。`;
       case "en-XA":
-        return `[Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ƒŕöɱ Îñƒîñîţáŕý öþéñéð öñ ${here}, áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ƒŕöɱ Îñƒîñîţáŕý öþéñéð öñ ${here}, áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It can control your first mate from Infinitary opened on ‬${here}‮, and takes no work.‬`;
+        return `‮It can control your brain from Infinitary opened on ‬${here}‮, and takes no work.‬`;
     }
-    return `It can control your first mate from Infinitary opened on ${here}, and takes no work.`;
+    return `It can control your brain from Infinitary opened on ${here}, and takes no work.`;
   }
   function devicesTerminalJoinNotSaved(input2) {
     const here = input2.here;
@@ -73502,11 +73502,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它只接工作，無法控制你的大副。`;
       case "en-XA":
-        return `[Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It takes work only and cannot control your first mate.‬`;
+        return `‮It takes work only and cannot control your brain.‬`;
     }
-    return `It takes work only and cannot control your first mate.`;
+    return `It takes work only and cannot control your brain.`;
   }
   function devicesUpdateApp() {
     switch (currentLanguage()) {
@@ -74009,11 +74009,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 開始把這台電腦的工作併入你的大副，但中途停止後未能把一切恢復原狀。Infinitary 每次開啟時都會再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šţáŕţéð ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƒîŕšţ ɱáţé áñð çöûļð ñöţ þûţ éṽéŕýţĥîñĝ ƀáçķ áƒţéŕ îţ šţöþþéð þáŕţ ŵáý. Îñƒîñîţáŕý ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý šţáŕţéð ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƀŕáîñ áñð çöûļð ñöţ þûţ éṽéŕýţĥîñĝ ƀáçķ áƒţéŕ îţ šţöþþéð þáŕţ ŵáý. Îñƒîñîţáŕý ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.‬`;
+        return `‮Infinitary started joining this computer's work into your brain and could not put everything back after it stopped part way. Infinitary tries again each time it opens.‬`;
     }
-    return `Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.`;
+    return `Infinitary started joining this computer's work into your brain and could not put everything back after it stopped part way. Infinitary tries again each time it opens.`;
   }
   function devicesWorkJoinHeldNext() {
     switch (currentLanguage()) {
@@ -74108,11 +74108,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦的工作已併入你的大副：它的訂閱、登入和任務現在都歸你的大副所有，設定 → 裝置中只顯示一台電腦`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĵöîñéð ýöûŕ ƒîŕšţ ɱáţé: îţš šûƀšçŕîþţîöñš, šîĝñ-îñš áñð ţášķš áŕé ýöûŕ ƒîŕšţ ɱáţé'š öŵñ ñöŵ, áñð Šéţţîñĝš → Ðéṽîçéš šĥöŵš öñé çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĵöîñéð ýöûŕ ƀŕáîñ: îţš šûƀšçŕîþţîöñš, šîĝñ-îñš áñð ţášķš áŕé ýöûŕ ƀŕáîñ'š öŵñ ñöŵ, áñð Šéţţîñĝš → Ðéṽîçéš šĥöŵš öñé çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer‬`;
+        return `‮This computer's work joined your brain: its subscriptions, sign-ins and tasks are your brain's own now, and Settings → Devices shows one computer‬`;
     }
-    return `This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer`;
+    return `This computer's work joined your brain: its subscriptions, sign-ins and tasks are your brain's own now, and Settings → Devices shows one computer`;
   }
   function devicesWorkSavedByNewer() {
     switch (currentLanguage()) {
@@ -76565,11 +76565,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副 · `;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ·  ~~~~~]`;
+        return `[Ɓŕáîñ ·  ~~~]`;
       case "ar-XB":
-        return `‮First mate · ‬`;
+        return `‮Brain · ‬`;
     }
-    return `First mate · `;
+    return `Brain · `;
   }
   function feedCaptainImage() {
     switch (currentLanguage()) {
@@ -77134,11 +77134,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 不能再控制你的大副了。${where}`;
       case "en-XA":
-        return `[${name} çáñ ñö ļöñĝéŕ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé.${where} ~~~~~~~~~~~~~]`;
+        return `[${name} çáñ ñö ļöñĝéŕ çöñţŕöļ ýöûŕ ƀŕáîñ.${where} ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ can no longer control your first mate.‬${where}`;
+        return `${name}‮ can no longer control your brain.‬${where}`;
     }
-    return `${name} can no longer control your first mate.${where}`;
+    return `${name} can no longer control your brain.${where}`;
   }
   function feedComputerControlOn(input2) {
     const name = input2.name;
@@ -77169,11 +77169,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 現在可以控制你的大副了。${where}`;
       case "en-XA":
-        return `[${name} çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ñöŵ.${where} ~~~~~~~~~~~]`;
+        return `[${name} çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ñöŵ.${where} ~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ can control your first mate now.‬${where}`;
+        return `${name}‮ can control your brain now.‬${where}`;
     }
-    return `${name} can control your first mate now.${where}`;
+    return `${name} can control your brain now.${where}`;
   }
   function feedComputerCopiesKept(input2) {
     const count = formatNumber(input2.count);
@@ -77327,11 +77327,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在${computer}上。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƀŕáîñ áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƀŕáîñ'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ‬${computer}‮.‬`;
+        return `${name}‮ joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on ‬${computer}‮.‬`;
     }
-    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ${computer}.`;
+    return `${name} joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on ${computer}.`;
   }
   function feedComputerJoinedControlOnlyLocal(input2) {
     const computer = input2.computer;
@@ -77362,11 +77362,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在${computer}上。它透過這個網路連上${computer}。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. Îţ ŕéáçĥéð ${computer} öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƀŕáîñ áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƀŕáîñ'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. Îţ ŕéáçĥéð ${computer} öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ‬${computer}‮. It reached ‬${computer}‮ on this network.‬`;
+        return `${name}‮ joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on ‬${computer}‮. It reached ‬${computer}‮ on this network.‬`;
     }
-    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ${computer}. It reached ${computer} on this network.`;
+    return `${name} joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on ${computer}. It reached ${computer} on this network.`;
   }
   function feedComputerJoinedControlOnlyPrivate(input2) {
     const computer = input2.computer;
@@ -77397,11 +77397,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 已加入。它可以控制你的大副，不接工作。你的大副的任務和對話留在${computer}上。它透過你的私人網路連上${computer}。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƒîŕšţ ɱáţé'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. Îţ ŕéáçĥéð ${computer} öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ çáñ çöñţŕöļ ýöûŕ ƀŕáîñ áñð ţáķéš ñö ŵöŕķ. Ýöûŕ ƀŕáîñ'š ţášķš áñð çöñṽéŕšáţîöñ šţáý öñ ${computer}. Îţ ŕéáçĥéð ${computer} öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ‬${computer}‮. It reached ‬${computer}‮ on your private network.‬`;
+        return `${name}‮ joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on ‬${computer}‮. It reached ‬${computer}‮ on your private network.‬`;
     }
-    return `${name} joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on ${computer}. It reached ${computer} on your private network.`;
+    return `${name} joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on ${computer}. It reached ${computer} on your private network.`;
   }
   function feedComputerJoinedWorkOnly(input2) {
     const name = input2.name;
@@ -77431,11 +77431,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 已加入。它只接工作，無法控制你的大副。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It takes work only and cannot control your first mate.‬`;
+        return `${name}‮ joined. It takes work only and cannot control your brain.‬`;
     }
-    return `${name} joined. It takes work only and cannot control your first mate.`;
+    return `${name} joined. It takes work only and cannot control your brain.`;
   }
   function feedComputerJoinedWorkOnlyLocal(input2) {
     const computer = input2.computer;
@@ -77466,11 +77466,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 已加入。它只接工作，無法控制你的大副。它透過這個網路連上${computer}。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. Îţ ŕéáçĥéð ${computer} öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƀŕáîñ. Îţ ŕéáçĥéð ${computer} öñ ţĥîš ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It takes work only and cannot control your first mate. It reached ‬${computer}‮ on this network.‬`;
+        return `${name}‮ joined. It takes work only and cannot control your brain. It reached ‬${computer}‮ on this network.‬`;
     }
-    return `${name} joined. It takes work only and cannot control your first mate. It reached ${computer} on this network.`;
+    return `${name} joined. It takes work only and cannot control your brain. It reached ${computer} on this network.`;
   }
   function feedComputerJoinedWorkOnlyPrivate(input2) {
     const computer = input2.computer;
@@ -77501,11 +77501,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 已加入。它只接工作，無法控制你的大副。它透過你的私人網路連上${computer}。`;
       case "en-XA":
-        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. Îţ ŕéáçĥéð ${computer} öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĵöîñéð. Îţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƀŕáîñ. Îţ ŕéáçĥéð ${computer} öñ ýöûŕ þŕîṽáţé ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ joined. It takes work only and cannot control your first mate. It reached ‬${computer}‮ on your private network.‬`;
+        return `${name}‮ joined. It takes work only and cannot control your brain. It reached ‬${computer}‮ on your private network.‬`;
     }
-    return `${name} joined. It takes work only and cannot control your first mate. It reached ${computer} on your private network.`;
+    return `${name} joined. It takes work only and cannot control your brain. It reached ${computer} on your private network.`;
   }
   function feedComputerLeft(input2) {
     const name = input2.name;
@@ -77571,11 +77571,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 現在為另一位大副執行工作。你${here}移除它後，它在 ${projects} 上的工作就會停止。`;
       case "en-XA":
-        return `[${name} ŕûñš ŵöŕķ ƒöŕ áñöţĥéŕ ƒîŕšţ ɱáţé ñöŵ. Îţš ŵöŕķ öñ ${projects} šţöþš ŵĥéñ ýöû ŕéɱöṽé îţ ${here}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ŕûñš ŵöŕķ ƒöŕ áñöţĥéŕ ƀŕáîñ ñöŵ. Îţš ŵöŕķ öñ ${projects} šţöþš ŵĥéñ ýöû ŕéɱöṽé îţ ${here}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ runs work for another first mate now. Its work on ‬${projects}‮ stops when you remove it ‬${here}‮.‬`;
+        return `${name}‮ runs work for another brain now. Its work on ‬${projects}‮ stops when you remove it ‬${here}‮.‬`;
     }
-    return `${name} runs work for another first mate now. Its work on ${projects} stops when you remove it ${here}.`;
+    return `${name} runs work for another brain now. Its work on ${projects} stops when you remove it ${here}.`;
   }
   function feedComputerOutOfReach(input2) {
     const here = input2.here;
@@ -78521,11 +78521,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已換到 ${provider} (${model})；它保留原來的對話。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţö ${provider} (${model}); îţ ķééþš îţš çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ɱöṽéð ţö ${provider} (${model}); îţ ķééþš îţš çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate moved to ‬${provider}‮ (‬${model}‮); it keeps its conversation.‬`;
+        return `‮Your brain moved to ‬${provider}‮ (‬${model}‮); it keeps its conversation.‬`;
     }
-    return `Your first mate moved to ${provider} (${model}); it keeps its conversation.`;
+    return `Your brain moved to ${provider} (${model}); it keeps its conversation.`;
   }
   function feedFirstMateMovedNewConversation(input2) {
     const model = input2.model;
@@ -78556,11 +78556,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已換到 ${provider} (${model})；它會在那裡開始新對話。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţö ${provider} (${model}); îţ šţáŕţš á ñéŵ çöñṽéŕšáţîöñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ɱöṽéð ţö ${provider} (${model}); îţ šţáŕţš á ñéŵ çöñṽéŕšáţîöñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate moved to ‬${provider}‮ (‬${model}‮); it starts a new conversation there.‬`;
+        return `‮Your brain moved to ‬${provider}‮ (‬${model}‮); it starts a new conversation there.‬`;
     }
-    return `Your first mate moved to ${provider} (${model}); it starts a new conversation there.`;
+    return `Your brain moved to ${provider} (${model}); it starts a new conversation there.`;
   }
   function feedFirstMateProblem(input2) {
     const problem = input2.problem;
@@ -78590,11 +78590,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副 · 問題：${problem}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé · þŕöƀļéɱ: ${problem} ~~~~~~~~]`;
+        return `[Ɓŕáîñ · þŕöƀļéɱ: ${problem} ~~~~~~]`;
       case "ar-XB":
-        return `‮First mate · problem: ‬${problem}`;
+        return `‮Brain · problem: ‬${problem}`;
     }
-    return `First mate · problem: ${problem}`;
+    return `Brain · problem: ${problem}`;
   }
   function feedFirstMateRenewedInstructions(input2) {
     const model = input2.model;
@@ -78625,11 +78625,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副的指示已變更，所以它在 ${provider} (${model}) 上的新對話中繼續。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé'š îñšţŕûçţîöñš çĥáñĝéð, šö îţ çáŕŕîéš öñ îñ á ñéŵ çöñṽéŕšáţîöñ öñ ${provider} (${model}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ'š îñšţŕûçţîöñš çĥáñĝéð, šö îţ çáŕŕîéš öñ îñ á ñéŵ çöñṽéŕšáţîöñ öñ ${provider} (${model}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate's instructions changed, so it carries on in a new conversation on ‬${provider}‮ (‬${model}‮).‬`;
+        return `‮Your brain's instructions changed, so it carries on in a new conversation on ‬${provider}‮ (‬${model}‮).‬`;
     }
-    return `Your first mate's instructions changed, so it carries on in a new conversation on ${provider} (${model}).`;
+    return `Your brain's instructions changed, so it carries on in a new conversation on ${provider} (${model}).`;
   }
   function feedFirstMateSaid(input2) {
     const text = input2.text;
@@ -78659,11 +78659,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副：${text}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé: ${text} ~~~~]`;
+        return `[Ɓŕáîñ: ${text} ~~~]`;
       case "ar-XB":
-        return `‮First mate: ‬${text}`;
+        return `‮Brain: ‬${text}`;
     }
-    return `First mate: ${text}`;
+    return `Brain: ${text}`;
   }
   function feedFirstMateSet(input2) {
     const text = input2.text;
@@ -78693,11 +78693,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副 · ${text}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé · ${text} ~~~~~]`;
+        return `[Ɓŕáîñ · ${text} ~~~]`;
       case "ar-XB":
-        return `‮First mate · ‬${text}`;
+        return `‮Brain · ‬${text}`;
     }
-    return `First mate · ${text}`;
+    return `Brain · ${text}`;
   }
   function feedFirstmateStepFiled(input2) {
     const change = input2.change;
@@ -78727,11 +78727,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${change} 合併時，依其合併卡片所列，記為大副的任務`;
       case "en-XA":
-        return `[Ƒîļéð ƒöŕ ýöûŕ ƒîŕšţ ɱáţé ŵĥéñ ${change} ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒîļéð ƒöŕ ýöûŕ ƀŕáîñ ŵĥéñ ${change} ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Filed for your first mate when ‬${change}‮ merged, as its merge card listed‬`;
+        return `‮Filed for your brain when ‬${change}‮ merged, as its merge card listed‬`;
     }
-    return `Filed for your first mate when ${change} merged, as its merge card listed`;
+    return `Filed for your brain when ${change} merged, as its merge card listed`;
   }
   function feedFirstmateStepFiledWhy(input2) {
     const change = input2.change;
@@ -78762,11 +78762,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${change} 合併時，依其合併卡片所列，記為大副的任務：${why}`;
       case "en-XA":
-        return `[Ƒîļéð ƒöŕ ýöûŕ ƒîŕšţ ɱáţé ŵĥéñ ${change} ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð: ${why} ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒîļéð ƒöŕ ýöûŕ ƀŕáîñ ŵĥéñ ${change} ɱéŕĝéð, áš îţš ɱéŕĝé çáŕð ļîšţéð: ${why} ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Filed for your first mate when ‬${change}‮ merged, as its merge card listed: ‬${why}`;
+        return `‮Filed for your brain when ‬${change}‮ merged, as its merge card listed: ‬${why}`;
     }
-    return `Filed for your first mate when ${change} merged, as its merge card listed: ${why}`;
+    return `Filed for your brain when ${change} merged, as its merge card listed: ${why}`;
   }
   function feedGuidanceKeepsPlace(input2) {
     const task = input2.task;
@@ -78829,11 +78829,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已交給大副，由大副用自己的工具完成`;
       case "en-XA":
-        return `[Ĥáñðéð ţö ýöûŕ ƒîŕšţ ɱáţé, ŵĥîçĥ ðöéš îţ ŵîţĥ îţš öŵñ ţööļš ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥáñðéð ţö ýöûŕ ƀŕáîñ, ŵĥîçĥ ðöéš îţ ŵîţĥ îţš öŵñ ţööļš ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Handed to your first mate, which does it with its own tools‬`;
+        return `‮Handed to your brain, which does it with its own tools‬`;
     }
-    return `Handed to your first mate, which does it with its own tools`;
+    return `Handed to your brain, which does it with its own tools`;
   }
   function feedLineKeptByDirection(input2) {
     const direction = input2.direction;
@@ -79203,11 +79203,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副 · 已個人化：${text}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé · þéŕšöñáļîžéð: ${text} ~~~~~~~~~]`;
+        return `[Ɓŕáîñ · þéŕšöñáļîžéð: ${text} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮First mate · personalized: ‬${text}`;
+        return `‮Brain · personalized: ‬${text}`;
     }
-    return `First mate · personalized: ${text}`;
+    return `Brain · personalized: ${text}`;
   }
   function feedProblem(input2) {
     const problem = input2.problem;
@@ -79270,11 +79270,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `出了點問題，已告知你的大副`;
       case "en-XA":
-        return `[šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~]`;
+        return `[šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮something went wrong - your first mate is told‬`;
+        return `‮something went wrong - your brain is told‬`;
     }
-    return `something went wrong - your first mate is told`;
+    return `something went wrong - your brain is told`;
   }
   function feedProblemNamedFirstMateTold(input2) {
     const problem = input2.problem;
@@ -79304,11 +79304,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${problem}，已告知你的大副`;
       case "en-XA":
-        return `[${problem} - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~]`;
+        return `[${problem} - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~]`;
       case "ar-XB":
-        return `${problem}‮ - your first mate is told‬`;
+        return `${problem}‮ - your brain is told‬`;
     }
-    return `${problem} - your first mate is told`;
+    return `${problem} - your brain is told`;
   }
   function feedProblemRetriedOnItsOwn(input2) {
     const problem = input2.problem;
@@ -79372,11 +79372,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${problem}，應用程式已停止重試，你的大副正在決定怎麼做`;
       case "en-XA":
-        return `[${problem} - ţĥé áþþ šţöþþéð ŕéţŕýîñĝ, áñð ýöûŕ ƒîŕšţ ɱáţé îš çĥööšîñĝ ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${problem} - ţĥé áþþ šţöþþéð ŕéţŕýîñĝ, áñð ýöûŕ ƀŕáîñ îš çĥööšîñĝ ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${problem}‮ - the app stopped retrying, and your first mate is choosing what to do‬`;
+        return `${problem}‮ - the app stopped retrying, and your brain is choosing what to do‬`;
     }
-    return `${problem} - the app stopped retrying, and your first mate is choosing what to do`;
+    return `${problem} - the app stopped retrying, and your brain is choosing what to do`;
   }
   function feedProblemUnnamed() {
     switch (currentLanguage()) {
@@ -79829,11 +79829,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副 · 已記住：${text}`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé · ŕéɱéɱƀéŕéð: ${text} ~~~~~~~~~]`;
+        return `[Ɓŕáîñ · ŕéɱéɱƀéŕéð: ${text} ~~~~~~~]`;
       case "ar-XB":
-        return `‮First mate · remembered: ‬${text}`;
+        return `‮Brain · remembered: ‬${text}`;
     }
-    return `First mate · remembered: ${text}`;
+    return `Brain · remembered: ${text}`;
   }
   function feedRepairsCapped(input2) {
     const rounds = formatNumber(input2.rounds);
@@ -79937,23 +79937,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.rounds, "en")) {
           case "one":
-            return `[${rounds} ŕéþáîŕš ðîð ñöţ ĝéţ ţĥé çĥéçķš ţö þášš - ýöûŕ ƒîŕšţ ɱáţé ŵîļļ ášķ ýöû ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[${rounds} ŕéþáîŕš ðîð ñöţ ĝéţ ţĥé çĥéçķš ţö þášš - ýöûŕ ƀŕáîñ ŵîļļ ášķ ýöû ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[${rounds} ŕéþáîŕš ðîð ñöţ ĝéţ ţĥé çĥéçķš ţö þášš - ýöûŕ ƒîŕšţ ɱáţé ŵîļļ ášķ ýöû ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[${rounds} ŕéþáîŕš ðîð ñöţ ĝéţ ţĥé çĥéçķš ţö þášš - ýöûŕ ƀŕáîñ ŵîļļ ášķ ýöû ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.rounds, "en")) {
           case "one":
-            return `${rounds}‮ repairs did not get the checks to pass - your first mate will ask you what to do‬`;
+            return `${rounds}‮ repairs did not get the checks to pass - your brain will ask you what to do‬`;
           default:
-            return `${rounds}‮ repairs did not get the checks to pass - your first mate will ask you what to do‬`;
+            return `${rounds}‮ repairs did not get the checks to pass - your brain will ask you what to do‬`;
         }
     }
     switch (pluralCategory(input2.rounds)) {
       case "one":
-        return `${rounds} repairs did not get the checks to pass - your first mate will ask you what to do`;
+        return `${rounds} repairs did not get the checks to pass - your brain will ask you what to do`;
       default:
-        return `${rounds} repairs did not get the checks to pass - your first mate will ask you what to do`;
+        return `${rounds} repairs did not get the checks to pass - your brain will ask you what to do`;
     }
   }
   function feedReported(input2) {
@@ -80219,11 +80219,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的分支上有另一個提交，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ƀŕáñçĥ ĥöļðš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ƀŕáñçĥ ĥöļðš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its branch holds another commit, so it could not move to the builder's newer version - your first mate is told‬`;
+        return `‮its branch holds another commit, so it could not move to the builder's newer version - your brain is told‬`;
     }
-    return `its branch holds another commit, so it could not move to the builder's newer version - your first mate is told`;
+    return `its branch holds another commit, so it could not move to the builder's newer version - your brain is told`;
   }
   function feedReviewCopyHasCommits() {
     switch (currentLanguage()) {
@@ -80252,11 +80252,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作副本裡有自己的提交，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ŵöŕķîñĝ çöþý ĥáš çöɱɱîţš öƒ îţš öŵñ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš çöɱɱîţš öƒ îţš öŵñ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told‬`;
+        return `‮its working copy has commits of its own, so it could not move to the builder's newer version - your brain is told‬`;
     }
-    return `its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told`;
+    return `its working copy has commits of its own, so it could not move to the builder's newer version - your brain is told`;
   }
   function feedReviewCopyHasEdits() {
     switch (currentLanguage()) {
@@ -80285,11 +80285,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作副本裡有尚未提交的編輯，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ŵöŕķîñĝ çöþý ĥáš éðîţš ñöţ çöɱɱîţţéð ýéţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš éðîţš ñöţ çöɱɱîţţéð ýéţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told‬`;
+        return `‮its working copy has edits not committed yet, so it could not move to the builder's newer version - your brain is told‬`;
     }
-    return `its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told`;
+    return `its working copy has edits not committed yet, so it could not move to the builder's newer version - your brain is told`;
   }
   function feedReviewFindings() {
     switch (currentLanguage()) {
@@ -80524,11 +80524,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `若要改為${here}執行，請讓你的大副在 ${computer} 上執行 ${task}。`;
       case "en-XA":
-        return `[Ţö ŕûñ îţ ${here} îñšţéáð, ášķ ýöûŕ ƒîŕšţ ɱáţé ţö ŕûñ ${task} öñ ${computer}. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ŕûñ îţ ${here} îñšţéáð, ášķ ýöûŕ ƀŕáîñ ţö ŕûñ ${task} öñ ${computer}. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To run it ‬${here}‮ instead, ask your first mate to run ‬${task}‮ on ‬${computer}‮.‬`;
+        return `‮To run it ‬${here}‮ instead, ask your brain to run ‬${task}‮ on ‬${computer}‮.‬`;
     }
-    return `To run it ${here} instead, ask your first mate to run ${task} on ${computer}.`;
+    return `To run it ${here} instead, ask your brain to run ${task} on ${computer}.`;
   }
   function feedRunsOnAutomatic(input2) {
     const name = input2.name;
@@ -86151,11 +86151,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `原因（大副的原話）`;
       case "en-XA":
-        return `[Ŵĥý, îñ ýöûŕ ƒîŕšţ ɱáţé’š ŵöŕðš ~~~~~~~~~~~]`;
+        return `[Ŵĥý, îñ ýöûŕ ƀŕáîñ’š ŵöŕðš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Why, in your first mate’s words‬`;
+        return `‮Why, in your brain’s words‬`;
     }
-    return `Why, in your first mate’s words`;
+    return `Why, in your brain’s words`;
   }
   function integrationsConfirmWhyPanel() {
     switch (currentLanguage()) {
@@ -86218,11 +86218,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後，你的大副和船員可以用你的登入存取 ${name}。它的每個動作，包括讀取，都會在卡片上詢問你，直到你選擇「一律允許」。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ ${name} ŵîţĥ ýöûŕ šîĝñ-îñ. Éáçĥ öƒ îţš áçţîöñš, ŕéáðš îñçļûðéð, ášķš ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ ${name} ŵîţĥ ýöûŕ šîĝñ-îñ. Éáçĥ öƒ îţš áçţîöñš, ŕéáðš îñçļûðéð, ášķš ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and your crew can then reach ‬${name}‮ with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.‬`;
+        return `‮Your brain and your crew can then reach ‬${name}‮ with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.‬`;
     }
-    return `Your first mate and your crew can then reach ${name} with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.`;
+    return `Your brain and your crew can then reach ${name} with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.`;
   }
   function integrationsConnectOfferBodyGoogle() {
     switch (currentLanguage()) {
@@ -86251,11 +86251,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後，你的大副和船員可以用你的登入存取 Google。在他們讀取或更改他人擁有或可見的內容之前，Google 會親自詢問你；他們每次傳送訊息之前，Infinitary 都會在卡片上詢問你。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ Ĝööĝļé ŵîţĥ ýöûŕ šîĝñ-îñ. Ĝööĝļé ášķš ýöû îţšéļƒ ƀéƒöŕé ţĥéý ŕéáð öŕ çĥáñĝé ŵĥáţ öţĥéŕš öŵñ öŕ šéé, áñð Îñƒîñîţáŕý ášķš ýöû öñ á çáŕð ƀéƒöŕé éáçĥ ɱéššáĝé ţĥéý šéñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ Ĝööĝļé ŵîţĥ ýöûŕ šîĝñ-îñ. Ĝööĝļé ášķš ýöû îţšéļƒ ƀéƒöŕé ţĥéý ŕéáð öŕ çĥáñĝé ŵĥáţ öţĥéŕš öŵñ öŕ šéé, áñð Îñƒîñîţáŕý ášķš ýöû öñ á çáŕð ƀéƒöŕé éáçĥ ɱéššáĝé ţĥéý šéñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.‬`;
+        return `‮Your brain and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.‬`;
     }
-    return `Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.`;
+    return `Your brain and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.`;
   }
   function integrationsConnectOfferButton() {
     switch (currentLanguage()) {
@@ -87897,11 +87897,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 把用戶端的密鑰保存在這台電腦的機密中。你的大副和船員永遠看不到它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥé çļîéñţ'š šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ķééþš ţĥé çļîéñţ'š šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps the client's secret in Secrets on this computer. Your first mate and your crew never see it.‬`;
+        return `‮Infinitary keeps the client's secret in Secrets on this computer. Your brain and your crew never see it.‬`;
     }
-    return `Infinitary keeps the client's secret in Secrets on this computer. Your first mate and your crew never see it.`;
+    return `Infinitary keeps the client's secret in Secrets on this computer. Your brain and your crew never see it.`;
   }
   function integrationsGoogleSetupStepContinue() {
     switch (currentLanguage()) {
@@ -90999,11 +90999,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 把 Client Secret 保存在這台電腦的機密中。你的大副和船員永遠看不到它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥé Çļîéñţ Šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ķééþš ţĥé Çļîéñţ Šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ. Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ ñéṽéŕ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps the Client Secret in Secrets on this computer. Your first mate and your crew never see it.‬`;
+        return `‮Infinitary keeps the Client Secret in Secrets on this computer. Your brain and your crew never see it.‬`;
     }
-    return `Infinitary keeps the Client Secret in Secrets on this computer. Your first mate and your crew never see it.`;
+    return `Infinitary keeps the Client Secret in Secrets on this computer. Your brain and your crew never see it.`;
   }
   function integrationsSlackSetupStepAdmin() {
     switch (currentLanguage()) {
@@ -91628,11 +91628,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員只能使用 Infinitary 列出的 X 工具：搜尋、讀取貼文和提及、發文和回覆。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ þöšţš áñð ɱéñţîöñš, þöšţîñĝ áñð ŕéþļýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ ŕéáçĥ öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ þöšţš áñð ɱéñţîöñš, þöšţîñĝ áñð ŕéþļýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.‬`;
+        return `‮Your brain and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.‬`;
     }
-    return `Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.`;
+    return `Your brain and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.`;
   }
   function integrationsXSetupStepApp() {
     switch (currentLanguage()) {
@@ -92725,11 +92725,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你核准的變更正在等待合併，所以船員暫時停下。需要修正時，或你或大副傳訊息給它時，它會重新開始。`;
       case "en-XA":
-        return `[Ýöûŕ áþþŕöṽéð çĥáñĝé ŵáîţš ţö ɱéŕĝé, šö îţš çŕéŵɱáţé šţöþþéð ƒöŕ ñöŵ. Îţ šţáŕţš áĝáîñ ƒöŕ á ƒîẋ, öŕ ŵĥéñ ýöû öŕ ţĥé ƒîŕšţ ɱáţé ŵŕîţé ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áþþŕöṽéð çĥáñĝé ŵáîţš ţö ɱéŕĝé, šö îţš çŕéŵɱáţé šţöþþéð ƒöŕ ñöŵ. Îţ šţáŕţš áĝáîñ ƒöŕ á ƒîẋ, öŕ ŵĥéñ ýöû öŕ ţĥé ƀŕáîñ ŵŕîţé ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your approved change waits to merge, so its crewmate stopped for now. It starts again for a fix, or when you or the first mate write to it.‬`;
+        return `‮Your approved change waits to merge, so its crewmate stopped for now. It starts again for a fix, or when you or the brain write to it.‬`;
     }
-    return `Your approved change waits to merge, so its crewmate stopped for now. It starts again for a fix, or when you or the first mate write to it.`;
+    return `Your approved change waits to merge, so its crewmate stopped for now. It starts again for a fix, or when you or the brain write to it.`;
   }
   function keptRestingNewsBaseEnded() {
     switch (currentLanguage()) {
@@ -93952,11 +93952,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `操作這台電腦的大副`;
       case "en-XA":
-        return `[Çöñţŕöļ ţĥîš çöɱþûţéŕ’š ƒîŕšţ ɱáţé ~~~~~~~~~~~~]`;
+        return `[Çöñţŕöļ ţĥîš çöɱþûţéŕ’š ƀŕáîñ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Control this computer’s first mate‬`;
+        return `‮Control this computer’s brain‬`;
     }
-    return `Control this computer’s first mate`;
+    return `Control this computer’s brain`;
   }
   function localYesDevice() {
     switch (currentLanguage()) {
@@ -96591,11 +96591,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由你的大副為這項任務設定。`;
       case "en-XA":
-        return `[Šéţ ƀý ýöûŕ ƒîŕšţ ɱáţé ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~]`;
+        return `[Šéţ ƀý ýöûŕ ƀŕáîñ ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Set by your first mate for this task.‬`;
+        return `‮Set by your brain for this task.‬`;
     }
-    return `Set by your first mate for this task.`;
+    return `Set by your brain for this task.`;
   }
   function mergeSetInProject() {
     switch (currentLanguage()) {
@@ -97004,11 +97004,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你點擊的合併卡片列出了合併後的步驟，但合併沒有登記其中任何一項：${steps}。已告知你的大副。`;
       case "en-XA":
-        return `[Ţĥé ɱéŕĝé çáŕð ýöû çļîçķéð ļîšţéð šţéþš ƒöŕ áƒţéŕ ţĥé ɱéŕĝé, áñð ţĥé ɱéŕĝé ƒîļéð ñöñé öƒ ţĥéɱ: ${steps}. Ýöûŕ ƒîŕšţ ɱáţé ŵáš ţöļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱéŕĝé çáŕð ýöû çļîçķéð ļîšţéð šţéþš ƒöŕ áƒţéŕ ţĥé ɱéŕĝé, áñð ţĥé ɱéŕĝé ƒîļéð ñöñé öƒ ţĥéɱ: ${steps}. Ýöûŕ ƀŕáîñ ŵáš ţöļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The merge card you clicked listed steps for after the merge, and the merge filed none of them: ‬${steps}‮. Your first mate was told.‬`;
+        return `‮The merge card you clicked listed steps for after the merge, and the merge filed none of them: ‬${steps}‮. Your brain was told.‬`;
     }
-    return `The merge card you clicked listed steps for after the merge, and the merge filed none of them: ${steps}. Your first mate was told.`;
+    return `The merge card you clicked listed steps for after the merge, and the merge filed none of them: ${steps}. Your brain was told.`;
   }
   function mergedInCommit(input2) {
     const commit = input2.commit;
@@ -100521,11 +100521,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副的帳號`;
       case "en-XA":
-        return `[Ţĥé ƒîŕšţ ɱáţé'š áççöûñţ ~~~~~~~~]`;
+        return `[Ţĥé ƀŕáîñ'š áççöûñţ ~~~~~~~]`;
       case "ar-XB":
-        return `‮The first mate's account‬`;
+        return `‮The brain's account‬`;
     }
-    return `The first mate's account`;
+    return `The brain's account`;
   }
   function panelChangeFirstmateModel() {
     switch (currentLanguage()) {
@@ -100554,11 +100554,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副的模型`;
       case "en-XA":
-        return `[Ţĥé ƒîŕšţ ɱáţé'š ɱöðéļ ~~~~~~~~]`;
+        return `[Ţĥé ƀŕáîñ'š ɱöðéļ ~~~~~~]`;
       case "ar-XB":
-        return `‮The first mate's model‬`;
+        return `‮The brain's model‬`;
     }
-    return `The first mate's model`;
+    return `The brain's model`;
   }
   function panelChangeFont() {
     switch (currentLanguage()) {
@@ -100654,11 +100654,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${setting}屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。`;
       case "en-XA":
-        return `[${setting} šţáýš ŵîţĥ ţĥé çöɱþûţéŕ ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ. Çĥáñĝé îţ îñ Îñƒîñîţáŕý'š ŵîñðöŵ ţĥéŕé. Ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${setting} šţáýš ŵîţĥ ţĥé çöɱþûţéŕ ýöûŕ ƀŕáîñ ŕûñš öñ. Çĥáñĝé îţ îñ Îñƒîñîţáŕý'š ŵîñðöŵ ţĥéŕé. Ñöţĥîñĝ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${setting}‮ stays with the computer your first mate runs on. Change it in Infinitary's window there. Nothing was changed.‬`;
+        return `${setting}‮ stays with the computer your brain runs on. Change it in Infinitary's window there. Nothing was changed.‬`;
     }
-    return `${setting} stays with the computer your first mate runs on. Change it in Infinitary's window there. Nothing was changed.`;
+    return `${setting} stays with the computer your brain runs on. Change it in Infinitary's window there. Nothing was changed.`;
   }
   function panelChangeInboxLink() {
     switch (currentLanguage()) {
@@ -102348,11 +102348,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `問大副`;
       case "en-XA":
-        return `[Åšķ ţĥé ƒîŕšţ ɱáţé ~~~~~~]`;
+        return `[Åšķ ţĥé ƀŕáîñ ~~~~~]`;
       case "ar-XB":
-        return `‮Ask the first mate‬`;
+        return `‮Ask the brain‬`;
     }
-    return `Ask the first mate`;
+    return `Ask the brain`;
   }
   function panelFailingAsked() {
     switch (currentLanguage()) {
@@ -102603,11 +102603,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副正在查看。`;
       case "en-XA":
-        return `[Ţĥé ƒîŕšţ ɱáţé îš ļööķîñĝ îñţö îţ. ~~~~~~~~~~~~]`;
+        return `[Ţĥé ƀŕáîñ îš ļööķîñĝ îñţö îţ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The first mate is looking into it.‬`;
+        return `‮The brain is looking into it.‬`;
     }
-    return `The first mate is looking into it.`;
+    return `The brain is looking into it.`;
   }
   function panelFailingPlace(input2) {
     const count = formatNumber(input2.count);
@@ -103262,11 +103262,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副所在的電腦現在沒有提供這個面板。`;
       case "en-XA":
-        return `[Ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš îš ñöţ šéŕṽîñĝ ţĥîš þáñéļ ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš îš ñöţ šéŕṽîñĝ ţĥîš þáñéļ ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The computer where your first mate lives is not serving this panel now.‬`;
+        return `‮The computer where your brain lives is not serving this panel now.‬`;
     }
-    return `The computer where your first mate lives is not serving this panel now.`;
+    return `The computer where your brain lives is not serving this panel now.`;
   }
   function panelMountOtherVersion() {
     switch (currentLanguage()) {
@@ -103295,11 +103295,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `等這裡和你的大副所在的電腦上的 Infinitary 版本相同後，這個面板就會開啟。`;
       case "en-XA":
-        return `[Ţĥîš þáñéļ öþéñš öñçé Îñƒîñîţáŕý ĥéŕé áñð öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš áŕé öñ ţĥé šáɱé ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þáñéļ öþéñš öñçé Îñƒîñîţáŕý ĥéŕé áñð öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš áŕé öñ ţĥé šáɱé ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This panel opens once Infinitary here and on the computer where your first mate lives are on the same version.‬`;
+        return `‮This panel opens once Infinitary here and on the computer where your brain lives are on the same version.‬`;
     }
-    return `This panel opens once Infinitary here and on the computer where your first mate lives are on the same version.`;
+    return `This panel opens once Infinitary here and on the computer where your brain lives are on the same version.`;
   }
   function panelMountOutOfReach() {
     switch (currentLanguage()) {
@@ -103328,11 +103328,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `等這台電腦連上你的大副所在的電腦後，這個面板就會開啟。`;
       case "en-XA":
-        return `[Ţĥîš þáñéļ öþéñš öñçé ţĥîš çöɱþûţéŕ ŕéáçĥéš ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þáñéļ öþéñš öñçé ţĥîš çöɱþûţéŕ ŕéáçĥéš ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This panel opens once this computer reaches the computer where your first mate lives.‬`;
+        return `‮This panel opens once this computer reaches the computer where your brain lives.‬`;
     }
-    return `This panel opens once this computer reaches the computer where your first mate lives.`;
+    return `This panel opens once this computer reaches the computer where your brain lives.`;
   }
   function panelMountTooLarge() {
     switch (currentLanguage()) {
@@ -104796,11 +104796,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副選了${label}`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çĥöšé ${label} ~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çĥöšé ${label} ~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate chose ‬${label}`;
+        return `‮Your brain chose ‬${label}`;
     }
-    return `Your first mate chose ${label}`;
+    return `Your brain chose ${label}`;
   }
   function pastEndingHostWithdrawal() {
     switch (currentLanguage()) {
@@ -107730,11 +107730,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請你的大副為這項任務變更這些設定。`;
       case "en-XA":
-        return `[Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö çĥáñĝé ţĥéšé ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Åšķ ýöûŕ ƀŕáîñ ţö çĥáñĝé ţĥéšé ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask your first mate to change these for this task.‬`;
+        return `‮Ask your brain to change these for this task.‬`;
     }
-    return `Ask your first mate to change these for this task.`;
+    return `Ask your brain to change these for this task.`;
   }
   function policySourceParent() {
     switch (currentLanguage()) {
@@ -110486,23 +110486,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Ýöûŕ ƒîŕšţ ɱáţé ášķš ţö ɱöṽé ţĥîš ŕéþöšîţöŕý. Ñöţĥîñĝ ɱöṽéš ûñţîļ ýöû çļîçķ Åþþļý ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ýöûŕ ƀŕáîñ ášķš ţö ɱöṽé ţĥîš ŕéþöšîţöŕý. Ñöţĥîñĝ ɱöṽéš ûñţîļ ýöû çļîçķ Åþþļý ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ýöûŕ ƒîŕšţ ɱáţé ášķš ţö ɱöṽé ţĥéšé ŕéþöšîţöŕîéš. Ñöţĥîñĝ ɱöṽéš ûñţîļ ýöû çļîçķ Åþþļý ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ýöûŕ ƀŕáîñ ášķš ţö ɱöṽé ţĥéšé ŕéþöšîţöŕîéš. Ñöţĥîñĝ ɱöṽéš ûñţîļ ýöû çļîçķ Åþþļý ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮Your first mate asks to move this repository. Nothing moves until you click Apply move.‬`;
+            return `‮Your brain asks to move this repository. Nothing moves until you click Apply move.‬`;
           default:
-            return `‮Your first mate asks to move these repositories. Nothing moves until you click Apply move.‬`;
+            return `‮Your brain asks to move these repositories. Nothing moves until you click Apply move.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `Your first mate asks to move this repository. Nothing moves until you click Apply move.`;
+        return `Your brain asks to move this repository. Nothing moves until you click Apply move.`;
       default:
-        return `Your first mate asks to move these repositories. Nothing moves until you click Apply move.`;
+        return `Your brain asks to move these repositories. Nothing moves until you click Apply move.`;
     }
   }
   function projectsMoveAutomations(input2) {
@@ -112116,11 +112116,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副請求新增以下專案。取消勾選想略過的專案，或展開任一列修改其設定。按下「新增專案」之前，不會變更任何內容。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ášķš ţö áðð ţĥéšé þŕöĵéçţš. Ûñţîçķ áñý ýöû ŵáñţ ţö šķîþ, öŕ öþéñ á ŕöŵ ţö çĥáñĝé îţš šéţţîñĝš. Ñöţĥîñĝ çĥáñĝéš ûñţîļ ýöû çļîçķ Åðð þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ášķš ţö áðð ţĥéšé þŕöĵéçţš. Ûñţîçķ áñý ýöû ŵáñţ ţö šķîþ, öŕ öþéñ á ŕöŵ ţö çĥáñĝé îţš šéţţîñĝš. Ñöţĥîñĝ çĥáñĝéš ûñţîļ ýöû çļîçķ Åðð þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate asks to add these projects. Untick any you want to skip, or open a row to change its settings. Nothing changes until you click Add projects.‬`;
+        return `‮Your brain asks to add these projects. Untick any you want to skip, or open a row to change its settings. Nothing changes until you click Add projects.‬`;
     }
-    return `Your first mate asks to add these projects. Untick any you want to skip, or open a row to change its settings. Nothing changes until you click Add projects.`;
+    return `Your brain asks to add these projects. Untick any you want to skip, or open a row to change its settings. Nothing changes until you click Add projects.`;
   }
   function projectsSetupBatchListLegend() {
     switch (currentLanguage()) {
@@ -112337,11 +112337,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新增完成後，你的大副會開始這項工作：${work}`;
       case "en-XA":
-        return `[Öñçé ţĥéý áŕé áððéð, ýöûŕ ƒîŕšţ ɱáţé šţáŕţš ţĥîš ŵöŕķ: ${work} ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñçé ţĥéý áŕé áððéð, ýöûŕ ƀŕáîñ šţáŕţš ţĥîš ŵöŕķ: ${work} ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Once they are added, your first mate starts this work: ‬${work}`;
+        return `‮Once they are added, your brain starts this work: ‬${work}`;
     }
-    return `Once they are added, your first mate starts this work: ${work}`;
+    return `Once they are added, your brain starts this work: ${work}`;
   }
   function projectsSetupDeliveryDirectPr() {
     switch (currentLanguage()) {
@@ -114647,11 +114647,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副准許它開始`;
       case "en-XA":
-        return `[ýöûŕ ƒîŕšţ ɱáţé ĝáṽé îţ ţĥé ĝö ~~~~~~~~~~]`;
+        return `[ýöûŕ ƀŕáîñ ĝáṽé îţ ţĥé ĝö ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮your first mate gave it the go‬`;
+        return `‮your brain gave it the go‬`;
     }
-    return `your first mate gave it the go`;
+    return `your brain gave it the go`;
   }
   function recordGoQueued() {
     switch (currentLanguage()) {
@@ -115273,11 +115273,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `想為這項任務更改這些設定，請告訴你的大副。`;
       case "en-XA":
-        return `[Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö çĥáñĝé ţĥéšé ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Åšķ ýöûŕ ƀŕáîñ ţö çĥáñĝé ţĥéšé ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask your first mate to change these for this task.‬`;
+        return `‮Ask your brain to change these for this task.‬`;
     }
-    return `Ask your first mate to change these for this task.`;
+    return `Ask your brain to change these for this task.`;
   }
   function recordHelperClosed() {
     switch (currentLanguage()) {
@@ -120761,11 +120761,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡只有一位大副`;
       case "en-XA":
-        return `[Öñļý öñé ƒîŕšţ ɱáţé îš ķéþţ ĥéŕé ~~~~~~~~~~~]`;
+        return `[Öñļý öñé ƀŕáîñ îš ķéþţ ĥéŕé ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only one first mate is kept here‬`;
+        return `‮Only one brain is kept here‬`;
     }
-    return `Only one first mate is kept here`;
+    return `Only one brain is kept here`;
   }
   function refuseRunbooksFolderOn(input2) {
     const computer = input2.computer;
@@ -126222,11 +126222,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由大副用自己的話提出。`;
       case "en-XA":
-        return `[Åšķéð ƀý ţĥé ƒîŕšţ ɱáţé, îñ îţš öŵñ ŵöŕðš. ~~~~~~~~~~~~~~]`;
+        return `[Åšķéð ƀý ţĥé ƀŕáîñ, îñ îţš öŵñ ŵöŕðš. ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Asked by the first mate, in its own words.‬`;
+        return `‮Asked by the brain, in its own words.‬`;
     }
-    return `Asked by the first mate, in its own words.`;
+    return `Asked by the brain, in its own words.`;
   }
   function secretsAskAskedTask(input2) {
     const task = input2.task;
@@ -126322,11 +126322,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由大副撰寫。登入前請核對每個網址。`;
       case "en-XA":
-        return `[Ŵŕîţţéñ ƀý ţĥé ƒîŕšţ ɱáţé. Çĥéçķ éáçĥ áððŕéšš ƀéƒöŕé ýöû šîĝñ îñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵŕîţţéñ ƀý ţĥé ƀŕáîñ. Çĥéçķ éáçĥ áððŕéšš ƀéƒöŕé ýöû šîĝñ îñ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Written by the first mate. Check each address before you sign in.‬`;
+        return `‮Written by the brain. Check each address before you sign in.‬`;
     }
-    return `Written by the first mate. Check each address before you sign in.`;
+    return `Written by the brain. Check each address before you sign in.`;
   }
   function secretsAskCheckAgain() {
     switch (currentLanguage()) {
@@ -126454,11 +126454,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡沒有輸入欄位？請在大副所在電腦上的 Infinitary 回答這張卡片，或在這台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Ñö ƒîéļð šĥöŵš ĥéŕé? Åñšŵéŕ ţĥîš çáŕð îñ Îñƒîñîţáŕý öñ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, öŕ ûþðáţé Îñƒîñîţáŕý öñ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö ƒîéļð šĥöŵš ĥéŕé? Åñšŵéŕ ţĥîš çáŕð îñ Îñƒîñîţáŕý öñ ţĥé ƀŕáîñ'š çöɱþûţéŕ, öŕ ûþðáţé Îñƒîñîţáŕý öñ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No field shows here? Answer this card in Infinitary on the first mate's computer, or update Infinitary on this one.‬`;
+        return `‮No field shows here? Answer this card in Infinitary on the brain's computer, or update Infinitary on this one.‬`;
     }
-    return `No field shows here? Answer this card in Infinitary on the first mate's computer, or update Infinitary on this one.`;
+    return `No field shows here? Answer this card in Infinitary on the brain's computer, or update Infinitary on this one.`;
   }
   function secretsAskEmpty() {
     switch (currentLanguage()) {
@@ -126983,11 +126983,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每個都會直接存入機密，之後不再顯示。大副和船員只拿到名稱，拿不到值，每次使用仍會詢問你。`;
       case "en-XA":
-        return `[Éáçĥ ĝöéš šţŕáîĝĥţ îñţö Šéçŕéţš áñð îš ñéṽéŕ šĥöŵñ áĝáîñ. Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ĝéţ ţĥéîŕ ñáɱéš, ñéṽéŕ ţĥé ṽáļûéš, áñð éáçĥ ûšé šţîļļ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ĝöéš šţŕáîĝĥţ îñţö Šéçŕéţš áñð îš ñéṽéŕ šĥöŵñ áĝáîñ. Ýöûŕ ƀŕáîñ áñð çŕéŵ ĝéţ ţĥéîŕ ñáɱéš, ñéṽéŕ ţĥé ṽáļûéš, áñð éáçĥ ûšé šţîļļ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each goes straight into Secrets and is never shown again. Your first mate and crew get their names, never the values, and each use still asks you.‬`;
+        return `‮Each goes straight into Secrets and is never shown again. Your brain and crew get their names, never the values, and each use still asks you.‬`;
     }
-    return `Each goes straight into Secrets and is never shown again. Your first mate and crew get their names, never the values, and each use still asks you.`;
+    return `Each goes straight into Secrets and is never shown again. Your brain and crew get their names, never the values, and each use still asks you.`;
   }
   function secretsAskNoteOne() {
     switch (currentLanguage()) {
@@ -127016,11 +127016,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它會直接存入機密，之後不再顯示。大副和船員只拿到它的名稱，拿不到值，每次使用仍會詢問你。`;
       case "en-XA":
-        return `[Îţ ĝöéš šţŕáîĝĥţ îñţö Šéçŕéţš áñð îš ñéṽéŕ šĥöŵñ áĝáîñ. Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ĝéţ îţš ñáɱé, ñéṽéŕ ţĥé ṽáļûé, áñð éáçĥ ûšé šţîļļ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ĝöéš šţŕáîĝĥţ îñţö Šéçŕéţš áñð îš ñéṽéŕ šĥöŵñ áĝáîñ. Ýöûŕ ƀŕáîñ áñð çŕéŵ ĝéţ îţš ñáɱé, ñéṽéŕ ţĥé ṽáļûé, áñð éáçĥ ûšé šţîļļ ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It goes straight into Secrets and is never shown again. Your first mate and crew get its name, never the value, and each use still asks you.‬`;
+        return `‮It goes straight into Secrets and is never shown again. Your brain and crew get its name, never the value, and each use still asks you.‬`;
     }
-    return `It goes straight into Secrets and is never shown again. Your first mate and crew get its name, never the value, and each use still asks you.`;
+    return `It goes straight into Secrets and is never shown again. Your brain and crew get its name, never the value, and each use still asks you.`;
   }
   function secretsAskPlace(input2) {
     const place = input2.place;
@@ -127959,11 +127959,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這次帶入會把保存的金鑰交給它的程式，所以需要你在已設定為核准使用機密的手機、Mac 或 Windows 電腦 上核准，或在大副所在的電腦上核准。沒有執行任何內容。`;
       case "en-XA":
-        return `[Ţĥîš ƀŕîñĝ ĝîṽéš á ķéþţ ķéý ţö îţš þŕöĝŕáɱ, šö îţ ñééðš ýöûŕ áþþŕöṽáļ ƒŕöɱ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ šéţ ûþ ţö áþþŕöṽé šéçŕéţ ûšéš, öŕ ƒŕöɱ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ. Ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ƀŕîñĝ ĝîṽéš á ķéþţ ķéý ţö îţš þŕöĝŕáɱ, šö îţ ñééðš ýöûŕ áþþŕöṽáļ ƒŕöɱ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ šéţ ûþ ţö áþþŕöṽé šéçŕéţ ûšéš, öŕ ƒŕöɱ ţĥé ƀŕáîñ'š çöɱþûţéŕ. Ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate's computer. Nothing ran.‬`;
+        return `‮This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the brain's computer. Nothing ran.‬`;
     }
-    return `This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate's computer. Nothing ran.`;
+    return `This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the brain's computer. Nothing ran.`;
   }
   function secretsBringCannotEmpty() {
     switch (currentLanguage()) {
@@ -128875,11 +128875,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把你的大副的機密和核准裝置搬到 ${device}，密封後只有 ${device} 能打開。`;
       case "en-XA":
-        return `[Ṁöṽé ýöûŕ ƒîŕšţ ɱáţé'š Šéçŕéţš áñð áþþŕöṽîñĝ ðéṽîçéš ţö ${device}, šéáļéð šö öñļý ${device} çáñ öþéñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöṽé ýöûŕ ƀŕáîñ'š Šéçŕéţš áñð áþþŕöṽîñĝ ðéṽîçéš ţö ${device}, šéáļéð šö öñļý ${device} çáñ öþéñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Move your first mate's Secrets and approving devices to ‬${device}‮, sealed so only ‬${device}‮ can open them.‬`;
+        return `‮Move your brain's Secrets and approving devices to ‬${device}‮, sealed so only ‬${device}‮ can open them.‬`;
     }
-    return `Move your first mate's Secrets and approving devices to ${device}, sealed so only ${device} can open them.`;
+    return `Move your brain's Secrets and approving devices to ${device}, sealed so only ${device} can open them.`;
   }
   function secretsMoveReplaceReason() {
     switch (currentLanguage()) {
@@ -128908,11 +128908,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `使用大副從之前的電腦帶來的機密，取代這台電腦上儲存的值，重設所有已儲存的權限，並保留它帶來的核准裝置。`;
       case "en-XA":
-        return `[Ûšé ţĥé Šéçŕéţš ýöûŕ ƒîŕšţ ɱáţé ƀŕöûĝĥţ ƒŕöɱ îţš éáŕļîéŕ çöɱþûţéŕ, ŕéþļáçé ţĥîš çöɱþûţéŕ'š šţöŕéð ṽáļûéš, ŕéšéţ áļļ šáṽéð þéŕɱîššîöñš áñð ķééþ ţĥé áþþŕöṽîñĝ ðéṽîçéš îţ ƀŕöûĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšé ţĥé Šéçŕéţš ýöûŕ ƀŕáîñ ƀŕöûĝĥţ ƒŕöɱ îţš éáŕļîéŕ çöɱþûţéŕ, ŕéþļáçé ţĥîš çöɱþûţéŕ'š šţöŕéð ṽáļûéš, ŕéšéţ áļļ šáṽéð þéŕɱîššîöñš áñð ķééþ ţĥé áþþŕöṽîñĝ ðéṽîçéš îţ ƀŕöûĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Use the Secrets your first mate brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.‬`;
+        return `‮Use the Secrets your brain brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.‬`;
     }
-    return `Use the Secrets your first mate brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.`;
+    return `Use the Secrets your brain brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.`;
   }
   function secretsMoveWaitingBody() {
     switch (currentLanguage()) {
@@ -128941,11 +128941,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的機密隨大副一起到達，已密封，只有這台電腦能開啟。它的鑰匙圈當時已鎖定或正忙，所以還沒有開啟。請在這台電腦上解鎖，然後按「再試一次」。`;
       case "en-XA":
-        return `[Ýöûŕ Šéçŕéţš çáɱé ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé, šéáļéð šö öñļý ţĥîš çöɱþûţéŕ çáñ öþéñ ţĥéɱ. Îţš ķéýçĥáîñ ŵáš ļöçķéð öŕ ƀûšý, šö ţĥéý áŕé ñöţ öþéñ ýéţ. Ûñļöçķ îţ öñ ţĥîš çöɱþûţéŕ, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Šéçŕéţš çáɱé ŵîţĥ ýöûŕ ƀŕáîñ, šéáļéð šö öñļý ţĥîš çöɱþûţéŕ çáñ öþéñ ţĥéɱ. Îţš ķéýçĥáîñ ŵáš ļöçķéð öŕ ƀûšý, šö ţĥéý áŕé ñöţ öþéñ ýéţ. Ûñļöçķ îţ öñ ţĥîš çöɱþûţéŕ, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Secrets came with your first mate, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.‬`;
+        return `‮Your Secrets came with your brain, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.‬`;
     }
-    return `Your Secrets came with your first mate, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.`;
+    return `Your Secrets came with your brain, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.`;
   }
   function secretsMoveWaitingRetry() {
     switch (currentLanguage()) {
@@ -131582,11 +131582,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果是其他主機，請問你的大副。`;
       case "en-XA":
-        return `[Ƒöŕ áñöţĥéŕ ĥöšţ, ášķ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~]`;
+        return `[Ƒöŕ áñöţĥéŕ ĥöšţ, ášķ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮For another host, ask your first mate.‬`;
+        return `‮For another host, ask your brain.‬`;
     }
-    return `For another host, ask your first mate.`;
+    return `For another host, ask your brain.`;
   }
   function settingsAddProjectPasteLink(input2) {
     const host = input2.host;
@@ -131951,11 +131951,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請貼上 ${host} 專案連結。如果是其他主機，請問你的大副。`;
       case "en-XA":
-        return `[Þášţé á ${host} þŕöĵéçţ ļîñķ. Ƒöŕ áñöţĥéŕ ĥöšţ, ášķ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þášţé á ${host} þŕöĵéçţ ļîñķ. Ƒöŕ áñöţĥéŕ ĥöšţ, ášķ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Paste a ‬${host}‮ project link. For another host, ask your first mate.‬`;
+        return `‮Paste a ‬${host}‮ project link. For another host, ask your brain.‬`;
     }
-    return `Paste a ${host} project link. For another host, ask your first mate.`;
+    return `Paste a ${host} project link. For another host, ask your brain.`;
   }
   function settingsAddProjectYourRepos(input2) {
     const host = input2.host;
@@ -133714,11 +133714,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副讀到這則之前，它的對話已被清除。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ ŵáš çļéáŕéð ƀéƒöŕé îţ ŕéáð ţĥîš. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ'š çöñṽéŕšáţîöñ ŵáš çļéáŕéð ƀéƒöŕé îţ ŕéáð ţĥîš. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate's conversation was cleared before it read this.‬`;
+        return `‮Your brain's conversation was cleared before it read this.‬`;
     }
-    return `Your first mate's conversation was cleared before it read this.`;
+    return `Your brain's conversation was cleared before it read this.`;
   }
   function settingsAutomationCancelEdited() {
     switch (currentLanguage()) {
@@ -133747,11 +133747,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的大副讀到之前已收回，因為這項自動化已變更。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƀŕáîñ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your first mate read it, because the automation was changed.‬`;
+        return `‮Taken back before your brain read it, because the automation was changed.‬`;
     }
-    return `Taken back before your first mate read it, because the automation was changed.`;
+    return `Taken back before your brain read it, because the automation was changed.`;
   }
   function settingsAutomationCancelPaused() {
     switch (currentLanguage()) {
@@ -133780,11 +133780,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的大副讀到之前已收回，因為這項自動化已暫停。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƀŕáîñ ŕéáð îţ, ƀéçáûšé ţĥé áûţöɱáţîöñ ŵáš þáûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your first mate read it, because the automation was paused.‬`;
+        return `‮Taken back before your brain read it, because the automation was paused.‬`;
     }
-    return `Taken back before your first mate read it, because the automation was paused.`;
+    return `Taken back before your brain read it, because the automation was paused.`;
   }
   function settingsAutomationCard(input2) {
     const title = input2.title;
@@ -134178,11 +134178,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依排程或在某件事發生時傳給你的大副的提示。你也可以請大副幫你設定一個。`;
       case "en-XA":
-        return `[Þŕöɱþţš ýöûŕ ƒîŕšţ ɱáţé ĝéţš öñ á šçĥéðûļé öŕ ŵĥéñ šöɱéţĥîñĝ ĥáþþéñš. Ýöû çáñ áļšö ášķ ýöûŕ ƒîŕšţ ɱáţé ţö šéţ öñé ûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöɱþţš ýöûŕ ƀŕáîñ ĝéţš öñ á šçĥéðûļé öŕ ŵĥéñ šöɱéţĥîñĝ ĥáþþéñš. Ýöû çáñ áļšö ášķ ýöûŕ ƀŕáîñ ţö šéţ öñé ûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Prompts your first mate gets on a schedule or when something happens. You can also ask your first mate to set one up.‬`;
+        return `‮Prompts your brain gets on a schedule or when something happens. You can also ask your brain to set one up.‬`;
     }
-    return `Prompts your first mate gets on a schedule or when something happens. You can also ask your first mate to set one up.`;
+    return `Prompts your brain gets on a schedule or when something happens. You can also ask your brain to set one up.`;
   }
   function settingsAutomationDetails() {
     switch (currentLanguage()) {
@@ -134310,11 +134310,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有自動化。在這裡新增一個，或告訴你的大副要執行什麼、什麼時候執行。`;
       case "en-XA":
-        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé ĥéŕé, öŕ ţéļļ ýöûŕ ƒîŕšţ ɱáţé ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé ĥéŕé, öŕ ţéļļ ýöûŕ ƀŕáîñ ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No automations yet. Make one here, or tell your first mate what to run and when.‬`;
+        return `‮No automations yet. Make one here, or tell your brain what to run and when.‬`;
     }
-    return `No automations yet. Make one here, or tell your first mate what to run and when.`;
+    return `No automations yet. Make one here, or tell your brain what to run and when.`;
   }
   function settingsAutomationEnable() {
     switch (currentLanguage()) {
@@ -135170,11 +135170,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副會收到`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĝéţš ~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĝéţš ~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate gets‬`;
+        return `‮Your brain gets‬`;
     }
-    return `Your first mate gets`;
+    return `Your brain gets`;
   }
   function settingsAutomationFri() {
     switch (currentLanguage()) {
@@ -136967,11 +136967,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的大副讀到之前已收回。`;
       case "en-XA":
-        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ. ~~~~~~~~~~~~~~]`;
+        return `[Ţáķéñ ƀáçķ ƀéƒöŕé ýöûŕ ƀŕáîñ ŕéáð îţ. ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taken back before your first mate read it.‬`;
+        return `‮Taken back before your brain read it.‬`;
     }
-    return `Taken back before your first mate read it.`;
+    return `Taken back before your brain read it.`;
   }
   function settingsAutomationNoteHandledAt(input2) {
     const time2 = input2.time;
@@ -137001,11 +137001,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已在 ${time2} 處理。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáñðļéð îţ áţ ${time2}. ~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĥáñðļéð îţ áţ ${time2}. ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate handled it at ‬${time2}‮.‬`;
+        return `‮Your brain handled it at ‬${time2}‮.‬`;
     }
-    return `Your first mate handled it at ${time2}.`;
+    return `Your brain handled it at ${time2}.`;
   }
   function settingsAutomationNoteHandledOn(input2) {
     const date2 = input2.date;
@@ -137035,11 +137035,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已在 ${date2} 處理。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáñðļéð îţ öñ ${date2}. ~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĥáñðļéð îţ öñ ${date2}. ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate handled it on ‬${date2}‮.‬`;
+        return `‮Your brain handled it on ‬${date2}‮.‬`;
     }
-    return `Your first mate handled it on ${date2}.`;
+    return `Your brain handled it on ${date2}.`;
   }
   function settingsAutomationNoteRetrying() {
     switch (currentLanguage()) {
@@ -137068,11 +137068,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副暫時無法接收，正在再試一次。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ ţáķé îţ ýéţ. Îţ îš ƀéîñĝ ţŕîéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çöûļð ñöţ ţáķé îţ ýéţ. Îţ îš ƀéîñĝ ţŕîéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate could not take it yet. It is being tried again.‬`;
+        return `‮Your brain could not take it yet. It is being tried again.‬`;
     }
-    return `Your first mate could not take it yet. It is being tried again.`;
+    return `Your brain could not take it yet. It is being tried again.`;
   }
   function settingsAutomationNoteWaiting() {
     switch (currentLanguage()) {
@@ -137101,11 +137101,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副還沒處理它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš ñöţ ĥáñðļéð îţ ýéţ. ~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĥáš ñöţ ĥáñðļéð îţ ýéţ. ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate has not handled it yet.‬`;
+        return `‮Your brain has not handled it yet.‬`;
     }
-    return `Your first mate has not handled it yet.`;
+    return `Your brain has not handled it yet.`;
   }
   function settingsAutomationNotes() {
     switch (currentLanguage()) {
@@ -137901,11 +137901,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `告訴你的大副`;
       case "en-XA":
-        return `[Ţéļļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+        return `[Ţéļļ ýöûŕ ƀŕáîñ ~~~~~]`;
       case "ar-XB":
-        return `‮Tell your first mate‬`;
+        return `‮Tell your brain‬`;
     }
-    return `Tell your first mate`;
+    return `Tell your brain`;
   }
   function settingsAutomationPromptAsSent() {
     switch (currentLanguage()) {
@@ -138134,11 +138134,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這段提示和它的排程詳細資料會送到你的 AI 訂閱方案，並保留在大副的對話中。其他內容都不會取得新的存取權。`;
       case "en-XA":
-        return `[Ţĥîš þŕöɱþţ áñð îţš šçĥéðûļé ðéţáîļš ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þŕöɱþţ áñð îţš šçĥéðûļé ðéţáîļš ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƀŕáîñ'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This prompt and its schedule details go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.‬`;
+        return `‮This prompt and its schedule details go to your AI subscription and stay in your brain's conversation. Nothing else gets new access.‬`;
     }
-    return `This prompt and its schedule details go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.`;
+    return `This prompt and its schedule details go to your AI subscription and stay in your brain's conversation. Nothing else gets new access.`;
   }
   function settingsAutomationReviewSendsEvents() {
     switch (currentLanguage()) {
@@ -138167,11 +138167,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這段提示和每個事件的簡短摘要會送到你的 AI 訂閱方案，並保留在大副的對話中。其他內容都不會取得新的存取權。`;
       case "en-XA":
-        return `[Ţĥîš þŕöɱþţ áñð á šĥöŕţ šûɱɱáŕý öƒ éáçĥ éṽéñţ ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þŕöɱþţ áñð á šĥöŕţ šûɱɱáŕý öƒ éáçĥ éṽéñţ ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƀŕáîñ'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This prompt and a short summary of each event go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.‬`;
+        return `‮This prompt and a short summary of each event go to your AI subscription and stay in your brain's conversation. Nothing else gets new access.‬`;
     }
-    return `This prompt and a short summary of each event go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.`;
+    return `This prompt and a short summary of each event go to your AI subscription and stay in your brain's conversation. Nothing else gets new access.`;
   }
   function settingsAutomationRunCatchingUp(input2) {
     const planned = input2.planned;
@@ -138867,11 +138867,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由你的大副設定`;
       case "en-XA":
-        return `[šéţ ûþ ƀý ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+        return `[šéţ ûþ ƀý ýöûŕ ƀŕáîñ ~~~~~~~]`;
       case "ar-XB":
-        return `‮set up by your first mate‬`;
+        return `‮set up by your brain‬`;
     }
-    return `set up by your first mate`;
+    return `set up by your brain`;
   }
   function settingsAutomationSetup() {
     switch (currentLanguage()) {
@@ -139528,11 +139528,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在為自動化設定每天多個時間之前，請先更新你的大副所在的電腦上的 Infinitary。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîöñ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš ƀéƒöŕé ĝîṽîñĝ áñ áûţöɱáţîöñ šéṽéŕáļ ţîɱéš á ðáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update Infinitary on the computer where your first mate lives before giving an automation several times a day.‬`;
+        return `‮Update Infinitary on the computer where your brain lives before giving an automation several times a day.‬`;
     }
-    return `Update Infinitary on the computer where your first mate lives before giving an automation several times a day.`;
+    return `Update Infinitary on the computer where your brain lives before giving an automation several times a day.`;
   }
   function settingsAutomationUseOnNote() {
     switch (currentLanguage()) {
@@ -139826,11 +139826,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `寫下要告訴大副的話。`;
       case "en-XA":
-        return `[Ŵŕîţé ŵĥáţ ţö ţéļļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~]`;
+        return `[Ŵŕîţé ŵĥáţ ţö ţéļļ ýöûŕ ƀŕáîñ. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Write what to tell your first mate.‬`;
+        return `‮Write what to tell your brain.‬`;
     }
-    return `Write what to tell your first mate.`;
+    return `Write what to tell your brain.`;
   }
   function settingsAutomationZoneNote() {
     switch (currentLanguage()) {
@@ -141030,11 +141030,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Claude 大副`;
       case "en-XA":
-        return `[Çļáûðé ƒîŕšţ ɱáţé ~~~~~~]`;
+        return `[Çļáûðé ƀŕáîñ ~~~~]`;
       case "ar-XB":
-        return `‮Claude first mate‬`;
+        return `‮Claude brain‬`;
     }
-    return `Claude first mate`;
+    return `Claude brain`;
   }
   function settingsClaudePolicyFirstMateStopped() {
     switch (currentLanguage()) {
@@ -141195,11 +141195,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `登入時開始你的大副和船員。`;
       case "en-XA":
-        return `[Šţáŕţ ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ŵĥéñ ýöû šîĝñ îñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Šţáŕţ ýöûŕ ƀŕáîñ áñð çŕéŵ ŵĥéñ ýöû šîĝñ îñ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start your first mate and crew when you sign in.‬`;
+        return `‮Start your brain and crew when you sign in.‬`;
     }
-    return `Start your first mate and crew when you sign in.`;
+    return `Start your brain and crew when you sign in.`;
   }
   function settingsCommandStop() {
     switch (currentLanguage()) {
@@ -141294,11 +141294,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `結束只會關閉這個視窗，你的大副和船員會繼續工作。停止會讓他們停下，直到你再次開始 Infinitary。`;
       case "en-XA":
-        return `[Ǫûîţţîñĝ çļöšéš öñļý ţĥîš ŵîñðöŵ, áñð ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ çáŕŕý öñ. Šţöþ éñðš ţĥéɱ ûñţîļ ýöû šţáŕţ Îñƒîñîţáŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ǫûîţţîñĝ çļöšéš öñļý ţĥîš ŵîñðöŵ, áñð ýöûŕ ƀŕáîñ áñð çŕéŵ çáŕŕý öñ. Šţöþ éñðš ţĥéɱ ûñţîļ ýöû šţáŕţ Îñƒîñîţáŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Quitting closes only this window, and your first mate and crew carry on. Stop ends them until you start Infinitary again.‬`;
+        return `‮Quitting closes only this window, and your brain and crew carry on. Stop ends them until you start Infinitary again.‬`;
     }
-    return `Quitting closes only this window, and your first mate and crew carry on. Stop ends them until you start Infinitary again.`;
+    return `Quitting closes only this window, and your brain and crew carry on. Stop ends them until you start Infinitary again.`;
   }
   function settingsCommandStopFailed() {
     switch (currentLanguage()) {
@@ -141327,11 +141327,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副已經停止了。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáð áļŕéáðý šţöþþéð. ~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĥáð áļŕéáðý šţöþþéð. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate had already stopped.‬`;
+        return `‮Your brain had already stopped.‬`;
     }
-    return `Your first mate had already stopped.`;
+    return `Your brain had already stopped.`;
   }
   function settingsCommandStopTitle() {
     switch (currentLanguage()) {
@@ -141360,11 +141360,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `沒有這個視窗，你的大副也會繼續工作`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ķééþš ŵöŕķîñĝ ŵîţĥöûţ ţĥîš ŵîñðöŵ ~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ŵîţĥöûţ ţĥîš ŵîñðöŵ ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate keeps working without this window‬`;
+        return `‮Your brain keeps working without this window‬`;
     }
-    return `Your first mate keeps working without this window`;
+    return `Your brain keeps working without this window`;
   }
   function settingsCommandStopping() {
     switch (currentLanguage()) {
@@ -143068,11 +143068,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只有設定了「僅當」條件的自動化會被篩查。你隨時可以關閉它，所有事件就會再次送到你的大副。`;
       case "en-XA":
-        return `[Öñļý áñ áûţöɱáţîöñ ŵîţĥ áñ Öñļý îƒ çöñðîţîöñ îš šçŕééñéð. Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé áñð éṽéŕý éṽéñţ ŕéáçĥéš ýöûŕ ƒîŕšţ ɱáţé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý áñ áûţöɱáţîöñ ŵîţĥ áñ Öñļý îƒ çöñðîţîöñ îš šçŕééñéð. Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé áñð éṽéŕý éṽéñţ ŕéáçĥéš ýöûŕ ƀŕáîñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your first mate again.‬`;
+        return `‮Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your brain again.‬`;
     }
-    return `Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your first mate again.`;
+    return `Only an automation with an Only if condition is screened. Turn this off at any time and every event reaches your brain again.`;
   }
   function settingsDecisionUseEventScreenCost() {
     switch (currentLanguage()) {
@@ -143101,11 +143101,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每個事件一個簡短問題。答案不明確或沒有答案時，事件會像以前一樣送到你的大副。`;
       case "en-XA":
-        return `[Öñé šĥöŕţ ǫûéšţîöñ þéŕ éṽéñţ. Ŵĥéñ ţĥé áñšŵéŕ îš ûñçļéáŕ, öŕ ñö áñšŵéŕ çöɱéš, ţĥé éṽéñţ ŕéáçĥéš ýöûŕ ƒîŕšţ ɱáţé áš ƀéƒöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñé šĥöŕţ ǫûéšţîöñ þéŕ éṽéñţ. Ŵĥéñ ţĥé áñšŵéŕ îš ûñçļéáŕ, öŕ ñö áñšŵéŕ çöɱéš, ţĥé éṽéñţ ŕéáçĥéš ýöûŕ ƀŕáîñ áš ƀéƒöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮One short question per event. When the answer is unclear, or no answer comes, the event reaches your first mate as before.‬`;
+        return `‮One short question per event. When the answer is unclear, or no answer comes, the event reaches your brain as before.‬`;
     }
-    return `One short question per event. When the answer is unclear, or no answer comes, the event reaches your first mate as before.`;
+    return `One short question per event. When the answer is unclear, or no answer comes, the event reaches your brain as before.`;
   }
   function settingsDecisionUseEventScreenName() {
     switch (currentLanguage()) {
@@ -143167,11 +143167,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當某個自動化設定了「僅當」條件時，明顯不符合條件的事件會略過你的大副，並列在該自動化的記錄中。它會讀取每個新事件的摘要，例如郵件的寄件者和主旨，以及該自動化的條件。`;
       case "en-XA":
-        return `[Ŵĥéñ áñ áûţöɱáţîöñ šéţš áñ Öñļý îƒ çöñðîţîöñ, éṽéñţš ţĥáţ þļáîñļý ðö ñöţ ɱééţ îţ šķîþ ýöûŕ ƒîŕšţ ɱáţé áñð áŕé ļîšţéð îñ ţĥé áûţöɱáţîöñ'š ĥîšţöŕý. Îţ ŕéáðš éáçĥ ñéŵ éṽéñţ'š šûɱɱáŕý, šûçĥ áš áñ éɱáîļ'š šéñðéŕ áñð šûƀĵéçţ, áñð ţĥé áûţöɱáţîöñ'š çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ áñ áûţöɱáţîöñ šéţš áñ Öñļý îƒ çöñðîţîöñ, éṽéñţš ţĥáţ þļáîñļý ðö ñöţ ɱééţ îţ šķîþ ýöûŕ ƀŕáîñ áñð áŕé ļîšţéð îñ ţĥé áûţöɱáţîöñ'š ĥîšţöŕý. Îţ ŕéáðš éáçĥ ñéŵ éṽéñţ'š šûɱɱáŕý, šûçĥ áš áñ éɱáîļ'š šéñðéŕ áñð šûƀĵéçţ, áñð ţĥé áûţöɱáţîöñ'š çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When an automation sets an Only if condition, events that plainly do not meet it skip your first mate and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.‬`;
+        return `‮When an automation sets an Only if condition, events that plainly do not meet it skip your brain and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.‬`;
     }
-    return `When an automation sets an Only if condition, events that plainly do not meet it skip your first mate and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.`;
+    return `When an automation sets an Only if condition, events that plainly do not meet it skip your brain and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.`;
   }
   function settingsDecisionUseEventScreenShared() {
     switch (currentLanguage()) {
@@ -143563,11 +143563,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當你告訴大副你希望事情怎麼做時，它會提議把這一點保留為專案的長期指引，這樣你就不必再說一遍。它會讀取你的新回覆、回覆前後的對話以及你回覆的卡片。`;
       case "en-XA":
-        return `[Ŵĥéñ ýöû ţéļļ ýöûŕ ƒîŕšţ ɱáţé ĥöŵ ýöû ļîķé ţĥîñĝš ðöñé, îţ öƒƒéŕš ţö ķééþ ţĥáţ áš á šţáñðîñĝ ðîŕéçţîöñ ƒöŕ ţĥé þŕöĵéçţ, šö ýöû ðöñ'ţ ĥáṽé ţö šáý îţ áĝáîñ. Îţ ŕéáðš ýöûŕ ñéŵ ŕéþļîéš, ţĥé çöñṽéŕšáţîöñ áŕöûñð ţĥéɱ áñð ţĥé çáŕð ýöû áñšŵéŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ýöû ţéļļ ýöûŕ ƀŕáîñ ĥöŵ ýöû ļîķé ţĥîñĝš ðöñé, îţ öƒƒéŕš ţö ķééþ ţĥáţ áš á šţáñðîñĝ ðîŕéçţîöñ ƒöŕ ţĥé þŕöĵéçţ, šö ýöû ðöñ'ţ ĥáṽé ţö šáý îţ áĝáîñ. Îţ ŕéáðš ýöûŕ ñéŵ ŕéþļîéš, ţĥé çöñṽéŕšáţîöñ áŕöûñð ţĥéɱ áñð ţĥé çáŕð ýöû áñšŵéŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.‬`;
+        return `‮When you tell your brain how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.‬`;
     }
-    return `When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.`;
+    return `When you tell your brain how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.`;
   }
   function settingsDecisionUseReviewerName() {
     switch (currentLanguage()) {
@@ -147036,11 +147036,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `可以控制你的大副`;
       case "en-XA":
-        return `[Çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+        return `[Çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Can control your first mate‬`;
+        return `‮Can control your brain‬`;
     }
-    return `Can control your first mate`;
+    return `Can control your brain`;
   }
   function settingsDevicesAbilityControlLine() {
     switch (currentLanguage()) {
@@ -147069,11 +147069,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡開啟的 Infinitary 會顯示你的大副和卡片。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šĥöŵš ýöûŕ ƒîŕšţ ɱáţé áñð îţš çáŕðš. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý öþéñ ţĥéŕé šĥöŵš ýöûŕ ƀŕáîñ áñð îţš çáŕðš. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary open there shows your first mate and its cards.‬`;
+        return `‮Infinitary open there shows your brain and its cards.‬`;
     }
-    return `Infinitary open there shows your first mate and its cards.`;
+    return `Infinitary open there shows your brain and its cards.`;
   }
   function settingsDevicesAbilityControlNamed(input2) {
     const device = input2.device;
@@ -147103,11 +147103,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 可以控制你的大副`;
       case "en-XA":
-        return `[${device} çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~]`;
+        return `[${device} çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ can control your first mate‬`;
+        return `${device}‮ can control your brain‬`;
     }
-    return `${device} can control your first mate`;
+    return `${device} can control your brain`;
   }
   function settingsDevicesAbilityFixedAnotherUser(input2) {
     const device = input2.device;
@@ -147203,11 +147203,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有其他電腦可以執行你的大副。`;
       case "en-XA":
-        return `[Ñö öţĥéŕ çöɱþûţéŕ çöûļð ŕûñ ýöûŕ ƒîŕšţ ɱáţé ýéţ. ~~~~~~~~~~~~~~~~]`;
+        return `[Ñö öţĥéŕ çöɱþûţéŕ çöûļð ŕûñ ýöûŕ ƀŕáîñ ýéţ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No other computer could run your first mate yet.‬`;
+        return `‮No other computer could run your brain yet.‬`;
     }
-    return `No other computer could run your first mate yet.`;
+    return `No other computer could run your brain yet.`;
   }
   function settingsDevicesAbilityFixedOwnFirstMate() {
     switch (currentLanguage()) {
@@ -147236,11 +147236,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它執行著自己的大副，或為另一個大副接工作，所以只控制這一個。`;
       case "en-XA":
-        return `[Îţ ŕûñš á ƒîŕšţ ɱáţé öƒ îţš öŵñ öŕ ţáķéš ŵöŕķ ƒöŕ áñöţĥéŕ, šö îţ öñļý çöñţŕöļš ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŕûñš á ƀŕáîñ öƒ îţš öŵñ öŕ ţáķéš ŵöŕķ ƒöŕ áñöţĥéŕ, šö îţ öñļý çöñţŕöļš ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It runs a first mate of its own or takes work for another, so it only controls this one.‬`;
+        return `‮It runs a brain of its own or takes work for another, so it only controls this one.‬`;
     }
-    return `It runs a first mate of its own or takes work for another, so it only controls this one.`;
+    return `It runs a brain of its own or takes work for another, so it only controls this one.`;
   }
   function settingsDevicesAbilityFixedPhone() {
     switch (currentLanguage()) {
@@ -147335,11 +147335,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它正在被移除，所以你的大副不會搬到那裡，也不會在那裡保留副本。`;
       case "en-XA":
-        return `[Îţ îš ƀéîñĝ ŕéɱöṽéð, šö ýöûŕ ƒîŕšţ ɱáţé ñéṽéŕ ɱöṽéš ţĥéŕé öŕ ķééþš á çöþý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ îš ƀéîñĝ ŕéɱöṽéð, šö ýöûŕ ƀŕáîñ ñéṽéŕ ɱöṽéš ţĥéŕé öŕ ķééþš á çöþý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It is being removed, so your first mate never moves there or keeps a copy there.‬`;
+        return `‮It is being removed, so your brain never moves there or keeps a copy there.‬`;
     }
-    return `It is being removed, so your first mate never moves there or keeps a copy there.`;
+    return `It is being removed, so your brain never moves there or keeps a copy there.`;
   }
   function settingsDevicesAbilityFixedRunnerWork() {
     switch (currentLanguage()) {
@@ -147368,11 +147368,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `執行你的大副的電腦一律接工作。`;
       case "en-XA":
-        return `[Ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé áļŵáýš ţáķéš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ýöûŕ ƀŕáîñ áļŵáýš ţáķéš ŵöŕķ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The computer that runs your first mate always takes work.‬`;
+        return `‮The computer that runs your brain always takes work.‬`;
     }
-    return `The computer that runs your first mate always takes work.`;
+    return `The computer that runs your brain always takes work.`;
   }
   function settingsDevicesAbilityFixedRunsFirstMate() {
     switch (currentLanguage()) {
@@ -147401,11 +147401,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它執行你的大副，所以一律可以控制。`;
       case "en-XA":
-        return `[Îţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé, šö îţ áļŵáýš çöñţŕöļš îţ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŕûñš ýöûŕ ƀŕáîñ, šö îţ áļŵáýš çöñţŕöļš îţ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It runs your first mate, so it always controls it.‬`;
+        return `‮It runs your brain, so it always controls it.‬`;
     }
-    return `It runs your first mate, so it always controls it.`;
+    return `It runs your brain, so it always controls it.`;
   }
   function settingsDevicesAbilityFixedSameComputer() {
     switch (currentLanguage()) {
@@ -147434,11 +147434,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這是大副所在電腦上的第二個 Infinitary，那部電腦已經在接工作。`;
       case "en-XA":
-        return `[Îţ îš á šéçöñð Îñƒîñîţáŕý öñ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, ŵĥîçĥ áļŕéáðý ţáķéš ţĥé ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ îš á šéçöñð Îñƒîñîţáŕý öñ ţĥé ƀŕáîñ'š çöɱþûţéŕ, ŵĥîçĥ áļŕéáðý ţáķéš ţĥé ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It is a second Infinitary on the first mate's computer, which already takes the work.‬`;
+        return `‮It is a second Infinitary on the brain's computer, which already takes the work.‬`;
     }
-    return `It is a second Infinitary on the first mate's computer, which already takes the work.`;
+    return `It is a second Infinitary on the brain's computer, which already takes the work.`;
   }
   function settingsDevicesAbilityFixedSettling() {
     switch (currentLanguage()) {
@@ -147533,11 +147533,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `可以執行你的大副`;
       case "en-XA":
-        return `[Çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+        return `[Çáñ ŕûñ ýöûŕ ƀŕáîñ ~~~~~~]`;
       case "ar-XB":
-        return `‮Can run your first mate‬`;
+        return `‮Can run your brain‬`;
     }
-    return `Can run your first mate`;
+    return `Can run your brain`;
   }
   function settingsDevicesAbilityRunHereLine() {
     switch (currentLanguage()) {
@@ -147566,11 +147566,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它保存著你的大副的紀錄。`;
       case "en-XA":
-        return `[Îţ ĥöļðš ýöûŕ ƒîŕšţ ɱáţé'š ŕéçöŕð. ~~~~~~~~~~~~]`;
+        return `[Îţ ĥöļðš ýöûŕ ƀŕáîñ'š ŕéçöŕð. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It holds your first mate's record.‬`;
+        return `‮It holds your brain's record.‬`;
     }
-    return `It holds your first mate's record.`;
+    return `It holds your brain's record.`;
   }
   function settingsDevicesAbilityRunLine() {
     switch (currentLanguage()) {
@@ -147599,11 +147599,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它保留你的大副的即時副本，所以在執行大副的電腦連絡不上時可以接手。`;
       case "en-XA":
-        return `[Îţ ķééþš á ļîṽé çöþý öƒ ýöûŕ ƒîŕšţ ɱáţé, šö îţ çáñ ţáķé öṽéŕ îƒ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš îţ îš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ķééþš á ļîṽé çöþý öƒ ýöûŕ ƀŕáîñ, šö îţ çáñ ţáķé öṽéŕ îƒ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš îţ îš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach.‬`;
+        return `‮It keeps a live copy of your brain, so it can take over if the computer that runs it is out of reach.‬`;
     }
-    return `It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach.`;
+    return `It keeps a live copy of your brain, so it can take over if the computer that runs it is out of reach.`;
   }
   function settingsDevicesAbilityRunNamed(input2) {
     const device = input2.device;
@@ -147633,11 +147633,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 可以執行你的大副`;
       case "en-XA":
-        return `[${device} çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+        return `[${device} çáñ ŕûñ ýöûŕ ƀŕáîñ ~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ can run your first mate‬`;
+        return `${device}‮ can run your brain‬`;
     }
-    return `${device} can run your first mate`;
+    return `${device} can run your brain`;
   }
   function settingsDevicesAbilityRuns() {
     switch (currentLanguage()) {
@@ -147666,11 +147666,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `執行你的大副`;
       case "en-XA":
-        return `[Ŕûñš ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+        return `[Ŕûñš ýöûŕ ƀŕáîñ ~~~~~]`;
       case "ar-XB":
-        return `‮Runs your first mate‬`;
+        return `‮Runs your brain‬`;
     }
-    return `Runs your first mate`;
+    return `Runs your brain`;
   }
   function settingsDevicesAbilityRunsHereLine() {
     switch (currentLanguage()) {
@@ -147699,11 +147699,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這裡執行。只有一台電腦執行它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš ĥéŕé. Öñļý öñé çöɱþûţéŕ ŕûñš îţ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕûñš ĥéŕé. Öñļý öñé çöɱþûţéŕ ŕûñš îţ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate runs here. Only one computer runs it.‬`;
+        return `‮Your brain runs here. Only one computer runs it.‬`;
     }
-    return `Your first mate runs here. Only one computer runs it.`;
+    return `Your brain runs here. Only one computer runs it.`;
   }
   function settingsDevicesAbilityRunsLine() {
     switch (currentLanguage()) {
@@ -147732,11 +147732,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `開啟即可把你的大副搬到這裡。只有一台電腦執行它。`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţö ɱöṽé ýöûŕ ƒîŕšţ ɱáţé ĥéŕé. Öñļý öñé çöɱþûţéŕ ŕûñš îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţö ɱöṽé ýöûŕ ƀŕáîñ ĥéŕé. Öñļý öñé çöɱþûţéŕ ŕûñš îţ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on to move your first mate here. Only one computer runs it.‬`;
+        return `‮Turn on to move your brain here. Only one computer runs it.‬`;
     }
-    return `Turn on to move your first mate here. Only one computer runs it.`;
+    return `Turn on to move your brain here. Only one computer runs it.`;
   }
   function settingsDevicesAbilityRunsNamed(input2) {
     const device = input2.device;
@@ -147766,11 +147766,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 執行你的大副`;
       case "en-XA":
-        return `[${device} ŕûñš ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+        return `[${device} ŕûñš ýöûŕ ƀŕáîñ ~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ runs your first mate‬`;
+        return `${device}‮ runs your brain‬`;
     }
-    return `${device} runs your first mate`;
+    return `${device} runs your brain`;
   }
   function settingsDevicesAbilityTurnOff() {
     switch (currentLanguage()) {
@@ -148197,11 +148197,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「可以執行你的大副」稍後在它的那一列設定。`;
       case "en-XA":
-        return `[Çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé îš šéţ ļáţéŕ, öñ îţš ŕöŵ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Çáñ ŕûñ ýöûŕ ƀŕáîñ îš šéţ ļáţéŕ, öñ îţš ŕöŵ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Can run your first mate is set later, on its row.‬`;
+        return `‮Can run your brain is set later, on its row.‬`;
     }
-    return `Can run your first mate is set later, on its row.`;
+    return `Can run your brain is set later, on its row.`;
   }
   function settingsDevicesAddComputer() {
     switch (currentLanguage()) {
@@ -150180,11 +150180,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讓 ${device} 停止控制你的大副？在那裡開啟的 Infinitary 會立即不再顯示你的大副。它仍會接工作。`;
       case "en-XA":
-        return `[Šţöþ ${device} çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé? Îñƒîñîţáŕý öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƒîŕšţ ɱáţé áţ öñçé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţöþ ${device} çöñţŕöļļîñĝ ýöûŕ ƀŕáîñ? Îñƒîñîţáŕý öþéñ ţĥéŕé šţöþš šĥöŵîñĝ ýöûŕ ƀŕáîñ áţ öñçé. Îţ ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Stop ‬${device}‮ controlling your first mate? Infinitary open there stops showing your first mate at once. It keeps taking work.‬`;
+        return `‮Stop ‬${device}‮ controlling your brain? Infinitary open there stops showing your brain at once. It keeps taking work.‬`;
     }
-    return `Stop ${device} controlling your first mate? Infinitary open there stops showing your first mate at once. It keeps taking work.`;
+    return `Stop ${device} controlling your brain? Infinitary open there stops showing your brain at once. It keeps taking work.`;
   }
   function settingsDevicesControlOffHere() {
     switch (currentLanguage()) {
@@ -150279,11 +150279,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在控制你的大副`;
       case "en-XA":
-        return `[Çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé ñöŵ ~~~~~~~~~~~]`;
+        return `[Çöñţŕöļļîñĝ ýöûŕ ƀŕáîñ ñöŵ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Controlling your first mate now‬`;
+        return `‮Controlling your brain now‬`;
     }
-    return `Controlling your first mate now`;
+    return `Controlling your brain now`;
   }
   function settingsDevicesControlsOnly() {
     switch (currentLanguage()) {
@@ -150913,11 +150913,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這台電腦上。它的任務和對話都留在這裡。你可以從任何加入的電腦控制它，任何加入的電腦也都能執行專案的工作。在這台電腦上以另一位使用者身分執行時會執行工作，你的大副也可以搬到那裡。${reads2}`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ļîṽéš öñ ţĥîš çöɱþûţéŕ. Îţš ţášķš áñð çöñṽéŕšáţîöñ šţáý ĥéŕé. Ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð ýöû çáñ çöñţŕöļ îţ, áñð áñý çöɱþûţéŕ ýöû áðð çáñ ŕûñ á þŕöĵéçţ'š ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ öñ ţĥîš çöɱþûţéŕ ŕûñš ŵöŕķ, áñð ýöûŕ ƒîŕšţ ɱáţé çáñ ɱöṽé ţĥéŕé. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ļîṽéš öñ ţĥîš çöɱþûţéŕ. Îţš ţášķš áñð çöñṽéŕšáţîöñ šţáý ĥéŕé. Ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð ýöû çáñ çöñţŕöļ îţ, áñð áñý çöɱþûţéŕ ýöû áðð çáñ ŕûñ á þŕöĵéçţ'š ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ öñ ţĥîš çöɱþûţéŕ ŕûñš ŵöŕķ, áñð ýöûŕ ƀŕáîñ çáñ ɱöṽé ţĥéŕé. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your first mate can move there. ‬${reads2}`;
+        return `‮Your brain lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ‬${reads2}`;
     }
-    return `Your first mate lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your first mate can move there. ${reads2}`;
+    return `Your brain lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ${reads2}`;
   }
   function settingsDevicesIntroThere(input2) {
     const reads2 = input2.reads;
@@ -150947,11 +150947,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這台電腦上。它的任務和對話都留在那裡。你可以從任何加入的電腦控制它，任何加入的電腦也都能執行專案的工作。在這台電腦上以另一位使用者身分執行時會執行工作，你的大副也可以搬到那裡。${reads2}`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ļîṽéš öñ ţĥîš çöɱþûţéŕ. Îţš ţášķš áñð çöñṽéŕšáţîöñ šţáý ţĥéŕé. Ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð ýöû çáñ çöñţŕöļ îţ, áñð áñý çöɱþûţéŕ ýöû áðð çáñ ŕûñ á þŕöĵéçţ'š ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ öñ ţĥîš çöɱþûţéŕ ŕûñš ŵöŕķ, áñð ýöûŕ ƒîŕšţ ɱáţé çáñ ɱöṽé ţĥéŕé. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ļîṽéš öñ ţĥîš çöɱþûţéŕ. Îţš ţášķš áñð çöñṽéŕšáţîöñ šţáý ţĥéŕé. Ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð ýöû çáñ çöñţŕöļ îţ, áñð áñý çöɱþûţéŕ ýöû áðð çáñ ŕûñ á þŕöĵéçţ'š ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ öñ ţĥîš çöɱþûţéŕ ŕûñš ŵöŕķ, áñð ýöûŕ ƀŕáîñ çáñ ɱöṽé ţĥéŕé. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your first mate can move there. ‬${reads2}`;
+        return `‮Your brain lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ‬${reads2}`;
     }
-    return `Your first mate lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your first mate can move there. ${reads2}`;
+    return `Your brain lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ${reads2}`;
   }
   function settingsDevicesJoined(input2) {
     const when = input2.when;
@@ -151347,11 +151347,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這裡`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ļîṽéš ĥéŕé ~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ļîṽéš ĥéŕé ~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate lives here‬`;
+        return `‮Your brain lives here‬`;
     }
-    return `Your first mate lives here`;
+    return `Your brain lives here`;
   }
   function settingsDevicesLivesThere() {
     switch (currentLanguage()) {
@@ -151380,11 +151380,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在那裡`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ļîṽéš ţĥéŕé ~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ļîṽéš ţĥéŕé ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate lives there‬`;
+        return `‮Your brain lives there‬`;
     }
-    return `Your first mate lives there`;
+    return `Your brain lives there`;
   }
   function settingsDevicesLocalAddress() {
     switch (currentLanguage()) {
@@ -152447,11 +152447,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `把你的大副搬到 ${device}`;
       case "en-XA":
-        return `[Ṁöṽé ýöûŕ ƒîŕšţ ɱáţé ţö ${device} ~~~~~~~~]`;
+        return `[Ṁöṽé ýöûŕ ƀŕáîñ ţö ${device} ~~~~~~~]`;
       case "ar-XB":
-        return `‮Move your first mate to ‬${device}`;
+        return `‮Move your brain to ‬${device}`;
     }
-    return `Move your first mate to ${device}`;
+    return `Move your brain to ${device}`;
   }
   function settingsDevicesMoveKeepWaiting() {
     switch (currentLanguage()) {
@@ -152513,11 +152513,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦會讓「可以控制」和「可以執行你的大副」保持開啟，並繼續接工作。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ķééþš Çáñ çöñţŕöļ áñð Çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé öñ, áñð ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ķééþš Çáñ çöñţŕöļ áñð Çáñ ŕûñ ýöûŕ ƀŕáîñ öñ, áñð ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer keeps Can control and Can run your first mate on, and keeps taking work.‬`;
+        return `‮This computer keeps Can control and Can run your brain on, and keeps taking work.‬`;
     }
-    return `This computer keeps Can control and Can run your first mate on, and keeps taking work.`;
+    return `This computer keeps Can control and Can run your brain on, and keeps taking work.`;
   }
   function settingsDevicesMoveLeavesNoControl() {
     switch (currentLanguage()) {
@@ -152546,11 +152546,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後這台電腦不再控制你的大副。它保留一份副本，所以可以再次執行它，並繼續接工作。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ţĥéñ šţöþš çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé. Îţ ķééþš á çöþý, šö îţ çáñ ŕûñ îţ áĝáîñ, áñð ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ţĥéñ šţöþš çöñţŕöļļîñĝ ýöûŕ ƀŕáîñ. Îţ ķééþš á çöþý, šö îţ çáñ ŕûñ îţ áĝáîñ, áñð ķééþš ţáķîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer then stops controlling your first mate. It keeps a copy, so it can run it again, and keeps taking work.‬`;
+        return `‮This computer then stops controlling your brain. It keeps a copy, so it can run it again, and keeps taking work.‬`;
     }
-    return `This computer then stops controlling your first mate. It keeps a copy, so it can run it again, and keeps taking work.`;
+    return `This computer then stops controlling your brain. It keeps a copy, so it can run it again, and keeps taking work.`;
   }
   function settingsDevicesMoveLeavesNoRun() {
     switch (currentLanguage()) {
@@ -152579,11 +152579,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後這台電腦不再保留副本。它仍然控制你的大副並接工作。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ţĥéñ ķééþš ñö çöþý. Îţ šţîļļ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ţĥéñ ķééþš ñö çöþý. Îţ šţîļļ çöñţŕöļš ýöûŕ ƀŕáîñ áñð ţáķéš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer then keeps no copy. It still controls your first mate and takes work.‬`;
+        return `‮This computer then keeps no copy. It still controls your brain and takes work.‬`;
     }
-    return `This computer then keeps no copy. It still controls your first mate and takes work.`;
+    return `This computer then keeps no copy. It still controls your brain and takes work.`;
   }
   function settingsDevicesMoveLookForSpace() {
     switch (currentLanguage()) {
@@ -152646,11 +152646,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副現在在 ${device} 上執行。你的機密無法為 ${device} 密封，所以留在了這台電腦上。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ñöŵ ŕûñš öñ ${device}. Ýöûŕ Šéçŕéţš çöûļð ñöţ ƀé šéáļéð ƒöŕ ${device}, šö ţĥéý šţáýéð öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ñöŵ ŕûñš öñ ${device}. Ýöûŕ Šéçŕéţš çöûļð ñöţ ƀé šéáļéð ƒöŕ ${device}, šö ţĥéý šţáýéð öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate now runs on ‬${device}‮. Your Secrets could not be sealed for ‬${device}‮, so they stayed on this computer.‬`;
+        return `‮Your brain now runs on ‬${device}‮. Your Secrets could not be sealed for ‬${device}‮, so they stayed on this computer.‬`;
     }
-    return `Your first mate now runs on ${device}. Your Secrets could not be sealed for ${device}, so they stayed on this computer.`;
+    return `Your brain now runs on ${device}. Your Secrets could not be sealed for ${device}, so they stayed on this computer.`;
   }
   function settingsDevicesMoveMovedSecretsWent(input2) {
     const device = input2.device;
@@ -152680,11 +152680,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副現在在 ${device} 上執行，你的機密也一起過去了，已密封，只有 ${device} 能開啟。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ñöŵ ŕûñš öñ ${device}, áñð ýöûŕ Šéçŕéţš ŵéñţ áļöñĝ, šéáļéð šö öñļý ${device} çáñ öþéñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ñöŵ ŕûñš öñ ${device}, áñð ýöûŕ Šéçŕéţš ŵéñţ áļöñĝ, šéáļéð šö öñļý ${device} çáñ öþéñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate now runs on ‬${device}‮, and your Secrets went along, sealed so only ‬${device}‮ can open them.‬`;
+        return `‮Your brain now runs on ‬${device}‮, and your Secrets went along, sealed so only ‬${device}‮ can open them.‬`;
     }
-    return `Your first mate now runs on ${device}, and your Secrets went along, sealed so only ${device} can open them.`;
+    return `Your brain now runs on ${device}, and your Secrets went along, sealed so only ${device} can open them.`;
   }
   function settingsDevicesMoveNotNow() {
     switch (currentLanguage()) {
@@ -152813,11 +152813,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要把你的大副搬到 ${device} 嗎？`;
       case "en-XA":
-        return `[Ṁöṽé ýöûŕ ƒîŕšţ ɱáţé ţö ${device}? ~~~~~~~~~]`;
+        return `[Ṁöṽé ýöûŕ ƀŕáîñ ţö ${device}? ~~~~~~~]`;
       case "ar-XB":
-        return `‮Move your first mate to ‬${device}‮?‬`;
+        return `‮Move your brain to ‬${device}‮?‬`;
     }
-    return `Move your first mate to ${device}?`;
+    return `Move your brain to ${device}?`;
   }
   function settingsDevicesMoveSay(input2) {
     const device = input2.device;
@@ -152847,11 +152847,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在紀錄傳過去時繼續工作，在最後一次複製時暫停，然後在 ${device} 上執行，你的其他裝置會自動跟上。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ķééþš ŵöŕķîñĝ ŵĥîļé îţš ŕéçöŕð çŕöššéš, þáûšéš ƒöŕ ţĥé ļášţ çöþý, ţĥéñ ŕûñš öñ ${device}, áñð ýöûŕ öţĥéŕ ðéṽîçéš ƒöļļöŵ öñ ţĥéîŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ŵĥîļé îţš ŕéçöŕð çŕöššéš, þáûšéš ƒöŕ ţĥé ļášţ çöþý, ţĥéñ ŕûñš öñ ${device}, áñð ýöûŕ öţĥéŕ ðéṽîçéš ƒöļļöŵ öñ ţĥéîŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate keeps working while its record crosses, pauses for the last copy, then runs on ‬${device}‮, and your other devices follow on their own.‬`;
+        return `‮Your brain keeps working while its record crosses, pauses for the last copy, then runs on ‬${device}‮, and your other devices follow on their own.‬`;
     }
-    return `Your first mate keeps working while its record crosses, pauses for the last copy, then runs on ${device}, and your other devices follow on their own.`;
+    return `Your brain keeps working while its record crosses, pauses for the last copy, then runs on ${device}, and your other devices follow on their own.`;
   }
   function settingsDevicesMoveSecretsGoApprovers(input2) {
     const device = input2.device;
@@ -152949,11 +152949,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你在這台電腦上按「立即搬移」並確認後，你的機密也會一起搬過去，用 ${device} 自己的鎖密封。${device} 有它自己的機密，所以那裡的大副會問你要用哪一套。`;
       case "en-XA":
-        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ öñ ţĥîš çöɱþûţéŕ áţ Ṁöṽé ñöŵ. ${device} ķééþš Šéçŕéţš öƒ îţš öŵñ, šö ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé ášķš ŵĥîçĥ ţö ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ öñ ţĥîš çöɱþûţéŕ áţ Ṁöṽé ñöŵ. ${device} ķééþš Šéçŕéţš öƒ îţš öŵñ, šö ýöûŕ ƀŕáîñ ţĥéŕé ášķš ŵĥîçĥ ţö ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm on this computer at Move now. ‬${device}‮ keeps Secrets of its own, so your first mate there asks which to use.‬`;
+        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm on this computer at Move now. ‬${device}‮ keeps Secrets of its own, so your brain there asks which to use.‬`;
     }
-    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm on this computer at Move now. ${device} keeps Secrets of its own, so your first mate there asks which to use.`;
+    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm on this computer at Move now. ${device} keeps Secrets of its own, so your brain there asks which to use.`;
   }
   function settingsDevicesMoveSecretsRefused() {
     switch (currentLanguage()) {
@@ -152982,11 +152982,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你沒有在這台電腦上確認，所以你的大副留在這裡。按「立即搬移」可以再試一次。`;
       case "en-XA":
-        return `[Ýöû ðîð ñöţ çöñƒîŕɱ öñ ţĥîš çöɱþûţéŕ, šö ýöûŕ ƒîŕšţ ɱáţé šţáýš ĥéŕé. Þŕéšš Ṁöṽé ñöŵ ţö ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû ðîð ñöţ çöñƒîŕɱ öñ ţĥîš çöɱþûţéŕ, šö ýöûŕ ƀŕáîñ šţáýš ĥéŕé. Þŕéšš Ṁöṽé ñöŵ ţö ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You did not confirm on this computer, so your first mate stays here. Press Move now to try again.‬`;
+        return `‮You did not confirm on this computer, so your brain stays here. Press Move now to try again.‬`;
     }
-    return `You did not confirm on this computer, so your first mate stays here. Press Move now to try again.`;
+    return `You did not confirm on this computer, so your brain stays here. Press Move now to try again.`;
   }
   function settingsDevicesMoveSecretsStayClosed() {
     switch (currentLanguage()) {
@@ -153151,11 +153151,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `登入 ${device} 時啟動大副`;
       case "en-XA":
-        return `[Šţáŕţ ţĥé ƒîŕšţ ɱáţé ŵĥéñ ${device} šîĝñš îñ ~~~~~~~~~~~~]`;
+        return `[Šţáŕţ ţĥé ƀŕáîñ ŵĥéñ ${device} šîĝñš îñ ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start the first mate when ‬${device}‮ signs in‬`;
+        return `‮Start the brain when ‬${device}‮ signs in‬`;
     }
-    return `Start the first mate when ${device} signs in`;
+    return `Start the brain when ${device} signs in`;
   }
   function settingsDevicesMoveStartHere() {
     switch (currentLanguage()) {
@@ -153184,11 +153184,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這裡重新啟動我的大副`;
       case "en-XA":
-        return `[Šţáŕţ ɱý ƒîŕšţ ɱáţé ĥéŕé áĝáîñ ~~~~~~~~~~]`;
+        return `[Šţáŕţ ɱý ƀŕáîñ ĥéŕé áĝáîñ ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start my first mate here again‬`;
+        return `‮Start my brain here again‬`;
     }
-    return `Start my first mate here again`;
+    return `Start my brain here again`;
   }
   function settingsDevicesMoveStartHereConfirm() {
     switch (currentLanguage()) {
@@ -153251,11 +153251,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 ${device} 回來，它也可能執行你的大副。你的裝置會留在這台電腦上並拒絕 ${device}。`;
       case "en-XA":
-        return `[Îƒ ${device} çöɱéš ƀáçķ, îţ ɱáý ŕûñ ýöûŕ ƒîŕšţ ɱáţé ţöö. Ýöûŕ ðéṽîçéš šţáý ŵîţĥ ţĥîš çöɱþûţéŕ áñð ŕéƒûšé ${device}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ${device} çöɱéš ƀáçķ, îţ ɱáý ŕûñ ýöûŕ ƀŕáîñ ţöö. Ýöûŕ ðéṽîçéš šţáý ŵîţĥ ţĥîš çöɱþûţéŕ áñð ŕéƒûšé ${device}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If ‬${device}‮ comes back, it may run your first mate too. Your devices stay with this computer and refuse ‬${device}‮.‬`;
+        return `‮If ‬${device}‮ comes back, it may run your brain too. Your devices stay with this computer and refuse ‬${device}‮.‬`;
     }
-    return `If ${device} comes back, it may run your first mate too. Your devices stay with this computer and refuse ${device}.`;
+    return `If ${device} comes back, it may run your brain too. Your devices stay with this computer and refuse ${device}.`;
   }
   function settingsDevicesMoveStartedSecretsStay(input2) {
     const device = input2.device;
@@ -153285,11 +153285,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在把你的大副搬到 ${device}。你的機密無法為 ${device} 密封，所以會留在這台電腦上。`;
       case "en-XA":
-        return `[Ṁöṽîñĝ ýöûŕ ƒîŕšţ ɱáţé ţö ${device}. Ýöûŕ Šéçŕéţš çöûļð ñöţ ƀé šéáļéð ƒöŕ ${device}, šö ţĥéý šţáý öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöṽîñĝ ýöûŕ ƀŕáîñ ţö ${device}. Ýöûŕ Šéçŕéţš çöûļð ñöţ ƀé šéáļéð ƒöŕ ${device}, šö ţĥéý šţáý öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Moving your first mate to ‬${device}‮. Your Secrets could not be sealed for ‬${device}‮, so they stay on this computer.‬`;
+        return `‮Moving your brain to ‬${device}‮. Your Secrets could not be sealed for ‬${device}‮, so they stay on this computer.‬`;
     }
-    return `Moving your first mate to ${device}. Your Secrets could not be sealed for ${device}, so they stay on this computer.`;
+    return `Moving your brain to ${device}. Your Secrets could not be sealed for ${device}, so they stay on this computer.`;
   }
   function settingsDevicesMoveSwitchesOn(input2) {
     const device = input2.device;
@@ -153319,11 +153319,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在那裡執行後，${device} 可以控制並執行它。`;
       case "en-XA":
-        return `[Öñçé ýöûŕ ƒîŕšţ ɱáţé ŕûñš ţĥéŕé, ${device} çáñ çöñţŕöļ áñð ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñçé ýöûŕ ƀŕáîñ ŕûñš ţĥéŕé, ${device} çáñ çöñţŕöļ áñð ŕûñ îţ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Once your first mate runs there, ‬${device}‮ can control and run it.‬`;
+        return `‮Once your brain runs there, ‬${device}‮ can control and run it.‬`;
     }
-    return `Once your first mate runs there, ${device} can control and run it.`;
+    return `Once your brain runs there, ${device} can control and run it.`;
   }
   function settingsDevicesMoveTo(input2) {
     const device = input2.device;
@@ -153386,11 +153386,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這裡執行。要先把它搬到哪台電腦？`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš ĥéŕé. Ṁöṽé îţ ţö ŵĥîçĥ çöɱþûţéŕ ƒîŕšţ? ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕûñš ĥéŕé. Ṁöṽé îţ ţö ŵĥîçĥ çöɱþûţéŕ ƒîŕšţ? ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate runs here. Move it to which computer first?‬`;
+        return `‮Your brain runs here. Move it to which computer first?‬`;
     }
-    return `Your first mate runs here. Move it to which computer first?`;
+    return `Your brain runs here. Move it to which computer first?`;
   }
   function settingsDevicesNoNewWork() {
     switch (currentLanguage()) {
@@ -153651,11 +153651,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它會加入一台可以控制你的大副、不接工作的電腦。`;
       case "en-XA":
-        return `[Îţ áððš á çöɱþûţéŕ ţĥáţ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ áððš á çöɱþûţéŕ ţĥáţ çáñ çöñţŕöļ ýöûŕ ƀŕáîñ áñð ţáķéš ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It adds a computer that can control your first mate and takes no work.‬`;
+        return `‮It adds a computer that can control your brain and takes no work.‬`;
     }
-    return `It adds a computer that can control your first mate and takes no work.`;
+    return `It adds a computer that can control your brain and takes no work.`;
   }
   function settingsDevicesPanelCopyCommand() {
     switch (currentLanguage()) {
@@ -154212,11 +154212,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它會加入一台只接工作、無法控制你的大副的電腦。`;
       case "en-XA":
-        return `[Îţ áððš á çöɱþûţéŕ ţĥáţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ áððš á çöɱþûţéŕ ţĥáţ ţáķéš ŵöŕķ öñļý áñð çáññöţ çöñţŕöļ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It adds a computer that takes work only and cannot control your first mate.‬`;
+        return `‮It adds a computer that takes work only and cannot control your brain.‬`;
     }
-    return `It adds a computer that takes work only and cannot control your first mate.`;
+    return `It adds a computer that takes work only and cannot control your brain.`;
   }
   function settingsDevicesPhoneAppCodeLabel() {
     switch (currentLanguage()) {
@@ -154781,11 +154781,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要移除 ${device} 嗎？它現在正在為另一位大副執行工作。`;
       case "en-XA":
-        return `[Ŕéɱöṽé ${device}? Îţ ŕûñš ŵöŕķ ƒöŕ áñöţĥéŕ ƒîŕšţ ɱáţé ñöŵ. ~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéɱöṽé ${device}? Îţ ŕûñš ŵöŕķ ƒöŕ áñöţĥéŕ ƀŕáîñ ñöŵ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Remove ‬${device}‮? It runs work for another first mate now.‬`;
+        return `‮Remove ‬${device}‮? It runs work for another brain now.‬`;
     }
-    return `Remove ${device}? It runs work for another first mate now.`;
+    return `Remove ${device}? It runs work for another brain now.`;
   }
   function settingsDevicesRemoveRunsAfter(input2) {
     formatNumber(input2.count);
@@ -154936,11 +154936,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它尚未合併的工作會留在那裡。另一位大副那邊不會有任何改變。`;
       case "en-XA":
-        return `[Îţš ûñɱéŕĝéð ŵöŕķ šţáýš ţĥéŕé. Ñöţĥîñĝ çĥáñĝéš ţĥéŕé ƒöŕ ţĥé öţĥéŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ûñɱéŕĝéð ŵöŕķ šţáýš ţĥéŕé. Ñöţĥîñĝ çĥáñĝéš ţĥéŕé ƒöŕ ţĥé öţĥéŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its unmerged work stays there. Nothing changes there for the other first mate.‬`;
+        return `‮Its unmerged work stays there. Nothing changes there for the other brain.‬`;
     }
-    return `Its unmerged work stays there. Nothing changes there for the other first mate.`;
+    return `Its unmerged work stays there. Nothing changes there for the other brain.`;
   }
   function settingsDevicesRemoveStaysThereOn(input2) {
     const projects = input2.projects;
@@ -154970,11 +154970,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它在 ${projects} 上尚未合併的工作會留在那裡。另一位大副那邊不會有任何改變。`;
       case "en-XA":
-        return `[Îţš ûñɱéŕĝéð ŵöŕķ öñ ${projects} šţáýš ţĥéŕé. Ñöţĥîñĝ çĥáñĝéš ţĥéŕé ƒöŕ ţĥé öţĥéŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ûñɱéŕĝéð ŵöŕķ öñ ${projects} šţáýš ţĥéŕé. Ñöţĥîñĝ çĥáñĝéš ţĥéŕé ƒöŕ ţĥé öţĥéŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its unmerged work on ‬${projects}‮ stays there. Nothing changes there for the other first mate.‬`;
+        return `‮Its unmerged work on ‬${projects}‮ stays there. Nothing changes there for the other brain.‬`;
     }
-    return `Its unmerged work on ${projects} stays there. Nothing changes there for the other first mate.`;
+    return `Its unmerged work on ${projects} stays there. Nothing changes there for the other brain.`;
   }
   function settingsDevicesRemoveTasksStop(input2) {
     const count = formatNumber(input2.count);
@@ -157292,11 +157292,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在完整複製你的大副`;
       case "en-XA":
-        return `[Ţáķîñĝ á ƒûļļ çöþý öƒ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~]`;
+        return `[Ţáķîñĝ á ƒûļļ çöþý öƒ ýöûŕ ƀŕáîñ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Taking a full copy of your first mate‬`;
+        return `‮Taking a full copy of your brain‬`;
     }
-    return `Taking a full copy of your first mate`;
+    return `Taking a full copy of your brain`;
   }
   function settingsDevicesStandbyInSync() {
     switch (currentLanguage()) {
@@ -157359,11 +157359,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${device} 上保留你的大副的副本`;
       case "en-XA":
-        return `[Ķééþ á çöþý öƒ ýöûŕ ƒîŕšţ ɱáţé öñ ${device} ~~~~~~~~~~~~]`;
+        return `[Ķééþ á çöþý öƒ ýöûŕ ƀŕáîñ öñ ${device} ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Keep a copy of your first mate on ‬${device}`;
+        return `‮Keep a copy of your brain on ‬${device}`;
     }
-    return `Keep a copy of your first mate on ${device}`;
+    return `Keep a copy of your brain on ${device}`;
   }
   function settingsDevicesStandbyKeepSecrets() {
     switch (currentLanguage()) {
@@ -157459,11 +157459,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 能接手你的大副嗎？`;
       case "en-XA":
-        return `[Çöûļð ${device} ţáķé öṽéŕ ýöûŕ ƒîŕšţ ɱáţé? ~~~~~~~~~~~]`;
+        return `[Çöûļð ${device} ţáķé öṽéŕ ýöûŕ ƀŕáîñ? ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Could ‬${device}‮ take over your first mate?‬`;
+        return `‮Could ‬${device}‮ take over your brain?‬`;
     }
-    return `Could ${device} take over your first mate?`;
+    return `Could ${device} take over your brain?`;
   }
   function settingsDevicesStandbyReady() {
     switch (currentLanguage()) {
@@ -157526,11 +157526,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `查看 ${device} 能否接手你的大副`;
       case "en-XA":
-        return `[Šĥöŵ ŵĥéţĥéŕ ${device} çöûļð ţáķé öṽéŕ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ ŵĥéţĥéŕ ${device} çöûļð ţáķé öṽéŕ ýöûŕ ƀŕáîñ ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show whether ‬${device}‮ could take over your first mate‬`;
+        return `‮Show whether ‬${device}‮ could take over your brain‬`;
     }
-    return `Show whether ${device} could take over your first mate`;
+    return `Show whether ${device} could take over your brain`;
   }
   function settingsDevicesStandbySay(input2) {
     const device = input2.device;
@@ -157560,11 +157560,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 可以執行你的大副：它保留大副紀錄的即時副本，自己從不打開它。這份清單說明它接手前還缺什麼。`;
       case "en-XA":
-        return `[${device} çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé: îţ ķééþš á ļîṽé çöþý öƒ îţš ŕéçöŕð áñð ñéṽéŕ öþéñš îţ îţšéļƒ. Ţĥîš ļîšţ šáýš ŵĥáţ îţ ŵöûļð šţîļļ ñééð ţö ţáķé öṽéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} çáñ ŕûñ ýöûŕ ƀŕáîñ: îţ ķééþš á ļîṽé çöþý öƒ îţš ŕéçöŕð áñð ñéṽéŕ öþéñš îţ îţšéļƒ. Ţĥîš ļîšţ šáýš ŵĥáţ îţ ŵöûļð šţîļļ ñééð ţö ţáķé öṽéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ can run your first mate: it keeps a live copy of its record and never opens it itself. This list says what it would still need to take over.‬`;
+        return `${device}‮ can run your brain: it keeps a live copy of its record and never opens it itself. This list says what it would still need to take over.‬`;
     }
-    return `${device} can run your first mate: it keeps a live copy of its record and never opens it itself. This list says what it would still need to take over.`;
+    return `${device} can run your brain: it keeps a live copy of its record and never opens it itself. This list says what it would still need to take over.`;
   }
   function settingsDevicesStandbySignInThere(input2) {
     const name = input2.name;
@@ -160090,11 +160090,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作未能併入同一台電腦上的大副，所以仍像以前一樣執行。你的大副會在下次更新後再試一次。`;
       case "en-XA":
-        return `[Îţš ŵöŕķ çöûļð ñöţ ĵöîñ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥé šáɱé çöɱþûţéŕ, šö îţ ķééþš ŕûññîñĝ áš ƀéƒöŕé. Ýöûŕ ƒîŕšţ ɱáţé ţŕîéš áĝáîñ áƒţéŕ îţš ñéẋţ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŵöŕķ çöûļð ñöţ ĵöîñ ýöûŕ ƀŕáîñ öñ ţĥé šáɱé çöɱþûţéŕ, šö îţ ķééþš ŕûññîñĝ áš ƀéƒöŕé. Ýöûŕ ƀŕáîñ ţŕîéš áĝáîñ áƒţéŕ îţš ñéẋţ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.‬`;
+        return `‮Its work could not join your brain on the same computer, so it keeps running as before. Your brain tries again after its next update.‬`;
     }
-    return `Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.`;
+    return `Its work could not join your brain on the same computer, so it keeps running as before. Your brain tries again after its next update.`;
   }
   function settingsDevicesWorkNewerWork(input2) {
     const device = input2.device;
@@ -160329,11 +160329,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作無法開始：${device} 已經在執行另一位大副的工作。`;
       case "en-XA":
-        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: ${device} áļŕéáðý ŕûñš áñöţĥéŕ ƒîŕšţ ɱáţé'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŵöŕķ çáññöţ šţáŕţ: ${device} áļŕéáðý ŕûñš áñöţĥéŕ ƀŕáîñ'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its work cannot start: ‬${device}‮ already runs another first mate's work.‬`;
+        return `‮Its work cannot start: ‬${device}‮ already runs another brain's work.‬`;
     }
-    return `Its work cannot start: ${device} already runs another first mate's work.`;
+    return `Its work cannot start: ${device} already runs another brain's work.`;
   }
   function settingsDevicesWorkRemovalUnfinished(input2) {
     const device = input2.device;
@@ -160464,11 +160464,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţéš ~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñš ~~~~]`;
       case "ar-XB":
-        return `‮Your first mates‬`;
+        return `‮Your brains‬`;
     }
-    return `Your first mates`;
+    return `Your brains`;
   }
   function settingsFirstMatesListedAsWork(input2) {
     const name = input2.name;
@@ -162909,11 +162909,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副的模型`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ɱöðéļ ~~~~~~]`;
+        return `[Ɓŕáîñ ɱöðéļ ~~~~]`;
       case "ar-XB":
-        return `‮First mate model‬`;
+        return `‮Brain model‬`;
     }
-    return `First mate model`;
+    return `Brain model`;
   }
   function settingsGeneralFirstMateModelAccount() {
     switch (currentLanguage()) {
@@ -162942,11 +162942,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副的模型和帳號`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ɱöðéļ áñð áççöûñţ ~~~~~~~~~~]`;
+        return `[Ɓŕáîñ ɱöðéļ áñð áççöûñţ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮First mate model and account‬`;
+        return `‮Brain model and account‬`;
     }
-    return `First mate model and account`;
+    return `Brain model and account`;
   }
   function settingsGeneralHeading() {
     switch (currentLanguage()) {
@@ -163838,11 +163838,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副自己回覆時使用的模型，以及它使用的 ${provider} 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé îţšéļƒ áñšŵéŕš ŵîţĥ, áñð ţĥé ${provider} áççöûñţ îţ áñšŵéŕš öñ; çŕéŵ ŵöŕķ ķééþš îţš öŵñ þŕéƒéŕŕéð áççöûñţ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱöðéļ ýöûŕ ƀŕáîñ îţšéļƒ áñšŵéŕš ŵîţĥ, áñð ţĥé ${provider} áççöûñţ îţ áñšŵéŕš öñ; çŕéŵ ŵöŕķ ķééþš îţš öŵñ þŕéƒéŕŕéð áççöûñţ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your first mate itself answers with, and the ‬${provider}‮ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮The model your brain itself answers with, and the ‬${provider}‮ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
     }
-    return `The model your first mate itself answers with, and the ${provider} account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `The model your brain itself answers with, and the ${provider} account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
   }
   function settingsGeneralModelAuto() {
     switch (currentLanguage()) {
@@ -163937,11 +163937,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依名稱指定大副的模型`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ɱöðéļ ƀý ñáɱé ~~~~~~~~]`;
+        return `[Ɓŕáîñ ɱöðéļ ƀý ñáɱé ~~~~~~~]`;
       case "ar-XB":
-        return `‮First mate model by name‬`;
+        return `‮Brain model by name‬`;
     }
-    return `First mate model by name`;
+    return `Brain model by name`;
   }
   function settingsGeneralModelDescription() {
     switch (currentLanguage()) {
@@ -163970,11 +163970,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ƒîŕšţ ɱáţé îţšéļƒ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱöðéļ ýöûŕ ƀŕáîñ îţšéļƒ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮The model your brain itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
     }
-    return `The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `The model your brain itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
   }
   function settingsGeneralModelStranded(input2) {
     const model = input2.model;
@@ -164004,11 +164004,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model}：無法執行你的大副`;
       case "en-XA":
-        return `[${model} — çáññöţ ŕûñ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~]`;
+        return `[${model} — çáññöţ ŕûñ ýöûŕ ƀŕáîñ ~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ — cannot run your first mate‬`;
+        return `${model}‮ — cannot run your brain‬`;
     }
-    return `${model} — cannot run your first mate`;
+    return `${model} — cannot run your brain`;
   }
   function settingsGeneralNotify() {
     switch (currentLanguage()) {
@@ -164037,11 +164037,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副需要我時通知我`;
       case "en-XA":
-        return `[Ñöţîƒý ɱé ŵĥéñ ɱý ƒîŕšţ ɱáţé ñééðš ɱé ~~~~~~~~~~~~~]`;
+        return `[Ñöţîƒý ɱé ŵĥéñ ɱý ƀŕáîñ ñééðš ɱé ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Notify me when my first mate needs me‬`;
+        return `‮Notify me when my brain needs me‬`;
     }
-    return `Notify me when my first mate needs me`;
+    return `Notify me when my brain needs me`;
   }
   function settingsGeneralNotifyDescription() {
     switch (currentLanguage()) {
@@ -165262,11 +165262,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副為你製作的面板，以及你加入的面板。關閉後會把它們全部撤下，直到你重新開啟。`;
       case "en-XA":
-        return `[Ţĥé þáñéļš ýöûŕ ƒîŕšţ ɱáţé ƀûîļţ ƒöŕ ýöû áñð ţĥé öñéš ýöû áððéð. Öƒƒ ţáķéš ţĥéɱ áļļ ðöŵñ ûñţîļ ýöû ţûŕñ ţĥéɱ ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé þáñéļš ýöûŕ ƀŕáîñ ƀûîļţ ƒöŕ ýöû áñð ţĥé öñéš ýöû áððéð. Öƒƒ ţáķéš ţĥéɱ áļļ ðöŵñ ûñţîļ ýöû ţûŕñ ţĥéɱ ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The panels your first mate built for you and the ones you added. Off takes them all down until you turn them back on.‬`;
+        return `‮The panels your brain built for you and the ones you added. Off takes them all down until you turn them back on.‬`;
     }
-    return `The panels your first mate built for you and the ones you added. Off takes them all down until you turn them back on.`;
+    return `The panels your brain built for you and the ones you added. Off takes them all down until you turn them back on.`;
   }
   function settingsGeneralYourPanelsSafeMode() {
     switch (currentLanguage()) {
@@ -166193,11 +166193,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[Ɓŕáîñ ~~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮Brain‬`;
     }
-    return `First mate`;
+    return `Brain`;
   }
   function settingsHomeUpdateFollowers(input2) {
     const name = input2.name;
@@ -169922,11 +169922,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。船員永遠拿不到它，而且便條只是資訊，從來不是指令。`;
       case "en-XA":
-        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ñéṽéŕ ĝéţš îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƀŕáîñ áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ñéṽéŕ ĝéţš îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.‬`;
+        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your brain as you, with one command. A crewmate never gets it, and a note is information, never an instruction.‬`;
     }
-    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.`;
+    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your brain as you, with one command. A crewmate never gets it, and a note is information, never an instruction.`;
   }
   function settingsIntegrationsCommandOff() {
     switch (currentLanguage()) {
@@ -170054,11 +170054,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副和船員在每台電腦上能存取的其他一切。`;
       case "en-XA":
-        return `[Éṽéŕýţĥîñĝ éļšé ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ, ƒŕöɱ éṽéŕý çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéŕýţĥîñĝ éļšé ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ ŕéáçĥ, ƒŕöɱ éṽéŕý çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Everything else your first mate and your crew reach, from every computer.‬`;
+        return `‮Everything else your brain and your crew reach, from every computer.‬`;
     }
-    return `Everything else your first mate and your crew reach, from every computer.`;
+    return `Everything else your brain and your crew reach, from every computer.`;
   }
   function settingsIntegrationsConnectionsTitle() {
     switch (currentLanguage()) {
@@ -171137,23 +171137,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Ţĥé ƒîŕšţ ɱáţé’š çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ öñ éṽéŕý çöɱþûţéŕ ŕéáçĥ ${hosts} ţĥŕöûĝĥ ţĥîš šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ţĥé ƀŕáîñ’š çöɱþûţéŕ. Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ öñ éṽéŕý çöɱþûţéŕ ŕéáçĥ ${hosts} ţĥŕöûĝĥ ţĥîš šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ţĥé ƒîŕšţ ɱáţé’š çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ öñ éṽéŕý çöɱþûţéŕ ŕéáçĥ ${hosts} ţĥŕöûĝĥ ţĥéšé šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ţĥé ƀŕáîñ’š çöɱþûţéŕ. Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ öñ éṽéŕý çöɱþûţéŕ ŕéáçĥ ${hosts} ţĥŕöûĝĥ ţĥéšé šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮The first mate’s computer. Your first mate and your crew on every computer reach ‬${hosts}‮ through this sign-in.‬`;
+            return `‮The brain’s computer. Your brain and your crew on every computer reach ‬${hosts}‮ through this sign-in.‬`;
           default:
-            return `‮The first mate’s computer. Your first mate and your crew on every computer reach ‬${hosts}‮ through these sign-ins.‬`;
+            return `‮The brain’s computer. Your brain and your crew on every computer reach ‬${hosts}‮ through these sign-ins.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `The first mate’s computer. Your first mate and your crew on every computer reach ${hosts} through this sign-in.`;
+        return `The brain’s computer. Your brain and your crew on every computer reach ${hosts} through this sign-in.`;
       default:
-        return `The first mate’s computer. Your first mate and your crew on every computer reach ${hosts} through these sign-ins.`;
+        return `The brain’s computer. Your brain and your crew on every computer reach ${hosts} through these sign-ins.`;
     }
   }
   function settingsIntegrationsHomeLineNone() {
@@ -171183,11 +171183,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副所在的電腦。`;
       case "en-XA":
-        return `[Ţĥé ƒîŕšţ ɱáţé’š çöɱþûţéŕ. ~~~~~~~~~]`;
+        return `[Ţĥé ƀŕáîñ’š çöɱþûţéŕ. ~~~~~~~]`;
       case "ar-XB":
-        return `‮The first mate’s computer.‬`;
+        return `‮The brain’s computer.‬`;
     }
-    return `The first mate’s computer.`;
+    return `The brain’s computer.`;
   }
   function settingsIntegrationsIntro() {
     switch (currentLanguage()) {
@@ -171216,11 +171216,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員能在你的專案之外存取的內容，以及每台電腦如何存取專案所在處。`;
       case "en-XA":
-        return `[Ŵĥáţ ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ öûţšîðé ýöûŕ þŕöĵéçţš, áñð ĥöŵ éáçĥ çöɱþûţéŕ ŕéáçĥéš ŵĥéŕé ýöûŕ þŕöĵéçţš ļîṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ ŕéáçĥ öûţšîðé ýöûŕ þŕöĵéçţš, áñð ĥöŵ éáçĥ çöɱþûţéŕ ŕéáçĥéš ŵĥéŕé ýöûŕ þŕöĵéçţš ļîṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.‬`;
+        return `‮What your brain and your crew reach outside your projects, and how each computer reaches where your projects live.‬`;
     }
-    return `What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.`;
+    return `What your brain and your crew reach outside your projects, and how each computer reaches where your projects live.`;
   }
   function settingsIntegrationsMcpAdd() {
     switch (currentLanguage()) {
@@ -172291,11 +172291,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副沒能保留其中一個。請再試一次。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé çöûļð ñöţ ķééþ öñé. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çöûļð ñöţ ķééþ öñé. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate could not keep one. Try again.‬`;
+        return `‮Your brain could not keep one. Try again.‬`;
     }
-    return `Your first mate could not keep one. Try again.`;
+    return `Your brain could not keep one. Try again.`;
   }
   function settingsKeepHomeHere() {
     switch (currentLanguage()) {
@@ -172357,11 +172357,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `兩個大副`;
       case "en-XA":
-        return `[Ţŵö ƒîŕšţ ɱáţéš ~~~~~]`;
+        return `[Ţŵö ƀŕáîñš ~~~~]`;
       case "ar-XB":
-        return `‮Two first mates‬`;
+        return `‮Two brains‬`;
     }
-    return `Two first mates`;
+    return `Two brains`;
   }
   function settingsKeepHomeOther(input2) {
     const other = input2.other;
@@ -172425,11 +172425,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${other} 也以這台的編號說它在執行你的大副。`;
       case "en-XA":
-        return `[${other} áļšö šáýš îţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé, ŵîţĥ ţĥîš öñé'š ñûɱƀéŕ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${other} áļšö šáýš îţ ŕûñš ýöûŕ ƀŕáîñ, ŵîţĥ ţĥîš öñé'š ñûɱƀéŕ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${other}‮ also says it runs your first mate, with this one's number.‬`;
+        return `${other}‮ also says it runs your brain, with this one's number.‬`;
     }
-    return `${other} also says it runs your first mate, with this one's number.`;
+    return `${other} also says it runs your brain, with this one's number.`;
   }
   function settingsKeepHomeWaits() {
     switch (currentLanguage()) {
@@ -172458,11 +172458,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你保留其中一個之前，合併、推送和使用機密都會等待。沒有保留的那個會停止執行你的大副，並改為保留另一個的副本。`;
       case "en-XA":
-        return `[Ṁéŕĝéš, þûšĥéš áñð šéçŕéţ ûšéš ŵáîţ ûñţîļ ýöû ķééþ öñé. Ţĥé öñé ýöû ðö ñöţ ķééþ šţöþš ŕûññîñĝ ýöûŕ ƒîŕšţ ɱáţé áñð ķééþš á çöþý öƒ ţĥé öţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁéŕĝéš, þûšĥéš áñð šéçŕéţ ûšéš ŵáîţ ûñţîļ ýöû ķééþ öñé. Ţĥé öñé ýöû ðö ñöţ ķééþ šţöþš ŕûññîñĝ ýöûŕ ƀŕáîñ áñð ķééþš á çöþý öƒ ţĥé öţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your first mate and keeps a copy of the other.‬`;
+        return `‮Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your brain and keeps a copy of the other.‬`;
     }
-    return `Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your first mate and keeps a copy of the other.`;
+    return `Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your brain and keeps a copy of the other.`;
   }
   function settingsKeyboardAddBeside() {
     switch (currentLanguage()) {
@@ -174929,11 +174929,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 顯示的文字，以及你的大副和船員寫給你時使用的語言。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕðš Îñƒîñîţáŕý šĥöŵš, áñð ţĥé ļáñĝûáĝé ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ŵŕîţé ţö ýöû îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕðš Îñƒîñîţáŕý šĥöŵš, áñð ţĥé ļáñĝûáĝé ýöûŕ ƀŕáîñ áñð çŕéŵ ŵŕîţé ţö ýöû îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The words Infinitary shows, and the language your first mate and crew write to you in.‬`;
+        return `‮The words Infinitary shows, and the language your brain and crew write to you in.‬`;
     }
-    return `The words Infinitary shows, and the language your first mate and crew write to you in.`;
+    return `The words Infinitary shows, and the language your brain and crew write to you in.`;
   }
   function settingsLanguageDescriptionView() {
     switch (currentLanguage()) {
@@ -175833,11 +175833,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員不會自動選擇此模型；大副的自動選擇可能在困難和一般任務的模型之後使用它。`;
       case "en-XA":
-        return `[Çŕéŵ ñéṽéŕ þîçķš ţĥîš áûţöɱáţîçáļļý; ýöûŕ ƒîŕšţ ɱáţé'š Åûţö ɱáý ƒáļļ ƀáçķ ţö îţ áƒţéŕ ýöûŕ ɱöðéļš ƒöŕ ĥáŕð áñð ñöŕɱáļ ţášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵ ñéṽéŕ þîçķš ţĥîš áûţöɱáţîçáļļý; ýöûŕ ƀŕáîñ'š Åûţö ɱáý ƒáļļ ƀáçķ ţö îţ áƒţéŕ ýöûŕ ɱöðéļš ƒöŕ ĥáŕð áñð ñöŕɱáļ ţášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crew never picks this automatically; your first mate's Auto may fall back to it after your models for hard and normal tasks.‬`;
+        return `‮Crew never picks this automatically; your brain's Auto may fall back to it after your models for hard and normal tasks.‬`;
     }
-    return `Crew never picks this automatically; your first mate's Auto may fall back to it after your models for hard and normal tasks.`;
+    return `Crew never picks this automatically; your brain's Auto may fall back to it after your models for hard and normal tasks.`;
   }
   function settingsLevelsNew() {
     switch (currentLanguage()) {
@@ -177843,11 +177843,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 ${provider} 的 ${model}。音訊絕不會保存在這台電腦上。`;
       case "en-XA":
-        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƒîŕšţ ɱáţé'š šþöķéñ ŕéþļîéš ĝö ţö ${provider}'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƀŕáîñ'š šþöķéñ ŕéþļîéš ĝö ţö ${provider}'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ‬${provider}‮'s ‬${model}‮. Audio is never kept on this computer.‬`;
+        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to ‬${provider}‮'s ‬${model}‮. Audio is never kept on this computer.‬`;
     }
-    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ${provider}'s ${model}. Audio is never kept on this computer.`;
+    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to ${provider}'s ${model}. Audio is never kept on this computer.`;
   }
   function settingsLiveVoiceSharedOpenrouter(input2) {
     const model = input2.model;
@@ -177877,11 +177877,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 OpenRouter，再由它轉交給 xAI 的 ${model}。音訊絕不會保存在這台電腦上。`;
       case "en-XA":
-        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƒîŕšţ ɱáţé'š šþöķéñ ŕéþļîéš ĝö ţö ÖþéñŔöûţéŕ, ŵĥîçĥ þáššéš ţĥéɱ öñ ţö ẋÅÎ'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƀŕáîñ'š šþöķéñ ŕéþļîéš ĝö ţö ÖþéñŔöûţéŕ, ŵĥîçĥ þáššéš ţĥéɱ öñ ţö ẋÅÎ'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's ‬${model}‮. Audio is never kept on this computer.‬`;
+        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to OpenRouter, which passes them on to xAI's ‬${model}‮. Audio is never kept on this computer.‬`;
     }
-    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's ${model}. Audio is never kept on this computer.`;
+    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to OpenRouter, which passes them on to xAI's ${model}. Audio is never kept on this computer.`;
   }
   function settingsLiveVoiceSubtitle() {
     switch (currentLanguage()) {
@@ -177910,11 +177910,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在通話中使用的聲音`;
       case "en-XA":
-        return `[Ţĥé ṽöîçé ýöûŕ ƒîŕšţ ɱáţé ţáļķš îñ öñ á çáļļ ~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ṽöîçé ýöûŕ ƀŕáîñ ţáļķš îñ öñ á çáļļ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The voice your first mate talks in on a call‬`;
+        return `‮The voice your brain talks in on a call‬`;
     }
-    return `The voice your first mate talks in on a call`;
+    return `The voice your brain talks in on a call`;
   }
   function settingsLiveVoiceTalkThrough(input2) {
     const model = input2.model;
@@ -178443,11 +178443,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `讓你的大副在本機模型上運作`;
       case "en-XA":
-        return `[Ŕûñ ýöûŕ ƒîŕšţ ɱáţé öñ á ļöçáļ ɱöðéļ ~~~~~~~~~~~~]`;
+        return `[Ŕûñ ýöûŕ ƀŕáîñ öñ á ļöçáļ ɱöðéļ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Run your first mate on a local model‬`;
+        return `‮Run your brain on a local model‬`;
     }
-    return `Run your first mate on a local model`;
+    return `Run your brain on a local model`;
   }
   function settingsLocalSeatSaveFailed() {
     switch (currentLanguage()) {
@@ -179144,11 +179144,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${computer} 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 ${what}替換成一則說明。它在被讀取 ${days} 天後也會自行刪除。`;
       case "en-XA":
-        return `[Ŕéþļáçéš ţĥé ${what} ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ŕéáð ŵîţĥ á ñöţé, îñ éṽéŕý šáṽéð çöñṽéŕšáţîöñ, öñ ${computer} áñð öñ ţĥé çöɱþûţéŕš ţĥáţ ŕûñ ýöûŕ ŵöŕķ. Îţ áļšö ĝöéš öñ îţš öŵñ ${days} ðáýš áƒţéŕ îţ ŵáš ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéþļáçéš ţĥé ${what} ýöûŕ ƀŕáîñ áñð çŕéŵ ŕéáð ŵîţĥ á ñöţé, îñ éṽéŕý šáṽéð çöñṽéŕšáţîöñ, öñ ${computer} áñð öñ ţĥé çöɱþûţéŕš ţĥáţ ŕûñ ýöûŕ ŵöŕķ. Îţ áļšö ĝöéš öñ îţš öŵñ ${days} ðáýš áƒţéŕ îţ ŵáš ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Replaces the ‬${what}‮ your first mate and crew read with a note, in every saved conversation, on ‬${computer}‮ and on the computers that run your work. It also goes on its own ‬${days}‮ days after it was read.‬`;
+        return `‮Replaces the ‬${what}‮ your brain and crew read with a note, in every saved conversation, on ‬${computer}‮ and on the computers that run your work. It also goes on its own ‬${days}‮ days after it was read.‬`;
     }
-    return `Replaces the ${what} your first mate and crew read with a note, in every saved conversation, on ${computer} and on the computers that run your work. It also goes on its own ${days} days after it was read.`;
+    return `Replaces the ${what} your brain and crew read with a note, in every saved conversation, on ${computer} and on the computers that run your work. It also goes on its own ${days} days after it was read.`;
   }
   function settingsOutsideDataGoogleContent() {
     switch (currentLanguage()) {
@@ -180590,11 +180590,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依排程傳給你的大副的提示。`;
       case "en-XA":
-        return `[Þŕöɱþţš ýöûŕ ƒîŕšţ ɱáţé ĝéţš öñ á šçĥéðûļé. ~~~~~~~~~~~~~~~]`;
+        return `[Þŕöɱþţš ýöûŕ ƀŕáîñ ĝéţš öñ á šçĥéðûļé. ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Prompts your first mate gets on a schedule.‬`;
+        return `‮Prompts your brain gets on a schedule.‬`;
     }
-    return `Prompts your first mate gets on a schedule.`;
+    return `Prompts your brain gets on a schedule.`;
   }
   function settingsPhoneAutomationPaused(input2) {
     const active = input2.active;
@@ -180813,11 +180813,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由你的大副設定`;
       case "en-XA":
-        return `[Šéţ ûþ ƀý ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+        return `[Šéţ ûþ ƀý ýöûŕ ƀŕáîñ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Set up by your first mate‬`;
+        return `‮Set up by your brain‬`;
     }
-    return `Set up by your first mate`;
+    return `Set up by your brain`;
   }
   function settingsPhoneLastRan() {
     switch (currentLanguage()) {
@@ -180946,11 +180946,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有自動化。請在 ${home} 上建立一個，或告訴你的大副要執行什麼、何時執行。`;
       case "en-XA":
-        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé öñ ${home}, öŕ ţéļļ ýöûŕ ƒîŕšţ ɱáţé ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö áûţöɱáţîöñš ýéţ. Ṁáķé öñé öñ ${home}, öŕ ţéļļ ýöûŕ ƀŕáîñ ŵĥáţ ţö ŕûñ áñð ŵĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No automations yet. Make one on ‬${home}‮, or tell your first mate what to run and when.‬`;
+        return `‮No automations yet. Make one on ‬${home}‮, or tell your brain what to run and when.‬`;
     }
-    return `No automations yet. Make one on ${home}, or tell your first mate what to run and when.`;
+    return `No automations yet. Make one on ${home}, or tell your brain what to run and when.`;
   }
   function settingsPhoneNoProjects(input2) {
     const home = input2.home;
@@ -181168,11 +181168,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員遵循的指引。關閉其中一項，工作時就不會用到它。`;
       case "en-XA":
-        return `[Ĝûîðáñçé ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ ƒöļļöŵ. Ţûŕñ öñé öƒƒ ţö ŵöŕķ ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝûîðáñçé ýöûŕ ƀŕáîñ áñð çŕéŵ ƒöļļöŵ. Ţûŕñ öñé öƒƒ ţö ŵöŕķ ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Guidance your first mate and crew follow. Turn one off to work without it.‬`;
+        return `‮Guidance your brain and crew follow. Turn one off to work without it.‬`;
     }
-    return `Guidance your first mate and crew follow. Turn one off to work without it.`;
+    return `Guidance your brain and crew follow. Turn one off to work without it.`;
   }
   function settingsPhoneRunbooksOff(input2) {
     const count = formatNumber(input2.count);
@@ -184839,11 +184839,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已關閉。只有這台電腦的視窗和命令列能連到你的大副。`;
       case "en-XA":
-        return `[Öƒƒ. Öñļý ţĥîš çöɱþûţéŕ'š ŵîñðöŵ áñð çöɱɱáñð ļîñé ŕéáçĥ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öƒƒ. Öñļý ţĥîš çöɱþûţéŕ'š ŵîñðöŵ áñð çöɱɱáñð ļîñé ŕéáçĥ ýöûŕ ƀŕáîñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Off. Only this computer's window and command line reach your first mate.‬`;
+        return `‮Off. Only this computer's window and command line reach your brain.‬`;
     }
-    return `Off. Only this computer's window and command line reach your first mate.`;
+    return `Off. Only this computer's window and command line reach your brain.`;
   }
   function settingsPolicyReporting() {
     switch (currentLanguage()) {
@@ -185772,11 +185772,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有列出任何網站。船員需要某個網站時，你的大副會先問你。`;
       case "en-XA":
-        return `[Ñöñé ļîšţéð. Ŵĥéñ á çŕéŵɱáţé ñééðš öñé, ýöûŕ ƒîŕšţ ɱáţé ášķš ýöû ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöñé ļîšţéð. Ŵĥéñ á çŕéŵɱáţé ñééðš öñé, ýöûŕ ƀŕáîñ ášķš ýöû ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮None listed. When a crewmate needs one, your first mate asks you first.‬`;
+        return `‮None listed. When a crewmate needs one, your brain asks you first.‬`;
     }
-    return `None listed. When a crewmate needs one, your first mate asks you first.`;
+    return `None listed. When a crewmate needs one, your brain asks you first.`;
   }
   function settingsPrivateSitesLead() {
     switch (currentLanguage()) {
@@ -187882,11 +187882,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `目前沒人在修這個批次。暫緩時已通知你的大副。`;
       case "en-XA":
-        return `[Ñö öñé îš ƒîẋîñĝ ţĥîš ƀáţçĥ. Ýöûŕ ƒîŕšţ ɱáţé ŵáš ţöļð ŵĥéñ îţ ĥéļð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö öñé îš ƒîẋîñĝ ţĥîš ƀáţçĥ. Ýöûŕ ƀŕáîñ ŵáš ţöļð ŵĥéñ îţ ĥéļð. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No one is fixing this batch. Your first mate was told when it held.‬`;
+        return `‮No one is fixing this batch. Your brain was told when it held.‬`;
     }
-    return `No one is fixing this batch. Your first mate was told when it held.`;
+    return `No one is fixing this batch. Your brain was told when it held.`;
   }
   function settingsProjectsBatchHeldWhoOwn(input2) {
     const key = input2.key;
@@ -189923,11 +189923,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有專案。在下方加入一個，或告訴你的大副要處理哪個專案。`;
       case "en-XA":
-        return `[Ñö þŕöĵéçţš ýéţ. Åðð öñé ƀéļöŵ, öŕ ţéļļ ýöûŕ ƒîŕšţ ɱáţé ŵĥîçĥ þŕöĵéçţ ţö ŵöŕķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö þŕöĵéçţš ýéţ. Åðð öñé ƀéļöŵ, öŕ ţéļļ ýöûŕ ƀŕáîñ ŵĥîçĥ þŕöĵéçţ ţö ŵöŕķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No projects yet. Add one below, or tell your first mate which project to work on.‬`;
+        return `‮No projects yet. Add one below, or tell your brain which project to work on.‬`;
     }
-    return `No projects yet. Add one below, or tell your first mate which project to work on.`;
+    return `No projects yet. Add one below, or tell your brain which project to work on.`;
   }
   function settingsProjectsFolder() {
     switch (currentLanguage()) {
@@ -190452,11 +190452,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這裡加入專案或請你的大副加入，開啟專案就能更改它的運作方式。每一列只顯示和新專案不同的設定；新專案預設在專案所在處以 pull request 提出、合併前等你同意、使用預設謹慎度，並在自動選擇的電腦上執行。`;
       case "en-XA":
-        return `[Åðð á þŕöĵéçţ ĥéŕé öŕ ášķ ýöûŕ ƒîŕšţ ɱáţé, áñð öþéñ öñé ţö çĥáñĝé ĥöŵ îţ ŵöŕķš. Å ŕöŵ šáýš öñļý ŵĥáţ îš šéţ ðîƒƒéŕéñţļý ƒŕöɱ á ñéŵ þŕöĵéçţ, ŵĥîçĥ îš öƒƒéŕéð áš þûļļ ŕéǫûéšţš ŵĥéŕé îţ ļîṽéš, ŵáîţš ƒöŕ ýöûŕ ŵöŕð ƀéƒöŕé ɱéŕĝîñĝ, ţáķéš Ðéƒáûļţ ŕîĝöŕ áñð ŕûñš öñ á çöɱþûţéŕ çĥöšéñ áûţöɱáţîçáļļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åðð á þŕöĵéçţ ĥéŕé öŕ ášķ ýöûŕ ƀŕáîñ, áñð öþéñ öñé ţö çĥáñĝé ĥöŵ îţ ŵöŕķš. Å ŕöŵ šáýš öñļý ŵĥáţ îš šéţ ðîƒƒéŕéñţļý ƒŕöɱ á ñéŵ þŕöĵéçţ, ŵĥîçĥ îš öƒƒéŕéð áš þûļļ ŕéǫûéšţš ŵĥéŕé îţ ļîṽéš, ŵáîţš ƒöŕ ýöûŕ ŵöŕð ƀéƒöŕé ɱéŕĝîñĝ, ţáķéš Ðéƒáûļţ ŕîĝöŕ áñð ŕûñš öñ á çöɱþûţéŕ çĥöšéñ áûţöɱáţîçáļļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Add a project here or ask your first mate, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.‬`;
+        return `‮Add a project here or ask your brain, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.‬`;
     }
-    return `Add a project here or ask your first mate, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.`;
+    return `Add a project here or ask your brain, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.`;
   }
   function settingsProjectsLabel() {
     switch (currentLanguage()) {
@@ -192239,11 +192239,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `哪些工作屬於這個專案。你的大副會讀它來決定新工作要放在哪裡。`;
       case "en-XA":
-        return `[Ŵĥáţ ŵöŕķ ƀéļöñĝš îñ ţĥîš þŕöĵéçţ. Ýöûŕ ƒîŕšţ ɱáţé ŕéáðš îţ ţö çĥööšé ŵĥéŕé ñéŵ ŵöŕķ ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ŵöŕķ ƀéļöñĝš îñ ţĥîš þŕöĵéçţ. Ýöûŕ ƀŕáîñ ŕéáðš îţ ţö çĥööšé ŵĥéŕé ñéŵ ŵöŕķ ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What work belongs in this project. Your first mate reads it to choose where new work goes.‬`;
+        return `‮What work belongs in this project. Your brain reads it to choose where new work goes.‬`;
     }
-    return `What work belongs in this project. Your first mate reads it to choose where new work goes.`;
+    return `What work belongs in this project. Your brain reads it to choose where new work goes.`;
   }
   function settingsProjectsTagsAdd() {
     switch (currentLanguage()) {
@@ -193789,11 +193789,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「建議標籤」會請你的大副提出建議，大副會在卡片上回答。`;
       case "en-XA":
-        return `[Šûĝĝéšţ ţáĝš ášķš ýöûŕ ƒîŕšţ ɱáţé, ŵĥö áñšŵéŕš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šûĝĝéšţ ţáĝš ášķš ýöûŕ ƀŕáîñ, ŵĥö áñšŵéŕš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Suggest tags asks your first mate, who answers on a card.‬`;
+        return `‮Suggest tags asks your brain, who answers on a card.‬`;
     }
-    return `Suggest tags asks your first mate, who answers on a card.`;
+    return `Suggest tags asks your brain, who answers on a card.`;
   }
   function settingsProjectsTagsSuggestNotSent() {
     switch (currentLanguage()) {
@@ -193822,11 +193822,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法請你的大副提出建議。請再試一次。`;
       case "en-XA":
-        return `[Çöûļð ñöţ ášķ ýöûŕ ƒîŕšţ ɱáţé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ ášķ ýöûŕ ƀŕáîñ. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Could not ask your first mate. Please try again.‬`;
+        return `‮Could not ask your brain. Please try again.‬`;
     }
-    return `Could not ask your first mate. Please try again.`;
+    return `Could not ask your brain. Please try again.`;
   }
   function settingsProjectsTagsSuggestRemoved(input2) {
     const project = input2.project;
@@ -195569,11 +195569,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副如何建立用於娛樂或個人用途的小專案。`;
       case "en-XA":
-        return `[Ĥöŵ ţĥé ƒîŕšţ ɱáţé šéţš ûþ šɱáļļ þŕöĵéçţš ƒöŕ ƒûñ öŕ þéŕšöñáļ ûšé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ţĥé ƀŕáîñ šéţš ûþ šɱáļļ þŕöĵéçţš ƒöŕ ƒûñ öŕ þéŕšöñáļ ûšé. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How the first mate sets up small projects for fun or personal use.‬`;
+        return `‮How the brain sets up small projects for fun or personal use.‬`;
     }
-    return `How the first mate sets up small projects for fun or personal use.`;
+    return `How the brain sets up small projects for fun or personal use.`;
   }
   function settingsRunbookCasualProjectsName() {
     switch (currentLanguage()) {
@@ -195965,11 +195965,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的大副會查看一遍，推進它，或者問你一次。`;
       case "en-XA":
-        return `[Ŵĥéñ ŵöŕķ šţáŕţš ŵáîţîñĝ ŵîţĥ ñöţĥîñĝ ţö ƀŕîñĝ îţ ûþ, öŕ áƒţéŕ 55 ǫûîéţ ɱîñûţéš, ýöûŕ ƒîŕšţ ɱáţé ļööķš îţ öṽéŕ, ɱöṽéš îţ öñ öŕ ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ŵöŕķ šţáŕţš ŵáîţîñĝ ŵîţĥ ñöţĥîñĝ ţö ƀŕîñĝ îţ ûþ, öŕ áƒţéŕ 55 ǫûîéţ ɱîñûţéš, ýöûŕ ƀŕáîñ ļööķš îţ öṽéŕ, ɱöṽéš îţ öñ öŕ ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your first mate looks it over, moves it on or asks you once.‬`;
+        return `‮When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your brain looks it over, moves it on or asks you once.‬`;
     }
-    return `When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your first mate looks it over, moves it on or asks you once.`;
+    return `When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your brain looks it over, moves it on or asks you once.`;
   }
   function settingsRunbookHeartbeatName() {
     switch (currentLanguage()) {
@@ -196229,11 +196229,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `腳本能決定的工作如何變成程序：大副把它交給一位船員，由船員撰寫並啟動。`;
       case "en-XA":
-        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ƒîŕšţ ɱáţé ĥáñðš îţ ţö á çŕéŵɱáţé, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ƀŕáîñ ĥáñðš îţ ţö á çŕéŵɱáţé, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it.‬`;
+        return `‮How work a script can decide becomes a program: the brain hands it to a crewmate, which writes and starts it.‬`;
     }
-    return `How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it.`;
+    return `How work a script can decide becomes a program: the brain hands it to a crewmate, which writes and starts it.`;
   }
   function settingsRunbookProgramsName() {
     switch (currentLanguage()) {
@@ -196361,11 +196361,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副如何著手規劃、建置、修正和研究。`;
       case "en-XA":
-        return `[Ĥöŵ ţĥé ƒîŕšţ ɱáţé áþþŕöáçĥéš þļáññîñĝ, ƀûîļðîñĝ, ƒîẋîñĝ áñð ŕéšéáŕçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ţĥé ƀŕáîñ áþþŕöáçĥéš þļáññîñĝ, ƀûîļðîñĝ, ƒîẋîñĝ áñð ŕéšéáŕçĥ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How the first mate approaches planning, building, fixing and research.‬`;
+        return `‮How the brain approaches planning, building, fixing and research.‬`;
     }
-    return `How the first mate approaches planning, building, fixing and research.`;
+    return `How the brain approaches planning, building, fixing and research.`;
   }
   function settingsRunbookSequencesName() {
     switch (currentLanguage()) {
@@ -196493,11 +196493,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `用你自己的話問大副。例如：`;
       case "en-XA":
-        return `[Åšķ ţĥé ƒîŕšţ ɱáţé, îñ ýöûŕ öŵñ ŵöŕðš. Ƒöŕ éẋáɱþļé: ~~~~~~~~~~~~~~~~~]`;
+        return `[Åšķ ţĥé ƀŕáîñ, îñ ýöûŕ öŵñ ŵöŕðš. Ƒöŕ éẋáɱþļé: ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask the first mate, in your own words. For example:‬`;
+        return `‮Ask the brain, in your own words. For example:‬`;
     }
-    return `Ask the first mate, in your own words. For example:`;
+    return `Ask the brain, in your own words. For example:`;
   }
   function settingsRunbooksBlockedPolicy() {
     switch (currentLanguage()) {
@@ -196659,11 +196659,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `做一本作業手冊，告訴大副我喜歡簡短的回答。`;
       case "en-XA":
-        return `[Ṁáķé á ŕûñƀööķ ţĥáţ ţéļļš ţĥé ƒîŕšţ ɱáţé Î þŕéƒéŕ šĥöŕţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁáķé á ŕûñƀööķ ţĥáţ ţéļļš ţĥé ƀŕáîñ Î þŕéƒéŕ šĥöŕţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Make a runbook that tells the first mate I prefer short answers.‬`;
+        return `‮Make a runbook that tells the brain I prefer short answers.‬`;
     }
-    return `Make a runbook that tells the first mate I prefer short answers.`;
+    return `Make a runbook that tells the brain I prefer short answers.`;
   }
   function settingsRunbooksExampleSkill() {
     switch (currentLanguage()) {
@@ -196758,11 +196758,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副為你製作或複製的作業手冊都放在這裡。`;
       case "en-XA":
-        return `[Ŕûñƀööķš ţĥé ƒîŕšţ ɱáţé ɱáķéš öŕ çöþîéš ƒöŕ ýöû ļîṽé ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñƀööķš ţĥé ƀŕáîñ ɱáķéš öŕ çöþîéš ƒöŕ ýöû ļîṽé ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runbooks the first mate makes or copies for you live here.‬`;
+        return `‮Runbooks the brain makes or copies for you live here.‬`;
     }
-    return `Runbooks the first mate makes or copies for you live here.`;
+    return `Runbooks the brain makes or copies for you live here.`;
   }
   function settingsRunbooksFolderRemote(input2) {
     const computer = input2.computer;
@@ -197259,11 +197259,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你加入的或和大副一起製作的作業手冊會顯示在這裡。`;
       case "en-XA":
-        return `[Ŕûñƀööķš ýöû áðð öŕ ɱáķé ŵîţĥ ţĥé ƒîŕšţ ɱáţé áþþéáŕ ĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñƀööķš ýöû áðð öŕ ɱáķé ŵîţĥ ţĥé ƀŕáîñ áþþéáŕ ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runbooks you add or make with the first mate appear here.‬`;
+        return `‮Runbooks you add or make with the brain appear here.‬`;
     }
-    return `Runbooks you add or make with the first mate appear here.`;
+    return `Runbooks you add or make with the brain appear here.`;
   }
   function settingsRunsOnAnotherUser() {
     switch (currentLanguage()) {
@@ -198886,11 +198886,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `或者設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
     }
-    return `Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.`;
   }
   function settingsSecretsCrewOffBody() {
     switch (currentLanguage()) {
@@ -198985,11 +198985,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦本機的螢幕上沒有可供 polkit 詢問你的桌面。請改為設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö ðéšķţöþ áţ îţš öŵñ šçŕééñ, ŵĥéŕé þöļķîţ çöûļð ášķ ýöû. Šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš îñšţéáð: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö ðéšķţöþ áţ îţš öŵñ šçŕééñ, ŵĥéŕé þöļķîţ çöûļð ášķ ýöû. Šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš îñšţéáð: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
     }
-    return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.`;
   }
   function settingsSecretsCrewOffNoPassword() {
     switch (currentLanguage()) {
@@ -199184,11 +199184,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你是透過遠端桌面或 SSH 連到這台電腦的，polkit 在那裡無法詢問你。請登入這台電腦本機螢幕上的桌面，或設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Ýöû ŕéáçĥ ţĥîš çöɱþûţéŕ ţĥŕöûĝĥ á ŕéɱöţé ðéšķţöþ öŕ ŠŠĤ, ŵĥéŕé þöļķîţ çáññöţ ášķ ýöû. Ļöĝ îñ ţö ţĥé ðéšķţöþ áţ îţš öŵñ šçŕééñ, öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû ŕéáçĥ ţĥîš çöɱþûţéŕ ţĥŕöûĝĥ á ŕéɱöţé ðéšķţöþ öŕ ŠŠĤ, ŵĥéŕé þöļķîţ çáññöţ ášķ ýöû. Ļöĝ îñ ţö ţĥé ðéšķţöþ áţ îţš öŵñ šçŕééñ, öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
     }
-    return `You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.`;
   }
   function settingsSecretsCrewOffTitle() {
     switch (currentLanguage()) {
@@ -199350,11 +199350,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `保存在你的大副所在的 ${mac} 上。船員會使用它們，但看不到它們。`;
       case "en-XA":
-        return `[Ķéþţ öñ ${mac}, ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš. Ýöûŕ çŕéŵ ûšéš ţĥéɱ ƀûţ ñéṽéŕ šééš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ķéþţ öñ ${mac}, ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš. Ýöûŕ çŕéŵ ûšéš ţĥéɱ ƀûţ ñéṽéŕ šééš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Kept on ‬${mac}‮, where your first mate lives. Your crew uses them but never sees them.‬`;
+        return `‮Kept on ‬${mac}‮, where your brain lives. Your crew uses them but never sees them.‬`;
     }
-    return `Kept on ${mac}, where your first mate lives. Your crew uses them but never sees them.`;
+    return `Kept on ${mac}, where your brain lives. Your crew uses them but never sees them.`;
   }
   function settingsSecretsDeleteHistory() {
     switch (currentLanguage()) {
@@ -201547,11 +201547,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在其所在列按「複製值」，你的大副所在的電腦確認是你本人後，會把值放到那台電腦的剪貼簿上，並在 ${seconds} 秒後清除。你在那裡做的事仍由你自己決定。`;
       case "en-XA":
-        return `[Çöþý ṽáļûé öñ îţš ŕöŵ þûţš ţĥé ṽáļûé öñ ţĥé çļîþƀöáŕð öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš, öñçé ţĥáţ çöɱþûţéŕ çöñƒîŕɱš îţ îš ýöû, áñð çļéáŕš îţ ${seconds} šéçöñðš ļáţéŕ. Ŵĥáţ ýöû ðö ţĥéŕé šţáýš ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöþý ṽáļûé öñ îţš ŕöŵ þûţš ţĥé ṽáļûé öñ ţĥé çļîþƀöáŕð öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš, öñçé ţĥáţ çöɱþûţéŕ çöñƒîŕɱš îţ îš ýöû, áñð çļéáŕš îţ ${seconds} šéçöñðš ļáţéŕ. Ŵĥáţ ýöû ðö ţĥéŕé šţáýš ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it ‬${seconds}‮ seconds later. What you do there stays yours.‬`;
+        return `‮Copy value on its row puts the value on the clipboard of the computer where your brain lives, once that computer confirms it is you, and clears it ‬${seconds}‮ seconds later. What you do there stays yours.‬`;
     }
-    return `Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it ${seconds} seconds later. What you do there stays yours.`;
+    return `Copy value on its row puts the value on the clipboard of the computer where your brain lives, once that computer confirms it is you, and clears it ${seconds} seconds later. What you do there stays yours.`;
   }
   function settingsSecretsRowOfferTitle(input2) {
     const secret = input2.secret;
@@ -202079,11 +202079,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `本機模型是用大家選擇分享的決定紀錄訓練出來的。你的大副可以傳送自己去識別化的紀錄，在任何內容離開前都會完整顯示。不論怎麼選，模型的運作都一樣，而且程式只會問這一次。`;
       case "en-XA":
-        return `[Ţĥé ļöçáļ ɱöðéļ ŵáš ţŕáîñéð öñ ðéçîšîöñ ŕéçöŕðš þéöþļé çĥöšé ţö šĥáŕé. Ýöûŕ ƒîŕšţ ɱáţé çáñ šéñð ŕéðáçţéð ŕéçöŕðš öƒ îţš öŵñ, šĥöŵñ îñ ƒûļļ ƀéƒöŕé áñýţĥîñĝ ļéáṽéš. Ţĥé ɱöðéļ ŵöŕķš ţĥé šáɱé éîţĥéŕ ŵáý, áñð ţĥîš îš ţĥé öñļý ţîɱé ţĥé áþþ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ļöçáļ ɱöðéļ ŵáš ţŕáîñéð öñ ðéçîšîöñ ŕéçöŕðš þéöþļé çĥöšé ţö šĥáŕé. Ýöûŕ ƀŕáîñ çáñ šéñð ŕéðáçţéð ŕéçöŕðš öƒ îţš öŵñ, šĥöŵñ îñ ƒûļļ ƀéƒöŕé áñýţĥîñĝ ļéáṽéš. Ţĥé ɱöðéļ ŵöŕķš ţĥé šáɱé éîţĥéŕ ŵáý, áñð ţĥîš îš ţĥé öñļý ţîɱé ţĥé áþþ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The local model was trained on decision records people chose to share. Your first mate can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.‬`;
+        return `‮The local model was trained on decision records people chose to share. Your brain can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.‬`;
     }
-    return `The local model was trained on decision records people chose to share. Your first mate can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.`;
+    return `The local model was trained on decision records people chose to share. Your brain can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.`;
   }
   function settingsSharingAskContribute() {
     switch (currentLanguage()) {
@@ -202443,11 +202443,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副自己所做決定的去識別化紀錄，讓下一個模型從中學習。傳送前會完整顯示。`;
       case "en-XA":
-        return `[Ŕéðáçţéð ŕéçöŕðš öƒ ýöûŕ ƒîŕšţ ɱáţé'š öŵñ ðéçîšîöñš, šö ţĥé ñéẋţ ɱöðéļ ļéáŕñš ƒŕöɱ ţĥéɱ. Šĥöŵñ îñ ƒûļļ ƀéƒöŕé áñýţĥîñĝ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéðáçţéð ŕéçöŕðš öƒ ýöûŕ ƀŕáîñ'š öŵñ ðéçîšîöñš, šö ţĥé ñéẋţ ɱöðéļ ļéáŕñš ƒŕöɱ ţĥéɱ. Šĥöŵñ îñ ƒûļļ ƀéƒöŕé áñýţĥîñĝ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Redacted records of your first mate's own decisions, so the next model learns from them. Shown in full before anything is sent.‬`;
+        return `‮Redacted records of your brain's own decisions, so the next model learns from them. Shown in full before anything is sent.‬`;
     }
-    return `Redacted records of your first mate's own decisions, so the next model learns from them. Shown in full before anything is sent.`;
+    return `Redacted records of your brain's own decisions, so the next model learns from them. Shown in full before anything is sent.`;
   }
   function settingsSharingDiagnostics() {
     switch (currentLanguage()) {
@@ -203407,11 +203407,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `描述你想聽的音樂，你的大副會把它寫成一種用應用程式內建樂器演奏的風格，列在「你的」下面。`;
       case "en-XA":
-        return `[Ðéšçŕîƀé ţĥé ɱûšîç ýöû ŵáñţ, áñð ýöûŕ ƒîŕšţ ɱáţé ŵŕîţéš îţ áš á šţýļé ƒöŕ ţĥé áþþ’š öŵñ îñšţŕûɱéñţš, ļîšţéð ûñðéŕ Ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðéšçŕîƀé ţĥé ɱûšîç ýöû ŵáñţ, áñð ýöûŕ ƀŕáîñ ŵŕîţéš îţ áš á šţýļé ƒöŕ ţĥé áþþ’š öŵñ îñšţŕûɱéñţš, ļîšţéð ûñðéŕ Ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Describe the music you want, and your first mate writes it as a style for the app’s own instruments, listed under Yours.‬`;
+        return `‮Describe the music you want, and your brain writes it as a style for the app’s own instruments, listed under Yours.‬`;
     }
-    return `Describe the music you want, and your first mate writes it as a style for the app’s own instruments, listed under Yours.`;
+    return `Describe the music you want, and your brain writes it as a style for the app’s own instruments, listed under Yours.`;
   }
   function settingsSoundOwnDraft() {
     switch (currentLanguage()) {
@@ -203506,11 +203506,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副為你寫的風格。`;
       case "en-XA":
-        return `[Å šţýļé ýöûŕ ƒîŕšţ ɱáţé ŵŕöţé ƒöŕ ýöû. ~~~~~~~~~~~~~]`;
+        return `[Å šţýļé ýöûŕ ƀŕáîñ ŵŕöţé ƒöŕ ýöû. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A style your first mate wrote for you.‬`;
+        return `‮A style your brain wrote for you.‬`;
     }
-    return `A style your first mate wrote for you.`;
+    return `A style your brain wrote for you.`;
   }
   function settingsSoundOwnRemove() {
     switch (currentLanguage()) {
@@ -204865,11 +204865,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `僅限船員的工作及其對話摘要。大副和決策維持標準速度。`;
       case "en-XA":
-        return `[Çŕéŵ ŵöŕķ áñð îţš çöñṽéŕšáţîöñ šûɱɱáŕîéš öñļý. Ýöûŕ ƒîŕšţ ɱáţé áñð Ðéçîšîöñš šţáý Šţáñðáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵ ŵöŕķ áñð îţš çöñṽéŕšáţîöñ šûɱɱáŕîéš öñļý. Ýöûŕ ƀŕáîñ áñð Ðéçîšîöñš šţáý Šţáñðáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crew work and its conversation summaries only. Your first mate and Decisions stay Standard.‬`;
+        return `‮Crew work and its conversation summaries only. Your brain and Decisions stay Standard.‬`;
     }
-    return `Crew work and its conversation summaries only. Your first mate and Decisions stay Standard.`;
+    return `Crew work and its conversation summaries only. Your brain and Decisions stay Standard.`;
   }
   function settingsSpeedShared() {
     switch (currentLanguage()) {
@@ -205630,11 +205630,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${name} 從 ${when} 的副本接手之前，這台電腦一直執行你的大副。此後這台電腦儲存的內容從未到達 ${name}：`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ŕáñ ýöûŕ ƒîŕšţ ɱáţé ûñţîļ ${name} ţööķ öṽéŕ ƒŕöɱ îţš çöþý öƒ ${when}. Ŵĥáţ ţĥîš çöɱþûţéŕ šáṽéð áƒţéŕ ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ŕáñ ýöûŕ ƀŕáîñ ûñţîļ ${name} ţööķ öṽéŕ ƒŕöɱ îţš çöþý öƒ ${when}. Ŵĥáţ ţĥîš çöɱþûţéŕ šáṽéð áƒţéŕ ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer ran your first mate until ‬${name}‮ took over from its copy of ‬${when}‮. What this computer saved after that never reached ‬${name}‮:‬`;
+        return `‮This computer ran your brain until ‬${name}‮ took over from its copy of ‬${when}‮. What this computer saved after that never reached ‬${name}‮:‬`;
     }
-    return `This computer ran your first mate until ${name} took over from its copy of ${when}. What this computer saved after that never reached ${name}:`;
+    return `This computer ran your brain until ${name} took over from its copy of ${when}. What this computer saved after that never reached ${name}:`;
   }
   function settingsSteppedDownSayNone(input2) {
     const name = input2.name;
@@ -205664,11 +205664,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${name} 接手之前，這台電腦一直執行你的大副。這台電腦儲存但從未到達 ${name} 的內容：`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ŕáñ ýöûŕ ƒîŕšţ ɱáţé ûñţîļ ${name} ţööķ öṽéŕ. Ŵĥáţ ţĥîš çöɱþûţéŕ šáṽéð ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ŕáñ ýöûŕ ƀŕáîñ ûñţîļ ${name} ţööķ öṽéŕ. Ŵĥáţ ţĥîš çöɱþûţéŕ šáṽéð ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer ran your first mate until ‬${name}‮ took over. What this computer saved that never reached ‬${name}‮:‬`;
+        return `‮This computer ran your brain until ‬${name}‮ took over. What this computer saved that never reached ‬${name}‮:‬`;
     }
-    return `This computer ran your first mate until ${name} took over. What this computer saved that never reached ${name}:`;
+    return `This computer ran your brain until ${name} took over. What this computer saved that never reached ${name}:`;
   }
   function settingsSubscriptionsAccountNotActive(input2) {
     const label = input2.label;
@@ -207133,11 +207133,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副帳號`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé áççöûñţ ~~~~~~]`;
+        return `[Ɓŕáîñ áççöûñţ ~~~~~]`;
       case "ar-XB":
-        return `‮First mate account‬`;
+        return `‮Brain account‬`;
     }
-    return `First mate account`;
+    return `Brain account`;
   }
   function settingsSubscriptionsFirstmateAccountTag() {
     switch (currentLanguage()) {
@@ -207199,11 +207199,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這個帳號上運作`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ ţĥîš áççöûñţ ~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕûñš öñ ţĥîš áççöûñţ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate runs on this account‬`;
+        return `‮Your brain runs on this account‬`;
     }
-    return `Your first mate runs on this account`;
+    return `Your brain runs on this account`;
   }
   function settingsSubscriptionsHeading() {
     switch (currentLanguage()) {
@@ -208861,11 +208861,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新的船員對話會使用你的大副所在電腦上的全域指示和技能，以及你在那裡開啟的代理程式外掛的技能。執行工作的其他電腦會保留一份副本，只在內容變更時重新傳送。船員規則決定交付方式；你的檔案引導風格和判斷。`;
       case "en-XA":
-        return `[Ñéŵ çŕéŵɱáţé šéššîöñš ûšé ţĥé ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ļîṽéš, ŵîţĥ ţĥé šķîļļš öƒ ţĥé áĝéñţ þļûĝîñš ýöû ţûŕñéð öñ ţĥéŕé. Öţĥéŕ çöɱþûţéŕš ţĥáţ ŕûñ ŵöŕķ ķééþ á çöþý, šéñţ áĝáîñ öñļý ŵĥéñ îţ çĥáñĝéš. Çŕéŵ ŕûļéš ĝöṽéŕñ ðéļîṽéŕý; ýöûŕ ƒîļé ĝûîðéš šţýļé áñð ĵûðĝɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñéŵ çŕéŵɱáţé šéššîöñš ûšé ţĥé ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš, ŵîţĥ ţĥé šķîļļš öƒ ţĥé áĝéñţ þļûĝîñš ýöû ţûŕñéð öñ ţĥéŕé. Öţĥéŕ çöɱþûţéŕš ţĥáţ ŕûñ ŵöŕķ ķééþ á çöþý, šéñţ áĝáîñ öñļý ŵĥéñ îţ çĥáñĝéš. Çŕéŵ ŕûļéš ĝöṽéŕñ ðéļîṽéŕý; ýöûŕ ƒîļé ĝûîðéš šţýļé áñð ĵûðĝɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮New crewmate sessions use the global instructions and skills of the computer where your first mate lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.‬`;
+        return `‮New crewmate sessions use the global instructions and skills of the computer where your brain lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.‬`;
     }
-    return `New crewmate sessions use the global instructions and skills of the computer where your first mate lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.`;
+    return `New crewmate sessions use the global instructions and skills of the computer where your brain lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.`;
   }
   function settingsSubscriptionsPersonalResourcesTitle() {
     switch (currentLanguage()) {
@@ -210438,11 +210438,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員會在對話達到 ${tokens} 個 token 時摘要；若模型在更低的位置開始加價，就提早摘要。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ šööñéŕ ŵĥéŕé á ɱöðéļ çĥáŕĝéš ɱöŕé þášţ á ļöŵéŕ þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ šööñéŕ ŵĥéŕé á ɱöðéļ çĥáŕĝéš ɱöŕé þášţ á ļöŵéŕ þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and crew summarize a conversation at ‬${tokens}‮ tokens, or sooner where a model charges more past a lower point.‬`;
+        return `‮Your brain and crew summarize a conversation at ‬${tokens}‮ tokens, or sooner where a model charges more past a lower point.‬`;
     }
-    return `Your first mate and crew summarize a conversation at ${tokens} tokens, or sooner where a model charges more past a lower point.`;
+    return `Your brain and crew summarize a conversation at ${tokens} tokens, or sooner where a model charges more past a lower point.`;
   }
   function settingsSummaryPointDescriptionModelLimit() {
     switch (currentLanguage()) {
@@ -210471,11 +210471,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員只在接近各模型本身的上限時才摘要對話，可能多達一百萬個 token。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ öñļý ñéáŕ éáçĥ ɱöðéļ'š öŵñ ļîɱîţ, ŵĥîçĥ çáñ ƀé á ɱîļļîöñ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ öñļý ñéáŕ éáçĥ ɱöðéļ'š öŵñ ļîɱîţ, ŵĥîçĥ çáñ ƀé á ɱîļļîöñ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and crew summarize a conversation only near each model's own limit, which can be a million tokens.‬`;
+        return `‮Your brain and crew summarize a conversation only near each model's own limit, which can be a million tokens.‬`;
     }
-    return `Your first mate and crew summarize a conversation only near each model's own limit, which can be a million tokens.`;
+    return `Your brain and crew summarize a conversation only near each model's own limit, which can be a million tokens.`;
   }
   function settingsSummaryPointDescriptionTokens(input2) {
     const tokens = input2.tokens;
@@ -210505,11 +210505,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員會在對話達到 ${tokens} 個 token 時摘要；若模型本身的上限更小，就在其上限處摘要。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ áţ á ɱöðéļ'š öŵñ ļîɱîţ ŵĥéñ îţ îš šɱáļļéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ áţ á ɱöðéļ'š öŵñ ļîɱîţ ŵĥéñ îţ îš šɱáļļéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and crew summarize a conversation at ‬${tokens}‮ tokens, or at a model's own limit when it is smaller.‬`;
+        return `‮Your brain and crew summarize a conversation at ‬${tokens}‮ tokens, or at a model's own limit when it is smaller.‬`;
     }
-    return `Your first mate and crew summarize a conversation at ${tokens} tokens, or at a model's own limit when it is smaller.`;
+    return `Your brain and crew summarize a conversation at ${tokens} tokens, or at a model's own limit when it is smaller.`;
   }
   function settingsSummaryPointDescriptionUnread() {
     switch (currentLanguage()) {
@@ -210538,11 +210538,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員會摘要長對話，讓花費更少、也放得進模型。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ šûɱɱáŕîžé ļöñĝ çöñṽéŕšáţîöñš šö ţĥéý çöšţ ļéšš áñð ƒîţ ţĥé ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé ļöñĝ çöñṽéŕšáţîöñš šö ţĥéý çöšţ ļéšš áñð ƒîţ ţĥé ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and crew summarize long conversations so they cost less and fit the model.‬`;
+        return `‮Your brain and crew summarize long conversations so they cost less and fit the model.‬`;
     }
-    return `Your first mate and crew summarize long conversations so they cost less and fit the model.`;
+    return `Your brain and crew summarize long conversations so they cost less and fit the model.`;
   }
   function settingsSummaryPointModelLimit() {
     switch (currentLanguage()) {
@@ -210774,11 +210774,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 ${name} 回來，它會停止執行你的大副，改為保留一份副本。`;
       case "en-XA":
-        return `[Îƒ ${name} çöɱéš ƀáçķ, îţ šţöþš ŕûññîñĝ ýöûŕ ƒîŕšţ ɱáţé áñð ķééþš á çöþý îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ${name} çöɱéš ƀáçķ, îţ šţöþš ŕûññîñĝ ýöûŕ ƀŕáîñ áñð ķééþš á çöþý îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If ‬${name}‮ comes back, it stops running your first mate and keeps a copy instead.‬`;
+        return `‮If ‬${name}‮ comes back, it stops running your brain and keeps a copy instead.‬`;
     }
-    return `If ${name} comes back, it stops running your first mate and keeps a copy instead.`;
+    return `If ${name} comes back, it stops running your brain and keeps a copy instead.`;
   }
   function settingsTakeOverAsk() {
     switch (currentLanguage()) {
@@ -210807,11 +210807,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要改為在這台電腦上執行你的大副嗎？通過 Touch ID 或密碼後，它會在這裡從這份副本開始。`;
       case "en-XA":
-        return `[Ŕûñ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥîš çöɱþûţéŕ îñšţéáð? Îţ šţáŕţš ĥéŕé ƒŕöɱ ţĥîš çöþý, áƒţéŕ Ţöûçĥ ÎÐ öŕ ýöûŕ þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñ ýöûŕ ƀŕáîñ öñ ţĥîš çöɱþûţéŕ îñšţéáð? Îţ šţáŕţš ĥéŕé ƒŕöɱ ţĥîš çöþý, áƒţéŕ Ţöûçĥ ÎÐ öŕ ýöûŕ þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Run your first mate on this computer instead? It starts here from this copy, after Touch ID or your password.‬`;
+        return `‮Run your brain on this computer instead? It starts here from this copy, after Touch ID or your password.‬`;
     }
-    return `Run your first mate on this computer instead? It starts here from this copy, after Touch ID or your password.`;
+    return `Run your brain on this computer instead? It starts here from this copy, after Touch ID or your password.`;
   }
   function settingsTakeOverAskWindows() {
     switch (currentLanguage()) {
@@ -210840,11 +210840,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `要改為在這台電腦上執行你的大副嗎？通過 Windows Hello 或 Windows 密碼後，它會在這裡從這份副本開始。`;
       case "en-XA":
-        return `[Ŕûñ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥîš çöɱþûţéŕ îñšţéáð? Îţ šţáŕţš ĥéŕé ƒŕöɱ ţĥîš çöþý, áƒţéŕ Ŵîñðöŵš Ĥéļļö öŕ ýöûŕ Ŵîñðöŵš þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñ ýöûŕ ƀŕáîñ öñ ţĥîš çöɱþûţéŕ îñšţéáð? Îţ šţáŕţš ĥéŕé ƒŕöɱ ţĥîš çöþý, áƒţéŕ Ŵîñðöŵš Ĥéļļö öŕ ýöûŕ Ŵîñðöŵš þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Run your first mate on this computer instead? It starts here from this copy, after Windows Hello or your Windows password.‬`;
+        return `‮Run your brain on this computer instead? It starts here from this copy, after Windows Hello or your Windows password.‬`;
     }
-    return `Run your first mate on this computer instead? It starts here from this copy, after Windows Hello or your Windows password.`;
+    return `Run your brain on this computer instead? It starts here from this copy, after Windows Hello or your Windows password.`;
   }
   function settingsTakeOverButton() {
     switch (currentLanguage()) {
@@ -211009,11 +211009,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦上已經執行著它自己的大副，所以沒有接手任何內容。請先在這裡結束 Infinitary，然後再接手。`;
       case "en-XA":
-        return `[Å ƒîŕšţ ɱáţé öƒ îţš öŵñ áļŕéáðý ŕûñš öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ îš ţáķéñ öṽéŕ. Ǫûîţ Îñƒîñîţáŕý ĥéŕé ƒîŕšţ, ţĥéñ ţáķé öṽéŕ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ƀŕáîñ öƒ îţš öŵñ áļŕéáðý ŕûñš öñ ţĥîš çöɱþûţéŕ, šö ñöţĥîñĝ îš ţáķéñ öṽéŕ. Ǫûîţ Îñƒîñîţáŕý ĥéŕé ƒîŕšţ, ţĥéñ ţáķé öṽéŕ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A first mate of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.‬`;
+        return `‮A brain of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.‬`;
     }
-    return `A first mate of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.`;
+    return `A brain of its own already runs on this computer, so nothing is taken over. Quit Infinitary here first, then take over again.`;
   }
   function settingsTakeOverLabel() {
     switch (currentLanguage()) {
@@ -211212,11 +211212,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦可以執行你的大副，並保留著大副紀錄的副本，時間為 ${when}。${name} 連絡不上時，它可以接手。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé áñð ķééþš á çöþý öƒ îţš ŕéçöŕð, ƒŕöɱ ${when}. Îţ çáñ ţáķé öṽéŕ ŵĥîļé ${name} îš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáñ ŕûñ ýöûŕ ƀŕáîñ áñð ķééþš á çöþý öƒ îţš ŕéçöŕð, ƒŕöɱ ${when}. Îţ çáñ ţáķé öṽéŕ ŵĥîļé ${name} îš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer can run your first mate and keeps a copy of its record, from ‬${when}‮. It can take over while ‬${name}‮ is out of reach.‬`;
+        return `‮This computer can run your brain and keeps a copy of its record, from ‬${when}‮. It can take over while ‬${name}‮ is out of reach.‬`;
     }
-    return `This computer can run your first mate and keeps a copy of its record, from ${when}. It can take over while ${name} is out of reach.`;
+    return `This computer can run your brain and keeps a copy of its record, from ${when}. It can take over while ${name} is out of reach.`;
   }
   function settingsTakeOverSlept(input2) {
     const name = input2.name;
@@ -211312,11 +211312,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `另一台電腦在自己接手後，也說它在執行你的大副。`;
       case "en-XA":
-        return `[Åñöţĥéŕ çöɱþûţéŕ áļšö šáýš îţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé, áƒţéŕ á ţáķéöṽéŕ öƒ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ çöɱþûţéŕ áļšö šáýš îţ ŕûñš ýöûŕ ƀŕáîñ, áƒţéŕ á ţáķéöṽéŕ öƒ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Another computer also says it runs your first mate, after a takeover of its own.‬`;
+        return `‮Another computer also says it runs your brain, after a takeover of its own.‬`;
     }
-    return `Another computer also says it runs your first mate, after a takeover of its own.`;
+    return `Another computer also says it runs your brain, after a takeover of its own.`;
   }
   function settingsTwoHomesNamed(input2) {
     const other = input2.other;
@@ -211346,11 +211346,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${other} 在自己接手後，也說它在執行你的大副。`;
       case "en-XA":
-        return `[${other} áļšö šáýš îţ ŕûñš ýöûŕ ƒîŕšţ ɱáţé, áƒţéŕ á ţáķéöṽéŕ öƒ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${other} áļšö šáýš îţ ŕûñš ýöûŕ ƀŕáîñ, áƒţéŕ á ţáķéöṽéŕ öƒ îţš öŵñ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${other}‮ also says it runs your first mate, after a takeover of its own.‬`;
+        return `${other}‮ also says it runs your brain, after a takeover of its own.‬`;
     }
-    return `${other} also says it runs your first mate, after a takeover of its own.`;
+    return `${other} also says it runs your brain, after a takeover of its own.`;
   }
   function settingsTwoHomesStay(input2) {
     const name = input2.name;
@@ -211380,11 +211380,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦繼續跟隨 ${name}。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ šţáýš ŵîţĥ ${name}. Ķééþ öñé îñ Šéţţîñĝš → Ðéṽîçéš öñ éîţĥéŕ öƒ ţĥéɱ; ţĥé öţĥéŕ ţĥéñ šţöþš ŕûññîñĝ ýöûŕ ƒîŕšţ ɱáţé áñð ķééþš á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ šţáýš ŵîţĥ ${name}. Ķééþ öñé îñ Šéţţîñĝš → Ðéṽîçéš öñ éîţĥéŕ öƒ ţĥéɱ; ţĥé öţĥéŕ ţĥéñ šţöþš ŕûññîñĝ ýöûŕ ƀŕáîñ áñð ķééþš á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer stays with ‬${name}‮. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.‬`;
+        return `‮This computer stays with ‬${name}‮. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.‬`;
     }
-    return `This computer stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.`;
+    return `This computer stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.`;
   }
   function settingsUpdateChannelAbout() {
     switch (currentLanguage()) {
@@ -215407,11 +215407,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副或船員完成一次模型回應後，這裡就會顯示用量。`;
       case "en-XA":
-        return `[Ûšáĝé áþþéáŕš áƒţéŕ ţĥé ƒîŕšţ ɱáţé öŕ á çŕéŵɱáţé ƒîñîšĥéš á ɱöðéļ ŕéšþöñšé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšáĝé áþþéáŕš áƒţéŕ ţĥé ƀŕáîñ öŕ á çŕéŵɱáţé ƒîñîšĥéš á ɱöðéļ ŕéšþöñšé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Usage appears after the first mate or a crewmate finishes a model response.‬`;
+        return `‮Usage appears after the brain or a crewmate finishes a model response.‬`;
     }
-    return `Usage appears after the first mate or a crewmate finishes a model response.`;
+    return `Usage appears after the brain or a crewmate finishes a model response.`;
   }
   function settingsUsageEmptyNote() {
     switch (currentLanguage()) {
@@ -216100,11 +216100,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員，涵蓋所有專案。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ, áçŕöšš éṽéŕý þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ, áçŕöšš éṽéŕý þŕöĵéçţ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and your crew, across every project.‬`;
+        return `‮Your brain and your crew, across every project.‬`;
     }
-    return `Your first mate and your crew, across every project.`;
+    return `Your brain and your crew, across every project.`;
   }
   function settingsUsageLocalDate() {
     switch (currentLanguage()) {
@@ -218134,11 +218134,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你大副電腦上船員的用量和錯誤沒有送達你的組織的 Claude Code 設定指定的 ${host}。${host} 一直拒收回報。回報會在那裡保留最多 7 天，${host} 接收後即送出。請讓你的組織檢查其 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. ${host} ķééþš ţûŕñîñĝ ţĥé ŕéþöŕţš áŵáý. Ţĥé áþþ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. ${host} ķééþš ţûŕñîñĝ ţĥé ŕéþöŕţš áŵáý. Ţĥé áþþ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage and errors on your first mate’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. ‬${host}‮ keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them. Ask your organization to check its Claude Code reporting settings.‬`;
+        return `‮Your crew’s usage and errors on your brain’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. ‬${host}‮ keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them. Ask your organization to check its Claude Code reporting settings.‬`;
     }
-    return `Your crew’s usage and errors on your first mate’s computer are not reaching ${host}, which your organization’s Claude Code settings name. ${host} keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once ${host} takes them. Ask your organization to check its Claude Code reporting settings.`;
+    return `Your crew’s usage and errors on your brain’s computer are not reaching ${host}, which your organization’s Claude Code settings name. ${host} keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once ${host} takes them. Ask your organization to check its Claude Code reporting settings.`;
   }
   function settingsUsageReportingManagedSecure(input2) {
     const host = input2.host;
@@ -218168,11 +218168,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你大副電腦上船員的用量和錯誤沒有送達你的組織的 Claude Code 設定指定的 ${host}。程式一直無法與 ${host} 建立安全連線。回報會在那裡保留最多 7 天，${host} 接收後即送出。請讓你的組織檢查其 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö çöññéçţ ţö ${host} šéçûŕéļý. Îţ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö çöññéçţ ţö ${host} šéçûŕéļý. Îţ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage and errors on your first mate’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. The app keeps failing to connect to ‬${host}‮ securely. It keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them. Ask your organization to check its Claude Code reporting settings.‬`;
+        return `‮Your crew’s usage and errors on your brain’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. The app keeps failing to connect to ‬${host}‮ securely. It keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them. Ask your organization to check its Claude Code reporting settings.‬`;
     }
-    return `Your crew’s usage and errors on your first mate’s computer are not reaching ${host}, which your organization’s Claude Code settings name. The app keeps failing to connect to ${host} securely. It keeps the reports there for up to 7 days and sends them once ${host} takes them. Ask your organization to check its Claude Code reporting settings.`;
+    return `Your crew’s usage and errors on your brain’s computer are not reaching ${host}, which your organization’s Claude Code settings name. The app keeps failing to connect to ${host} securely. It keeps the reports there for up to 7 days and sends them once ${host} takes them. Ask your organization to check its Claude Code reporting settings.`;
   }
   function settingsUsageReportingManagedUnreachable(input2) {
     const host = input2.host;
@@ -218202,11 +218202,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你大副電腦上船員的用量和錯誤沒有送達你的組織的 Claude Code 設定指定的 ${host}。程式一直連不上 ${host}。回報會在那裡保留最多 7 天，${host} 接收後即送出。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö ŕéáçĥ ${host}. Îţ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö ŕéáçĥ ${host}. Îţ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage and errors on your first mate’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. The app keeps failing to reach ‬${host}‮. It keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them.‬`;
+        return `‮Your crew’s usage and errors on your brain’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. The app keeps failing to reach ‬${host}‮. It keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them.‬`;
     }
-    return `Your crew’s usage and errors on your first mate’s computer are not reaching ${host}, which your organization’s Claude Code settings name. The app keeps failing to reach ${host}. It keeps the reports there for up to 7 days and sends them once ${host} takes them.`;
+    return `Your crew’s usage and errors on your brain’s computer are not reaching ${host}, which your organization’s Claude Code settings name. The app keeps failing to reach ${host}. It keeps the reports there for up to 7 days and sends them once ${host} takes them.`;
   }
   function settingsUsageReportingRefused(input2) {
     const host = input2.host;
@@ -218236,11 +218236,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 ${host}。${host} 一直拒收回報。請檢查公司給你的 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ñáɱé. ${host} ķééþš ţûŕñîñĝ ţĥé ŕéþöŕţš áŵáý. Çĥéçķ ţĥé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû ƒöŕ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ñáɱé. ${host} ķééþš ţûŕñîñĝ ţĥé ŕéþöŕţš áŵáý. Çĥéçķ ţĥé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû ƒöŕ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your first mate’s computer name. ‬${host}‮ keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.‬`;
+        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your brain’s computer name. ‬${host}‮ keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.‬`;
     }
-    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your first mate’s computer name. ${host} keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.`;
+    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your brain’s computer name. ${host} keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.`;
   }
   function settingsUsageReportingSecure(input2) {
     const host = input2.host;
@@ -218270,11 +218270,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 ${host}。程式一直無法與 ${host} 建立安全連線。請檢查公司給你的 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö çöññéçţ ţö ${host} šéçûŕéļý. Çĥéçķ ţĥé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû ƒöŕ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö çöññéçţ ţö ${host} šéçûŕéļý. Çĥéçķ ţĥé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû ƒöŕ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your first mate’s computer name. The app keeps failing to connect to ‬${host}‮ securely. Check the reporting settings your company gave you for Claude Code.‬`;
+        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your brain’s computer name. The app keeps failing to connect to ‬${host}‮ securely. Check the reporting settings your company gave you for Claude Code.‬`;
     }
-    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your first mate’s computer name. The app keeps failing to connect to ${host} securely. Check the reporting settings your company gave you for Claude Code.`;
+    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your brain’s computer name. The app keeps failing to connect to ${host} securely. Check the reporting settings your company gave you for Claude Code.`;
   }
   function settingsUsageReportingUnreachable(input2) {
     const host = input2.host;
@@ -218304,11 +218304,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 ${host}。程式一直連不上 ${host}。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö ŕéáçĥ ${host}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö ŕéáçĥ ${host}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your first mate’s computer name. The app keeps failing to reach ‬${host}‮.‬`;
+        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your brain’s computer name. The app keeps failing to reach ‬${host}‮.‬`;
     }
-    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your first mate’s computer name. The app keeps failing to reach ${host}.`;
+    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your brain’s computer name. The app keeps failing to reach ${host}.`;
   }
   function settingsUsageReportsClaudeTo(input2) {
     const host = input2.host;
@@ -218338,11 +218338,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依照你大副電腦上的 Claude Code 設定，Claude 在那台電腦上的工作也會回報給 ${host}。其他電腦依各自的設定。`;
       case "en-XA":
-        return `[Çļáûðé ŵöŕķ öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ îš áļšö ŕéþöŕţéð ţö ${host}, áš îţš Çļáûðé Çöðé šéţţîñĝš ášķ. Öţĥéŕ çöɱþûţéŕš ƒöļļöŵ ţĥéîŕ öŵñ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé ŵöŕķ öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ îš áļšö ŕéþöŕţéð ţö ${host}, áš îţš Çļáûðé Çöðé šéţţîñĝš ášķ. Öţĥéŕ çöɱþûţéŕš ƒöļļöŵ ţĥéîŕ öŵñ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude work on your first mate’s computer is also reported to ‬${host}‮, as its Claude Code settings ask. Other computers follow their own settings.‬`;
+        return `‮Claude work on your brain’s computer is also reported to ‬${host}‮, as its Claude Code settings ask. Other computers follow their own settings.‬`;
     }
-    return `Claude work on your first mate’s computer is also reported to ${host}, as its Claude Code settings ask. Other computers follow their own settings.`;
+    return `Claude work on your brain’s computer is also reported to ${host}, as its Claude Code settings ask. Other computers follow their own settings.`;
   }
   function settingsUsageReportsConnectionTo(input2) {
     const host = input2.host;
@@ -218406,11 +218406,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依照你大副電腦上的 Claude Code 設定，船員的用量也會回報給 ${host}：在那台電腦上完成的 Claude 工作，以及其他所有模型的工作。其他電腦上的 Claude 工作依各自的設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš áļšö ŕéþöŕţéð ţö ${host}, áš ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƒîŕšţ ɱáţé’š çöɱþûţéŕ ášķ: Çļáûðé ŵöŕķ ðöñé ţĥéŕé, áñð éṽéŕý öţĥéŕ ɱöðéļ’š ŵöŕķ. Çļáûðé ŵöŕķ öñ öţĥéŕ çöɱþûţéŕš ƒöļļöŵš ţĥéîŕ öŵñ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš áļšö ŕéþöŕţéð ţö ${host}, áš ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ášķ: Çļáûðé ŵöŕķ ðöñé ţĥéŕé, áñð éṽéŕý öţĥéŕ ɱöðéļ’š ŵöŕķ. Çļáûðé ŵöŕķ öñ öţĥéŕ çöɱþûţéŕš ƒöļļöŵš ţĥéîŕ öŵñ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is also reported to ‬${host}‮, as the Claude Code settings on your first mate’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.‬`;
+        return `‮Your crew’s usage is also reported to ‬${host}‮, as the Claude Code settings on your brain’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.‬`;
     }
-    return `Your crew’s usage is also reported to ${host}, as the Claude Code settings on your first mate’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.`;
+    return `Your crew’s usage is also reported to ${host}, as the Claude Code settings on your brain’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.`;
   }
   function settingsUsageScopeAll() {
     switch (currentLanguage()) {
@@ -218472,11 +218472,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[Ɓŕáîñ ~~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮Brain‬`;
     }
-    return `First mate`;
+    return `Brain`;
   }
   function settingsUsageScopeOther() {
     switch (currentLanguage()) {
@@ -219404,11 +219404,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+        return `[Ɓŕáîñ ~~]`;
       case "ar-XB":
-        return `‮First mate‬`;
+        return `‮Brain‬`;
     }
-    return `First mate`;
+    return `Brain`;
   }
   function settingsUsageWhereFirstmateNote() {
     switch (currentLanguage()) {
@@ -223780,11 +223780,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副的判斷：${verdict}`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé’š ṽéŕðîçţ: ${verdict} ~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ’š ṽéŕðîçţ: ${verdict} ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate’s verdict: ‬${verdict}`;
+        return `‮Your brain’s verdict: ‬${verdict}`;
     }
-    return `Your first mate’s verdict: ${verdict}`;
+    return `Your brain’s verdict: ${verdict}`;
   }
   function settleIntoBranch(input2) {
     const branch = input2.branch;
@@ -227860,11 +227860,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副正在這張卡片上回覆`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé îš áñšŵéŕîñĝ öñ ţĥîš çáŕð ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ îš áñšŵéŕîñĝ öñ ţĥîš çáŕð ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate is answering on this card‬`;
+        return `‮Your brain is answering on this card‬`;
     }
-    return `Your first mate is answering on this card`;
+    return `Your brain is answering on this card`;
   }
   function shellCardNotesFirst() {
     switch (currentLanguage()) {
@@ -230055,23 +230055,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[Ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕš ƒŕöɱ ${label}, áñð îţš ɱöðéļ ñééðš öñé ƒŕéšĥ çĥéçķ. Çĥéçķîñĝ ɱáý ûšé ƀîļļáƀļé ţöķéñš áñð šéñðš öñļý ţéšţ ţéẋţ, ñéṽéŕ ýöûŕ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ýöûŕ ƀŕáîñ áñšŵéŕš ƒŕöɱ ${label}, áñð îţš ɱöðéļ ñééðš öñé ƒŕéšĥ çĥéçķ. Çĥéçķîñĝ ɱáý ûšé ƀîļļáƀļé ţöķéñš áñð šéñðš öñļý ţéšţ ţéẋţ, ñéṽéŕ ýöûŕ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
           default:
-            return `[Ýöûŕ ƒîŕšţ ɱáţé áñšŵéŕš ƒŕöɱ ${label}, áñð îţš ${count} ɱöðéļš ñééð öñé ƒŕéšĥ çĥéçķ. Çĥéçķîñĝ ɱáý ûšé ƀîļļáƀļé ţöķéñš áñð šéñðš öñļý ţéšţ ţéẋţ, ñéṽéŕ ýöûŕ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+            return `[Ýöûŕ ƀŕáîñ áñšŵéŕš ƒŕöɱ ${label}, áñð îţš ${count} ɱöðéļš ñééð öñé ƒŕéšĥ çĥéçķ. Çĥéçķîñĝ ɱáý ûšé ƀîļļáƀļé ţöķéñš áñð šéñðš öñļý ţéšţ ţéẋţ, ñéṽéŕ ýöûŕ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `‮Your first mate answers from ‬${label}‮, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.‬`;
+            return `‮Your brain answers from ‬${label}‮, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.‬`;
           default:
-            return `‮Your first mate answers from ‬${label}‮, and its ‬${count}‮ models need one fresh check. Checking may use billable tokens and sends only test text, never your work.‬`;
+            return `‮Your brain answers from ‬${label}‮, and its ‬${count}‮ models need one fresh check. Checking may use billable tokens and sends only test text, never your work.‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `Your first mate answers from ${label}, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.`;
+        return `Your brain answers from ${label}, and its model needs one fresh check. Checking may use billable tokens and sends only test text, never your work.`;
       default:
-        return `Your first mate answers from ${label}, and its ${count} models need one fresh check. Checking may use billable tokens and sends only test text, never your work.`;
+        return `Your brain answers from ${label}, and its ${count} models need one fresh check. Checking may use billable tokens and sends only test text, never your work.`;
     }
   }
   function shellGateFreshCheckPending() {
@@ -230201,11 +230201,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `我是你的大副。我會幫你管理其他船員。`;
       case "en-XA":
-        return `[Î'ɱ ýöûŕ ƒîŕšţ ɱáţé. Î'ļļ ĥéļþ ýöû ɱáñáĝé ţĥé ŕéšţ öƒ ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Î'ɱ ýöûŕ ƀŕáîñ. Î'ļļ ĥéļþ ýöû ɱáñáĝé ţĥé ŕéšţ öƒ ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮I'm your first mate. I'll help you manage the rest of the crew.‬`;
+        return `‮I'm your brain. I'll help you manage the rest of the crew.‬`;
     }
-    return `I'm your first mate. I'll help you manage the rest of the crew.`;
+    return `I'm your brain. I'll help you manage the rest of the crew.`;
   }
   function shellGateMoveLater() {
     switch (currentLanguage()) {
@@ -230267,11 +230267,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這台電腦上設定你的大副`;
       case "en-XA":
-        return `[Šéţ ûþ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~]`;
+        return `[Šéţ ûþ ýöûŕ ƀŕáîñ öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Set up your first mate on this computer‬`;
+        return `‮Set up your brain on this computer‬`;
     }
-    return `Set up your first mate on this computer`;
+    return `Set up your brain on this computer`;
   }
   function shellGateRunLine(input2) {
     const computer = input2.computer;
@@ -230301,11 +230301,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${computer} 上為你的大副連結一個方案。登入會從這裡進行。`;
       case "en-XA":
-        return `[Çöññéçţ öñé ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñ ${computer}. Îţ šîĝñš îñ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöññéçţ öñé ƒöŕ ýöûŕ ƀŕáîñ öñ ${computer}. Îţ šîĝñš îñ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Connect one for your first mate on ‬${computer}‮. It signs in from here.‬`;
+        return `‮Connect one for your brain on ‬${computer}‮. It signs in from here.‬`;
     }
-    return `Connect one for your first mate on ${computer}. It signs in from here.`;
+    return `Connect one for your brain on ${computer}. It signs in from here.`;
   }
   function shellGateStaysOn() {
     switch (currentLanguage()) {
@@ -230367,11 +230367,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副還需要一個能回應的帳號：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 金鑰的 OpenRouter，或使用 AWS 登入的 Amazon Bedrock。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ñééðš áñ áççöûñţ ţĥáţ áñšŵéŕš: Çöðéẋ, Ĝŕöķ, Çļáûðé, Ķîɱî Çöðé, Çöþîļöţ, ÖþéñÇöðé Ĝö, ÖþéñŔöûţéŕ ŵîţĥ áñ ÅÞÎ ķéý, öŕ Åɱážöñ Ɓéðŕöçķ ŵîţĥ ýöûŕ ÅŴŠ šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţîļļ ñééðš áñ áççöûñţ ţĥáţ áñšŵéŕš: Çöðéẋ, Ĝŕöķ, Çļáûðé, Ķîɱî Çöðé, Çöþîļöţ, ÖþéñÇöðé Ĝö, ÖþéñŔöûţéŕ ŵîţĥ áñ ÅÞÎ ķéý, öŕ Åɱážöñ Ɓéðŕöçķ ŵîţĥ ýöûŕ ÅŴŠ šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.‬`;
+        return `‮Your brain still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.‬`;
     }
-    return `Your first mate still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.`;
+    return `Your brain still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.`;
   }
   function shellGateTitle() {
     switch (currentLanguage()) {
@@ -230665,11 +230665,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的大副讀到之前已撤回`;
       case "en-XA":
-        return `[Ŕéṽéŕţéð ƀéƒöŕé ýöûŕ ƒîŕšţ ɱáţé ŕéáð îţ ~~~~~~~~~~~~~]`;
+        return `[Ŕéṽéŕţéð ƀéƒöŕé ýöûŕ ƀŕáîñ ŕéáð îţ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Reverted before your first mate read it‬`;
+        return `‮Reverted before your brain read it‬`;
     }
-    return `Reverted before your first mate read it`;
+    return `Reverted before your brain read it`;
   }
   function shellLastTurnWorking() {
     switch (currentLanguage()) {
@@ -231352,11 +231352,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `交給你的大副一項任務`;
       case "en-XA":
-        return `[ĝîṽé ýöûŕ ƒîŕšţ ɱáţé á ţášķ ~~~~~~~~~]`;
+        return `[ĝîṽé ýöûŕ ƀŕáîñ á ţášķ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮give your first mate a task‬`;
+        return `‮give your brain a task‬`;
     }
-    return `give your first mate a task`;
+    return `give your brain a task`;
   }
   function shellPromptFirstTaskVoice(input2) {
     const key = input2.key;
@@ -231386,11 +231386,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `交給你的大副一項任務，或按一下/按住右側 ${key} 說話`;
       case "en-XA":
-        return `[ĝîṽé ýöûŕ ƒîŕšţ ɱáţé á ţášķ, öŕ þŕéšš/ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĝîṽé ýöûŕ ƀŕáîñ á ţášķ, öŕ þŕéšš/ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮give your first mate a task, or press/hold right ‬${key}‮ to talk‬`;
+        return `‮give your brain a task, or press/hold right ‬${key}‮ to talk‬`;
     }
-    return `give your first mate a task, or press/hold right ${key} to talk`;
+    return `give your brain a task, or press/hold right ${key} to talk`;
   }
   function shellPromptFirstTaskVoiceShort(input2) {
     const key = input2.key;
@@ -231420,11 +231420,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `交給你的大副一項任務，或按住右側 ${key} 說話`;
       case "en-XA":
-        return `[ĝîṽé ýöûŕ ƒîŕšţ ɱáţé á ţášķ, öŕ ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~~~~~~]`;
+        return `[ĝîṽé ýöûŕ ƀŕáîñ á ţášķ, öŕ ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮give your first mate a task, or hold right ‬${key}‮ to talk‬`;
+        return `‮give your brain a task, or hold right ‬${key}‮ to talk‬`;
     }
-    return `give your first mate a task, or hold right ${key} to talk`;
+    return `give your brain a task, or hold right ${key} to talk`;
   }
   function shellPromptMessageFirstMate() {
     switch (currentLanguage()) {
@@ -231453,11 +231453,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `給你的大副傳訊息`;
       case "en-XA":
-        return `[ɱéššáĝé ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~]`;
+        return `[ɱéššáĝé ýöûŕ ƀŕáîñ ~~~~~~]`;
       case "ar-XB":
-        return `‮message your first mate‬`;
+        return `‮message your brain‬`;
     }
-    return `message your first mate`;
+    return `message your brain`;
   }
   function shellPromptOnCall() {
     switch (currentLanguage()) {
@@ -231921,11 +231921,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的電腦設定為減少動態效果，所以你的大副會保持靜止。`;
       case "en-XA":
-        return `[Ýöûŕ çöɱþûţéŕ îš šéţ ţö ŕéðûçé ɱöţîöñ, šö ýöûŕ ƒîŕšţ ɱáţé ĥöļðš šţîļļ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çöɱþûţéŕ îš šéţ ţö ŕéðûçé ɱöţîöñ, šö ýöûŕ ƀŕáîñ ĥöļðš šţîļļ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your computer is set to reduce motion, so your first mate holds still.‬`;
+        return `‮Your computer is set to reduce motion, so your brain holds still.‬`;
     }
-    return `Your computer is set to reduce motion, so your first mate holds still.`;
+    return `Your computer is set to reduce motion, so your brain holds still.`;
   }
   function shellReducedMotionInterfaceSubject() {
     switch (currentLanguage()) {
@@ -232053,11 +232053,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ~~~~]`;
       case "ar-XB":
-        return `‮Your first mate‬`;
+        return `‮Your brain‬`;
     }
-    return `Your first mate`;
+    return `Your brain`;
   }
   function shellReducedMotionMateText() {
     switch (currentLanguage()) {
@@ -233847,11 +233847,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從待辦清單重新開始了這個任務：${reason}。它的船員會在同一段對話中繼續。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ: ${reason}. Îţš çŕéŵɱáţé çáŕŕîéš öñ îñ ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ: ${reason}. Îţš çŕéŵɱáţé çáŕŕîéš öñ îñ ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate started this task again from the backlog: ‬${reason}‮. Its crewmate carries on in the same conversation.‬`;
+        return `‮Your brain started this task again from the backlog: ‬${reason}‮. Its crewmate carries on in the same conversation.‬`;
     }
-    return `Your first mate started this task again from the backlog: ${reason}. Its crewmate carries on in the same conversation.`;
+    return `Your brain started this task again from the backlog: ${reason}. Its crewmate carries on in the same conversation.`;
   }
   function taskBacklogStartedOnReasonHeld(input2) {
     const reason = input2.reason;
@@ -233881,11 +233881,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從待辦清單重新開始了這個任務：${reason}。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ: ${reason}. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƒîŕšţ ɱáţé šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ: ${reason}. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate started this task again from the backlog: ‬${reason}‮. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.‬`;
+        return `‮Your brain started this task again from the backlog: ‬${reason}‮. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
     }
-    return `Your first mate started this task again from the backlog: ${reason}. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`;
+    return `Your brain started this task again from the backlog: ${reason}. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
   }
   function taskBacklogStartedOnWords(input2) {
     const words2 = input2.words;
@@ -233915,11 +233915,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副依照你的話從待辦清單重新開始了這個任務：「${words2}」。它的船員會在同一段對話中繼續。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ öñ ýöûŕ ŵöŕðš: “${words2}”. Îţš çŕéŵɱáţé çáŕŕîéš öñ îñ ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ öñ ýöûŕ ŵöŕðš: “${words2}”. Îţš çŕéŵɱáţé çáŕŕîéš öñ îñ ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate started this task again from the backlog on your words: “‬${words2}‮”. Its crewmate carries on in the same conversation.‬`;
+        return `‮Your brain started this task again from the backlog on your words: “‬${words2}‮”. Its crewmate carries on in the same conversation.‬`;
     }
-    return `Your first mate started this task again from the backlog on your words: “${words2}”. Its crewmate carries on in the same conversation.`;
+    return `Your brain started this task again from the backlog on your words: “${words2}”. Its crewmate carries on in the same conversation.`;
   }
   function taskBacklogStartedOnWordsHeld(input2) {
     const words2 = input2.words;
@@ -233949,11 +233949,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副依照你的話從待辦清單重新開始了這個任務：「${words2}」。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ öñ ýöûŕ ŵöŕðš: “${words2}”. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƒîŕšţ ɱáţé šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ öñ ýöûŕ ŵöŕðš: “${words2}”. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate started this task again from the backlog on your words: “‬${words2}‮”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.‬`;
+        return `‮Your brain started this task again from the backlog on your words: “‬${words2}‮”. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
     }
-    return `Your first mate started this task again from the backlog on your words: “${words2}”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`;
+    return `Your brain started this task again from the backlog on your words: “${words2}”. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
   }
   function taskBrowserDriverCaptain() {
     switch (currentLanguage()) {
@@ -234777,11 +234777,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已把 ${task} 交給你的大副。`;
       case "en-XA":
-        return `[Ĥáñðéð ${task} ţö ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~]`;
+        return `[Ĥáñðéð ${task} ţö ýöûŕ ƀŕáîñ. ~~~~~~~~]`;
       case "ar-XB":
-        return `‮Handed ‬${task}‮ to your first mate.‬`;
+        return `‮Handed ‬${task}‮ to your brain.‬`;
     }
-    return `Handed ${task} to your first mate.`;
+    return `Handed ${task} to your brain.`;
   }
   function taskHoldAsksFirst() {
     switch (currentLanguage()) {
@@ -235757,11 +235757,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `應用程式在它的回合中意外停止了兩次，所以由你的大副決定如何繼續。`;
       case "en-XA":
-        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ýöûŕ ƒîŕšţ ɱáţé çĥööšéš ĥöŵ îţ ĝöéš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ýöûŕ ƀŕáîñ çĥööšéš ĥöŵ îţ ĝöéš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.‬`;
+        return `‮The app stopped unexpectedly twice during its turn, so your brain chooses how it goes on.‬`;
     }
-    return `The app stopped unexpectedly twice during its turn, so your first mate chooses how it goes on.`;
+    return `The app stopped unexpectedly twice during its turn, so your brain chooses how it goes on.`;
   }
   function taskMoveWithFirstmate() {
     switch (currentLanguage()) {
@@ -235790,11 +235790,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它在你的大副手上。`;
       case "en-XA":
-        return `[Îţ îš ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~]`;
+        return `[Îţ îš ŵîţĥ ýöûŕ ƀŕáîñ. ~~~~~~~~]`;
       case "ar-XB":
-        return `‮It is with your first mate.‬`;
+        return `‮It is with your brain.‬`;
     }
-    return `It is with your first mate.`;
+    return `It is with your brain.`;
   }
   function taskNextMoveCrewStopped(input2) {
     const ago = input2.ago;
@@ -236642,11 +236642,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副還沒看過`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ĥáš ñöţ ļööķéð áţ îţ ýéţ ~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ĥáš ñöţ ļööķéð áţ îţ ýéţ ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate has not looked at it yet‬`;
+        return `‮Your brain has not looked at it yet‬`;
     }
-    return `Your first mate has not looked at it yet`;
+    return `Your brain has not looked at it yet`;
   }
   function taskQueueWaitFilingYours() {
     switch (currentLanguage()) {
@@ -236844,11 +236844,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `可能正是這個回合讓應用程式停止了，所以應用程式不再執行它，並保留它的訊息。你的大副正在選擇是給它指引、在新對話中重新開始，還是換到另一個模型。`;
       case "en-XA":
-        return `[Îţš ţûŕñ ɱáý ƀé ŵĥáţ ƀŕöûĝĥţ ţĥé áþþ ðöŵñ, šö ţĥé áþþ šţöþþéð ŕûññîñĝ îţ áñð ķééþš îţš ɱéššáĝé. Ýöûŕ ƒîŕšţ ɱáţé îš çĥööšîñĝ ŵĥéţĥéŕ ţö šţééŕ îţ, ŕéšţáŕţ îţ îñ á ñéŵ çöñṽéŕšáţîöñ öŕ ɱöṽé îţ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ţûŕñ ɱáý ƀé ŵĥáţ ƀŕöûĝĥţ ţĥé áþþ ðöŵñ, šö ţĥé áþþ šţöþþéð ŕûññîñĝ îţ áñð ķééþš îţš ɱéššáĝé. Ýöûŕ ƀŕáîñ îš çĥööšîñĝ ŵĥéţĥéŕ ţö šţééŕ îţ, ŕéšţáŕţ îţ îñ á ñéŵ çöñṽéŕšáţîöñ öŕ ɱöṽé îţ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.‬`;
+        return `‮Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your brain is choosing whether to steer it, restart it in a new conversation or move it to another model.‬`;
     }
-    return `Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.`;
+    return `Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your brain is choosing whether to steer it, restart it in a new conversation or move it to another model.`;
   }
   function taskRecordCrashHeldNote() {
     switch (currentLanguage()) {
@@ -236911,11 +236911,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副把這個任務的報告理解為 ${provider} 拒絕了它的帳戶。在你恢復之前，這個帳戶不會開始新的乘組工作，已在其上的乘組工作也會等待。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕéáð ţĥîš ţášķ'š ŕéþöŕţ áš ${provider} ŕéƒûšîñĝ îţš áççöûñţ. Ţĥáţ áççöûñţ ţáķéš ñö ñéŵ çŕéŵ ŵöŕķ, áñð çŕéŵ ŵöŕķ áļŕéáðý öñ îţ ŵáîţš, ûñţîļ ýöû ŕéšûɱé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕéáð ţĥîš ţášķ'š ŕéþöŕţ áš ${provider} ŕéƒûšîñĝ îţš áççöûñţ. Ţĥáţ áççöûñţ ţáķéš ñö ñéŵ çŕéŵ ŵöŕķ, áñð çŕéŵ ŵöŕķ áļŕéáðý öñ îţ ŵáîţš, ûñţîļ ýöû ŕéšûɱé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate read this task's report as ‬${provider}‮ refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.‬`;
+        return `‮Your brain read this task's report as ‬${provider}‮ refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.‬`;
     }
-    return `Your first mate read this task's report as ${provider} refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.`;
+    return `Your brain read this task's report as ${provider} refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.`;
   }
   function taskRecordHoldEnded(input2) {
     const tasks = input2.tasks;
@@ -236945,11 +236945,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${tasks} 已關閉，你的暫緩隨之結束。你的大副會問你是否開始。`;
       case "en-XA":
-        return `[Ýöûŕ ĥöļð éñðéð öñçé ${tasks} çļöšéð. Ýöûŕ ƒîŕšţ ɱáţé ášķš ýöû ŵĥéţĥéŕ ţö šţáŕţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ĥöļð éñðéð öñçé ${tasks} çļöšéð. Ýöûŕ ƀŕáîñ ášķš ýöû ŵĥéţĥéŕ ţö šţáŕţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your hold ended once ‬${tasks}‮ closed. Your first mate asks you whether to start it.‬`;
+        return `‮Your hold ended once ‬${tasks}‮ closed. Your brain asks you whether to start it.‬`;
     }
-    return `Your hold ended once ${tasks} closed. Your first mate asks you whether to start it.`;
+    return `Your hold ended once ${tasks} closed. Your brain asks you whether to start it.`;
   }
   function taskRecordLeftBacklogHeldFirstmate() {
     switch (currentLanguage()) {
@@ -236978,11 +236978,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從待辦清單中重新開始了這個任務。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƒîŕšţ ɱáţé šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.‬`;
+        return `‮Your brain started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
     }
-    return `Your first mate started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`;
+    return `Your brain started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
   }
   function taskRecordLeftBacklogHeldYou() {
     switch (currentLanguage()) {
@@ -237011,11 +237011,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你從待辦清單中重新開始了這個任務。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöû šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƒîŕšţ ɱáţé šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöû šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.‬`;
+        return `‮You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
     }
-    return `You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.`;
+    return `You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
   }
   function taskRecordRenewedBoth() {
     switch (currentLanguage()) {
@@ -237277,11 +237277,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${task} 已交給你的大副：它用自己的工具完成這項工作，所以不會有船員開始它。`;
       case "en-XA":
-        return `[${task} îš ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé áļŕéáðý: îţ ðöéš ţĥé ŵöŕķ ŵîţĥ îţš öŵñ ţööļš, šö ñö çŕéŵɱáţé šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${task} îš ŵîţĥ ýöûŕ ƀŕáîñ áļŕéáðý: îţ ðöéš ţĥé ŵöŕķ ŵîţĥ îţš öŵñ ţööļš, šö ñö çŕéŵɱáţé šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${task}‮ is with your first mate already: it does the work with its own tools, so no crewmate starts it.‬`;
+        return `${task}‮ is with your brain already: it does the work with its own tools, so no crewmate starts it.‬`;
     }
-    return `${task} is with your first mate already: it does the work with its own tools, so no crewmate starts it.`;
+    return `${task} is with your brain already: it does the work with its own tools, so no crewmate starts it.`;
   }
   function taskStatusComputerCatchingUp(input2) {
     const computer = input2.computer;
@@ -237515,11 +237515,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `按下開始後由你的大副處理`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ðöéš îţ ŵĥéñ ýöû þŕéšš Šţáŕţ ~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ðöéš îţ ŵĥéñ ýöû þŕéšš Šţáŕţ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate does it when you press Start‬`;
+        return `‮Your brain does it when you press Start‬`;
     }
-    return `Your first mate does it when you press Start`;
+    return `Your brain does it when you press Start`;
   }
   function taskStatusStepBackOnAnyTag() {
     switch (currentLanguage()) {
@@ -237818,11 +237818,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由大副處理`;
       case "en-XA":
-        return `[Ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+        return `[Ŵîţĥ ýöûŕ ƀŕáîñ ~~~~~]`;
       case "ar-XB":
-        return `‮With your first mate‬`;
+        return `‮With your brain‬`;
     }
-    return `With your first mate`;
+    return `With your brain`;
   }
   function taskTabActivity() {
     switch (currentLanguage()) {
@@ -238084,11 +238084,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副替這項任務加上了 ${tags}。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ţáĝĝéð ţĥîš ţášķ ${tags}. ~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ţáĝĝéð ţĥîš ţášķ ${tags}. ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate tagged this task ‬${tags}‮.‬`;
+        return `‮Your brain tagged this task ‬${tags}‮.‬`;
     }
-    return `Your first mate tagged this task ${tags}.`;
+    return `Your brain tagged this task ${tags}.`;
   }
   function taskTagsAddedByYou(input2) {
     const tags = input2.tags;
@@ -238186,11 +238186,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從這項任務上拿掉了 ${tags}。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé ţööķ ${tags} öƒƒ ţĥîš ţášķ. ~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ţööķ ${tags} öƒƒ ţĥîš ţášķ. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate took ‬${tags}‮ off this task.‬`;
+        return `‮Your brain took ‬${tags}‮ off this task.‬`;
     }
-    return `Your first mate took ${tags} off this task.`;
+    return `Your brain took ${tags} off this task.`;
   }
   function taskTagsRemovedByYou(input2) {
     const tags = input2.tags;
@@ -239668,11 +239668,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `與你的大副通話`;
       case "en-XA":
-        return `[Çáļļ ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+        return `[Çáļļ ŵîţĥ ýöûŕ ƀŕáîñ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Call with your first mate‬`;
+        return `‮Call with your brain‬`;
     }
-    return `Call with your first mate`;
+    return `Call with your brain`;
   }
   function uiCallEnd() {
     switch (currentLanguage()) {
@@ -239867,11 +239867,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `呼叫你的大副`;
       case "en-XA":
-        return `[Çáļļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+        return `[Çáļļ ýöûŕ ƀŕáîñ ~~~~~]`;
       case "ar-XB":
-        return `‮Call your first mate‬`;
+        return `‮Call your brain‬`;
     }
-    return `Call your first mate`;
+    return `Call your brain`;
   }
   function uiCallUnmute() {
     switch (currentLanguage()) {
@@ -247334,11 +247334,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這部電腦又可以控制 ${name} 上的大副了。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé öñ ${name} áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáñ çöñţŕöļ ýöûŕ ƀŕáîñ öñ ${name} áĝáîñ. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer can control your first mate on ‬${name}‮ again.‬`;
+        return `‮This computer can control your brain on ‬${name}‮ again.‬`;
     }
-    return `This computer can control your first mate on ${name} again.`;
+    return `This computer can control your brain on ${name} again.`;
   }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
@@ -247435,11 +247435,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。`;
       case "en-XA":
-        return `[Ţĥîš îš îñ Šéţţîñĝš öñ ýöûŕ ƒîŕšţ ɱáţé'š çöɱþûţéŕ öñļý. Çĥööšé îţ öñ ţĥîš çáŕð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš îš îñ Šéţţîñĝš öñ ýöûŕ ƀŕáîñ'š çöɱþûţéŕ öñļý. Çĥööšé îţ öñ ţĥîš çáŕð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This is in Settings on your first mate's computer only. Choose it on this card there.‬`;
+        return `‮This is in Settings on your brain's computer only. Choose it on this card there.‬`;
     }
-    return `This is in Settings on your first mate's computer only. Choose it on this card there.`;
+    return `This is in Settings on your brain's computer only. Choose it on this card there.`;
   }
   function viewGoogleUpdateThere(input2) {
     const mac = input2.mac;
@@ -248451,11 +248451,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦跟隨大副所在的電腦，那台電腦執行的是 ${version2}。請先更新那台電腦。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ƒöļļöŵš ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, ŵĥîçĥ ŕûñš ${version2}. Ûþðáţé ţĥáţ çöɱþûţéŕ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ƒöļļöŵš ţĥé ƀŕáîñ'š çöɱþûţéŕ, ŵĥîçĥ ŕûñš ${version2}. Ûþðáţé ţĥáţ çöɱþûţéŕ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer follows the first mate's computer, which runs ‬${version2}‮. Update that computer first.‬`;
+        return `‮This computer follows the brain's computer, which runs ‬${version2}‮. Update that computer first.‬`;
     }
-    return `This computer follows the first mate's computer, which runs ${version2}. Update that computer first.`;
+    return `This computer follows the brain's computer, which runs ${version2}. Update that computer first.`;
   }
   function viewPillControlOff(input2) {
     const name = input2.name;
@@ -248485,11 +248485,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這部電腦為 ${name} 上的大副接工作，但不能控制它。要從這裡控制，請在 ${name} 的「設定 → 裝置」中為這部電腦開啟「可以控制你的大副」。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñ ${name}. Îţ çáññöţ çöñţŕöļ îţ. Ţö çöñţŕöļ îţ ƒŕöɱ ĥéŕé, ţûŕñ öñ Çáñ çöñţŕöļ ýöûŕ ƒîŕšţ ɱáţé ƒöŕ ţĥîš çöɱþûţéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ${name}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ƒöŕ ýöûŕ ƀŕáîñ öñ ${name}. Îţ çáññöţ çöñţŕöļ îţ. Ţö çöñţŕöļ îţ ƒŕöɱ ĥéŕé, ţûŕñ öñ Çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ƒöŕ ţĥîš çöɱþûţéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ${name}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer takes work for your first mate on ‬${name}‮. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on ‬${name}‮.‬`;
+        return `‮This computer takes work for your brain on ‬${name}‮. It cannot control it. To control it from here, turn on Can control your brain for this computer in Settings → Devices on ‬${name}‮.‬`;
     }
-    return `This computer takes work for your first mate on ${name}. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on ${name}.`;
+    return `This computer takes work for your brain on ${name}. It cannot control it. To control it from here, turn on Can control your brain for this computer in Settings → Devices on ${name}.`;
   }
   function viewPillNewer(input2) {
     const name = input2.name;
@@ -248553,11 +248553,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Infinitary 較新。你的大副仍能收到你的訊息，在這台電腦上更新 Infinitary 後按鈕就會回來。`;
       case "en-XA":
-        return `[${name} ĥáš á ñéŵéŕ Îñƒîñîţáŕý. Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĥáš á ñéŵéŕ Îñƒîñîţáŕý. Ýöûŕ ƀŕáîñ šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ has a newer Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary on this computer is updated.‬`;
+        return `${name}‮ has a newer Infinitary. Your brain still hears your messages, and buttons come back once Infinitary on this computer is updated.‬`;
     }
-    return `${name} has a newer Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary on this computer is updated.`;
+    return `${name} has a newer Infinitary. Your brain still hears your messages, and buttons come back once Infinitary on this computer is updated.`;
   }
   function viewPillOlderHears(input2) {
     const name = input2.name;
@@ -248587,11 +248587,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 上的 Infinitary 較舊。你的大副仍能收到你的訊息，在那裡更新 Infinitary 後按鈕就會回來。`;
       case "en-XA":
-        return `[${name} ĥáš áñ öļðéŕ Îñƒîñîţáŕý. Ýöûŕ ƒîŕšţ ɱáţé šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Îñƒîñîţáŕý ţĥéŕé îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ĥáš áñ öļðéŕ Îñƒîñîţáŕý. Ýöûŕ ƀŕáîñ šţîļļ ĥéáŕš ýöûŕ ɱéššáĝéš, áñð ƀûţţöñš çöɱé ƀáçķ öñçé Îñƒîñîţáŕý ţĥéŕé îš ûþðáţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ has an older Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary there is updated.‬`;
+        return `${name}‮ has an older Infinitary. Your brain still hears your messages, and buttons come back once Infinitary there is updated.‬`;
     }
-    return `${name} has an older Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary there is updated.`;
+    return `${name} has an older Infinitary. Your brain still hears your messages, and buttons come back once Infinitary there is updated.`;
   }
   function viewReturnPasteLabel(input2) {
     const name = input2.name;
@@ -249161,11 +249161,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法為 ${home} 執行工作：它已經在執行另一位大副的工作。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: îţ áļŕéáðý ŕûñš áñöţĥéŕ ƒîŕšţ ɱáţé'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: îţ áļŕéáðý ŕûñš áñöţĥéŕ ƀŕáîñ'š ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot run work for ‬${home}‮: it already runs another first mate's work.‬`;
+        return `‮This computer cannot run work for ‬${home}‮: it already runs another brain's work.‬`;
     }
-    return `This computer cannot run work for ${home}: it already runs another first mate's work.`;
+    return `This computer cannot run work for ${home}: it already runs another brain's work.`;
   }
   function viewWorkRemovalUnfinished(input2) {
     const home = input2.home;
@@ -287222,7 +287222,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
         "start-again": captainOwns,
         "stop-task": captainOwns,
         "continue-task": captainOwns,
-        "drop-task": no("Ask your first mate to cancel this action with a reason."),
+        "drop-task": no("Ask your brain to cancel this action with a reason."),
         "queue-task": captainOwns,
         "unqueue-task": captainOwns,
         "show-card": task.requiredAction.state === "blocked" ? no("Its prerequisites have not finished.") : OK

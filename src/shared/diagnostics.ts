@@ -158,11 +158,11 @@ export const DIAGNOSTIC_EVENTS = {
     fields: {},
   },
   main_agent_turn_end: {
-    description: "Your first mate finished a turn without an error.",
+    description: "Your brain finished a turn without an error.",
     fields: { trigger },
   },
   main_agent_turn_failed: {
-    description: "Your first mate's turn failed.",
+    description: "Your brain's turn failed.",
     fields: {
       trigger,
       reason: {
@@ -185,7 +185,7 @@ export const DIAGNOSTIC_EVENTS = {
     fields: {},
   },
   ftue_first_turn: {
-    description: "First-time setup: the first message to your first mate.",
+    description: "First-time setup: the first message to your brain.",
     fields: {},
   },
   ftue_first_spawn_started: {
@@ -219,11 +219,11 @@ export const DIAGNOSTIC_EVENTS = {
     fields: { device },
   },
   ios_ftue_first_message: {
-    description: "Phone first-time setup: the first message to your first mate from the phone.",
+    description: "Phone first-time setup: the first message to your brain from the phone.",
     fields: { device },
   },
   ios_message_sent: {
-    description: "Phone: a message to your first mate was sent from the phone.",
+    description: "Phone: a message to your brain was sent from the phone.",
     fields: { device },
   },
   ios_card_answered: {

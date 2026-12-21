@@ -365,8 +365,8 @@ describe("a tile's one dim word", () => {
   // blocked and held.
   it("names a task assigned to the first mate after blocked and held", () => {
     const flags = task().flags;
-    expect(tileWordOf(task({ firstmate: "handed", priority: 0 }), "WEB-7")).toBe("first mate");
-    expect(tileWordOf(task({ firstmate: "assigned", foundOn: "FI3-9" }), null)).toBe("first mate");
+    expect(tileWordOf(task({ firstmate: "handed", priority: 0 }), "WEB-7")).toBe("brain");
+    expect(tileWordOf(task({ firstmate: "assigned", foundOn: "FI3-9" }), null)).toBe("brain");
     expect(tileWordOf(task({ firstmate: "assigned", flags: { ...flags, held: true } }), null)).toBe(
       "held",
     );

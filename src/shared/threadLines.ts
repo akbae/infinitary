@@ -31,6 +31,6 @@ export function isRevisedLine(text: string): boolean {
  */
 export function startedLineWords(key: string, queued: boolean): string {
   return queued
-    ? `Your first mate filed ${key} from your reply here. It starts when its wait ends.`
-    : `Your first mate started ${key} from your reply here.`;
+    ? `Your brain filed ${key} from your reply here. It starts when its wait ends.`
+    : `Your brain started ${key} from your reply here.`;
 }

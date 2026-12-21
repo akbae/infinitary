@@ -137,11 +137,11 @@ export function joinAtRefusalWords(
     case "no-curl":
       return `${address} has no curl, which ${HERE.this} asks Infinitary there for a link with. Install curl there, then try again.`;
     case "controls":
-      return `Infinitary on ${address} controls your first mate on another ${COMPUTER.one}. Join that ${COMPUTER.one} instead.`;
+      return `Infinitary on ${address} controls your brain on another ${COMPUTER.one}. Join that ${COMPUTER.one} instead.`;
     case "no-link":
       return `Infinitary on ${address} made no link. Make one there, in Settings → Devices, and paste it instead.`;
     case "self":
-      return `${address} is ${HERE.this}. Type the address of the ${COMPUTER.one} your first mate is on.`;
+      return `${address} is ${HERE.this}. Type the address of the ${COMPUTER.one} your brain is on.`;
     case "password-off":
       return `${address} did not accept your SSH key, and does not take a password. Let your SSH key in there, then try again.`;
     case "key-not-taken":

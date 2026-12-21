@@ -234,8 +234,8 @@ export const sshConnectionWords = {
       // address, which holds whichever Mac answers there.
       case "other-home":
         return [
-          `${address} runs work for another first mate now.`,
-          `Remove ${name} here. Nothing changes there for the other first mate.`,
+          `${address} runs work for another brain now.`,
+          `Remove ${name} here. Nothing changes there for the other brain.`,
         ];
     }
   },

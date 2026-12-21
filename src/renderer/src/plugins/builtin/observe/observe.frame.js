@@ -56,8 +56,7 @@
   const kindTone = { orchestrator: "accent", crewmate: "outline" };
   /** @type {Record<Session["kind"], string | null>} */
   const kindRole = {
-    orchestrator:
-      "The first mate you talk to. Captain turns, cards, spawns, and escalations land here.",
+    orchestrator: "The brain you talk to. Captain turns, cards, spawns, and escalations land here.",
     crewmate: null,
   };
   /** @type {Record<Session["kind"], string | null>} */

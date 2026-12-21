@@ -239,7 +239,7 @@ export class FirstmateLane {
       if (!this.directionsBlocked) {
         this.host.options.broadcastEvent({
           type: "firstmate_note",
-          text: "Your first mate has paused new work because standing directions could not be read. Your saved work is unchanged.",
+          text: "Your brain has paused new work because standing directions could not be read. Your saved work is unchanged.",
         });
         this.directionsBlocked = true;
       }

@@ -41,7 +41,7 @@ export function taskMovesOf(task: TaskMovesInput): TaskMoves | undefined {
       "start-again": captainOwns,
       "stop-task": captainOwns,
       "continue-task": captainOwns,
-      "drop-task": no("Ask your first mate to cancel this action with a reason."),
+      "drop-task": no("Ask your brain to cancel this action with a reason."),
       "queue-task": captainOwns,
       "unqueue-task": captainOwns,
       "show-card":

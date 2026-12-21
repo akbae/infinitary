@@ -30,7 +30,7 @@ export const UNQUEUED_ACTIVITY = "You moved this task back to the backlog. It wa
  * (INF-2062): who moved it, that its work stays, and the one sentence why.
  */
 export function backlogActivity(actor: "captain" | "firstmate", reason?: string): string {
-  const who = actor === "captain" ? "You" : "Your first mate";
+  const who = actor === "captain" ? "You" : "Your brain";
   const why = reason?.trim() ? ` ${reason.trim().replace(/[.!?]*$/, ".")}` : "";
   return `${who} moved this started task back to the backlog. Its work is kept, and it waits for your word.${why}`;
 }
@@ -56,7 +56,7 @@ export type BacklogStart = { words: string } | { reason: string };
 
 /** The record's Activity line when Start picks a started task up from the backlog. */
 export function leftBacklogActivity(actor: "captain" | "firstmate"): string {
-  return `${actor === "captain" ? "You" : "Your first mate"} started this task again from the backlog. Its crewmate carries on in the same conversation.`;
+  return `${actor === "captain" ? "You" : "Your brain"} started this task again from the backlog. Its crewmate carries on in the same conversation.`;
 }
 
 /** The record's Activity line when the first mate starts a task from the backlog on a basis it named. */
@@ -81,7 +81,7 @@ export function startedOnActivity(
  * app counts it as stopped by the captain and raises no alarm about it.
  */
 export const CAPTAIN_STOP_ACTIVITY =
-  "Your first mate recorded that you asked for this task to wait. It stays stopped until it starts again.";
+  "Your brain recorded that you asked for this task to wait. It stays stopped until it starts again.";
 
 export function captainStopRefusal(key: string): string {
   return `Cannot record a stop on ${key}: only work that waits for a start takes one - open work on request, or started work back in the backlog. Pass start_policy on-request with it.`;

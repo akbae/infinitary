@@ -1,6 +1,9 @@
 # Crew orbital formation
 
 The home character seats every live work crew roster (working **or** idle) on the captain's growing ring, INF-1179's accepted plan.
+This fork does not show the character at the middle of the ring: its canvas is drawn at no opacity, so its state is still announced, and its fidgets reach nothing else on the stage.
+What this page says of the character's looks and fidgets reaching the crew describes upstream.
+
 One orbit widens as crew arrive; once its seats are full, a second orbit opens inside it, on another tilt and spinning the other way.
 No third orbit ever opens.
 There is no permanent orbit guide.

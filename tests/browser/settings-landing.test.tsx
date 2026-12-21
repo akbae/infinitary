@@ -123,7 +123,7 @@ test("a row this window does not draw opens its section with one line naming it,
       .poll(() => document.querySelector(missingLine), { timeout: LANDING_SETTLE_MS + 1_000 })
       .not.toBeNull();
     expect(document.querySelector(missingLine)?.textContent).toBe(
-      "This computer has no “Run your first mate on a local model” setting.",
+      "This computer has no “Run your brain on a local model” setting.",
     );
     expect(general.mount.querySelector("[data-setting-landed]")).toBeNull();
     general.draw([...FILLER, "local-seat"]);

@@ -49,7 +49,7 @@ describe("Firstmate model options", () => {
       <FirstmateModelSelect chosen={pin} available={available} onChange={() => {}} />,
     );
     expect(html).toContain('value="fm-mock/mock-1"');
-    expect(html).not.toContain("cannot run your first mate");
+    expect(html).not.toContain("cannot run your brain");
   });
 
   it("renders a pin plainly while the model list is loading, then judges it", () => {
@@ -59,12 +59,12 @@ describe("Firstmate model options", () => {
     );
     expect(loading).toContain('value="openai-codex/gpt-5.5"');
     expect(loading).toContain("Codex · gpt-5.5");
-    expect(loading).not.toContain("cannot run your first mate");
+    expect(loading).not.toContain("cannot run your brain");
 
     const loaded = renderToStaticMarkup(
       <FirstmateModelSelect chosen={pin} available={[pin]} onChange={() => {}} />,
     );
-    expect(loaded).not.toContain("cannot run your first mate");
+    expect(loaded).not.toContain("cannot run your brain");
 
     const judged = renderToStaticMarkup(
       <FirstmateModelSelect
@@ -73,7 +73,7 @@ describe("Firstmate model options", () => {
         onChange={() => {}}
       />,
     );
-    expect(judged).toContain("cannot run your first mate");
+    expect(judged).toContain("cannot run your brain");
   });
 
   it("keeps a stranded pin visible and Auto clears it", () => {
@@ -91,7 +91,7 @@ describe("Firstmate model options", () => {
       <FirstmateModelSelect chosen={pin} available={available} onChange={() => {}} />,
     );
     expect(html).toContain('value="cursor/composer"');
-    expect(html).toContain("cannot run your first mate");
+    expect(html).toContain("cannot run your brain");
   });
 });
 
@@ -144,7 +144,7 @@ describe("the Firstmate picker's by-name path (docs/model-lists.md)", () => {
       />,
     );
     expect(html).toContain('value="openai-codex/gpt-5.6-sol"');
-    expect(html).not.toContain("cannot run your first mate");
+    expect(html).not.toContain("cannot run your brain");
   });
 });
 
@@ -168,10 +168,10 @@ describe("Firstmate account picker", () => {
     // One row: one setting hook, holding both dropdowns, model first.
     expect(html.match(/data-setting="/g)).toHaveLength(1);
     expect(html).toContain('data-setting="firstmate-model"');
-    expect(html.indexOf('aria-label="First mate model"')).toBeLessThan(
-      html.indexOf('aria-label="First mate account"'),
+    expect(html.indexOf('aria-label="Brain model"')).toBeLessThan(
+      html.indexOf('aria-label="Brain account"'),
     );
-    expect(html).toContain("First mate model and account");
+    expect(html).toContain("Brain model and account");
     expect(html).toContain("and the Codex account it answers on");
     expect(html).toContain("crew work keeps its own preferred account");
     expect(html).toContain("a change applies at the next idle moment");
@@ -179,10 +179,10 @@ describe("Firstmate account picker", () => {
 
   it("keeps the model row as it was when there is no account to choose", () => {
     const html = renderToStaticMarkup(<FirstmateModelRow />);
-    expect(html).not.toContain('aria-label="First mate account"');
-    expect(html).not.toContain("First mate model and account");
+    expect(html).not.toContain('aria-label="Brain account"');
+    expect(html).not.toContain("Brain model and account");
     expect(firstmateSeatDescription()).toBe(
-      "The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.",
+      "The model your brain itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.",
     );
   });
 
@@ -191,7 +191,7 @@ describe("Firstmate account picker", () => {
       <FirstmateModelRow
         account={{
           providerName: "Codex",
-          error: "Could not change your first mate's account: Work is paused.",
+          error: "Could not change your brain's account: Work is paused.",
           select: select("acct_cx1"),
         }}
       />,

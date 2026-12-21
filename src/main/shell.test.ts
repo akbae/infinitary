@@ -37,9 +37,9 @@ import { namedHere } from "./view/namedHere";
  * What this app is, and the switch between holding Firstmate and controlling
  * it on another Mac (docs/view.md): the shell against a real other Mac - the
  * real connection and pairing over a stand-in core - with a stand-in for
- * this Mac's own core. The window on the first mate's own computer is
- * shell.localWindow.test.ts, the window beside a command's first mate
- * shell.beside.test.ts, and several first mates kept on one computer
+ * this Mac's own core. The window on the brain's own computer is
+ * shell.localWindow.test.ts, the window beside a command's brain
+ * shell.beside.test.ts, and several brains kept on one computer
  * shell.firstMates.test.ts.
  */
 
@@ -119,7 +119,7 @@ describe("the app as a view of another Mac", () => {
       platform: "other-os",
     });
     await expect(air.shell.dispatch("inf:voice:status", [])).rejects.toThrow(
-      "answered only on the computer where your first mate lives",
+      "answered only on the computer where your brain lives",
     );
     expect(pro.asked).not.toContain("inf:voice:status");
     // Its computers and phones are asked there (INF-1352's plan, piece 2).
@@ -133,10 +133,10 @@ describe("the app as a view of another Mac", () => {
     await air.shell.dispatch("inf:settings:appearance:set", [{ theme: "dark", size: 110 }]);
     expect(air.shell.preferences.get().appearance).toEqual({ theme: "dark", size: 110 });
     expect(settingsAsks(pro.asked)).toEqual([]);
-    // INF-3660's plan, "Your panels, in every window": "the first mate would
+    // INF-3660's plan, "Your panels, in every window": "the brain would
     // send each panel's built files over the window's connection, instead of
     // naming a folder", so this Mac asks there, and the panels switch it
-    // shows is the first mate's.
+    // shows is the brain's.
     pro.stage.panel = { builtFor: "9.9.9", files: [{ path: "panel.mjs", data: "ZXhwb3J0IHt9" }] };
     const notes = { source: "yours" as const, id: "notes", version: "0".repeat(16) };
     expect(await air.shell.panelFiles(notes)).toEqual(pro.stage.panel);
@@ -283,7 +283,7 @@ describe("the app as a view of another Mac", () => {
     expect(air.joined.read()).toBeNull();
   });
 
-  it("steps down for a takeover it hears as its first mate starts only once it holds it: the record goes aside and the first mate stops", async () => {
+  it("steps down for a takeover it hears as its brain starts only once it holds it: the record goes aside and the brain stops", async () => {
     const pro = await otherMac();
     const grant = await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" });
     const userData = scratchDir("infinitary-shell-home-");
@@ -331,7 +331,7 @@ describe("the app as a view of another Mac", () => {
 
   // INF-1352's plan, the captain's answer one_rule=every-view: this Mac does what the first
   // mate's own window would, whatever started it.
-  it("asks what the first mate's own window would and opens the pages it sends", async () => {
+  it("asks what the brain's own window would and opens the pages it sends", async () => {
     const mini = await otherMac();
     const air = shell();
     await air.shell.start();
@@ -372,7 +372,7 @@ describe("the app as a view of another Mac", () => {
     expect(air.opened).toEqual([page]);
   });
 
-  // INF-3486: a sentence the first mate's computer writes of itself as this computer names
+  // INF-3486: a sentence the brain's computer writes of itself as this computer names
   // that computer on one that controls it, and the captain's own words stay as they are.
   it("names that Mac where its own refusals and feed lines say this computer", async () => {
     const mini = await otherMac();
@@ -414,8 +414,8 @@ describe("the app as a view of another Mac", () => {
 
   // The captain's answer on the review of one rule for every view: a home too old to list the
   // change is told apart, so the window can say it needs an update instead of asking.
-  it("knows when the first mate there is too old to answer what every view asks", async () => {
-    // Major 16 folded these names in, so the older first mates here are on major 15.
+  it("knows when the brain there is too old to answer what every view asks", async () => {
+    // Major 16 folded these names in, so the older brains here are on major 15.
     const older = await otherMac({ protocolVersion: "15.0.0", changes: [] });
     const air = shell();
     await air.shell.start();
@@ -438,7 +438,7 @@ describe("the app as a view of another Mac", () => {
     await mini.until(() => mini.shell.thisMac().role === "view");
     expect(mini.shell.thisMac()).toMatchObject({ role: "view", devicesNeedUpdateThere: true });
     expect(mini.shell.thisMac()).not.toHaveProperty("needsUpdateThere");
-    // A first mate that sends no panel's files yet leaves the captain's
+    // A brain that sends no panel's files yet leaves the captain's
     // panels off here, as before (INF-3660's plan, "Your panels, in every window").
     await mini.until(() => before.asked.includes("inf:cards:list"));
     expect(mini.shell.preferences.get().panels.enabled).toBe(false);
@@ -506,7 +506,7 @@ describe("the app as a view of another Mac", () => {
   });
 
   // INF-1352's plan, piece 3: any view watches a task's browser as pictures over the
-  // connection, and a view of an older first mate says to update it instead.
+  // connection, and a view of an older brain says to update it instead.
   it("shows a task's browser from the other Mac in each window that watches it, and watches again after a drop", async () => {
     const mini = await otherMac();
     const air = shell();
@@ -565,7 +565,7 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => mini.pages.watchers("t1") === 0);
   });
 
-  it("says to update an older first mate before it shows its task's browser here", async () => {
+  it("says to update an older brain before it shows its task's browser here", async () => {
     const older = await otherMac({ protocolVersion: "15.0.0", changes: [] });
     const air = shell();
     await air.shell.start();
@@ -670,10 +670,10 @@ describe("the app as a view of another Mac", () => {
  * A Mac that both controls Firstmate on another and runs its work (docs/view.md, "A Mac that
  * runs work"): one device on that Mac's list, whose window and work keep the same grant.
  */
-// A run asked to stop while its first mate is still starting (docs/run.md, "Quit and Stop") quits
+// A run asked to stop while its brain is still starting (docs/run.md, "Quit and Stop") quits
 // cleanly: its core and connection stop as a quit stops them, never left running as the app ends.
-describe("a quit while this computer's own first mate starts", () => {
-  it("stops that first mate once it started, before the quit goes on", async () => {
+describe("a quit while this computer's own brain starts", () => {
+  it("stops that brain once it started, before the quit goes on", async () => {
     const mini = shell(undefined, undefined, { headless: true });
     let started: () => void = () => {};
     const held = new Promise<void>((resolve) => {
@@ -879,7 +879,7 @@ describe("a Mac that controls another and runs its work", () => {
     const joinedDir = join(scratchDir("infinitary-shell-"), "joined");
     const mini = shell(joinedDir, { dataDir });
     await mini.shell.start();
-    // It opens straight as the home's view: no first mate of its own starts here.
+    // It opens straight as the home's view: no brain of its own starts here.
     expect(mini.startCore).not.toHaveBeenCalled();
     expect(mini.shell.thisMac().role).toBe("view");
     await mini.until(() => mini.view().contact === "in-reach");
@@ -968,7 +968,7 @@ describe("a Mac that controls another and runs its work", () => {
       mini.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run").length;
     const before = asked();
     // Nothing has been added yet: it stays this computer's own first launch, and a poll with no
-    // grant waiting asks its first mate nothing.
+    // grant waiting asks its brain nothing.
     expect(await mini.shell.followAdded()).toBe(false);
     expect(asked()).toBe(before);
     expect(mini.own.dispose).not.toHaveBeenCalled();
@@ -984,7 +984,7 @@ describe("a Mac that controls another and runs its work", () => {
     await mini.until(() => mini.shell.thisMac().role === "view");
     await mini.until(() => mini.view().contact === "in-reach");
     expect(mini.view()).toMatchObject({ name: "MacBook Pro", runsWork: true });
-    // The empty first mate beside it stops, and the window starts over with no relaunch.
+    // The empty brain beside it stops, and the window starts over with no relaunch.
     expect(mini.own.dispose).toHaveBeenCalledTimes(1);
     expect(mini.restartWindows).toHaveBeenCalled();
     expect(mini.relaunch).not.toHaveBeenCalled();
@@ -1023,7 +1023,7 @@ describe("a Mac that controls another and runs its work", () => {
       outside: false,
     });
 
-    // The review of INF-5409: reopened with that grant still waiting, it stays its own first mate,
+    // The review of INF-5409: reopened with that grant still waiting, it stays its own brain,
     // and a poll asks nothing more of it.
     await mini.shell.dispose();
     const again = shell(joinedDir, { dataDir });
@@ -1038,8 +1038,8 @@ describe("a Mac that controls another and runs its work", () => {
 
   // The captain's choice on INF-4930: a grant that arrived while the window was closed opens it as
   // that home's view, as it always has, whatever was done here; only a window that kept its own
-  // first mate beside that grant while it was open stays itself.
-  it("opens over a grant that waited while it was closed unless it kept its own first mate beside it", async () => {
+  // brain beside that grant while it was open stays itself.
+  it("opens over a grant that waited while it was closed unless it kept its own brain beside it", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     for (const note of ["none", "broken", "kept"] as const) {
       const dataDir = workDir();
@@ -1065,17 +1065,17 @@ describe("a Mac that controls another and runs its work", () => {
         expect(mini.joined.read()?.grant.deviceId).toBe(grant.deviceId);
         expect(mini.startCore).not.toHaveBeenCalled();
       }
-      // It never asks a first mate whether anything was done here at its start.
+      // It never asks a brain whether anything was done here at its start.
       expect(
         mini.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
       ).toEqual([]);
     }
   });
 
-  // docs/view.md, "A computer that cannot control": a window that kept its own first mate beside
-  // its work's grant still says that first mate refused its control, offers Control it from here
+  // docs/view.md, "A computer that cannot control": a window that kept its own brain beside
+  // its work's grant still says that brain refused its control, offers Control it from here
   // once it allows it again, and the button follows that grant though a launch would not.
-  it("offers Control it from here and follows the grant a window kept its own first mate beside", async () => {
+  it("offers Control it from here and follows the grant a window kept its own brain beside", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
     const grant = await claimLink(await pro.link("mac"), {
@@ -1160,9 +1160,9 @@ describe("a Mac that controls another and runs its work", () => {
     ).toEqual([]);
   });
 
-  // The review of INF-5409: the grant is kept before the switch, so a first mate whose connection
+  // The review of INF-5409: the grant is kept before the switch, so a brain whose connection
   // does not close cleanly still stops, and the window starts as that home's view.
-  it("opens as the home's view when its own first mate does not stop cleanly", async () => {
+  it("opens as the home's view when its own brain does not stop cleanly", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
     const grant = await claimLink(await pro.link("mac"), {
@@ -1243,7 +1243,7 @@ describe("notifications on a view of another Mac", () => {
     });
     home.observe(pro.stage.cards);
     // What this Mac posts, beside what its click does first (`opening`), which only a computer
-    // keeping several first mates acts on (docs/view.md, "Several first mates").
+    // keeping several brains acts on (docs/view.md, "Several brains").
     const posted = () =>
       air.notified.map((notification) => {
         const { opening: _, ...shown } = notification as typeof notification & {

@@ -100,8 +100,8 @@ describe("a first mate card's row in the Cards list", () => {
         .replace(/<span[\s\S]*$/, "")
         .trim();
     };
-    expect(key("fm-two")).toBe("APP · WEB · First mate");
-    expect(key("fm-three")).toBe("APP · WEB · +1 · First mate");
-    expect(key("fm-none")).toBe("First mate");
+    expect(key("fm-two")).toBe("APP · WEB · Brain");
+    expect(key("fm-three")).toBe("APP · WEB · +1 · Brain");
+    expect(key("fm-none")).toBe("Brain");
   });
 });

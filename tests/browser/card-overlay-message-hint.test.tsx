@@ -25,5 +25,5 @@ test("under Vim's keys, the box reads press i while a card holds focus and messa
 
   // Section: in the box, the hint is the typed-only line.
   await userEvent.click(boxLocator());
-  await expect.poll(() => box()?.placeholder).toBe("message your first mate");
+  await expect.poll(() => box()?.placeholder).toBe("message your brain");
 });

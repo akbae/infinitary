@@ -145,7 +145,7 @@ export const helperWords = {
     place.thisMac
       ? [
           `Infinitary on ${HERE.this} asks the user ${user} to run its work.`,
-          `${userDisplayName(user)} only runs work and cannot control your first mate.`,
+          `${userDisplayName(user)} only runs work and cannot control your brain.`,
           anotherUserHere(platform).reads,
         ]
       : macAsk(there(place), user, can),
@@ -339,7 +339,7 @@ export const helperWords = {
   /** The first mate arrived here and took this computer's work over (docs/devices.md, "The work already there"). */
   handedOver: [
     // i18n-exempt: said in Terminal, in English as the rest of this run's words
-    "Your first mate runs on this computer now and took its work over, so this work run ends here.",
+    "Your brain runs on this computer now and took its work over, so this work run ends here.",
   ],
 
   removed: (place: HomePlace, name: string | null) =>

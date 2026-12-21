@@ -74,7 +74,7 @@ describe("action permissions and channel parity", () => {
       ).toMatchObject({
         title: "Add your Mac mini to only take work",
         paragraphs: [
-          "Your first mate stays on this computer. That computer runs only the projects you give it and cannot control your first mate.",
+          "Your brain stays on this computer. That computer runs only the projects you give it and cannot control your brain.",
           "Open the form here with only that switch on, then add it by its address, a link or a command.",
         ],
         label: "Open the form",
@@ -82,7 +82,7 @@ describe("action permissions and channel parity", () => {
       });
     }
     expect(invite.offer?.({ can: "control" }, [], { platform: "win32" })).toMatchObject({
-      title: "Add a computer that only controls your first mate",
+      title: "Add a computer that only controls your brain",
       arrival: { addFormCan: "control" },
     });
     for (const how of ["phone", "another-user"] as const)
@@ -145,7 +145,7 @@ describe("action permissions and channel parity", () => {
       cardId: "app-integration-add-gitlab",
       title: "Connect GitLab",
       paragraphs: [
-        "Your first mate and your crew can then reach GitLab with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.",
+        "Your brain and your crew can then reach GitLab with your sign-in. Each of its actions, reads included, asks you on a card until you choose Always allow.",
         "Open Integrations to sign in to GitLab.",
       ],
       label: "Open Integrations",
@@ -166,7 +166,7 @@ describe("action permissions and channel parity", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "google", name: "Google" }] };
     expect(add.offer?.({ kind: "google" }, view, { platform: "darwin" })?.paragraphs).toEqual([
-      "Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.",
+      "Your brain and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.",
       "Open Integrations to sign in to Google.",
     ]);
   });

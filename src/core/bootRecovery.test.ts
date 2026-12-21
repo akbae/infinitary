@@ -16,7 +16,7 @@ const titles: Record<string, string> = { "task-1": "Fix the login page" };
 const titleOf = (taskId: string) => titles[taskId];
 
 describe("interruptedJobNote", () => {
-  it("says the first mate's job was stopped when the app quit, as a line with no task", () => {
+  it("says the brain's job was stopped when the app quit, as a line with no task", () => {
     expect(
       interruptedJobNote(
         { ownerId: "firstmate", command: "pnpm test", interrupted: "quit" },
@@ -24,7 +24,7 @@ describe("interruptedJobNote", () => {
       ),
     ).toEqual({
       type: "firstmate_note",
-      text: 'Your first mate\'s background job "pnpm test" was stopped when the app quit.',
+      text: 'Your brain\'s background job "pnpm test" was stopped when the app quit.',
     });
   });
 
@@ -117,7 +117,7 @@ describe("recoverAtBoot", () => {
     ]);
   });
 
-  it("hands wakes parked on the retired supervision lane to the first mate", () => {
+  it("hands wakes parked on the retired supervision lane to the brain", () => {
     const { inbox, run } = boot({ enteredSafeMode: false });
     const first = inbox.enqueue(SUPERVISION_RECIPIENT, "a crewmate reported");
     const second = inbox.enqueue(SUPERVISION_RECIPIENT, "a check finished");

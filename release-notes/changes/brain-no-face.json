@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "brain-no-face",
+      "kind": "removal",
+      "title": "No face, and the first mate is now your brain",
+      "body": "The middle of the home screen no longer draws a face or its fidget effects; the orbits and labels stay. In English, Infinitary now says brain where it said first mate.",
+      "area": "firstmate",
+      "noPicture": "A personal fork's change that publishes no release page.",
+      "noDocsSite": "The docs site describes the upstream app, which keeps the face and its name.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 /**
- * The first mate's integration approval card as `IntegrationAsks` holds
+ * The brain's integration approval card as `IntegrationAsks` holds
  * it (docs/integrations.md).
  * Each case drives a real CrewSupervisor through the crew harness
  * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
@@ -50,11 +50,11 @@ import { renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
 
-// INF-1108: the first mate's held integration call waits on the app's own
-// card, whose row the host files, and its outcome wakes the first mate once.
+// INF-1108: the brain's held integration call waits on the app's own
+// card, whose row the host files, and its outcome wakes the brain once.
 // The captain's q1: "Yes, like any action, but its card highlights Only this
 // time, so Always allow takes a deliberate click".
-describe("the first mate's integration approval card (INF-1108)", () => {
+describe("the brain's integration approval card (INF-1108)", () => {
   function heldCall(id: string): IntegrationAsk {
     return {
       id,
@@ -119,14 +119,14 @@ describe("the first mate's integration approval card (INF-1108)", () => {
     return { ...harness, sent, wakes };
   }
 
-  it("keeps the call on the card's own row, runs it once on the click, and wakes the first mate once", async () => {
+  it("keeps the call on the card's own row, runs it once on the click, and wakes the brain once", async () => {
     const { supervisor, tasks, sent, wakes } = firstmateSetup();
     const ask = heldCall("ia0000000001");
     const cardId = supervisor.integrationAsks.askIntegrationForFirstmate(ask);
     const card = supervisor.cards.snapshot().find((shown) => shown.id === cardId);
     expect(card).toMatchObject({ author: "host", title: "Allow Add a note on Notes?" });
     expect(card?.taskId).toBeUndefined();
-    expect(card?.body).toContain("Your first mate wants to use this action.");
+    expect(card?.body).toContain("Your brain wants to use this action.");
     expect(card?.body).toContain(ask.reason);
     expect(card?.actions.find((action) => action.default)?.label).toBe(
       INTEGRATION_APPROVAL_WORDS.once,
@@ -315,7 +315,7 @@ describe("the approval card's Allow for this task (INF-2993, INF-7339)", () => {
     ).toBe("This action for events in the primary calendar, notifying nobody");
   });
 
-  it("keeps three buttons for an ask with no place, the first mate's and a panel's", () => {
+  it("keeps three buttons for an ask with no place, the brain's and a panel's", () => {
     const { scope: _none, ...unscoped } = ask;
     for (const card of [
       integrationApprovalCard(unscoped, task),
@@ -392,7 +392,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     );
   });
 
-  it("offers a removal no Always allow, on the crewmate's card and the first mate's", () => {
+  it("offers a removal no Always allow, on the crewmate's card and the brain's", () => {
     const crewmate = integrationApprovalCard(removal, task);
     expect(labels(crewmate)).toEqual([
       "deny: Not now",
@@ -405,7 +405,7 @@ describe("the approval card's Always allow here (INF-7339 piece 2)", () => {
     expect(firstmate.body).not.toContain("Always allow");
   });
 
-  it("names the place on the first mate's and a panel's card, which offer no task yes", () => {
+  it("names the place on the brain's and a panel's card, which offer no task yes", () => {
     for (const card of [
       integrationApprovalCard({ ...ask, by: "firstmate" }),
       integrationApprovalCard({

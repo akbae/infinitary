@@ -184,16 +184,16 @@ describe("what a crewmate reports", () => {
     const response = { requestId: request.id, responseId: "why-8", status: "answered" as const };
     const text = "8 is the press count the meter misses.";
 
-    const refusal = `request ${request.id} asks about the captain's message ${captainLine}, which message ${first.replyId} from your first mate already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
+    const refusal = `request ${request.id} asks about the captain's message ${captainLine}, which message ${first.replyId} from your brain already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
     expect(h.reply({ cardId, text, answersMessage: captainLine, response })).toContain(refusal);
     expect(h.reply({ cardId, text, response })).toContain(refusal);
     expect(h.inbox.savedResponse("why-8")).toBeUndefined();
     expect(h.cardStore.answerTo(cardId, captainLine)?.id).toBe(first.replyId);
 
     // What the refusal names passes: the line as a comment, then the
-    // response in the report, while the first mate's line keeps the answer.
+    // response in the report, while the brain's line keeps the answer.
     expect(h.reply({ cardId, text, answersMessage: captainLine })).toContain(
-      `added as a comment: your first mate had already answered the captain's message ${captainLine}`,
+      `added as a comment: your brain had already answered the captain's message ${captainLine}`,
     );
     await h.report("Said why 8 on the card.", undefined, { responses: [response] });
     expect(h.inbox.savedResponse("why-8")).toMatchObject({ requestId: request.id });

@@ -13,30 +13,30 @@ function list(items: readonly string[]): string {
  */
 export const STANDBY_WORDS = {
   notWork: (name: string) =>
-    `${name} does not run work for your first mate, so it cannot run it or keep a copy. Add it as a computer that runs work first.`,
+    `${name} does not run work for your brain, so it cannot run it or keep a copy. Add it as a computer that runs work first.`,
   keeping: (name: string) =>
-    `${name} can run your first mate from now on: it keeps a live copy of its record, one full copy first, then each change.`,
+    `${name} can run your brain from now on: it keeps a live copy of its record, one full copy first, then each change.`,
   keepingSignIns: (signIns: readonly string[]) =>
     `It has no sign-in of its own for ${list(signIns)} yet: sign in there from its Ready to take over list.`,
   stopped: (name: string) =>
-    `${name} can no longer run your first mate. Its copy is deleted there once it is in reach.`,
+    `${name} can no longer run your brain. Its copy is deleted there once it is in reach.`,
   lastSwitch: (name: string) => m.settingsDevicesCopyLastSwitch({ device: name }),
-  notKept: (name: string) => `${name} keeps no copy of your first mate's record.`,
-  copying: (name: string) => `${name} is still taking its full copy of your first mate's record.`,
+  notKept: (name: string) => `${name} keeps no copy of your brain's record.`,
+  copying: (name: string) => `${name} is still taking its full copy of your brain's record.`,
   catchingUp: (name: string, behind: number) =>
     `${name}'s copy lacks ${behind === 1 ? "one change" : `${behind} changes`} and is catching up.`,
   away: (name: string) =>
-    `${name} is out of reach, so its copy lacks what your first mate saved since. It catches up once it is back.`,
+    `${name} is out of reach, so its copy lacks what your brain saved since. It catches up once it is back.`,
   needsUpdate: (name: string) =>
     `${name} runs an older Infinitary that cannot keep a copy. Update it there.`,
-  inSync: (name: string) => `${name}'s copy is in sync with your first mate.`,
-  noCopies: "This first mate cannot keep a copy on another computer.",
+  inSync: (name: string) => `${name}'s copy is in sync with your brain.`,
+  noCopies: "This brain cannot keep a copy on another computer.",
   // Whether this copy reaches each other copy (docs/devices.md, "Copies that reach each other").
   peerReaches: (name: string, other: string) => `${name} reaches the copy on ${other}.`,
   peerUnreached: (name: string, other: string, bothMacs: boolean) =>
     `${name} cannot reach the copy on ${other}.${bothMacs ? " macOS lets Infinitary on each of them use your local network only once someone there allows it." : ""}`,
   peerNoAddress: (name: string, other: string) =>
-    `${name} has not heard where the copy on ${other} listens. It hears once ${other} is next in reach of your first mate.`,
+    `${name} has not heard where the copy on ${other} listens. It hears once ${other} is next in reach of your brain.`,
   peerOlder: (other: string) =>
     `${other} runs an older Infinitary that other copies cannot reach. Update it there.`,
   peersOlder: (name: string) =>
@@ -57,9 +57,9 @@ export const STANDBY_WORDS = {
     `${name} keeps none of your Secrets: it was not confirmed there.`,
   secretsUnopened:
     "Your Secrets are not open on this computer, so no computer that keeps a copy can take them now.",
-  whichTitle: "Which Secrets should your first mate use here?",
+  whichTitle: "Which Secrets should your brain use here?",
   whichBody:
-    "This computer kept Secrets of its own from before, and the copy your first mate started from holds the Secrets your earlier home kept. Both stay as they are until you choose. The set you do not choose is replaced on this computer and on the computers that keep a copy.",
+    "This computer kept Secrets of its own from before, and the copy your brain started from holds the Secrets your earlier home kept. Both stay as they are until you choose. The set you do not choose is replaced on this computer and on the computers that keep a copy.",
   whichCopy: "Use the copy's Secrets",
   whichOwn: "Keep this computer's Secrets",
   // Values sealed to this computer's lock that its store could not take yet.
@@ -73,16 +73,16 @@ export const STANDBY_WORDS = {
     return m.secretsMoveWaitingRetry();
   },
   signInsMissing: (name: string, signIns: readonly string[]) =>
-    `${name} has no sign-in of its own for ${list(signIns)}. Sign in there from this window, so your first mate can work if it takes over.`,
+    `${name} has no sign-in of its own for ${list(signIns)}. Sign in there from this window, so your brain can work if it takes over.`,
   signInsThere: (name: string) =>
-    `${name} has its own sign-in for every provider and host your first mate uses.`,
+    `${name} has its own sign-in for every provider and host your brain uses.`,
   signInsUnknown: (name: string) => `${name} has not said yet which sign-ins it has.`,
   // Two homes with one number (docs/devices.md, "Two homes with one number").
   noTwoHomes: "No other first mate answers with this one's number now.",
   keptHere: (other: string) =>
-    `Your first mate keeps running here. ${other} stops running it and keeps a copy once it hears this one.`,
+    `Your brain keeps running here. ${other} stops running it and keeps a copy once it hears this one.`,
   keptOther: (other: string) =>
-    `Your first mate keeps running on ${other}. This computer stops running it and keeps a copy.`,
+    `Your brain keeps running on ${other}. This computer stops running it and keeps a copy.`,
 };
 
 /**
@@ -92,26 +92,25 @@ export const STANDBY_WORDS = {
 export const TAKE_OVER_WORDS = {
   running: "Taking over from the copy here.",
   homeInReach: (name: string | null) =>
-    `${name ?? "Your first mate's computer"} answers this computer again, so nothing is taken over.`,
-  noCopy: "This computer keeps no whole copy of your first mate's record, so it cannot take over.",
+    `${name ?? "Your brain's computer"} answers this computer again, so nothing is taken over.`,
+  noCopy: "This computer keeps no whole copy of your brain's record, so it cannot take over.",
   homeNeverTold:
-    "Your first mate's computer never told this one what taking over needs. Update Infinitary there first.",
-  notJoined: "This computer does not run work for your first mate, so it cannot take over.",
+    "Your brain's computer never told this one what taking over needs. Update Infinitary there first.",
+  notJoined: "This computer does not run work for your brain, so it cannot take over.",
   get firstMateHere() {
     return m.settingsTakeOverFirstMateHere();
   },
-  started: (name: string) => `Your first mate runs here now, from the copy of ${name}'s record.`,
+  started: (name: string) => `Your brain runs here now, from the copy of ${name}'s record.`,
   startedNewer: (name: string, other: string) =>
-    `Your first mate runs here now, from the copy of ${name}'s record, brought up to date from ${other}'s newer copy first.`,
+    `Your brain runs here now, from the copy of ${name}'s record, brought up to date from ${other}'s newer copy first.`,
   otherTookOver: (other: string) =>
     `${other} heard that another computer already took over, so nothing is taken over here.`,
   newerCannotGive: (other: string) =>
     `${other} keeps a newer copy, and its version cannot hand it over. Update Infinitary there, or take over there instead.`,
   newerMoved: (other: string) =>
-    `${other}'s newer copy kept changing while it was brought in, so your first mate's computer may still be running. Nothing is taken over.`,
+    `${other}'s newer copy kept changing while it was brought in, so your brain's computer may still be running. Nothing is taken over.`,
   failed: (why: string) => `This computer could not take over, and its copy is as it was. ${why}`,
-  restarted:
-    "Your first mate runs here now: taking over finished after this computer started again.",
+  restarted: "Your brain runs here now: taking over finished after this computer started again.",
   cutShort:
     "Taking over stopped when this computer started again, so it is undone and its copy is as it was. Take over again.",
 };

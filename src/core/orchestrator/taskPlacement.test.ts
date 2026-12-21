@@ -105,7 +105,7 @@ describe("where a task runs", () => {
     await supervisor.starts.dispatchQueuedTask("t-older");
     expect(feed(events).slice(1)).toEqual([
       noNewWorkDayLine(MINI_NAME, '"Footer"'),
-      `To run it here instead, ask your first mate to run "Footer" on ${HERE.this}.`,
+      `To run it here instead, ask your brain to run "Footer" on ${HERE.this}.`,
     ]);
     expect(recallUpdateCard).toHaveBeenCalledTimes(1);
   });
@@ -384,11 +384,11 @@ describe("where a task runs", () => {
     expect(fact("t-asked")).toEqual({
       label: AUTOMATIC_WORD,
       source: "task",
-      reason: "Your first mate chooses a computer when this task starts. It stays there.",
+      reason: "Your brain chooses a computer when this task starts. It stays there.",
     });
   });
 
-  it("tells a crewmate and the first mate to hand the captain files on a card only where that computer takes them (INF-3757)", () => {
+  it("tells a crewmate and the brain to hand the captain files on a card only where that computer takes them (INF-3757)", () => {
     // An older computer's emit_card has no files: its crewmate keeps the old way.
     const takes = { now: false };
     const machines = {
@@ -411,7 +411,7 @@ describe("where a task runs", () => {
   // mate's computer learns which computers that computer reaches with the
   // captain's own SSH, so it carries out a brief that acts there instead of
   // refusing it; its stamped note never holds the address or the state.
-  it("tells only a crewmate on the first mate's computer which computers it reaches over SSH (INF-7554)", () => {
+  it("tells only a crewmate on the brain's computer which computers it reaches over SSH (INF-7554)", () => {
     const machines = {
       ...oneComputer().machines,
       reachedBySsh: (device: string) => device === MINI,
@@ -470,7 +470,7 @@ describe("where a task runs", () => {
 
   // Intent: outside request #341 and docs/devices.md, "What a computer can
   // do": a computer whose Can take work is off is offered no new task. The
-  // first mate's Runs on is refused with the way to turn it on, and a task
+  // brain's Runs on is refused with the way to turn it on, and a task
   // whose own Runs on names it starts on this Mac instead.
   it("places no new task on a computer whose Can take work is off", () => {
     const machines = {

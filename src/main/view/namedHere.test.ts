@@ -18,11 +18,11 @@ import {
 import { namedHere } from "./namedHere";
 
 // The approved plan (INF-3674, piece 3): a line saved as a fact is worded
-// where it is shown, but a line a computer that controls the first mate
+// where it is shown, but a line a computer that controls the brain
 // renamed this computer in keeps those words, since its fact would word
 // this computer again.
-describe("the first mate's own feed lines on a computer that controls it", () => {
-  it("keep their fact unless naming the first mate's computer changed their words", () => {
+describe("the brain's own feed lines on a computer that controls it", () => {
+  it("keep their fact unless naming the brain's computer changed their words", () => {
     const said = { m: "settleMergingChange", a: { change: "PR #61" } };
     const lines: FeedLine[] = [
       { kind: "info", text: "Merging PR #61", said, saidHere: true, at: 1 },
@@ -41,10 +41,10 @@ describe("the first mate's own feed lines on a computer that controls it", () =>
   });
 });
 
-// INF-3676: a task's record, the cards the first mate's computer writes itself and a line that
+// INF-3676: a task's record, the cards the brain's computer writes itself and a line that
 // says here as a place name that computer on one that controls it; a crewmate's words, the
-// captain's and the brief the first mate served stay as they are.
-describe("the first mate's own record, cards and places on a computer that controls it", () => {
+// captain's and the brief the brain served stay as they are.
+describe("the brain's own record, cards and places on a computer that controls it", () => {
   const there = (channel: CoreInvokeChannel, answer: unknown) =>
     namedHere(channel, answer, () => "MacBook Pro");
 
@@ -65,7 +65,7 @@ describe("the first mate's own record, cards and places on a computer that contr
     ]);
     expect(record.problem).toBe("something it needed is missing on MacBook Pro");
     // INF-14767: the Could not start bar's reason, which the host wrote from the same failure as
-    // its own Activity line, names the first mate's computer and keeps the work computer's name.
+    // its own Activity line, names the brain's computer and keeps the work computer's name.
     expect(record.startNotice).toEqual({
       reason:
         "Mac Studio cannot get INF-10918's work: its starting ref refs/infinitary/kept/525d77ca is missing on MacBook Pro.",
@@ -96,7 +96,7 @@ describe("the first mate's own record, cards and places on a computer that contr
     expect(update?.body).not.toMatch(/this computer/i);
     const mark = update?.changes?.marks[0] ?? -1;
     expect(update?.body.slice(mark)).toMatch(/^<p>Update it sends MacBook Pro/);
-    expect(pause?.title).toBe("Your first mate cannot run on MacBook Pro right now");
+    expect(pause?.title).toBe("Your brain cannot run on MacBook Pro right now");
     expect(soundings).toEqual(cards[2]);
     expect(there("inf:cards:show", cards[0])).toEqual(update);
     expect((there("inf:cards:show-past", pastUpdateCard()) as PastCard).body).toBe(update?.body);

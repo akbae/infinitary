@@ -75,7 +75,7 @@ export function eventScreenOfferCard(input: {
     title: EVENT_SCREEN_OFFER_TITLE,
     meta: "Automation",
     body: [
-      `<p>"${escapeCardText(rule.label)}" acts only on: ${escapeCardText(rule.waitsFor)}. Every other event still wakes your first mate, because Screen automation events is off.</p>`,
+      `<p>"${escapeCardText(rule.label)}" acts only on: ${escapeCardText(rule.waitsFor)}. Every other event still wakes your brain, because Screen automation events is off.</p>`,
       // The first disclosure line is what turning it on sends; the rest fold.
       `<p>${escapeCardText(disclosure.text[0] ?? "")}</p>`,
       "<details><summary>More</summary>",

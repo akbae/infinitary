@@ -34,7 +34,7 @@ context.setTransform = function (this: CanvasRenderingContext2D, ...args: unknow
   if (canvas.hasAttribute("data-crew-layer")) {
     drew.add("crew");
     drawings.crew += 1;
-  } else if (canvas.getAttribute("aria-label")?.startsWith("First mate - ")) {
+  } else if (canvas.getAttribute("aria-label")?.startsWith("Brain - ")) {
     drew.add("firstmate");
     drawings.firstmate += 1;
   }
@@ -67,7 +67,7 @@ function pageFrames(count: number): Promise<void> {
 async function bothDraw(when: string): Promise<void> {
   const from = { ...frames };
   await pageFrames(30);
-  expect(frames.firstmate - from.firstmate, `first mate's frames ${when}`).toBeGreaterThan(15);
+  expect(frames.firstmate - from.firstmate, `brain's frames ${when}`).toBeGreaterThan(15);
   expect(frames.crew - from.crew, `crew's frames ${when}`).toBeGreaterThan(15);
 }
 
@@ -123,19 +123,17 @@ test("the figures draw while they can be seen and run no frames while the page i
 
   // Behind the stack the state name still follows the first mate's turn.
   bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
-  await expect
-    .poll(label, { message: "a turn starts behind the stack" })
-    .toBe("First mate - working");
+  await expect.poll(label, { message: "a turn starts behind the stack" }).toBe("Brain - working");
   bridge.push("inf:events", [{ type: "firstmate_state", busy: false }]);
-  await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("First mate - idle");
+  await expect.poll(label, { message: "the turn ends behind the stack" }).toBe("Brain - idle");
   // An emote plays out on its own clock: its name shows, then idle once its time is up.
   bridge.push("inf:events", [{ type: "firstmate_emote", emote: "celebrate" }]);
   await expect
     .poll(label, { message: "an emote starts behind the stack" })
-    .toBe("First mate - celebrate");
+    .toBe("Brain - celebrate");
   await expect
     .poll(label, { message: "the emote ends behind the stack", timeout: 10_000 })
-    .toBe("First mate - idle");
+    .toBe("Brain - idle");
   await noFrames("after the turn behind the stack");
 
   // Section: Settings and back with the card still up. The figures mount

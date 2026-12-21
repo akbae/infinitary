@@ -180,7 +180,7 @@ export type SecretsStartOver =
 const RESTORE_REASON =
   "Restore the selected Secrets archive, replace this computer's stored values and reset all saved permissions and approval devices.";
 const STANDBY_REPLACE_REASON =
-  "Use the Secrets kept with your first mate's copy, replace this computer's stored values and reset all saved permissions and approval devices.";
+  "Use the Secrets kept with your brain's copy, replace this computer's stored values and reset all saved permissions and approval devices.";
 const START_OVER_REASON =
   "Start Secrets over with no stored values, leave the values it can no longer read unreadable for good and reset all saved permissions and approval devices.";
 

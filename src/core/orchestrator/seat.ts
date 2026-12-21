@@ -167,15 +167,15 @@ export function keptMessageWords(
   access?: boolean,
 ): string {
   const wayBack: Record<SeatPauseClass, string> = {
-    no_headroom: "Your first mate answers it when the allowance resets",
+    no_headroom: "Your brain answers it when the allowance resets",
     signed_out: access
-      ? "Your first mate answers it once that sign-in is renewed"
-      : "Your first mate answers it once you sign in again",
-    refused: `Your first mate answers it once ${provider} answers again`,
-    client: `Your first mate answers it once ${provider} can run on ${HERE.this}`,
-    unavailable: "Your first mate answers it once an account can run it",
+      ? "Your brain answers it once that sign-in is renewed"
+      : "Your brain answers it once you sign in again",
+    refused: `Your brain answers it once ${provider} answers again`,
+    client: `Your brain answers it once ${provider} can run on ${HERE.this}`,
+    unavailable: "Your brain answers it once an account can run it",
   };
-  return `Your message is saved. ${sentence} ${wayBack[pause]}, or choose another model for your first mate in Settings, under Intelligence.`;
+  return `Your message is saved. ${sentence} ${wayBack[pause]}, or choose another model for your brain in Settings, under Intelligence.`;
 }
 
 /** A lost sign-in, in `Flagship.pauseSentence`'s words: the account by its label. */
@@ -222,8 +222,8 @@ export function allowanceCheckedWords(
  */
 export function seatPausedLine(pause: SeatPauseClass, sentence: string, provider: string): string {
   return pause === "refused"
-    ? `${provider} is not answering your first mate right now; your messages are kept.`
-    : `Your first mate paused: ${sentence}`;
+    ? `${provider} is not answering your brain right now; your messages are kept.`
+    : `Your brain paused: ${sentence}`;
 }
 
 /**

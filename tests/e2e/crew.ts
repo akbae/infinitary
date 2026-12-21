@@ -99,22 +99,20 @@ export async function waitForFirstmateIdle(page: Page, timeout = 30_000): Promis
   await expect
     .poll(
       () =>
-        page
-          .getByRole("img", { name: /^First mate - /, includeHidden: true })
-          .evaluateAll((nodes) =>
-            nodes.map((node) => {
-              const canvas = node as HTMLCanvasElement;
-              const blank = document.createElement("canvas");
-              blank.width = canvas.width;
-              blank.height = canvas.height;
-              return canvas.toDataURL() === blank.toDataURL()
-                ? "undrawn"
-                : canvas.getAttribute("aria-label");
-            }),
-          ),
+        page.getByRole("img", { name: /^Brain - /, includeHidden: true }).evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const canvas = node as HTMLCanvasElement;
+            const blank = document.createElement("canvas");
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            return canvas.toDataURL() === blank.toDataURL()
+              ? "undrawn"
+              : canvas.getAttribute("aria-label");
+          }),
+        ),
       { timeout, intervals: [100] },
     )
-    .toEqual(["First mate - idle"]);
+    .toEqual(["Brain - idle"]);
 }
 
 /** The summary beside the crewmate being read; DOM, never canvas text. */

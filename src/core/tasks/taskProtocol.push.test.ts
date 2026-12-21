@@ -222,7 +222,7 @@ describe("the task protocol (task-system P3)", () => {
       {
         kind: "failed",
         // INF-14931: a failure the honest retry did not take tells the first mate.
-        text: "Problem: could not reach the provider - your first mate is told",
+        text: "Problem: could not reach the provider - your brain is told",
         feed: true,
         key: "NIA-1",
       },
@@ -279,7 +279,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(lines).toContain("Merged");
     expect(lines).toContain("Stopped");
     // The feed says what a failure means; the raw error stays on the record.
-    expect(lines).toContain("Failed: something went wrong - your first mate is told");
+    expect(lines).toContain("Failed: something went wrong - your brain is told");
     expect(tasks.timeline("c").find((event) => event.kind === "failed")?.text).toBe("failed: boom");
     // The first mate's drop reads as its own sentence (INF-547: "Dropped: …",
     // the same sentence as its note).

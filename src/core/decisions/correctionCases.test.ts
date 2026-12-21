@@ -638,7 +638,7 @@ describe("independent correction offers", () => {
       text: reworded,
     });
     const card = h.cardStore.get(h.offer.cardId);
-    expect(card?.body).toContain("Keep this instruction for your first mate only?");
+    expect(card?.body).toContain("Keep this instruction for your brain only?");
     expect(card?.body).toContain(`<blockquote data-inf-before>${kept.direction.text}</blockquote>`);
     expect(card?.actions?.find((action) => action.id === h.offer.keepActionId)?.label).toBe(
       "Keep new wording",
@@ -655,7 +655,7 @@ describe("independent correction offers", () => {
     h.cases.saved(kept.direction.id);
     expect(h.consumer.input(h.inputId)?.offer?.savedRevision).toBe(2);
     expect(h.cardStore.messages(h.originalCard).at(-1)?.text).toBe(
-      `Kept for your first mate only: ${reworded}`,
+      `Kept for your brain only: ${reworded}`,
     );
     const live = h.knowledge.directions
       .standing({ kind: "firstmate", origin: "agent", canCreate: false })
@@ -1161,11 +1161,11 @@ describe("where a kept correction applies", () => {
     await h.cases.handle({ op: "offer", inputId: h.inputId, reach: "captain", text: h.text });
     h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
     expect(h.cardStore.get(h.offer.cardId)?.body).toContain(
-      "<p>Keep this instruction for your first mate only?</p>",
+      "<p>Keep this instruction for your brain only?</p>",
     );
     expect(actionsOf(h)).toEqual([
       { id: "just-this-time", label: "Just this time", default: undefined },
-      { id: "keep", label: "Keep for your first mate only", default: true },
+      { id: "keep", label: "Keep for your brain only", default: true },
     ]);
     h.supervisor.cardActions.act(h.offer.cardId, "keep", "chrome");
     save(h, "captain");
@@ -1173,7 +1173,7 @@ describe("where a kept correction applies", () => {
       status: "kept",
     });
     expect(h.cardStore.messages(h.originalCard).at(-1)?.text).toBe(
-      `Kept for your first mate only: ${h.text}`,
+      `Kept for your brain only: ${h.text}`,
     );
     expect(
       await h.cases.handle({
@@ -1259,7 +1259,7 @@ describe("where a kept correction applies", () => {
     const NAMED: Record<string, string | null> = {
       "Keep for Sample project": "sample-project",
       "Keep everywhere": "everywhere",
-      "Keep for your first mate only": "captain",
+      "Keep for your brain only": "captain",
       "Just this time": null,
     };
     let cases = 0;

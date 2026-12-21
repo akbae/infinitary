@@ -73,7 +73,7 @@ describe("FirstmateAgent taking back a message", () => {
     }
     expect(f.tasks.capture.lastTurn()).toMatchObject({
       askId: unread.id,
-      reply: { withdrawn: true, text: "Reverted before your first mate read it" },
+      reply: { withdrawn: true, text: "Reverted before your brain read it" },
     });
     expect(f.events.filter((event) => event.type === "firstmate_reply").at(-1)).toMatchObject({
       askId: unread.id,

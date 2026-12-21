@@ -190,11 +190,11 @@ describe("the words for a device", () => {
       "Running as Builder is set up. It runs work only, and has no sign-ins yet.",
     );
     expect(deviceJoinedLine({ name: "MacBook Air", kind: "view" })).toBe(
-      "MacBook Air joined. It can control your first mate. Your first mate's tasks and conversation stay on this computer.",
+      "MacBook Air joined. It can control your brain. Your brain's tasks and conversation stay on this computer.",
     );
     // A Mac joined at its first launch can do both; one a command set up says what it has.
     expect(deviceJoinedLine({ name: "iMac", kind: "mac", user: "sam", onThisMac: false })).toBe(
-      "iMac joined. It can control your first mate and run its work. Your first mate's tasks and conversation stay on this computer.",
+      "iMac joined. It can control your brain and run its work. Your brain's tasks and conversation stay on this computer.",
     );
     expect(deviceJoinedLine({ ...mini, kind: "mac", found: { git: true, claudeCode: true } })).toBe(
       "Mac mini joined your devices. It has git and Claude Code, and no sign-ins yet.",
@@ -302,13 +302,13 @@ describe("the joined line of a computer added with one switch on", () => {
 
   it("names this computer where the first mate lives", () => {
     expect(wordSaid(fact)).toBe(
-      "Mac mini joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on this computer. It reached this computer on this network.",
+      "Mac mini joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on this computer. It reached this computer on this network.",
     );
   });
 
   it("names the first mate's computer on a computer that controls it, in that computer's language", () => {
     expect(wordSaid(placesAs(fact, "MacBook Pro"))).toBe(
-      "Mac mini joined. It can control your first mate and takes no work. Your first mate's tasks and conversation stay on MacBook Pro. It reached MacBook Pro on this network.",
+      "Mac mini joined. It can control your brain and takes no work. Your brain's tasks and conversation stay on MacBook Pro. It reached MacBook Pro on this network.",
     );
     inLanguage("de", () => {
       expect(wordSaid(placesAs(fact, "MacBook Pro"))).toBe(

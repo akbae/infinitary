@@ -69,13 +69,13 @@ export function deviceJoinedLine(joined: {
         : "";
   // A view finds this computer again as a view: it never runs work.
   if (joined.again && joined.kind === "view")
-    return `${deviceLabel(joined)} found ${HERE.this} again. It can control your first mate.${way}`;
+    return `${deviceLabel(joined)} found ${HERE.this} again. It can control your brain.${way}`;
   if (joined.again)
     return `${deviceLabel(joined)} found ${HERE.this} again. It runs work as before.${way}`;
   if (joined.kind === "view")
-    return `${joined.name} joined. It can control your first mate. Your first mate's tasks and conversation stay on ${HERE.this}.${way}`;
+    return `${joined.name} joined. It can control your brain. Your brain's tasks and conversation stay on ${HERE.this}.${way}`;
   if (joined.kind === "mac" && !joined.found)
-    return `${joined.name} joined. It can control your first mate and run its work. Your first mate's tasks and conversation stay on ${HERE.this}.${way}`;
+    return `${joined.name} joined. It can control your brain and run its work. Your brain's tasks and conversation stay on ${HERE.this}.${way}`;
   if (joined.onThisMac && joined.user)
     return `Running as ${userDisplayName(joined.user)} is set up. It runs work only, and has no sign-ins yet.`;
   return joined.found

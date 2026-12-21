@@ -881,16 +881,16 @@ export const remoteLoginWords = {
     address: string;
     name?: string | undefined;
   }): [string, string, string] => [
-    `${asked.address} runs work for another first mate.`,
-    `If that first mate is gone for good, adding ${asked.name ?? "it"} leaves it: Infinitary removes what it set up there for that one, with its sign-ins.`,
-    "Work that never merged stays there. If that first mate still answers, nothing changes.",
+    `${asked.address} runs work for another brain.`,
+    `If that brain is gone for good, adding ${asked.name ?? "it"} leaves it: Infinitary removes what it set up there for that one, with its sign-ins.`,
+    "Work that never merged stays there. If that brain still answers, nothing changes.",
   ],
 
-  /** Said once a Mac added this way left the other first mate it ran work for. */
+  /** Said once a Mac added this way left the other brain it ran work for. */
   leftOther: (device: Named, left: { kept: number; unremoved: number }): string[] => [
     left.kept === 0
-      ? `${deviceLabel(device)} left the other first mate it ran work for.`
-      : `${deviceLabel(device)} left the other first mate it ran work for. Its unmerged work stays there.`,
+      ? `${deviceLabel(device)} left the other brain it ran work for.`
+      : `${deviceLabel(device)} left the other brain it ran work for. Its unmerged work stays there.`,
     ...(left.unremoved > 0
       ? [`Infinitary could not remove all it set up on ${deviceLabel(device)} for the other one.`]
       : []),
@@ -905,8 +905,7 @@ export const remoteLoginWords = {
    * Said in place of `removedThere` when what is there is another
    * Firstmate's or another computer's, or nothing: nothing was removed.
    */
-  nothingThere: (device: Named) =>
-    `${deviceLabel(device)} had nothing of your first mate's to remove.`,
+  nothingThere: (device: Named) => `${deviceLabel(device)} had nothing of your brain's to remove.`,
 
   /**
    * Said in place of `removedThere` when it could not remove all of it there
@@ -1002,7 +1001,7 @@ export const remoteLoginWords = {
       case "needs-tools": {
         const names = linuxNeedNames(at.missing ?? [], at.installs);
         return [
-          `${name} needs ${listed(names)} before it can run your first mate's work.`,
+          `${name} needs ${listed(names)} before it can run your brain's work.`,
           `Install ${names.length === 1 ? "it" : "them"} there with its software app or package manager, then ask again.`,
         ];
       }
@@ -1028,17 +1027,17 @@ export const remoteLoginWords = {
         ];
       case "already-joined":
         return [
-          `${address} already runs work for another first mate.`,
-          "Remove it from that first mate, then ask again.",
+          `${address} already runs work for another brain.`,
+          "Remove it from that brain, then ask again.",
         ];
       case "still-answers":
         return [
-          `${address} runs work for another first mate, which still answers.`,
-          "Remove it from that first mate, then ask again.",
+          `${address} runs work for another brain, which still answers.`,
+          "Remove it from that brain, then ask again.",
         ];
       case "in-reach":
         return [
-          `${name} already runs work for your first mate, and is in reach.`,
+          `${name} already runs work for your brain, and is in reach.`,
           "Nothing changed there.",
         ];
       case "same-user":
@@ -1067,7 +1066,7 @@ export const remoteLoginWords = {
         ];
       case "another-computer":
         return [
-          `${address} runs your first mate's work as another computer, not ${name}.`,
+          `${address} runs your brain's work as another computer, not ${name}.`,
           "Nothing changed.",
         ];
       case "out-of-reach":

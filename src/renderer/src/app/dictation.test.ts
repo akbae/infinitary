@@ -68,7 +68,7 @@ describe("dictation off", () => {
   it("hides the voice hint while off and names the saved key in every form while on", () => {
     const base = { firstRun: null, voiceSupported: true, transcribing: false };
     expect(inputPlaceholder({ ...base, dictation: { enabled: false, key: "MetaRight" } })).toEqual([
-      "message your first mate",
+      "message your brain",
     ]);
     expect(inputPlaceholder({ ...base, dictation: { enabled: true, key: "MetaRight" } })).toEqual([
       "type, or press/hold right ⌘ to talk",
@@ -125,10 +125,10 @@ describe("dictation off", () => {
     const base = { firstRun: null, voiceSupported: true, dictation, transcribing: false };
     const view: FirstRunView = { ...EMPTY_FIRST_RUN, welcomedAt: 1, gateOpen: false };
     expect(inputPlaceholder({ ...base, firstRun: view })).toEqual([
-      "give your first mate a task, or press/hold right ⌥ to talk",
-      "give your first mate a task, or hold right ⌥ to talk",
-      "give your first mate a task",
-      "message your first mate",
+      "give your brain a task, or press/hold right ⌥ to talk",
+      "give your brain a task, or hold right ⌥ to talk",
+      "give your brain a task",
+      "message your brain",
     ]);
     expect(inputPlaceholder({ ...base, firstRun: { ...view, gateOpen: true } })).toEqual([
       "connect a subscription first",
@@ -146,7 +146,7 @@ describe("dictation off", () => {
       "press ⌃X m to write a message",
       "press ⌃X m to write",
       "⌃X m to write",
-      "message your first mate",
+      "message your brain",
     ]);
   });
 

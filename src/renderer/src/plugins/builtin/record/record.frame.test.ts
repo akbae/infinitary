@@ -841,7 +841,7 @@ describe("compact task record frame", () => {
     frame.push(task({ runsOn: { label: "Mac mini", source: "task" } }));
     expect(frame.fact("runs-on")?.text()).toBe("Mac miniThis task");
     expect(frame.node("facts").text()).toBe("Runs on Mac miniThis task");
-    expect(frame.helper().text()).toBe("Ask your first mate to change these for this task.");
+    expect(frame.helper().text()).toBe("Ask your brain to change these for this task.");
     frame.push(task({ runsOn: { label: "Running as Builder", source: "parent" } }));
     expect(frame.fact("runs-on")?.text()).toBe("Running as BuilderParent task");
     frame.push(task({ status: "done", runsOn: { label: "This Mac", source: "project" } }));

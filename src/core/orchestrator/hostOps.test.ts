@@ -306,7 +306,7 @@ describe("the host's own operations, as HostOps runs them", () => {
     expect(crewmate.promptCalls.at(-1)).toContain(backlogLeftLine("firstmate"));
   });
 
-  it("starts the captain's pending Start as it is when the first mate's turn ends without starting it", async () => {
+  it("starts the captain's pending Start as it is when the brain's turn ends without starting it", async () => {
     const crewmate = fakeCrewmate();
     const h = setup(crewmate);
     let row = 0;
@@ -328,7 +328,7 @@ describe("the host's own operations, as HostOps runs them", () => {
 
     expect(h.supervisor.hostOps.runTaskOp("t1", "start-task")).toBeUndefined();
     await tick();
-    // His Start waits for the first mate, which applies his standing directions first.
+    // His Start waits for the brain, which applies his standing directions first.
     expect(h.tasks.get("t1")?.status).toBe("open");
     expect(h.tasks.starts.startAttemptOf("t1")).toBeTruthy();
     expect(h.supervisor.hostOps.firstmateTurnEnded([row + 10], "clean")).toEqual([]);
@@ -342,7 +342,7 @@ describe("the host's own operations, as HostOps runs them", () => {
         .timeline("t1")
         .filter((event) => event.kind === "note")
         .map((event) => event.text),
-    ).toContain("started without applying your standing directions: your first mate's turn failed");
+    ).toContain("started without applying your standing directions: your brain's turn failed");
     expect(h.supervisor.hostOps.firstmateTurnEnded([row], "clean")).toEqual([]);
   });
 

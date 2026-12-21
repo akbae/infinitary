@@ -110,7 +110,7 @@ describe("a start on a task assigned to the first mate", () => {
     ]);
     // The captain's Start on a task already handed says so, in their words.
     expect(supervisor.hostOps.runTaskOp(row.id, "start-task")).toBe(
-      `${row.key} "${row.title}" is with your first mate already: it does the work with its own tools, so no crewmate starts it.`,
+      `${row.key} "${row.title}" is with your brain already: it does the work with its own tools, so no crewmate starts it.`,
     );
   });
 

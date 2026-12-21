@@ -38,7 +38,7 @@ fakeClockEachTest();
 describe("FirstmateAgent answer delivery", () => {
   type Fixture = ReturnType<typeof setup>;
 
-  // INF-8950 finding 5: twice on 2026-12-03 the captain asked the first mate
+  // INF-8950 finding 5: twice on 2026-12-03 the captain asked the brain
   // about a task whose crewmate had a card up, the answer card was refused,
   // and the answer went unseen in that card's thread. A card declared
   // answering a message typed in the main input now shows as its own card.
@@ -77,7 +77,7 @@ describe("FirstmateAgent answer delivery", () => {
       seedTasks: [{ id: "t58", title: "Check if PR 58 merged", status: "idle" }],
       seedCards: [crewCard("card-t58-1", "t58", "PR 58 is ready to merge", "Merge it?")],
     });
-    // A crewmate's report wakes the first mate, and no captain message is read.
+    // A crewmate's report wakes the brain, and no captain message is read.
     notifyProse(
       f.db,
       f.agent,
@@ -124,8 +124,8 @@ describe("FirstmateAgent answer delivery", () => {
   });
 
   // A question the captain typed in someone else's card's thread is read
-  // there: the first mate's line in that thread answers it, named or not.
-  it("ends a message typed under someone else's card with the first mate's line in that thread", async () => {
+  // there: the brain's line in that thread answers it, named or not.
+  it("ends a message typed under someone else's card with the brain's line in that thread", async () => {
     const f = setup({
       silent: true,
       seedCards: [
@@ -152,7 +152,7 @@ describe("FirstmateAgent answer delivery", () => {
     expect(noticeOf(f)).toBeUndefined();
   });
 
-  // INF-2664, the captain's recorded case: they chose on the first mate's
+  // INF-2664, the captain's recorded case: they chose on the brain's
   // card 0.4 seconds before its reply finished, the click's step started the
   // work, and that work's crewmate card answered them - yet the notice went up.
   it("counts a choice made before the reply finishes, and the card of work named for the message as its answer (INF-2664)", async () => {
@@ -319,11 +319,11 @@ describe("FirstmateAgent answer delivery", () => {
   });
 
   // INF-6317 part 1, the captain's "figure out why it didn't count the
-  // earlier card interactions as answer to my message": the first mate's
+  // earlier card interactions as answer to my message": the brain's
   // answering decision went unchosen, the captain wrote under it that it
   // could close, and close_card withdrew it, so the notice went up for the
   // message it answered. A sign-off ends it as read instead.
-  describe("the first mate signs off its own card (INF-6317)", () => {
+  describe("the brain signs off its own card (INF-6317)", () => {
     const decision = {
       title: "The panels plan is already in infinitary-apps",
       body: "<p>Both panels pieces are planned there.</p>",
@@ -563,7 +563,7 @@ describe("FirstmateAgent answer delivery", () => {
     await finish(f);
     await vi.waitFor(() => expect(noticeOf(f)).toBeDefined());
     expect(noticeOf(f)?.body).toContain(
-      "Your first mate showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
+      "Your brain showed you “The panels plan is already in the apps repo” for it, then closed that card before you chose.",
     );
     expect(retries(f)).toHaveLength(1);
   });
@@ -628,12 +628,12 @@ describe("FirstmateAgent answer delivery", () => {
     expect(f.session.prompts).toHaveLength(3);
   });
 
-  // INF-4667 finding 3: the first mate answers a reply under a required-action
+  // INF-4667 finding 3: the brain answers a reply under a required-action
   // card with emit_card on that id and reply, as the card's own guidance asks.
   // The host keeps the card and writes only the thread line, so that answer is
   // a reply on the card: once the captain confirms the step, the message has
   // its answer and no answer-missing retry follows.
-  it("counts the first mate's thread answer on a required-action card as the reply that answers it", async () => {
+  it("counts the brain's thread answer on a required-action card as the reply that answers it", async () => {
     const f = setup({ silent: true });
     seedTask(f.tasks, { id: "action-source", title: "Update setup", status: "completed" });
     f.tasks.delivery.declareRequiredActions(
@@ -690,16 +690,16 @@ describe("FirstmateAgent answer delivery", () => {
     await tick();
     const ask = f.tasks.capture.listAsks()[0];
     const thread = f.supervisor.askEnding.thread(ask?.id ?? "");
-    // The message ended on the card the first mate answered it under.
+    // The message ended on the card the brain answered it under.
     expect(thread && f.supervisor.askEnding.state(thread)).toEqual({ kind: "answered", cardId });
   });
 
-  // INF-5202, the incident on the first mate's own note: the captain asked
-  // under it, the first mate answered once in the thread naming the message
+  // INF-5202, the incident on the brain's own note: the captain asked
+  // under it, the brain answered once in the thread naming the message
   // and left the card as it was, and the check read that write as a card
   // shown again with nothing new shown. Its wake then had the answer written
   // twice more, in the thread and in the card's body.
-  describe("a thread answer on the first mate's own card it left as it was (INF-5202)", () => {
+  describe("a thread answer on the brain's own card it left as it was (INF-5202)", () => {
     const card = {
       id: "google-ownership",
       title: "Google sign-in ownership: partly moved",

@@ -61,10 +61,10 @@ describe("catalog action actor trail", () => {
     ).toEqual({ kind: "info", text: "Captain · notifications off" });
     expect(
       english(feedLineFrom({ type: "personalized", actor: "firstmate", text: "notifications on" })),
-    ).toEqual({ kind: "info", text: "First mate · notifications on" });
+    ).toEqual({ kind: "info", text: "Brain · notifications on" });
     expect(
       english(feedLineFrom({ type: "personalized", text: "switched to the light theme" }))?.text,
-    ).toBe("First mate · personalized: switched to the light theme");
+    ).toBe("Brain · personalized: switched to the light theme");
   });
 
   it("writes a settled run's step as a line and its withdrawal as none, and both change the feed", () => {
@@ -143,7 +143,7 @@ describe("project setup actor trail", () => {
       "Captain · Project site · linked",
     );
     expect(english(feedLineFrom({ ...event, actor: "firstmate", kind: "clone" }))?.text).toBe(
-      "First mate · Project site · cloned",
+      "Brain · Project site · cloned",
     );
     expect(english(feedLineFrom(event))?.text).toBe("Project site · linked");
   });

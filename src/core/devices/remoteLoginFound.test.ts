@@ -130,7 +130,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       ...remoteLoginWords.refused("in-reach", { address: sshd.address, name: "Running as Sam" }),
     ]);
     expect(near.lines().at(-2)).toBe(
-      "Running as Sam already runs work for your first mate, and is in reach.",
+      "Running as Sam already runs work for your brain, and is in reach.",
     );
     expect(started()).toBe(sent);
   });
@@ -192,7 +192,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       remoteLoginWords.atLogin(device),
     ]);
     expect(other.lines()[3]).toBe(
-      "Running as Sam left the other first mate it ran work for. Its unmerged work stays there.",
+      "Running as Sam left the other brain it ran work for. Its unmerged work stays there.",
     );
   });
 
@@ -215,8 +215,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       refusal: "still-answers",
     });
     expect(other.lines().slice(-2)).toEqual([
-      `${sshd.address} runs work for another first mate, which still answers.`,
-      "Remove it from that first mate, then ask again.",
+      `${sshd.address} runs work for another brain, which still answers.`,
+      "Remove it from that brain, then ask again.",
     ]);
     expect(readFileSync(record, "utf8")).toContain("leave on its input");
     expect(other.pairing.list()).toEqual([]);

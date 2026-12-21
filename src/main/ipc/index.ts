@@ -347,7 +347,7 @@ export function registerIpc(options: IpcOptions): void {
     // The folder is on the first mate's computer, so only a window there opens it:
     // the first mate names it, to its own window or the one opened beside it.
     if (shell.thisMac().role === "view")
-      throw new Error("Open this folder on the computer where your first mate lives.");
+      throw new Error("Open this folder on the computer where your brain lives.");
     const folder = await shell.dispatch("inf:runbooks:folder", [request]);
     const error = await systemShell.openPath(folder);
     if (error) throw new Error("The system could not open this folder. Try again.");
@@ -358,7 +358,7 @@ export function registerIpc(options: IpcOptions): void {
     // The Kept working files folder is on the first mate's computer, so only a window there opens it.
     const services = shell.core()?.services;
     if (shell.thisMac().role === "view" || !services)
-      throw new Error("Open this folder on the computer where your first mate lives.");
+      throw new Error("Open this folder on the computer where your brain lives.");
     const error = await systemShell.openPath(services.keptFiles.folder());
     if (error) throw new Error("The system could not open this folder. Try again.");
     return { ok: true as const };

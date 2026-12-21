@@ -27,7 +27,7 @@ import { requiredActionCard } from "./requiredActionCard";
  * Guardrails for the cards the host itself puts up (INF-2625's plan,
  * cardService's row: "Card emission tests"), before the host cards move to
  * an owner of their own and their copied builders become one: the sign-in
- * cards, the first mate's quiet, failure and note cards, a core service's
+ * cards, the brain's quiet, failure and note cards, a core service's
  * own card, and a required action's card. Each card is pinned by what the
  * captain sees on it and what its click does, and each by what it writes
  * to the record: one card under its id, one offer, and the row a task-less
@@ -167,7 +167,7 @@ describe("host cards", () => {
     cards.dispose();
   });
 
-  // INF-8749's spec: a crewmate's or the first mate's sign-in card lands on
+  // INF-8749's spec: a crewmate's or the brain's sign-in card lands on
   // the account its turn was served by, by the key its row is found by, and
   // keeps Move as the default beside it.
   it("lands a turn's sign-in card on its account's row, with Move still the default", () => {
@@ -273,7 +273,7 @@ describe("host cards", () => {
     // A first sign-in names the task waiting for it, not a refusal.
     expect(face(cards.get("card-forge-first"))).toMatchObject({
       title: forgeSignInTitle("GitLab", false),
-      body: `<p>A task for a project on GitLab is waiting for your sign-in. 2 pull requests are waiting on it.</p><p>Once you sign in, your first mate will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
+      body: `<p>A task for a project on GitLab is waiting for your sign-in. 2 pull requests are waiting on it.</p><p>Once you sign in, your brain will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
       actions: signIn("Sign in to GitLab", "gitlab.com"),
     });
     cards.hostCards.addForgeSignInCard("card-forge-0", "github.com", "GitHub", 5);
@@ -323,7 +323,7 @@ describe("host cards", () => {
     cards.dispose();
   });
 
-  it("puts the first mate's quiet note below every decision and takes it down when activity resumes", () => {
+  it("puts the brain's quiet note below every decision and takes it down when activity resumes", () => {
     const { cardStore, make } = setup();
     const cards = make();
     cards.hostCards.addAuthDecisionCard("card-auth-codex", "Codex", "<p>Sign in.</p>");
@@ -333,7 +333,7 @@ describe("host cards", () => {
       taskId: undefined,
       author: "host",
       priority: expect.any(Number),
-      title: "Your first mate has gone quiet",
+      title: "Your brain has gone quiet",
       meta: FIRSTMATE_CARD_META,
       body: "<p>No word for ten minutes.</p>",
       actions: [],
@@ -458,14 +458,14 @@ describe("host cards", () => {
     cards.dispose();
   });
 
-  it("gives every host card the first mate, the first mate's down cards included, but not the welcome", () => {
+  it("gives every host card the brain, the brain's down cards included, but not the welcome", () => {
     // Intent: INF-6994's approved plan, pieces 1 and 2: every app card takes
-    // a typed reply, the cards shown while the first mate is down included
+    // a typed reply, the cards shown while the brain is down included
     // (the captain's pick: "Yes, every card but the welcome"). A host card
-    // whose builder names nobody gets the first mate, as do the down cards;
+    // whose builder names nobody gets the brain, as do the down cards;
     // a card saved before the rule - with no answerer, or with replies off
-    // as the down cards were - reads with the first mate after a restart;
-    // the welcome, the first mate's own note, stays without a field.
+    // as the down cards were - reads with the brain after a restart;
+    // the welcome, the brain's own note, stays without a field.
     const { db, cardStore, make } = setup();
     const cards = make();
     const unnamed: Card = {
@@ -488,7 +488,7 @@ describe("host cards", () => {
     cards.hostCards.addFirstmateFailureCard("<p>The turn failed.</p>");
     cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your brain right now.",
       accountId: "claude",
       providerName: "Claude",
     });
@@ -519,14 +519,14 @@ describe("host cards", () => {
     restarted.dispose();
   });
 
-  it("keeps a down card up while the captain's reply under it waits, and signs it off with the first mate's answer", () => {
+  it("keeps a down card up while the captain's reply under it waits, and signs it off with the brain's answer", () => {
     // Intent: INF-6994's approved plan, piece 2: a card shown while the first
-    // mate is down "stays up until the first mate answers in its thread".
+    // mate is down "stays up until the brain answers in its thread".
     const { make } = setup();
     const cards = make();
     cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your brain right now.",
       accountId: "claude",
       providerName: "Claude",
     });
@@ -563,13 +563,13 @@ describe("host cards", () => {
 
   it("keeps a held down card's wait through the host's revision, and waits for the answer to its newest reply", () => {
     // Intent: INF-6994's approved plan, piece 2: a card shown while the first
-    // mate is down "stays up until the first mate answers in its thread",
+    // mate is down "stays up until the brain answers in its thread",
     // also when the host revises it (a recheck's new time, a repeated failure).
     const { cardStore, make } = setup();
     const cards = make();
     const pause = {
       pause: "refused" as const,
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your brain right now.",
       accountId: "claude",
       providerName: "Claude",
     };

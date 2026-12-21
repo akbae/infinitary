@@ -14,10 +14,10 @@ import { commands } from "vitest/browser";
 test("idle wait requires a drawn character after the opening greet", async () => {
   expect(await commands.firstmateIdleReadings()).toEqual([
     // The helper has read the undrawn idle, but must still be waiting.
-    { read: "First mate - idle", resolved: false },
+    { read: "Brain - idle", resolved: false },
     // A drawn greet is not idle either.
-    { read: "First mate - greet", resolved: false },
+    { read: "Brain - greet", resolved: false },
     // A drawn idle, on a hidden canvas, resolves it.
-    { read: "First mate - idle", resolved: true },
+    { read: "Brain - idle", resolved: true },
   ]);
 });

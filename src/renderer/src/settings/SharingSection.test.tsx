@@ -107,7 +107,7 @@ describe("SharingSectionView", () => {
 
     const published = render({ ...OFF, termsPublished: true }, null);
     expect(published).toContain('data-setting="contribution"');
-    expect(published).toContain("Redacted records of your first mate&#x27;s own decisions");
+    expect(published).toContain("Redacted records of your brain&#x27;s own decisions");
   });
 
   it("shows no terms while they are unpublished, so no draft claims nothing is sent beside Diagnostics on", () => {

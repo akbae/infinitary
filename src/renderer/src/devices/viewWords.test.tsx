@@ -129,10 +129,10 @@ describe("controlling another Mac", () => {
     );
     // INF-4012 piece 2: a first mate there that still hears plain words says so, naming the side to update.
     expect(pillWords({ ...PRO, readOnly: "older-there", messagesWhileReading: true })).toBe(
-      "MacBook Pro has an older Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary there is updated.",
+      "MacBook Pro has an older Infinitary. Your brain still hears your messages, and buttons come back once Infinitary there is updated.",
     );
     expect(pillWords({ ...PRO, readOnly: "newer-there", messagesWhileReading: true })).toBe(
-      "MacBook Pro has a newer Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary on this computer is updated.",
+      "MacBook Pro has a newer Infinitary. Your brain still hears your messages, and buttons come back once Infinitary on this computer is updated.",
     );
     expect(changesOffWords(AWAY)).toBe("Changes are off until MacBook Pro is back");
     expect(notSentWords(AWAY)).toBe("Not sent. Your words stay here until MacBook Pro is back.");
@@ -316,7 +316,7 @@ describe("joining another Mac at first launch", () => {
 
   it("offers two chips under the provider chips, and an aside that takes only a pasted link", () => {
     const closed = render({ step: "closed" });
-    expect(closed).toContain("Your first mate is on another computer");
+    expect(closed).toContain("Your brain is on another computer");
     expect(closed).toContain("Paste its link");
     // INF-1827: Join by its address sits beside it, a button of its own, so Tab reaches both.
     expect(closed).toMatch(
@@ -334,13 +334,13 @@ describe("joining another Mac at first launch", () => {
   it("confirms the address the link names before this Mac sends anything", () => {
     const confirm = render({ step: "confirm", address: "192.168.1.20", runsWork: false });
     expect(confirm).toContain(
-      "Your first mate stays on the computer at <code>192.168.1.20</code>. Control it from here?",
+      "Your brain stays on the computer at <code>192.168.1.20</code>. Control it from here?",
     );
     expect(confirm).toContain(
-      "This computer shows your first mate. Its cards, tasks and conversation stay on that computer.",
+      "This computer shows your brain. Its cards, tasks and conversation stay on that computer.",
     );
     expect(confirm).toContain(
-      "To keep your first mate on this computer instead, cancel and set it up here.",
+      "To keep your brain on this computer instead, cancel and set it up here.",
     );
     expect(confirm).toContain("Control it from here");
     expect(confirm).not.toContain(JOIN_RUNS_WORK);
@@ -365,7 +365,7 @@ describe("joining another Mac at first launch", () => {
     });
     expect(html).toContain("data-join-work-only");
     expect(html).toContain(
-      "This link lets this computer take work for the first mate on the computer at <code>192.168.1.20</code>. It cannot control it.",
+      "This link lets this computer take work for the brain on the computer at <code>192.168.1.20</code>. It cannot control it.",
     );
     expect(html).toContain("It runs only the projects you give it, with sign-ins of its own.");
     expect(html).toContain("Take work for it");
@@ -376,7 +376,7 @@ describe("joining another Mac at first launch", () => {
   it("says a link that only takes work cannot join a computer that only controls", () => {
     const refused = render({ step: "refused", refused: "kind", address: null, workOnly: true });
     expect(refused).toContain(
-      "That link only takes work, and this computer only controls your first mate. Make a link there with Can control your first mate on.",
+      "That link only takes work, and this computer only controls your brain. Make a link there with Can control your brain on.",
     );
     expect(refused).not.toContain("another user");
   });
@@ -498,7 +498,7 @@ describe("joining another computer by its address at first launch", () => {
       byAddress: true,
     });
     expect(confirm).toContain(
-      "Your first mate stays on the computer at <code>studio</code>. Control it from here?",
+      "Your brain stays on the computer at <code>studio</code>. Control it from here?",
     );
     expect(confirm).toContain(JOIN_RUNS_WORK);
     const refused = render({

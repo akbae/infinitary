@@ -59,7 +59,7 @@ describe("localSeatDescription", () => {
         active: { model: "qwen3:8b", host: "localhost:11434", source: "setting" },
       }),
     ).toBe(
-      "Your first mate runs on qwen3:8b at localhost:11434; crewmates route as usual. A change binds at the next idle moment.",
+      "Your brain runs on qwen3:8b at localhost:11434; crewmates route as usual. A change binds at the next idle moment.",
     );
     expect(
       localSeatDescription({

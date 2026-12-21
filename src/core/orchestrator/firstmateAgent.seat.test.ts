@@ -92,9 +92,9 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     // One card for the pause, in product words: never the client's own.
     expect(t.cards().map((card) => card.id)).toEqual(["card-fm-no-headroom"]);
     const card = t.cards()[0] as Card;
-    expect(card.title).toBe("Your first mate needs you to sign in again");
+    expect(card.title).toBe("Your brain needs you to sign in again");
     expect(card.body).toBe(
-      "Claude needs you to sign in again. Your messages are kept. Your first mate picks them up once you sign in.",
+      "Claude needs you to sign in again. Your messages are kept. Your brain picks them up once you sign in.",
     );
     expect(JSON.stringify(card)).not.toContain("/login");
     expect(card.actions).toEqual([
@@ -103,7 +103,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
         effect: { kind: "host", op: "restore-account", arg: CLAUDE_ACCOUNT },
       }),
     ]);
-    expect(notes(t.events)).toContain("Your first mate paused: Claude needs you to sign in again.");
+    expect(notes(t.events)).toContain("Your brain paused: Claude needs you to sign in again.");
     expect(t.ledger.at(-1)).toMatchObject({
       taskId: "firstmate",
       provider: "anthropic-claude",
@@ -119,7 +119,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     await ticksPass(t.agent, 1);
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(t.cards()).toEqual([]);
     expect(seat.prompts).toHaveLength(2);
     expect(seat.prompts[1]).toContain("hello");
@@ -157,7 +157,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
         effect: { kind: "host", op: "restore-account", arg: CLAUDE_ACCOUNT },
       }),
     ]);
-    expect(notes(t.events)).toContain(`Your first mate paused: ${sentence}`);
+    expect(notes(t.events)).toContain(`Your brain paused: ${sentence}`);
 
     await t.agent.converse("still there?");
     await tick();
@@ -166,9 +166,9 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(`${card.title} ${card.body} ${kept}`).not.toMatch(/sign in/i);
   });
 
-  // The same plan: the first mate's sign-in card, raised when a failure
+  // The same plan: the brain's sign-in card, raised when a failure
   // carries no cut-off class, names the refused access in its title too.
-  it("titles the first mate's sign-in card for a refused Claude access, never a sign-in", async () => {
+  it("titles the brain's sign-in card for a refused Claude access, never a sign-in", async () => {
     const t = await claudeLoginSeat();
     t.account(CLAUDE_ACCOUNT).access = "claude-settings";
     await t.agent.converse("hello");
@@ -176,7 +176,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     await tick();
     const card = t.cards().find((each) => each.id === "card-fm-auth");
     expect(card?.title).toBe(CLAUDE_ACCESS_SIGN_IN_TITLE);
-    expect(card?.body).toBe(claudeAccessRefusedText("Your first mate", "claude-settings"));
+    expect(card?.body).toBe(claudeAccessRefusedText("Your brain", "claude-settings"));
   });
 
   it("a Mac with no client to run the seat pauses it with the client's sentence, not a failure (W1 S12)", async () => {
@@ -188,9 +188,9 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     expect(t.cards().map((card) => card.id)).toEqual(["card-fm-no-headroom"]);
     const card = t.cards()[0] as Card;
-    expect(card.title).toBe("Your first mate cannot run on this computer right now");
+    expect(card.title).toBe("Your brain cannot run on this computer right now");
     expect(card.body).toBe(
-      `${missing} Your messages are kept. Your first mate picks them up once it can run.`,
+      `${missing} Your messages are kept. Your brain picks them up once it can run.`,
     );
     expect(captainRows(t.inbox)).toEqual(["hello"]);
 
@@ -213,7 +213,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     t.agent.onCutOffChanged();
     await tick();
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(2);
     expect(seat.prompts[1]).toContain("hello");
   });
@@ -236,13 +236,11 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     await cutOffTurn(seat, { class: "no_headroom", resetsAt });
 
     const card = t.cards().find((entry) => entry.id === "card-fm-no-headroom") as Card;
-    expect(card.title).toBe("Your first mate has used up its allowance");
-    expect(card.body).toContain(
-      "No connected account has allowance left for your first mate right now",
-    );
+    expect(card.title).toBe("Your brain has used up its allowance");
+    expect(card.body).toContain("No connected account has allowance left for your brain right now");
     expect(card.body).toContain("Your messages are kept. It will resume when one resets.");
     expect(notes(t.events)).toContain(
-      "Your first mate paused: Claude has used up its allowance (resets Fri).",
+      "Your brain paused: Claude has used up its allowance (resets Fri).",
     );
     // The wake is released through the honest retry, never before the reset.
     const [row] = t.inbox.allFor(FIRSTMATE_RECIPIENT);
@@ -253,7 +251,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     await ticksPass(t.agent, 1);
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(3);
     expect(seat.prompts[2]).toContain("check the build");
   });
@@ -337,7 +335,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     read();
     await tick();
     expect(card()).toBeUndefined();
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(2);
     expect(seat.prompts[1]).toContain("hello");
     t.agent.onQuotaRefreshed();
@@ -353,7 +351,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     expect(t.noted).toEqual([{ accountId: CLAUDE_ACCOUNT, cutOff: { class: "refused" } }]);
     const card = t.cards().find((entry) => entry.id === "card-fm-refused") as Card;
-    expect(card.title).toBe("Claude is not answering your first mate right now");
+    expect(card.title).toBe("Claude is not answering your brain right now");
     // Signing in again does not clear a refusal, so the card never says it does.
     expect(card.body).not.toMatch(/sign in/i);
     expect(card.body).toContain("Then choose Try Claude again.");
@@ -362,7 +360,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
       ["open-settings", "Open settings", { kind: "open", target: "settings" }],
     ]);
     expect(notes(t.events)).toContain(
-      "Claude is not answering your first mate right now; your messages are kept.",
+      "Claude is not answering your brain right now; your messages are kept.",
     );
 
     await ticksPass(t.agent, 4);
@@ -392,8 +390,8 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     // Rung 2: one card that asks, carrying the refusal's own way back too.
     expect(t.cards().map((card) => card.id)).toEqual(["card-fm-flagship-move"]);
     const card = t.cards()[0] as Card;
-    expect(card.title).toBe("Claude is not answering your first mate right now");
-    expect(card.body).toContain("Move your first mate to Codex in the meantime?");
+    expect(card.title).toBe("Claude is not answering your brain right now");
+    expect(card.body).toContain("Move your brain to Codex in the meantime?");
     expect(card.actions.map((action) => [action.id, action.effect])).toEqual([
       ["move-flagship", { kind: "host", op: "move-flagship", arg: "openai-codex" }],
       ["try-again", { kind: "host", op: "try-again", arg: CLAUDE_ACCOUNT }],
@@ -417,7 +415,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
       class: "refused",
     });
     expect(notes(t.events)).toContain(
-      "Your first mate moved to Codex (gpt-5.5); it starts a new conversation there.",
+      "Your brain moved to Codex (gpt-5.5); it starts a new conversation there.",
     );
     // The first turn on the new seat is told it moved, with what it cannot read back.
     const codex = t.sessions[1] as FakeSession;
@@ -439,11 +437,11 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     await ticksPass(t.agent, 1);
-    expect(notes(t.events)).toContain("Claude can serve your first mate again.");
+    expect(notes(t.events)).toContain("Claude can serve your brain again.");
     const back = t.cards().find((entry) => entry.id === "card-fm-move-back") as Card;
-    expect(back.title).toBe("Move your first mate back to Claude?");
+    expect(back.title).toBe("Move your brain back to Claude?");
     expect(back.body).toBe(
-      "Claude can serve your first mate again. Your first mate stays on Codex until you choose.",
+      "Claude can serve your brain again. Your brain stays on Codex until you choose.",
     );
     expect(back.actions.map((action) => action.effect)).toEqual([
       { kind: "host", op: "move-flagship", arg: "anthropic-claude" },
@@ -497,7 +495,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     await tick();
     expect(t.specs).toHaveLength(1);
     const move = t.cards().find((entry) => entry.id === "card-fm-flagship-move") as Card;
-    expect(move.title).toBe("Your first mate needs you to sign in again");
+    expect(move.title).toBe("Your brain needs you to sign in again");
     expect(move.actions.map((action) => [action.label, action.effect])).toEqual([
       ["Move to Grok", { kind: "host", op: "move-flagship", arg: "xai" }],
       ["Sign in", { kind: "host", op: "restore-account", arg: "acct_codex" }],
@@ -508,7 +506,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     t.supervisor.close("card-fm-flagship-move");
     await ticksPass(t.agent, 1);
     const bench = t.cards().find((entry) => entry.id === "card-fm-no-headroom") as Card;
-    expect(bench.title).toBe("Your first mate needs you to sign in again");
+    expect(bench.title).toBe("Your brain needs you to sign in again");
     expect(bench.actions.map((action) => action.label)).toEqual(["Sign in"]);
   });
 
@@ -518,7 +516,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const seat = t.sessions[0] as FakeSession;
     await cutOffTurn(seat, { class: "refused" });
     const saved = keptMessageWords(
-      "Claude is not answering your first mate right now.",
+      "Claude is not answering your brain right now.",
       "refused",
       "Claude",
     );
@@ -546,13 +544,13 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(captainRows(t.inbox)).toEqual(["hello", "are you there?", "still nothing?"]);
     expect(notes(t.events).filter((note) => note === saved)).toHaveLength(2);
     expect(saved).toBe(
-      "Your message is saved. Claude is not answering your first mate right now. Your first mate answers it once Claude answers again, or choose another model for your first mate in Settings, under Intelligence.",
+      "Your message is saved. Claude is not answering your brain right now. Your brain answers it once Claude answers again, or choose another model for your brain in Settings, under Intelligence.",
     );
 
     t.account(CLAUDE_ACCOUNT).cutOff = undefined;
     t.agent.onCutOffChanged();
     await tick();
-    expect(notes(t.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(t.events)).toContain("Your brain is answering again on Claude.");
     expect(seat.prompts).toHaveLength(2);
   });
 
@@ -660,7 +658,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
 
     // The account holds no fact, so the seat serves: the turn is an ordinary
     // failure, and the feed hears it as one (no `paused` mark).
-    expect(t.cards().map((card) => card.title)).toEqual(["Your first mate hit a problem"]);
+    expect(t.cards().map((card) => card.title)).toEqual(["Your brain hit a problem"]);
     const failed = t.events.find((event) => event.type === "turn_failed");
     expect(failed).toMatchObject({ cutOff: { class: "no_headroom" } });
     expect(failed).not.toHaveProperty("paused");
@@ -698,7 +696,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     after.account(CLAUDE_ACCOUNT).cutOff = undefined;
     after.agent.pokeInbox();
     await tick();
-    expect(notes(after.events)).toContain("Your first mate is answering again on Claude.");
+    expect(notes(after.events)).toContain("Your brain is answering again on Claude.");
     expect(after.supervisor.cards.snapshot()).toEqual([]);
     expect((after.sessions[0] as FakeSession).prompts[0]).toContain("hello");
   });
@@ -707,7 +705,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     const t = await claudeLoginSeat();
     t.supervisor.cards.hostCards.addFirstmatePauseCard({
       pause: "refused",
-      body: "Claude is not answering your first mate right now.",
+      body: "Claude is not answering your brain right now.",
       accountId: CLAUDE_ACCOUNT,
       providerName: "Claude",
     });
@@ -744,13 +742,13 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     await t.agent.converse("second");
     await tick();
     expect(t.cards().map((card) => [card.id, card.title])).toEqual([
-      ["card-fm-flagship-move", "Your first mate needs you to sign in again"],
+      ["card-fm-flagship-move", "Your brain needs you to sign in again"],
     ]);
   });
 
   // INF-13003's finding 1: after a move, "A provider needs sign in" stayed up for hours though
-  // the first mate was answering again. A turn that ends clean takes it down.
-  it("takes the first mate's sign-in card down once a turn ends clean", async () => {
+  // the brain was answering again. A turn that ends clean takes it down.
+  it("takes the brain's sign-in card down once a turn ends clean", async () => {
     const t = setupWithFlagship({
       accounts: [
         { id: "acct_codex", providerId: "openai-codex", label: "Personal", enabled: true },
@@ -796,7 +794,7 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
   });
 });
 
-// Guardrails before the first mate's split (INF-2625's plan, the seat's
+// Guardrails before the brain's split (INF-2625's plan, the seat's
 // row): the seat's own test reached 78% of its branches and no other test
 // reaches the seat, so each branch the split moves is pinned here first.
 describe("the seat's other ways: Settings, the way back, holds and moves (INF-2625 guardrails)", () => {
@@ -851,9 +849,9 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     return { t, back };
   }
 
-  // INF-6693's plan: each Settings choice reaches the first mate's session spec,
+  // INF-6693's plan: each Settings choice reaches the brain's session spec,
   // read again at each use, so a changed choice needs no new session.
-  it("the first mate's session takes the saved summary point at each read", async () => {
+  it("the brain's session takes the saved summary point at each read", async () => {
     const f = setup();
     await f.agent.converse("first");
     const rule = () => compactionNow(f.specs[0]?.compaction);
@@ -1014,12 +1012,12 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.settings.getFirstmateModel()).toEqual(CODEX_MODEL);
     expect(t.agent.boundAccount()).toBe("acct_codex");
     expect(t.ledger.slice(ledgered).filter((row) => row.reasons[0] === "seat pinned")).toEqual([]);
-    expect(notes(t.events).filter((text) => text.startsWith("Your first mate moved"))).toEqual([]);
+    expect(notes(t.events).filter((text) => text.startsWith("Your brain moved"))).toEqual([]);
   });
 
   it("offers the way back before a seat attaches without naming where it stays, and a Settings pick withdraws it", async () => {
     const { t, back } = await movedOffClaude();
-    expect(back()?.body).toBe("Claude can serve your first mate again.");
+    expect(back()?.body).toBe("Claude can serve your brain again.");
     expect(t.settings.getFirstmateMovedFrom()).toMatchObject({ offered: true });
 
     await t.agent.applyModelSetting(CODEX_MODEL);
@@ -1073,7 +1071,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.settings.getFirstmateMovedFrom()).toBeNull();
     expect(t.ledger.filter((row) => row.reasons[0] === "seat move-back-declined")).toHaveLength(1);
     expect(notes(t.events)).toContain(
-      "Your first mate stays on Codex. Change it any time in Settings → Intelligence.",
+      "Your brain stays on Codex. Change it any time in Settings → Intelligence.",
     );
 
     t.account(CLAUDE_ACCOUNT).cutOff = { class: "refused" };
@@ -1088,7 +1086,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
 
   // Formal verification (bounded check, INF-9313 part 1):
   // Rule: After Stay, no move-back offer is raised until the person moves the
-  // first mate off a paused account again.
+  // brain off a paused account again.
   // Its 258 sequences each move a fresh seat: 7.5 s on Linux when the 5 s default
   // ended it, 2.1 s at the fastest on a Mac (docs/test-cohorts.md, "Budgets").
   it("bounded check: after Stay, no move-back offer is raised until a new move off a paused account", async () => {
@@ -1310,7 +1308,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     await tick();
     expect(t.agent.boundAccount()).toBe("acct_b");
     expect(notes(t.events)).toContain(
-      "Your first mate moved to Work #2 - its previous account is no longer available.",
+      "Your brain moved to Work #2 - its previous account is no longer available.",
     );
     expect(t.ledger.at(-1)).toMatchObject({
       accountId: "acct_b",
@@ -1346,7 +1344,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     const card = t.cards().find((entry) => entry.id === "card-fm-flagship-move") as Card;
     expect(card.body).toBe(
       // The check time is the stand-in reading's own.
-      `Your first mate's Codex accounts have used up their allowance (Personal resets Fri; Work #2 resets Fri). Your messages are kept. Checked at ${clockTime(0)}. Move your first mate to Grok until then?`,
+      `Your brain's Codex accounts have used up their allowance (Personal resets Fri; Work #2 resets Fri). Your messages are kept. Checked at ${clockTime(0)}. Move your brain to Grok until then?`,
     );
   });
 
@@ -1363,8 +1361,8 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.cards().map((card) => [card.id, card.title, card.body])).toEqual([
       [
         "card-fm-no-headroom",
-        "Your first mate needs an account",
-        "Your first mate's account was disconnected and no other account can serve it. Connect an account to continue.",
+        "Your brain needs an account",
+        "Your brain's account was disconnected and no other account can serve it. Connect an account to continue.",
       ],
     ]);
     expect(captainRows(t.inbox)).toEqual(["second"]);
@@ -1384,13 +1382,13 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.cards().map((card) => [card.id, card.title, card.body])).toEqual([
       [
         "card-fm-no-headroom",
-        "Your first mate needs an account",
-        "Your first mate's account was disconnected and no other account can serve it. Connect an account to continue.",
+        "Your brain needs an account",
+        "Your brain's account was disconnected and no other account can serve it. Connect an account to continue.",
       ],
     ]);
     expect(notes(t.events)).toEqual([
-      "Your first mate paused: That account no longer exists.",
-      "Your message is saved. That account no longer exists. Your first mate answers it once an account can run it, or choose another model for your first mate in Settings, under Intelligence.",
+      "Your brain paused: That account no longer exists.",
+      "Your message is saved. That account no longer exists. Your brain answers it once an account can run it, or choose another model for your brain in Settings, under Intelligence.",
     ]);
     expect(t.ledger.at(-1)?.reasons).toEqual([
       "seat paused",
@@ -1424,11 +1422,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     expect(t.specs).toHaveLength(1);
     expect(codex.prompts).toHaveLength(1);
     expect(t.cards().map((card) => [card.id, card.title, card.body])).toEqual([
-      [
-        "card-fm-turn-failure",
-        "Your first mate hit a problem",
-        "Claude cannot run your first mate.",
-      ],
+      ["card-fm-turn-failure", "Your brain hit a problem", "Claude cannot run your brain."],
     ]);
     expect(captainRows(t.inbox)).toEqual(["second"]);
   });
@@ -1469,7 +1463,7 @@ describe("the seat's other ways: Settings, the way back, holds and moves (INF-26
     // The failure card's words are owned by firstmateAgent.flagship.test.ts
     // ("the seat seam"); this path only has to reach that same failure.
     expect(t.cards().map((card) => card.id)).toEqual(["card-fm-turn-failure"]);
-    expect(t.cards()[0]?.body).toContain("Claude cannot run your first mate.");
+    expect(t.cards()[0]?.body).toContain("Claude cannot run your brain.");
   });
 });
 
@@ -1505,7 +1499,7 @@ describe("a quit while the seat attaches: nothing it started writes after the qu
   // after its cleanup, holding firstmate/home and firstmate/sessions. The core's
   // quit let go of the seat but not of an attach still in flight, which made
   // those folders once its wait ended.
-  it("a quit while the local model is still starting makes no first mate folders and opens no session", async () => {
+  it("a quit while the local model is still starting makes no brain folders and opens no session", async () => {
     const f = setup();
     let started!: () => void;
     const starting = new Promise<void>((resolve) => {

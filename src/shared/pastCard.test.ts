@@ -37,13 +37,13 @@ describe("pastCardEndingWords", () => {
   };
 
   it("credits a body script's choice to its card's author, never the captain", () => {
-    expect(pastCardEndingWords(scripted)).toBe("Your first mate chose Keep this chart");
+    expect(pastCardEndingWords(scripted)).toBe("Your brain chose Keep this chart");
     expect(pastCardEndingWords({ ...scripted, author: "crewmate" })).toBe(
       "Its crewmate chose Keep this chart",
     );
     // A host card's script chooses for the first mate, as its resolution does.
     expect(pastCardEndingWords({ ...scripted, author: "host" })).toBe(
-      "Your first mate chose Keep this chart",
+      "Your brain chose Keep this chart",
     );
   });
 

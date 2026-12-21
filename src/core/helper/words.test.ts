@@ -19,7 +19,7 @@ describe("what a person reads in Terminal", () => {
     ]);
     expect(helperWords.ask(here, "builder")).toEqual([
       "Infinitary on this computer asks the user builder to run its work.",
-      "Builder only runs work and cannot control your first mate.",
+      "Builder only runs work and cannot control your brain.",
       "Like every user on this computer, it can read files in your home folder, outside private folders such as Desktop and Documents.",
     ]);
   });

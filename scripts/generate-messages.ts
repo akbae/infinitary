@@ -714,6 +714,13 @@ function androidMessageFiles(english: Catalog, catalogs: Map<string, Catalog>): 
   return files;
 }
 
+/**
+ * This fork calls the first mate "brain". Renaming English as it compiles,
+ * not in the catalog, covers messages added upstream and keeps merges clean.
+ */
+export const renamed = (english: string): string =>
+  english.replace(/\b([Ff])irst [Mm]ate/g, (_, first: string) => (first === "F" ? "Brain" : "brain"));
+
 /** Every catalog checked and compiled: the compiled file's text, the panels' and the phone's files by path, and each problem found. */
 export function compileCatalogs(sources: Record<string, string>, infoPlist?: string, shortcutsSwift?: string): {
   output: string;
@@ -725,7 +732,7 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
   facts: Fact[];
 } {
   const problems: string[] = [];
-  const englishSource = sources[SOURCE_LANGUAGE];
+  const englishSource = sources[SOURCE_LANGUAGE] === undefined ? undefined : renamed(sources[SOURCE_LANGUAGE]);
   if (englishSource === undefined)
     return {
       output: "",

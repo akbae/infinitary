@@ -63,7 +63,7 @@ test("Start the first mate when that computer signs in is ticked, and the pick g
   // Section: ticked as the list opens, with the focus on Not now, so Enter never moves.
   const aside = await openList();
   const choice = aside.querySelector('input[type="checkbox"]') as HTMLInputElement;
-  expect(choice.labels?.[0]?.textContent).toBe(`Start the first mate when ${label} signs in`);
+  expect(choice.labels?.[0]?.textContent).toBe(`Start the brain when ${label} signs in`);
   expect(choice.checked).toBe(true);
   expect((document.activeElement as HTMLElement | null)?.innerText.trim()).toBe(
     m.settingsDevicesMoveNotNow(),

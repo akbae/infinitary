@@ -78,7 +78,7 @@ export const CLAUDE_ACCESS_PAUSED_SENTENCE: Record<ClaudeAccessSource, string> =
 export const CLAUDE_ACCESS_SIGN_IN_TITLE = "Claude refused the sign-in set up for Claude Code";
 
 /** The first mate's pause card's title on a refused access. */
-export const CLAUDE_ACCESS_PAUSE_TITLE = "Your first mate's Claude sign-in was refused";
+export const CLAUDE_ACCESS_PAUSE_TITLE = "Your brain's Claude sign-in was refused";
 
 /**
  * The plain line when Claude refused the access - under the first mate's

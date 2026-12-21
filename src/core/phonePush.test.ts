@@ -1162,8 +1162,8 @@ describe("each phone's box of letters", () => {
 });
 
 // INF-7038's approved plan, Part 2, with the captain's answers: the phone waits only while
-// someone is at a computer showing the first mate. A window in front with nobody at it, on the
-// computer whose program runs the first mate, no longer holds the phone quiet; a first mate
+// someone is at a computer showing the brain. A window in front with nobody at it, on the
+// computer whose program runs the brain, no longer holds the phone quiet; a brain
 // whose program reads no computer of its own keeps the rule before, quiet while focused.
 describe("the phone sender beside a window that has the focus", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -1222,10 +1222,10 @@ describe("the phone sender beside a window that has the focus", () => {
   });
 });
 
-// INF-14374's approved plan, part 1: a phone is never the first mate's computer, so the push of
+// INF-14374's approved plan, part 1: a phone is never the brain's computer, so the push of
 // a card that computer wrote itself names it before it is sealed, as a window on another
 // computer names the card; a card someone else wrote keeps its words.
-describe("the push of a card the first mate's computer wrote itself", () => {
+describe("the push of a card the brain's computer wrote itself", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("names that computer where its words say this computer, and only on its own cards", () => {
@@ -1267,7 +1267,7 @@ describe("the push of a card the first mate's computer wrote itself", () => {
     expect(pushed.map((card) => [card.cardId, card.body])).toEqual([
       [
         "card-sign-in-codex",
-        "Sign in to Codex on Mac mini\nYour first mate moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your first mate and crew can use it.",
+        "Sign in to Codex on Mac mini\nYour brain moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your brain and crew can use it.",
       ],
       [
         "card-crewmate",

@@ -56,7 +56,7 @@ describe("taskMovesOf", () => {
   // (the captain's message 7874).
   it("turns Start and the queue moves off for a task handed to the first mate, and keeps Drop", () => {
     const handed = task({ firstmate: "handed" });
-    const off = { ok: false, text: "It is with your first mate." };
+    const off = { ok: false, text: "It is with your brain." };
     expect(taskMovesOf(handed)?.["start-task"]).toEqual(off);
     expect(taskMovesOf(handed)?.["queue-task"]).toEqual(off);
     expect(taskMovesOf(handed)?.["unqueue-task"]).toEqual(off);

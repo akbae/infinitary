@@ -664,7 +664,7 @@ export class TaskPlacement {
               reason:
                 record.startPolicy === "when-ready"
                   ? waitWords(record.shape?.placement_wait ?? UNCOMPARED_WAIT)
-                  : "Your first mate chooses a computer when this task starts. It stays there.",
+                  : "Your brain chooses a computer when this task starts. It stays there.",
             }
           : {}),
     };

@@ -239,7 +239,7 @@ export function captainActionResult(action: CaptainAction): string {
         "Ran in your terminal"
       : "Confirmed by you"
     : action.state === "checked"
-      ? "Checked by your first mate"
+      ? "Checked by your brain"
       : action.state === "cancelled"
         ? action.carriedBy
           ? m.feedCarriedOnBy({ key: action.carriedBy })

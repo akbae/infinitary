@@ -68,7 +68,7 @@ describe("the first mate's start of a change its crew stopped", () => {
     await f.startNow({ reason });
     expect(f.tasks.get("change")?.backlogSince ?? null).toBeNull();
     expect(f.lines()).toContain(
-      "Your first mate started this task again from the backlog: The maintainer replied that the runner pin can go ahead. Its crewmate carries on in the same conversation.",
+      "Your brain started this task again from the backlog: The maintainer replied that the runner pin can go ahead. Its crewmate carries on in the same conversation.",
     );
   });
 
@@ -79,7 +79,7 @@ describe("the first mate's start of a change its crew stopped", () => {
     await f.startNow();
     expect(f.tasks.get("change")?.backlogSince ?? null).toBeNull();
     expect(f.lines()).toContain(
-      "Your first mate started this task again from the backlog on your words: “the maintainer said yes, start the runner change again”. Its crewmate carries on in the same conversation.",
+      "Your brain started this task again from the backlog on your words: “the maintainer said yes, start the runner change again”. Its crewmate carries on in the same conversation.",
     );
   });
 });

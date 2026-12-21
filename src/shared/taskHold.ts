@@ -36,7 +36,7 @@ export type LevelWaitCause = "empty" | "pictures";
 export type TaskHoldWords = { title: string; text: string };
 
 /** The ask's own way out: Firstmate may start it lower with the captain's word. */
-const SOONER = "Ask your first mate to start it sooner on another model.";
+const SOONER = "Ask your brain to start it sooner on another model.";
 
 /** Where the captain places a model at a level. */
 const MODELS_PLACE = "Settings → Intelligence → Models";
@@ -76,12 +76,12 @@ export function taskHoldWords(hold: TaskHold): TaskHoldWords {
     case "level":
       return {
         title: `Waiting for ${levelModel(hold.level)}`,
-        text: `Your first mate set it to wait until ${levelModel(hold.level)} has allowance. It starts by itself once one does.`,
+        text: `Your brain set it to wait until ${levelModel(hold.level)} has allowance. It starts by itself once one does.`,
       };
     case "plan":
       return {
         title: `Waiting for ${hold.provider} allowance`,
-        text: `Your first mate set it to wait until your ${hold.provider} plan has allowance again. It starts by itself once it does.`,
+        text: `Your brain set it to wait until your ${hold.provider} plan has allowance again. It starts by itself once it does.`,
       };
     case "time": {
       const at = new Date(hold.until);
@@ -89,7 +89,7 @@ export function taskHoldWords(hold: TaskHold): TaskHoldWords {
       const time = formatTime(at, { hour: "numeric", minute: "2-digit" });
       return {
         title: "Waiting for its start time",
-        text: `Your first mate set it to start on ${day} at ${time}. It starts by itself then.`,
+        text: `Your brain set it to start on ${day} at ${time}. It starts by itself then.`,
       };
     }
   }

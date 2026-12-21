@@ -1205,10 +1205,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         throw new Error(
           account
             ? (services.flagship.ineligibilityReason(account.id) ??
-                `${name} cannot run your first mate.`)
+                `${name} cannot run your brain.`)
             : providerServesRole(model.provider, "firstmate")
               ? `${name} is not connected.`
-              : `${name} cannot run your first mate.`,
+              : `${name} cannot run your brain.`,
         );
       }
       // Choosing a checked custom model is the explicit seat placement. Its
@@ -1348,8 +1348,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // the orchestrator to an account its seat cannot stand on.
       if (accountId !== null && !services.flagship.isEligible(accountId)) {
         throw new Error(
-          services.flagship.ineligibilityReason(accountId) ??
-            "That account cannot run your first mate.",
+          services.flagship.ineligibilityReason(accountId) ?? "That account cannot run your brain.",
         );
       }
       // The seat stands on an account of its model's provider; any other

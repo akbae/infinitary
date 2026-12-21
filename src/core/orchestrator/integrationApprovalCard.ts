@@ -56,7 +56,7 @@ export function integrationApprovalCard(
     ? `The crewmate on “${text(task.title)}”`
     : panel
       ? `Your panel “${text(panel.title)}”`
-      : "Your first mate";
+      : "Your brain";
   // Only a crewmate's ask that names its scope offers the rest of its task
   // (INF-2993). The footer draws the default last, so listing it after
   // Always allow draws it between Only this time and Always allow.
@@ -72,7 +72,7 @@ export function integrationApprovalCard(
     ? "the crewmate's words"
     : panel
       ? "the panel's manifest"
-      : "your first mate's words";
+      : "your brain's words";
   const place = placeOf(scope);
   // A kept github_write that offered words to make standing (docs/forge.md,
   // "A write that asks"): the same send, and the words the first mate keeps.

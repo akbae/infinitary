@@ -60,7 +60,7 @@ describe("the waiting line's words", () => {
       hold: { class: "no_headroom", provider: "Claude", resetsAt: AT_1_10 },
     });
     expect(spent).toBe(
-      "Saved, not sent yet: your Claude plan's allowance is used up and resets 1:10pm. It goes to crewmate 7 then, on its own. To go on sooner, ask your first mate to move the work to another model.",
+      "Saved, not sent yet: your Claude plan's allowance is used up and resets 1:10pm. It goes to crewmate 7 then, on its own. To go on sooner, ask your brain to move the work to another model.",
     );
     expect(words({ on: "account", hold: { class: "signed_out", provider: "Claude" } })).toContain(
       "Claude needs you to sign in again. Sign in from Settings, under Intelligence, and it goes to crewmate 7.",
@@ -103,7 +103,7 @@ describe("the waiting line's words", () => {
       },
     });
     expect(line).toBe(
-      "Saved, not sent yet: this task's model needs extra usage on your Claude plan, and it is used up. It goes to crewmate 7 on its own once extra usage has room again or the plan resets. To go on sooner, ask your first mate to move the work to another model.",
+      "Saved, not sent yet: this task's model needs extra usage on your Claude plan, and it is used up. It goes to crewmate 7 on its own once extra usage has room again or the plan resets. To go on sooner, ask your brain to move the work to another model.",
     );
   });
 

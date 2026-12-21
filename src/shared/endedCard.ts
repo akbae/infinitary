@@ -26,7 +26,7 @@ export const ENDED_CLOSE_CARD_LABEL = "Close card";
 const ENDED_CLOSE_REST = `${ENDED_CLOSE_LABEL} · nothing on it waits on you`;
 
 function enderWords(by: CardEnded["by"]): string {
-  return by === "firstmate" ? "Your first mate" : "Its crewmate";
+  return by === "firstmate" ? "Your brain" : "Its crewmate";
 }
 
 /**

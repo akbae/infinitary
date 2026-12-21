@@ -1294,7 +1294,7 @@ it("says to update an older home before sending further times, and sends one tim
       ["inf:automation:save", [save(several)]],
     ] as const)
       await expect(view.dispatch(channel, [...args] as never)).rejects.toThrow(
-        "Update Infinitary on the computer where your first mate lives before giving an automation several times a day.",
+        "Update Infinitary on the computer where your brain lives before giving an automation several times a day.",
       );
   }
   expect(invoke).not.toHaveBeenCalled();

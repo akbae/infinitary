@@ -141,7 +141,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     );
     await tick();
     expect(t.cards().find((card) => card.title === "A provider needs sign in")?.body).toBe(
-      "Your first mate could not reach Operator gateway, your custom connection. In Settings → Intelligence, press Edit on it, then Save to check it again.",
+      "Your brain could not reach Operator gateway, your custom connection. In Settings → Intelligence, press Edit on it, then Save to check it again.",
     );
   });
 
@@ -414,9 +414,9 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
   });
 
   // INF-3307's audit, row 15: a model picked while the seat is still
-  // attaching was saved and shown, but the first mate kept answering on the
+  // attaching was saved and shown, but the brain kept answering on the
   // model the attach had already resolved.
-  it("runs on a model picked while the first mate is still attaching", async () => {
+  it("runs on a model picked while the brain is still attaching", async () => {
     const entered = deferred<void>();
     const attach = deferred<void>();
     const t = setupWithFlagship({
@@ -486,12 +486,12 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     await tick();
     const card = t
       .cards()
-      .find((entry) => entry.title === "Your first mate has used up its allowance") as Card;
+      .find((entry) => entry.title === "Your brain has used up its allowance") as Card;
     expect(card.body).toBe(
       // The check time is the stand-in reading's own.
-      `Grok has used up its allowance (resets Fri). Your messages are kept. Checked at ${clockTime(0)}. Move your first mate to Codex until then?`,
+      `Grok has used up its allowance (resets Fri). Your messages are kept. Checked at ${clockTime(0)}. Move your brain to Codex until then?`,
     );
-    expect(card.body).toContain("Move your first mate to Codex");
+    expect(card.body).toContain("Move your brain to Codex");
   });
 
   it("records a Settings pick that moves the seat, and tells the new seat's first turn", async () => {
@@ -521,7 +521,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     });
     // Codex to Claude crosses backends, so the feed says the conversation is new (#1523).
     expect(notes(t.events)).toContain(
-      "Your first mate moved to Claude (claude-opus); it starts a new conversation there.",
+      "Your brain moved to Claude (claude-opus); it starts a new conversation there.",
     );
 
     await t.agent.converse("second");
@@ -555,12 +555,10 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     await t.agent.converse("second");
     await tick();
     const moved = t.events.flatMap((event) =>
-      event.type === "firstmate_note" && event.text.startsWith("Your first mate moved")
-        ? [event]
-        : [],
+      event.type === "firstmate_note" && event.text.startsWith("Your brain moved") ? [event] : [],
     );
     expect(moved.map((event) => event.text)).toEqual([
-      "Your first mate moved to Copilot (claude-sonnet-4.5); it keeps its conversation.",
+      "Your brain moved to Copilot (claude-sonnet-4.5); it keeps its conversation.",
     ]);
     const fact = moved[0]?.said;
     if (!fact) throw new Error("The move line carries no fact.");
@@ -586,7 +584,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     expect(t.specs[1]?.model).toEqual({ provider: "openai-codex", id: "gpt-5.4" });
     expect(t.agent.boundAccount()).toBe("acct_codex");
     expect(t.ledger).toHaveLength(ledgered);
-    expect(notes(t.events).filter((text) => text.startsWith("Your first mate moved"))).toEqual([]);
+    expect(notes(t.events).filter((text) => text.startsWith("Your brain moved"))).toEqual([]);
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM inbox WHERE ref = 'seat-moved'").get()).toEqual({
       n: 0,
     });
@@ -624,11 +622,11 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     expect(t.specs).toHaveLength(1);
     const card = t
       .cards()
-      .find((entry) => entry.title === "Your first mate has used up its allowance") as Card;
+      .find((entry) => entry.title === "Your brain has used up its allowance") as Card;
     expect(card.body).toBe(
-      `Personal has used up its allowance (resets Fri). Your messages are kept. Checked at ${clockTime(0)}. Move your first mate to Grok until then?`,
+      `Personal has used up its allowance (resets Fri). Your messages are kept. Checked at ${clockTime(0)}. Move your brain to Grok until then?`,
     );
-    expect(card.body).toContain("Move your first mate to Grok");
+    expect(card.body).toContain("Move your brain to Grok");
     const move = card.actions.find((action) => action.id === "move-flagship");
     expect(move?.effect).toEqual({ kind: "host", op: "move-flagship", arg: "xai" });
     // The parked turn is durable in the inbox.
@@ -662,7 +660,7 @@ describe("FirstmateAgent flagship binding (broker phase 6)", () => {
     expect((t.sessions[0] as FakeSession).prompts).toHaveLength(1);
     const card = t
       .cards()
-      .find((entry) => entry.title === "Your first mate has used up its allowance") as Card;
+      .find((entry) => entry.title === "Your brain has used up its allowance") as Card;
     expect(card.body).toContain("No connected account has allowance left");
     expect(card.body).toContain("resets Fri");
 
@@ -686,8 +684,8 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
     // The Pi seat is never asked to serve a Claude binding.
     expect(specs).toEqual([]);
     expect(turns).toEqual([{ trigger: "captain", failed: true, reason: "no_session" }]);
-    const card = cards().find((entry) => entry.title === "Your first mate hit a problem");
-    expect(card?.body).toContain("Claude cannot run your first mate.");
+    const card = cards().find((entry) => entry.title === "Your brain hit a problem");
+    expect(card?.body).toContain("Claude cannot run your brain.");
   });
 
   it("derives only a model the seat can serve: a refused Claude login's is passed over (W1 S12)", async () => {
@@ -792,7 +790,7 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
       expect(fresh.prompts.join("\n")).toContain("composer fix");
       expect(fresh.prompts.join("\n")).toContain("hello");
       expect(fresh.prompts.join("\n")).toContain("Keep the pasted image fix too");
-      expect(f.cards().some((c) => c.title === "Your first mate hit a problem")).toBe(false);
+      expect(f.cards().some((c) => c.title === "Your brain hit a problem")).toBe(false);
       fresh.emitTurnEnd("Hello, Captain.");
       fresh.resolveNextPrompt();
       await tick();
@@ -825,7 +823,7 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
       await tick();
     }
     expect(opened).toHaveLength(2);
-    expect(f.cards().some((c) => c.title === "Your first mate hit a problem")).toBe(true);
+    expect(f.cards().some((c) => c.title === "Your brain hit a problem")).toBe(true);
     expect(f.agent.isBusy()).toBe(false);
   });
 
@@ -1087,7 +1085,7 @@ describe("the Claude seat starts over when its instructions change (docs/claude-
       },
     ]);
     expect(notes(t.events)).toContain(
-      "Your first mate's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
+      "Your brain's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
     );
     expect(seatMovedRows(t)).toEqual({ n: 1 });
     // This very turn is told, with the turns the new session has not seen.
@@ -1154,7 +1152,7 @@ describe("the Claude seat starts over when its instructions change (docs/claude-
     expect(after.settings.getFirstmateClaudeSession()).toBe("claude-renewed");
     expect(after.ledger.map((row) => row.reasons[0])).toEqual(["seat renewed"]);
     expect(notes(after.events)).toContain(
-      "Your first mate's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
+      "Your brain's instructions changed, so it carries on in a new conversation on Claude (claude-opus).",
     );
     const prompt = (after.sessions[0] as FakeSession).prompts[0];
     expect(prompt).toContain("[fm-op] Your instructions changed");
@@ -1212,11 +1210,11 @@ describe("Firstmate Auto shares one allowance-ranked pool across serving backend
   });
 });
 
-// The ask: remove the first mate's Antigravity seat; Antigravity runs
-// crewmates only. A first mate saved on an Antigravity model moves at the
+// The ask: remove the brain's Antigravity seat; Antigravity runs
+// crewmates only. A brain saved on an Antigravity model moves at the
 // next start to the Auto pick among the other subscriptions, saved, named on
 // one card, and its first turn gets the seat-moved wake with the digest.
-describe("a first mate saved on Antigravity", () => {
+describe("a brain saved on Antigravity", () => {
   const SAVED = { provider: "google-antigravity", id: "gemini-3-pro" };
 
   it("moves to the Auto pick at the next start, names it on one card and tells its first turn", async () => {
@@ -1247,10 +1245,10 @@ describe("a first mate saved on Antigravity", () => {
     expect(t.specs[0]?.binding).toMatchObject({ backend: "pi" });
     const moved = t.cards().filter((card) => card.id === "card-fm-crew-only");
     expect(moved).toHaveLength(1);
-    expect(moved[0]?.title).toBe("Your first mate moved to gpt-5.5");
+    expect(moved[0]?.title).toBe("Your brain moved to gpt-5.5");
     expect(moved[0]?.body).toBe(
-      "<p>Antigravity now runs only your crew, so Infinitary moved your first mate to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
-        "<p>To choose another model for your first mate, open Settings → Intelligence.</p>",
+      "<p>Antigravity now runs only your crew, so Infinitary moved your brain to gpt-5.5, on another of your subscriptions. It carries on from your recent conversation.</p>" +
+        "<p>To choose another model for your brain, open Settings → Intelligence.</p>",
     );
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM inbox WHERE ref = 'seat-moved'").get()).toEqual({
       n: 1,
@@ -1291,7 +1289,7 @@ describe("a first mate saved on Antigravity", () => {
 
   // Signing in again to a provider whose catalog roles leave out the first
   // mate cannot seat it, so the card asks for a subscription that can.
-  it("with no other subscription, asks for one that can serve the first mate, naming no sign-in to Antigravity", async () => {
+  it("with no other subscription, asks for one that can serve the brain, naming no sign-in to Antigravity", async () => {
     const t = setupWithFlagship({
       accounts: [
         { id: "acct_agy", providerId: "google-antigravity", label: "Personal", enabled: true },

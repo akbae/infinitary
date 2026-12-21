@@ -53,7 +53,7 @@ export const LINK_WORDS = {
     "Quit it and start it again, then run this again.",
   ],
   controls: [
-    `Infinitary here controls your first mate on another ${COMPUTER.one}.`,
+    `Infinitary here controls your brain on another ${COMPUTER.one}.`,
     `Make the link on that ${COMPUTER.one} instead.`,
   ],
   refused: (reason: string) => [`Infinitary here could not make a link: ${reason}`],

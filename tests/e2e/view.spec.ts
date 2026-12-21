@@ -183,7 +183,7 @@ function seedHome(dir: string) {
     priority: 90,
     meta: "Claude",
     title: SIGN_IN_CARD,
-    body: "<p>Your first mate and its crewmates cannot use this account until you sign in.</p>",
+    body: "<p>Your brain and its crewmates cannot use this account until you sign in.</p>",
     actions: [
       {
         id: "sign-in",

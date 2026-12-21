@@ -38,7 +38,7 @@ test.afterEach(async () => {
 });
 
 function character(page: Page) {
-  return page.getByRole("img", { name: /^First mate - / });
+  return page.getByRole("img", { name: /^Brain - / });
 }
 
 function picture(page: Page): Promise<string> {

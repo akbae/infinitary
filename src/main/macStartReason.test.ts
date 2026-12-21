@@ -48,7 +48,7 @@ describe("the stopped notice's macOS reason", () => {
         ...(reason ? { macStartDiagnostic: reason } : {}),
       }),
     ).toBe(
-      "macOS could not start your first mate: Service could not initialize: posix_spawn(/Applications/Infinitary.app/Contents/MacOS/Infinitary), error 0xd - Permission denied",
+      "macOS could not start your brain: Service could not initialize: posix_spawn(/Applications/Infinitary.app/Contents/MacOS/Infinitary), error 0xd - Permission denied",
     );
     expect(
       COMMAND_NOTICE_WORDS.line({
@@ -57,9 +57,7 @@ describe("the stopped notice's macOS reason", () => {
         byWindow: true,
         ...(unreadable ? { macStartDiagnostic: unreadable } : {}),
       }),
-    ).toBe(
-      "Your first mate could not start. This account cannot read the macOS log that may say why.",
-    );
+    ).toBe("Your brain could not start. This account cannot read the macOS log that may say why.");
   });
 
   it("shows launchd's on-demand-only hold in the stopped notice (issue #198)", () => {
@@ -73,7 +71,7 @@ describe("the stopped notice's macOS reason", () => {
         ...(reason ? { macStartDiagnostic: reason } : {}),
       }),
     ).toBe(
-      "macOS could not start your first mate: pending spawn, domain in on-demand-only mode: com.getinfinitary.infinitary.run",
+      "macOS could not start your brain: pending spawn, domain in on-demand-only mode: com.getinfinitary.infinitary.run",
     );
   });
 

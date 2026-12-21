@@ -418,7 +418,7 @@ const actionLines = {
           cardId: "app-device-invite",
           title: `Run work as another user on ${HERE.this}`,
           paragraphs: [
-            "Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.",
+            "Its work then runs as that user, with sign-ins of its own, and cannot control your brain.",
             anotherUserHere(here.platform).thatUserReads,
             `${anotherUserHere(here.platform).makeUser} Then make the command here, and run it once as that user.`,
           ],
@@ -442,7 +442,7 @@ const actionLines = {
         cardId: "app-device-invite",
         title: name ? `Connect your ${name}` : `Connect a ${COMPUTER.one}`,
         paragraphs: [
-          `Your first mate stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
+          `Your brain stays on ${HERE.this}. ${name ? `Your ${name}` : `Your other ${COMPUTER.one}`} will show it and can run work for it.`,
           `Make a link here, then paste it into Infinitary on ${name ? `your ${name}` : `your other ${COMPUTER.one}`}.`,
           "It works once, for ten minutes. Only your click can make it, so I never see it.",
         ],

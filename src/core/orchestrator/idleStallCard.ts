@@ -95,8 +95,8 @@ export function raiseStallCard(
   // A held lane's nudge never reached its crewmate, so the card does not count it.
   const told =
     nudged && !crashHeld
-      ? "It was nudged once, and your first mate was told twice, and nothing has moved since."
-      : "Your first mate was told twice, and nothing has moved since.";
+      ? "It was nudged once, and your brain was told twice, and nothing has moved since."
+      : "Your brain was told twice, and nothing has moved since.";
   // A wait its crewmate declared with no card up is a question nobody put
   // to him (INF-11): the card names it in the crewmate's words.
   const wait = record.delivery?.captainWait;
@@ -115,8 +115,8 @@ export function raiseStallCard(
   const recovery = typedWait.success
     ? `<p>It is still waiting: ${escapeCardText(withoutDigest(typedWait.data.observation))}</p><p>${
         latest
-          ? `Your first mate recorded ${attempts.length === 1 ? "one attempt" : `${attempts.length} attempts`} to get around it since then; the latest: ${escapeCardText(latest.text)}`
-          : "Your first mate has recorded no attempt to get around it."
+          ? `Your brain recorded ${attempts.length === 1 ? "one attempt" : `${attempts.length} attempts`} to get around it since then; the latest: ${escapeCardText(latest.text)}`
+          : "Your brain has recorded no attempt to get around it."
       }</p>`
     : "";
   // A turn the app stopped under twice offers no Nudge: it would run that turn
@@ -146,7 +146,7 @@ export function raiseStallCard(
       pullRequestLine(record),
       recovery,
       lastLine,
-      `<p>${nudges} Back to backlog parks it with its work kept until you start it, and your first mate hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>`,
+      `<p>${nudges} Back to backlog parks it with its work kept until you start it, and your brain hears once if news reaches it. Discard ends it and throws its work away. For anything else, reply here.</p>`,
     ].join(""),
     // The captain's choice on INF-1670: a reply here goes to the first
     // mate, which can always answer, and nuanced operations ride it.

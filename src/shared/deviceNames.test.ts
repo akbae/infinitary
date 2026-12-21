@@ -32,7 +32,7 @@ describe("what a device is called (the captain's computer everywhere)", () => {
       expect(deviceNoun({ system })).toBe(COMPUTER.one);
     }
     expect(HERE).toEqual({ this: "this computer", This: "This computer" });
-    expect(HOME.the).toBe("the computer where your first mate lives");
+    expect(HOME.the).toBe("the computer where your brain lives");
     expect(COMPUTER).toEqual({
       one: "computer",
       One: "Computer",
@@ -42,9 +42,9 @@ describe("what a device is called (the captain's computer everywhere)", () => {
   });
 });
 
-// INF-1352's plan, piece 2: the sentences that still say "this computer" name the first mate's
+// INF-1352's plan, piece 2: the sentences that still say "this computer" name the brain's
 // computer when another computer shows them.
-describe("the first mate's computer named on a view", () => {
+describe("the brain's computer named on a view", () => {
   it("names it in a sentence its computer says of itself, and leaves it as written there", () => {
     const said = remoteLoginWords.finding({ name: "Mac mini" });
     expect(said).toContain(HERE.this);
@@ -56,8 +56,8 @@ describe("the first mate's computer named on a view", () => {
 });
 
 // INF-14374's approved plan, part 1: the naming works in every catalog language, not only English,
-// so a window in German no longer shows "diesem Computer" for the first mate's computer.
-describe("the first mate's computer named in every catalog language", () => {
+// so a window in German no longer shows "diesem Computer" for the brain's computer.
+describe("the brain's computer named in every catalog language", () => {
   const languages = readdirSync(join(import.meta.dirname, "i18n", "messages"));
 
   it("knows how each catalog language writes this computer", () => {

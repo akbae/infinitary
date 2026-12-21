@@ -146,7 +146,7 @@ export function customApiBlock(page: Page, accountId: string) {
     unencrypted: block.getByText("Unencrypted", { exact: true }),
     exception: block.getByText(CUSTOM_EXCEPTION_WORDS.tag, { exact: true }),
     firstmate: (model: string) =>
-      block.getByRole("radio", { name: `Use ${model} for your first mate`, exact: true }),
+      block.getByRole("radio", { name: `Use ${model} for your brain`, exact: true }),
     /** Its month's words (`SpendLine`), on a connection with no allowance reader. */
     spend: block.locator(`[data-account-spend="${accountId}"]`),
   };

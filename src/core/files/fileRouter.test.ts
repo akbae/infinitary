@@ -158,7 +158,7 @@ describe("the files command at the home", () => {
         computers: [
           {
             name: "Kun's MacBook Pro",
-            role: "the computer where your first mate lives",
+            role: "the computer where your brain lives",
             reach: "in reach",
             thisTask: false,
           },
@@ -186,7 +186,7 @@ describe("the files command at the home", () => {
       {
         name: "Desk",
         ownName: "Kun's MacBook Pro",
-        role: "the computer where your first mate lives",
+        role: "the computer where your brain lives",
         reach: "in reach",
         thisTask: true,
       },

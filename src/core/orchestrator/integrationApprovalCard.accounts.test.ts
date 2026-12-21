@@ -29,14 +29,14 @@ const ask: IntegrationAsk = {
 const task = { id: "task-1", title: "Reply to the venue" };
 
 describe("the account on an integration approval card", () => {
-  it("names the account on the first mate's single card, after who asks", () => {
+  it("names the account on the brain's single card, after who asks", () => {
     const body = integrationApprovalCard({
       ...ask,
       by: "firstmate",
       account: "sam@studio.example",
     }).body;
     expect(body).toContain(
-      `<p>Your first mate wants to use this action. It changes something outside your project.</p>${ACCOUNT_LINE}`,
+      `<p>Your brain wants to use this action. It changes something outside your project.</p>${ACCOUNT_LINE}`,
     );
   });
 

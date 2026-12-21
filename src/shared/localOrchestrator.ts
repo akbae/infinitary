@@ -52,7 +52,7 @@ export function localSeatDescription(view: LocalOrchestratorView): string {
   if (view.problem) return view.problem;
   const active = view.active;
   if (active?.source === "setting") {
-    return `Your first mate runs on ${active.model} at ${active.host}; crewmates route as usual. A change binds at the next idle moment.`;
+    return `Your brain runs on ${active.model} at ${active.host}; crewmates route as usual. A change binds at the next idle moment.`;
   }
   if (active?.source === "environment") {
     return `Set by the environment for this run: ${active.model} at ${active.host}. Turn this on to use the fields below instead.`;

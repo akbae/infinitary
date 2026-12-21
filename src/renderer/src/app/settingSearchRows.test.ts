@@ -76,7 +76,7 @@ it("lists only the rows this kind of window draws", () => {
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);
   // Intelligence draws it, so it lands there.
-  expect(settingSearchRows("first mate model", facts())[0]?.setting).toEqual({
+  expect(settingSearchRows("brain model", facts())[0]?.setting).toEqual({
     section: "subscriptions",
     item: "firstmate-model",
   });

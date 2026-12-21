@@ -46,7 +46,7 @@ describe("FirstmateAgent", () => {
       .snapshot()
       .find((card) => card.title === "Connect your MacBook Air") as Card;
     expect(connect.body).toBe(
-      "<p>Your first mate stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Infinitary on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
+      "<p>Your brain stays on this computer. Your MacBook Air will show it and can run work for it.</p>\n<p>Make a link here, then paste it into Infinitary on your MacBook Air.</p>\n<p>It works once, for ten minutes. Only your click can make it, so I never see it.</p>",
     );
     expect(connect.actions.find((action) => action.default)).toMatchObject({
       label: "Make a link",
@@ -174,7 +174,7 @@ describe("FirstmateAgent", () => {
     expect((await change("device-invite", { how: "another-user" })).text).toMatch(/offered on/);
     const user = card("Run work as another user on this computer");
     expect(user.body).toBe(
-      "<p>Its work then runs as that user, with sign-ins of its own, and cannot control your first mate.</p>\n<p>That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents.</p>\n<p>Make the user in System Settings first. Then make the command here, and run it once as that user.</p>",
+      "<p>Its work then runs as that user, with sign-ins of its own, and cannot control your brain.</p>\n<p>That user, like every user on this computer, can read files in your home folder, outside private folders such as Desktop and Documents.</p>\n<p>Make the user in System Settings first. Then make the command here, and run it once as that user.</p>",
     );
     expect(user.actions.find((action) => action.default)).toMatchObject({
       label: "Make the command",
@@ -218,7 +218,7 @@ describe("FirstmateAgent", () => {
       asked.push(channel);
       return (channel === "inf:devices:list" ? devices : true) as never;
     });
-    await agent.converse("stop Studio controlling my first mate");
+    await agent.converse("stop Studio controlling my brain");
     const appChange = specs[0]?.tools.find((entry) => entry.name === "app_change");
     if (!appChange) throw new Error("Missing app_change");
     const value = { deviceId: "studio-1", ability: "control", on: false };
@@ -228,7 +228,7 @@ describe("FirstmateAgent", () => {
     ).toMatch(/offered on/);
     const offered = supervisor.cards
       .snapshot()
-      .find((card) => card.title === "Stop Studio controlling your first mate?") as Card;
+      .find((card) => card.title === "Stop Studio controlling your brain?") as Card;
     const open = offered.actions.find((action) => action.default);
     const answer = supervisor.cardActions.act(offered.id, open?.id ?? "");
     expect(answer).toEqual({ effect: { kind: "open", target: "devices", ability: value } });

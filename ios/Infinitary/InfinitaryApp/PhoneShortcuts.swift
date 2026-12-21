@@ -14,7 +14,7 @@ struct PhoneShortcutsProvider: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: MessageFirstMateIntent(),
                     // i18n-exempt: a phrase iOS keys its translations by, checked against the catalog's English
-                    phrases: ["Message my first mate in \(.applicationName)"],
+                    phrases: ["Message my brain in \(.applicationName)"],
                     shortTitle: "phoneShortcutMessageTitle", systemImageName: "bubble.left")
         AppShortcut(intent: CheckWaitingIntent(),
                     // i18n-exempt: a phrase iOS keys its translations by, checked against the catalog's English

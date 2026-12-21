@@ -1912,7 +1912,7 @@
         "status": {
           "mark": "working",
           "word": "Working",
-          "reason": "With your first mate"
+          "reason": "With your brain"
         },
         "title": "Show the crewmate's checks on the phone",
         "model": "GPT-6.1 Terra",
@@ -1922,7 +1922,7 @@
         "delivery": null,
         "browser": null,
         "priority": "Urgent",
-        "label": "Working · With your first mate"
+        "label": "Working · With your brain"
       }
     },
     {
@@ -1973,7 +1973,7 @@
         "status": {
           "mark": "backlog",
           "word": "Backlog",
-          "reason": "Your first mate does it when you press Start"
+          "reason": "Your brain does it when you press Start"
         },
         "title": "Show the crewmate's checks on the phone",
         "model": "GPT-6.1 Terra",
@@ -1983,7 +1983,7 @@
         "delivery": null,
         "browser": null,
         "priority": "Urgent",
-        "label": "Backlog · Your first mate does it when you press Start"
+        "label": "Backlog · Your brain does it when you press Start"
       }
     },
     {

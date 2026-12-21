@@ -116,7 +116,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
   const rowOf = (there: Computer) => selectDevice(pro.page, there.deviceId);
   const lineOf = async (there: Computer) => (await rowOf(there)).locator("[data-standby]");
 
-  await test.step("Can run your first mate turned on in each row, by keys: both take a full copy and read in sync", async () => {
+  await test.step("Can run your brain turned on in each row, by keys: both take a full copy and read in sync", async () => {
     await openDevices(pro.page);
     for (const there of [mini, studio]) {
       await rowOf(there);
