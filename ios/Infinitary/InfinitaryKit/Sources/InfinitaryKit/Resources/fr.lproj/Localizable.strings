@@ -2229,6 +2229,8 @@
 "integrationsAskChangeTitle" = "Autoriser une modification sur %1$@ ?";
 "integrationsAskDeny" = "Pas maintenant";
 "integrationsAskFirstLine" = "Actions de l’équipage est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.";
+"integrationsAskMessage" = "Message";
+"integrationsAskMessageHelp" = "Reformulez-le ici. Seul cet envoi change, et il part dans la même conversation.";
 "integrationsAskOnce" = "Cette fois seulement";
 "integrationsAskOnceLine" = "Cette seule requête";
 "integrationsAskProject" = "Projet";

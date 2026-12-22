@@ -163755,6 +163755,10 @@
                                   "asked"
                                 ]
                               },
+                              "reworded": {
+                                "type": "boolean",
+                                "const": true
+                              },
                               "input": {}
                             },
                             "required": [

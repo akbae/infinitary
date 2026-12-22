@@ -77,6 +77,8 @@ export const auditBodySchema = z.discriminatedUnion("name", [
       "none",
     ]),
     outcome: z.enum(["ran", "refused", "unknown", "asked"]),
+    /** The captain reworded the send's words on its card: `input` holds them as sent. */
+    reworded: z.literal(true).optional(),
     input: z.unknown(),
   }),
   z.object({

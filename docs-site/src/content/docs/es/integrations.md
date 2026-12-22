@@ -25,7 +25,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a2c47461469ea377"
+    "d726f966f2c13e3d"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -341,6 +341,7 @@ Un servidor con muchas acciones empieza con sus grupos plegados bajo **Buscar un
 Cuando tu primer oficial o un tripulante usa una acción que te pregunta, Infinitary pone su propia tarjeta de aprobación.
 La tarjeta muestra exactamente lo que se ejecutaría, y el motivo que se dio.
 Un cambio de un tripulante en GitHub, GitLab o Bitbucket que te espera llega en la misma tarjeta, con las mismas opciones, sea cual sea la forma en que lo hizo el tripulante.
+Cuando la tarjeta es para enviar un mensaje de Slack, el mensaje aparece en un cuadro **Mensaje** cuyo texto puedes cambiar antes de elegir. Tu elección envía tus palabras, a la misma conversación, una sola vez.
 
 - **Permitir siempre aquí**, en un añadido, cambio o envío en un lugar, la ejecuta, y desde entonces tu primer oficial, cualquier tripulante y tus paneles ejecutan la misma acción en ese lugar sin preguntar, hasta que la quites en Configuración.
   En GitHub, GitLab y Bitbucket el lugar es un proyecto: borrar algo y cambiar el propio proyecto siguen preguntando, y sus tarjetas no ofrecen **Permitir siempre**. Un cambio en otro proyecto también pregunta, y su tarjeta ofrece ese proyecto como su propio lugar. Fuera de un proyecto, el lugar es el mismo tipo de solicitud a esa dirección, como crear cualquier repositorio.

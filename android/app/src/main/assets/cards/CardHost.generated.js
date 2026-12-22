@@ -84880,6 +84880,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Crew actions is Ask first, so every change or send asks you once.`;
   }
+  function integrationsAskMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرسالة`;
+      case "de":
+        return `Nachricht`;
+      case "es":
+        return `Mensaje`;
+      case "fr":
+        return `Message`;
+      case "ja":
+        return `メッセージ`;
+      case "ko":
+        return `메시지`;
+      case "pl":
+        return `Wiadomość`;
+      case "pt-BR":
+        return `Mensagem`;
+      case "ru":
+        return `Сообщение`;
+      case "vi":
+        return `Tin nhắn`;
+      case "zh-Hans":
+        return `消息`;
+      case "zh-Hant":
+        return `訊息`;
+      case "en-XA":
+        return `[Ṁéššáĝé ~~~]`;
+      case "ar-XB":
+        return `‮Message‬`;
+    }
+    return `Message`;
+  }
+  function integrationsAskMessageHelp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أعد صياغتها هنا. يتغير هذا الإرسال فقط، ويذهب إلى المحادثة نفسها.`;
+      case "de":
+        return `Formuliere sie hier um. Nur dieses Senden ändert sich, und es geht an dieselbe Unterhaltung.`;
+      case "es":
+        return `Reescríbelo aquí. Solo cambia este envío y va a la misma conversación.`;
+      case "fr":
+        return `Reformulez-le ici. Seul cet envoi change, et il part dans la même conversation.`;
+      case "ja":
+        return `ここで書き直せます。変わるのはこの送信だけで、同じ会話に送られます。`;
+      case "ko":
+        return `여기서 고쳐 쓰세요. 이번 전송만 바뀌며 같은 대화로 갑니다.`;
+      case "pl":
+        return `Przeredaguj ją tutaj. Zmienia się tylko to wysłanie i trafia do tej samej rozmowy.`;
+      case "pt-BR":
+        return `Reescreva aqui. Só este envio muda, e ele vai para a mesma conversa.`;
+      case "ru":
+        return `Измените текст здесь. Меняется только эта отправка, и она уходит в тот же разговор.`;
+      case "vi":
+        return `Hãy sửa lại ở đây. Chỉ lần gửi này thay đổi và nó vẫn đến cùng cuộc trò chuyện.`;
+      case "zh-Hans":
+        return `在此修改措辞。只有这一次发送会改变，并且仍发到同一个对话。`;
+      case "zh-Hant":
+        return `在此修改措辭。只有這一次傳送會改變，並且仍傳到同一個對話。`;
+      case "en-XA":
+        return `[Ŕéŵöŕð îţ ĥéŕé. Öñļý ţĥîš šéñð çĥáñĝéš, áñð îţ ĝöéš ţö ţĥé šáɱé çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Reword it here. Only this send changes, and it goes to the same conversation.‬`;
+    }
+    return `Reword it here. Only this send changes, and it goes to the same conversation.`;
+  }
   function integrationsAskOnce() {
     switch (currentLanguage()) {
       case "ar":
@@ -253706,6 +253772,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsAskChangeTitle,
     integrationsAskDeny,
     integrationsAskFirstLine,
+    integrationsAskMessage,
+    integrationsAskMessageHelp,
     integrationsAskOnce,
     integrationsAskOnceLine,
     integrationsAskProject,
@@ -260513,6 +260581,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsAskChangeTitle": ["place"],
     "integrationsAskDeny": [],
     "integrationsAskFirstLine": [],
+    "integrationsAskMessage": [],
+    "integrationsAskMessageHelp": [],
     "integrationsAskOnce": [],
     "integrationsAskOnceLine": [],
     "integrationsAskProject": [],

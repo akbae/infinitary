@@ -25,7 +25,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a2c47461469ea377"
+    "d726f966f2c13e3d"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -341,6 +341,7 @@ Ein Server mit vielen Aktionen zeigt seine Gruppen zuerst eingeklappt unter **Ak
 Wenn dein erster Offizier oder ein Crewmitglied eine Aktion nutzt, die dich fragt, zeigt Infinitary eine eigene Genehmigungskarte.
 Die Karte zeigt genau, was ausgeführt würde, und den Grund, der dafür genannt wurde.
 Eine Änderung eines Crewmitglieds auf GitHub, GitLab oder Bitbucket, die auf dich wartet, kommt auf dieselbe Karte, mit denselben Auswahlmöglichkeiten, egal auf welchem Weg das Crewmitglied sie gemacht hat.
+Wenn die Karte eine Slack-Nachricht senden soll, steht die Nachricht in einem Feld **Nachricht**, dessen Wortlaut du vor deiner Wahl ändern kannst. Deine Wahl sendet deine Worte, an dieselbe Unterhaltung, genau einmal.
 
 - **Hier immer erlauben**, bei einem Hinzufügen, Ändern oder Senden an einem Ort, führt sie aus, und dein erster Offizier, jedes Crewmitglied und deine Panels führen dieselbe Aktion an diesem Ort dann ohne Rückfrage aus, bis du es in den Einstellungen entfernst.
   Auf GitHub, GitLab und Bitbucket ist der Ort ein Projekt: Etwas zu löschen und das Projekt selbst zu ändern fragt weiterhin, und deren Karten bieten kein **Immer erlauben**. Eine Änderung in einem anderen Projekt fragt ebenfalls, und ihre Karte bietet dieses Projekt als eigenen Ort an. Außerhalb eines Projekts ist der Ort dieselbe Art von Anfrage an diese Adresse, etwa das Anlegen eines beliebigen Repositorys.

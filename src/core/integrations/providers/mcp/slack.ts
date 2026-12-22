@@ -75,6 +75,20 @@ export function slackChannelScope(input: unknown): IntegrationScope {
   return { key: `exact ${exact}`, words: `exactly this call, which names no conversation` };
 }
 
+/** The send tools whose words the captain may reword on the approval card, and the input field that holds them. */
+export const SLACK_EDITABLE_FIELD = "message";
+const SLACK_EDITABLE_TOOLS: ReadonlySet<string> = new Set([
+  "slack_send_message",
+  "slack_schedule_message",
+]);
+
+/** The field a Slack send's words live in, when the tool's own schema lists it as a string. */
+export function slackEditable(tool: string, schema: Record<string, unknown>): string | undefined {
+  if (!SLACK_EDITABLE_TOOLS.has(tool)) return undefined;
+  const properties = schema.properties as Record<string, { type?: unknown }> | undefined;
+  return properties?.[SLACK_EDITABLE_FIELD]?.type === "string" ? SLACK_EDITABLE_FIELD : undefined;
+}
+
 /** The tools whose yes covers one conversation. */
 export function slackScoped(tool: string): boolean {
   return slackEffect(tool) === "sends";

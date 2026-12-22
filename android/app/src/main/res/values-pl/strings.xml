@@ -2754,6 +2754,8 @@
     <string name="integrationsAskChangeTitle">Zezwolić na zmianę w %1$s?</string>
     <string name="integrationsAskDeny">Nie teraz</string>
     <string name="integrationsAskFirstLine">Działania załogi są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.</string>
+    <string name="integrationsAskMessage">Wiadomość</string>
+    <string name="integrationsAskMessageHelp">Przeredaguj ją tutaj. Zmienia się tylko to wysłanie i trafia do tej samej rozmowy.</string>
     <string name="integrationsAskOnce">Tylko tym razem</string>
     <string name="integrationsAskOnceLine">To jedno żądanie</string>
     <string name="integrationsAskProject">Projekt</string>

@@ -304,6 +304,7 @@ A server with many actions starts with its groups folded under **Find an action*
 When your first mate or a crewmate uses an action that asks you, Infinitary puts up its own approval card.
 The card shows exactly what would run, and the reason it was given.
 A crewmate's change on GitHub, GitLab or Bitbucket that waits for you comes on the same card, under the same choices, whichever way the crewmate made it.
+When the card is for sending a Slack message, the message shows in a **Message** box you can reword before you choose. Your choice sends your words, to the same conversation, once.
 
 - **Always allow here**, on an add, change or send in one place, runs it, and your first mate, any crewmate and your panels then run the same action in that place without asking, until you remove it in Settings.
   On GitHub, GitLab and Bitbucket the place is one project: deleting anything and changing the project itself still ask, and their cards offer no **Always allow**. A change in another project asks too, and its card offers that project as its own place. Outside a project, the place is the same kind of request to that address, such as creating any repository.

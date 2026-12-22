@@ -223,8 +223,16 @@ export type IntegrationAsk = {
    */
   standing?: string;
   signature?: string;
-  /** The action's input as JSON text, after its schema checked it. */
+  /** The action's input as JSON text, after its schema checked it; reworded on a yes, the words as sent. */
   input: string;
+  /**
+   * The one input field that holds the send's words, which the captain may
+   * reword on the approval card (`IntegrationActionSpec.editable`); absent
+   * when the action declares none or the input holds no string there.
+   */
+  editable?: string;
+  /** The captain's yes reworded `editable`: `input` now holds their words, and `was` the words the crewmate asked with. */
+  reworded?: { was: string };
   /**
    * What Allow for the rest of this task would cover for a crewmate's ask
    * (INF-2993), read from its input when it was asked; absent on the first
@@ -444,6 +452,23 @@ export function allowanceCovers(allowance: IntegrationAllowance, ask: Integratio
     ask.signature === allowance.signature &&
     ask.scope.key === allowance.scope
   );
+}
+
+/**
+ * The ask with the captain's words in its editable field, or undefined when
+ * it has none to reword, its input no longer holds a string there, or the
+ * words are those it already holds.
+ */
+export function rewordedAsk(ask: WriteAsk, words: string): IntegrationAsk | undefined {
+  if (ask.kind !== "integration" || !ask.editable) return undefined;
+  const input = jsonObject(ask.input);
+  const was = input?.[ask.editable];
+  if (!input || typeof was !== "string" || was === words) return undefined;
+  return {
+    ...ask,
+    input: JSON.stringify({ ...input, [ask.editable]: words }),
+    reworded: { was },
+  };
 }
 
 export type WriteAskOutcome =

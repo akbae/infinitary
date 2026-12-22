@@ -16,6 +16,7 @@ import {
   type IntegrationApprovalChoice,
   integrationApprovalsTitle,
   NOT_ALLOWED_WHY,
+  wordsFieldOf,
 } from "@shared/integrations";
 import type { IntegrationAllowance, IntegrationAsk, WriteAsk } from "@shared/writeAsk";
 import type { AxiError } from "axi-sdk-js";
@@ -556,6 +557,166 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     expect(
       h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === "pr-b")?.outcome,
     ).toEqual({ kind: "refused", why: NOT_ALLOWED_WHY, declined: true });
+  });
+
+  // Intent: the captain's 3:08 PM ask under common !3002 (INFI-8, part editable-send-words):
+  // a Slack send's message is editable on the approval card, and a yes sends the words as edited.
+  const SLACK_SCOPE = {
+    key: "channel D0REVIEWER",
+    words: "messages in the Slack conversation D0REVIEWER",
+  };
+  function slackSend(id: string, at = 1): IntegrationAsk {
+    return {
+      ...integrationAsk(id, "/unused", SLACK_SCOPE, at),
+      integration: "slack",
+      connection: "c-slack",
+      place: "Slack",
+      action: "slack_send_message",
+      label: "Send message",
+      effect: "sends",
+      description: "Sends a message.",
+      input: JSON.stringify({ channel_id: "D0REVIEWER", message: "- [common !3002](u) chore: x" }),
+      editable: "message",
+    };
+  }
+  const gestureOf = (card: { offerId?: string; lifecycleId?: string } | undefined) => ({
+    id: "gesture-0001",
+    offerId: card?.offerId,
+    lifecycleId: card?.lifecycleId,
+  });
+
+  it("writes the words left in a Slack send's Message field into the ask in the click that takes it, and the crewmate hears them as sent", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    const ask = slackSend("send-a");
+    h.tasks.delivery.keepWriteAsk(taskId, ask);
+    h.supervisor.integrationAsks.askIntegration(taskId, ask);
+    await endTurn(crewmate, taskId, "The hand-off waits on the captain's click.");
+    const card = h.supervisor.cards.get("integration-ask-send-a");
+    expect(card?.body).toContain(
+      `<textarea id="${wordsFieldOf("send-a")}" name="${wordsFieldOf("send-a")}"`,
+    );
+    expect(card?.body).toContain("- [common !3002](u) chore: x");
+    const prompts = crewmate.promptCalls.length;
+
+    h.supervisor.cardActions.act(
+      "integration-ask-send-a",
+      "once",
+      "chrome",
+      {
+        answers: [
+          {
+            name: wordsFieldOf("send-a"),
+            values: ["Can you review common !3002?"],
+            changed: true,
+          },
+        ],
+      },
+      gestureOf(card),
+    );
+    await tick();
+    await tick();
+
+    const taken = h.tasks.get(taskId)?.delivery?.writeAsks?.find((kept) => kept.id === "send-a");
+    expect(taken?.kind === "integration" && JSON.parse(taken.input)).toEqual({
+      channel_id: "D0REVIEWER",
+      message: "Can you review common !3002?",
+    });
+    expect(taken?.kind === "integration" && taken.reworded).toEqual({
+      was: "- [common !3002](u) chore: x",
+    });
+    expect(ran(send)).toEqual(["send-a once"]);
+    const heard = crewmate.promptCalls.slice(prompts);
+    expect(heard).toHaveLength(1);
+    expect(heard[0]).toContain('it went exactly as: "Can you review common !3002?"');
+  });
+
+  it("refuses a yes whose Message field is empty, written in or more than one value before any row is taken, and leaves Not now and an unticked row sending nothing reworded", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    for (const [id, at] of [
+      ["send-a", 1],
+      ["send-b", 2],
+    ] as const) {
+      const ask = slackSend(id, at);
+      h.tasks.delivery.keepWriteAsk(taskId, ask);
+      h.supervisor.integrationAsks.askIntegration(taskId, ask);
+    }
+    await endTurn(crewmate, taskId, "The hand-offs wait on the captain's click.");
+    const card = h.supervisor.cards.get("integration-ask-send-a");
+    const press = (action: string, answers: unknown[]) =>
+      h.supervisor.cardActions.act(
+        "integration-ask-send-a",
+        action,
+        "chrome",
+        { answers } as never,
+        gestureOf(card),
+      );
+    const words = (id: string, values: string[], extra: object = {}) => ({
+      name: wordsFieldOf(id),
+      values,
+      changed: true,
+      ...extra,
+    });
+    for (const unread of [
+      words("send-a", [""]),
+      words("send-a", ["   \n"]),
+      words("send-a", []),
+      words("send-a", ["one", "two"]),
+      words("send-a", ["x"], { written: "other" }),
+    ])
+      expect(() => press("once", [unread])).toThrow(wordsFieldOf("send-a"));
+    // One answer is bound to 16,384 characters, and the click's own reading refuses more.
+    expect(() => press("once", [words("send-a", ["x".repeat(16_385)])])).toThrow();
+    await tick();
+    expect(ran(send)).toEqual([]);
+    expect(
+      h.tasks.get(taskId)?.delivery?.writeAsks?.filter((kept) => kept.sentAt !== undefined),
+    ).toEqual([]);
+    expect(h.supervisor.cards.get("integration-ask-send-a")?.status).toBe("ready");
+
+    // Row b is unticked with an empty field: nothing reads it. Row a's words go.
+    press("once", [
+      words("send-a", ["Reworded"]),
+      { name: allowFieldOf("send-b"), values: [], changed: true },
+      words("send-b", [""]),
+    ]);
+    await tick();
+    await tick();
+    const kept = (id: string) =>
+      h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === id);
+    const a = kept("send-a");
+    const b = kept("send-b");
+    expect(a?.kind === "integration" && JSON.parse(a.input).message).toBe("Reworded");
+    expect(b?.kind === "integration" && JSON.parse(b.input).message).toBe(
+      "- [common !3002](u) chore: x",
+    );
+    expect(b?.kind === "integration" && b.reworded).toBeUndefined();
+    expect(ran(send)).toEqual(["send-a once"]);
+  });
+
+  it("leaves the kept words as asked when the captain presses Not now after editing them", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    const ask = slackSend("send-a");
+    h.tasks.delivery.keepWriteAsk(taskId, ask);
+    h.supervisor.integrationAsks.askIntegration(taskId, ask);
+    await endTurn(crewmate, taskId, "The hand-off waits on the captain's click.");
+    const card = h.supervisor.cards.get("integration-ask-send-a");
+    h.supervisor.cardActions.act(
+      "integration-ask-send-a",
+      "deny",
+      "chrome",
+      { answers: [{ name: wordsFieldOf("send-a"), values: [""], changed: true }] } as never,
+      gestureOf(card),
+    );
+    await tick();
+    await tick();
+    const kept = h.tasks.get(taskId)?.delivery?.writeAsks?.find((one) => one.id === "send-a");
+    expect(kept?.kind === "integration" && kept.input).toBe(ask.input);
+    expect(kept?.kind === "integration" && kept.reworded).toBeUndefined();
+    expect(kept?.sentAt).toBeDefined();
+    expect(ran(send)).toEqual([]);
   });
 
   it("INF-3307 audit: a later Allow for the rest of this task never runs an ask whose card its crewmate withdrew", async () => {

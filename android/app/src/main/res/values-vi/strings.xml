@@ -2493,6 +2493,8 @@
     <string name="integrationsAskChangeTitle">Cho phép thay đổi trên %1$s?</string>
     <string name="integrationsAskDeny">Để sau</string>
     <string name="integrationsAskFirstLine">Thao tác của thủy thủ đoàn đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.</string>
+    <string name="integrationsAskMessage">Tin nhắn</string>
+    <string name="integrationsAskMessageHelp">Hãy sửa lại ở đây. Chỉ lần gửi này thay đổi và nó vẫn đến cùng cuộc trò chuyện.</string>
     <string name="integrationsAskOnce">Chỉ lần này</string>
     <string name="integrationsAskOnceLine">Chỉ một yêu cầu này</string>
     <string name="integrationsAskProject">Dự án</string>

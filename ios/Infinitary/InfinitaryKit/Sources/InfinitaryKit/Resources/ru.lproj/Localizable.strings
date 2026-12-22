@@ -2229,6 +2229,8 @@
 "integrationsAskChangeTitle" = "Разрешить изменение в %1$@?";
 "integrationsAskDeny" = "Не сейчас";
 "integrationsAskFirstLine" = "Действия экипажа стоят на «Сначала спрашивать», поэтому каждое изменение или отправка запрашивает ваше разрешение один раз.";
+"integrationsAskMessage" = "Сообщение";
+"integrationsAskMessageHelp" = "Измените текст здесь. Меняется только эта отправка, и она уходит в тот же разговор.";
 "integrationsAskOnce" = "Только в этот раз";
 "integrationsAskOnceLine" = "Только этот запрос";
 "integrationsAskProject" = "Проект";

@@ -144,6 +144,10 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
 /** The ask a call keeps for the captain, as `keepAsk`, `keepConfirm` and asking ahead keep it. */
 export function askOf(call: AskedCall): IntegrationAsk {
   const { caller, spec, input } = call;
+  const editable =
+    spec.editable && typeof (input as Record<string, unknown> | null)?.[spec.editable] === "string"
+      ? spec.editable
+      : undefined;
   return {
     id: newAskId(),
     kind: "integration",
@@ -166,6 +170,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     ...(call.reason !== undefined ? { reason: call.reason } : {}),
     ...(call.standing !== undefined ? { standing: call.standing } : {}),
     input: JSON.stringify(input),
+    ...(editable ? { editable } : {}),
     // A reader's card offers no Allow for the rest of this task.
     ...(call.scope ? { scope: savedScope(call.scope) } : {}),
     ...(call.always ? { always: call.always } : {}),

@@ -2580,6 +2580,8 @@
     <string name="integrationsAskChangeTitle">Allow a change on %1$s?</string>
     <string name="integrationsAskDeny">Not now</string>
     <string name="integrationsAskFirstLine">Crew actions is Ask first, so every change or send asks you once.</string>
+    <string name="integrationsAskMessage">Message</string>
+    <string name="integrationsAskMessageHelp">Reword it here. Only this send changes, and it goes to the same conversation.</string>
     <string name="integrationsAskOnce">Only this time</string>
     <string name="integrationsAskOnceLine">This one request</string>
     <string name="integrationsAskProject">Project</string>

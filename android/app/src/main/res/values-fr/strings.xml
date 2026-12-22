@@ -2667,6 +2667,8 @@
     <string name="integrationsAskChangeTitle">Autoriser une modification sur %1$s ?</string>
     <string name="integrationsAskDeny">Pas maintenant</string>
     <string name="integrationsAskFirstLine">Actions de l’équipage est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.</string>
+    <string name="integrationsAskMessage">Message</string>
+    <string name="integrationsAskMessageHelp">Reformulez-le ici. Seul cet envoi change, et il part dans la même conversation.</string>
     <string name="integrationsAskOnce">Cette fois seulement</string>
     <string name="integrationsAskOnceLine">Cette seule requête</string>
     <string name="integrationsAskProject">Projet</string>

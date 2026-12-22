@@ -83,20 +83,23 @@ function issued(body: string, call: GitHubCall): boolean {
   return new RegExp(`${call.path}\\\\*"`).test(body);
 }
 
-/** A crewmate whose brief carries `marker` makes `calls` in order, as the file's head says. */
-function githubWrites(marker: string, reason: string, calls: readonly GitHubCall[]): Scenario {
+/** One shell command of a crewmate's, and whether the conversation already carries it. */
+export type CrewmateStep = { command: string; issued: (body: string) => boolean };
+
+/** A crewmate whose brief carries `marker` makes `steps` in order, as the file's head says. */
+export function crewmateSteps(marker: string, steps: readonly CrewmateStep[]): Scenario {
   return () =>
     ({ body, isFirstmate, wantsStream }) => {
       if (isFirstmate || !wantsStream || !body.includes(marker)) return undefined;
       const current = sinceLastUser(body);
       if (calledTool(current.tail, "report")) return { text: "Waiting for the captain." };
       const next = (heard: string): ScenarioAnswer => {
-        const call = calls.find((one) => !issued(body, one));
-        if (!call)
+        const step = steps.find((one) => !one.issued(body));
+        if (!step)
           return {
             calls: [{ name: "report", args: { text: `${GITHUB_PLACE_REPORT_PREFIX}${heard}` } }],
           };
-        return { calls: [{ name: "bash", args: { command: commandOf(call, reason) } }] };
+        return { calls: [{ name: "bash", args: { command: step.command } }] };
       };
       const answered =
         current.user.includes(WRITE_ANSWERED_LEAD) ||
@@ -129,6 +132,17 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
         };
       return next(answer);
     };
+}
+
+/** A crewmate whose brief carries `marker` makes `calls` of GitHub in order. */
+function githubWrites(marker: string, reason: string, calls: readonly GitHubCall[]): Scenario {
+  return crewmateSteps(
+    marker,
+    calls.map((call) => ({
+      command: commandOf(call, reason),
+      issued: (body) => issued(body, call),
+    })),
+  );
 }
 
 /**

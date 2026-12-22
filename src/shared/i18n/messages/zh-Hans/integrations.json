@@ -15,6 +15,8 @@
   "integrationsAskChangeTitle": "允许在 {place} 上进行更改吗？",
   "integrationsAskDeny": "暂不",
   "integrationsAskFirstLine": "船员操作设为先询问，因此每次更改或发送都会询问你一次。",
+  "integrationsAskMessage": "消息",
+  "integrationsAskMessageHelp": "在此修改措辞。只有这一次发送会改变，并且仍发到同一个对话。",
   "integrationsAskOnce": "仅此一次",
   "integrationsAskOnceLine": "仅这一个请求",
   "integrationsAskProject": "项目",

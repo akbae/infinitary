@@ -2229,6 +2229,8 @@
 "integrationsAskChangeTitle" = "Eine Änderung auf %1$@ erlauben?";
 "integrationsAskDeny" = "Nicht jetzt";
 "integrationsAskFirstLine" = "Crew-Aktionen steht auf Vorher fragen, daher fragt jede Änderung und jedes Senden dich einmal.";
+"integrationsAskMessage" = "Nachricht";
+"integrationsAskMessageHelp" = "Formuliere sie hier um. Nur dieses Senden ändert sich, und es geht an dieselbe Unterhaltung.";
 "integrationsAskOnce" = "Nur dieses Mal";
 "integrationsAskOnceLine" = "Nur diese eine Anfrage";
 "integrationsAskProject" = "Projekt";

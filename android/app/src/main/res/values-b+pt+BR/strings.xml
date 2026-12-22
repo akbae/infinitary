@@ -2667,6 +2667,8 @@
     <string name="integrationsAskChangeTitle">Permitir uma alteração no %1$s?</string>
     <string name="integrationsAskDeny">Agora não</string>
     <string name="integrationsAskFirstLine">Ações da tripulação está em Perguntar antes, então cada alteração ou envio pede sua permissão uma vez.</string>
+    <string name="integrationsAskMessage">Mensagem</string>
+    <string name="integrationsAskMessageHelp">Reescreva aqui. Só este envio muda, e ele vai para a mesma conversa.</string>
     <string name="integrationsAskOnce">Só desta vez</string>
     <string name="integrationsAskOnceLine">Só esta solicitação</string>
     <string name="integrationsAskProject">Projeto</string>

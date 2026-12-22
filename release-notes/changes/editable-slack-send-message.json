@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "editable-slack-send-message",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Reword a Slack message on its approval card before it sends",
+      "body": "When a worker asks to send or schedule a Slack message, the approval card now shows the message in a Message box. Change the words there, then choose Only this time, and Infinitary sends your words to the same conversation, once. An empty message is refused and Not now sends nothing.",
+      "noPicture": "The change is one text box on an approval card that shows only while a worker is waiting to send a Slack message, which needs a connected Slack workspace.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

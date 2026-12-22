@@ -1172,6 +1172,12 @@ export const INTEGRATION_ASK_WORDS = {
   get whole() {
     return m.integrationsAskWhole();
   },
+  get message() {
+    return m.integrationsAskMessage();
+  },
+  get messageHelp() {
+    return m.integrationsAskMessageHelp();
+  },
   /** Each yes's reach, beside its label. */
   get onceLine() {
     return m.integrationsAskOnceLine();
@@ -1271,6 +1277,48 @@ export function notAllowedAsks(
     .map((answer) => answer.name.slice(ALLOW_FIELD.length));
 }
 export const NOT_ALLOWED_WHY = "The captain did not allow this one.";
+
+/**
+ * The Message field on a row of an approval card whose action declares an
+ * editable send (`IntegrationAsk.editable`): the kept words, which the
+ * captain may reword before a yes sends them.
+ */
+export const WORDS_FIELD = "inf-words-";
+export function wordsFieldOf(askId: string): string {
+  return `${WORDS_FIELD}${askId}`;
+}
+/** The words a click carries for each row's Message field, by ask id. */
+export function wordsOf(
+  answers: readonly { name: string; values: readonly string[] }[] | undefined,
+): Map<string, string> {
+  return new Map(
+    (answers ?? [])
+      .filter((answer) => answer.name.startsWith(WORDS_FIELD) && answer.values.length === 1)
+      .map((answer) => [answer.name.slice(WORDS_FIELD.length), answer.values[0] as string]),
+  );
+}
+/**
+ * The Message fields of the rows a yes would send whose words read as no
+ * message: empty, more than one value or written in. A value past one answer's bound never gets this far: the click's own
+ * reading refuses it. The click is refused before any row is taken, so an
+ * empty message never reaches the place. An unticked row sends nothing, so its field is
+ * not read.
+ */
+export function unreadableWords(
+  answers: readonly { name: string; values: readonly string[]; written?: string }[] | undefined,
+): string[] {
+  const unticked = new Set(notAllowedAsks(answers));
+  return (answers ?? [])
+    .filter(
+      (answer) =>
+        answer.name.startsWith(WORDS_FIELD) &&
+        !unticked.has(answer.name.slice(WORDS_FIELD.length)) &&
+        (answer.written !== undefined ||
+          answer.values.length !== 1 ||
+          (answer.values[0] as string).trim() === ""),
+    )
+    .map((answer) => answer.name);
+}
 
 /** The values a row's question on an approval card offers, or undefined for any other question. */
 function rowValuesOf(

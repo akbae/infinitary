@@ -116,6 +116,12 @@ export type IntegrationActionSpec = {
    * connection.
    */
   scope?: (input: unknown) => IntegrationScope;
+  /**
+   * The one input field that holds a send's words, which the captain may
+   * reword on the approval card before the yes sends it. It names a string
+   * property the place's own schema lists, never a field a `scope` reads.
+   */
+  editable?: string;
 };
 
 /**

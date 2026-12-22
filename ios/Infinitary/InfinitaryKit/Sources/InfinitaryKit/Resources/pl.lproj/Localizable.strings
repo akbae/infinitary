@@ -2229,6 +2229,8 @@
 "integrationsAskChangeTitle" = "Zezwolić na zmianę w %1$@?";
 "integrationsAskDeny" = "Nie teraz";
 "integrationsAskFirstLine" = "Działania załogi są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.";
+"integrationsAskMessage" = "Wiadomość";
+"integrationsAskMessageHelp" = "Przeredaguj ją tutaj. Zmienia się tylko to wysłanie i trafia do tej samej rozmowy.";
 "integrationsAskOnce" = "Tylko tym razem";
 "integrationsAskOnceLine" = "To jedno żądanie";
 "integrationsAskProject" = "Projekt";

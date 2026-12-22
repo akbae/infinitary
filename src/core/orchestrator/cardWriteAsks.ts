@@ -51,7 +51,9 @@ export class CardWriteAsks {
    * listed, oldest first, one the captain unticked refused in the app's
    * words. A reader's offer row on the card is taken like any other row: its
    * pick never holds back or sends a write, so each ticked write goes as
-   * ticked (docs/agents-reach.md, "A reader's offer rows").
+   * ticked (docs/agents-reach.md, "A reader's offer rows"). A yes also writes
+   * the words the captain left in a row's Message field into its ask, in that
+   * same write (`takeWriteAsk`); Not now and an unticked row reword nothing.
    * `CardActions` has already refused a click on a card whose rows differ
    * from the asks now naming it (`IntegrationAsks.drewAsks`).
    */
@@ -60,6 +62,7 @@ export class CardWriteAsks {
     taskId: string,
     choice: IntegrationApprovalChoice,
     notAllowed: readonly string[],
+    words: ReadonlyMap<string, string> = new Map(),
   ): TakenCard | undefined {
     const delivery = this.core.options.tasks.delivery;
     if (!this.core.options.sendTakenIntegrationAsk) return undefined;
@@ -68,7 +71,8 @@ export class CardWriteAsks {
     const outcomes: { id: string; sent: WriteAskSent }[] = [];
     const taken: { id: string; taken: IntegrationAskTaken }[] = [];
     for (const id of ids) {
-      const took = delivery.takeWriteAsk(taskId, id);
+      const declined = notAllowed.includes(id) || choice === "deny";
+      const took = delivery.takeWriteAsk(taskId, id, declined ? undefined : words.get(id));
       // Not now's turn-down is kept in this same write, not only once an
       // answer runs: a stop before then, or the capped list dropping the
       // taken row first, would lose it, and a decision model could then
