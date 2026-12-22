@@ -338,7 +338,7 @@ export class CrewOrbit {
   readonly fleet = new FleetLook({ px: PLANES_GLYPH_PX, share: 1 });
   /** Extra travel the black hole's rush and the warps have added to the orbit's clock, ms. */
   private lead = 0;
-  /** The share of its pace the crew travel their orbits at; spin and every clip keep theirs. */
+  /** Scales orbital travel only; spin and clips keep their pace. */
   pace = 1;
   /** This frame's warp on the orbits: how far they open face-on, and how much they draw in. */
   private warpFlat = 0;

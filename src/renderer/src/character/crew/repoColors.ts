@@ -2,19 +2,12 @@ import { repositoryColors } from "@shared/colorThemes";
 import type { CrewColors, Rgb } from "./crewmate";
 import type { OrbitFrame } from "./orbit";
 
-/**
- * Repository colors on the stage (docs/crew-orbits.md, "Repository colors"):
- * every crewmate working in a repository wears that repository's color, so
- * the crew of one repository read as one wherever their tasks are keyed.
- */
-
 export type StageRepos = {
-  /** Every repository's name in the board's order: its place there is the color it asks for first. */
+  /** Board order: a repository's place there is the color it asks for first. */
   order: readonly string[];
   repoOf: (taskId: string) => string | undefined;
 };
 
-/** The color each repository on the stage holds, as a place in the palette, and the palette it was read from. */
 export type RepoColorState = {
   held: Map<string, number>;
   palette?: { from: string; colors: Rgb[] };
@@ -27,13 +20,7 @@ const rgb = (color: string): Rgb => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 
-/**
- * Gives each repository in `live` a place among `size` colors and lets go of
- * the rest. A repository keeps its place while it has a crewmate on the
- * stage. A new one asks for its place in `order`, takes the next free place
- * when a repository on the stage holds that one, and shares only once every
- * color is held.
- */
+/** A repository keeps its place while it has a crewmate on stage; a new one takes the next free place and shares only once all are held. */
 export function holdRepoColors(
   held: Map<string, number>,
   live: ReadonlySet<string>,
@@ -56,7 +43,6 @@ export function holdRepoColors(
   }
 }
 
-/** The frame with each crewmate that works in a repository wearing that repository's color. */
 export function tintFrame(
   frame: OrbitFrame,
   repos: StageRepos | undefined,

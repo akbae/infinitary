@@ -350,13 +350,7 @@ function lift(color: string, ground: string, floor: number, dark: boolean) {
   return { color: out, moved: Math.abs(toLch(out).L - c.L) };
 }
 
-/**
- * The crew stage's repository colors: the order its evenly spaced hues come
- * in, each far from those before it and the same on every theme, their OKLCH
- * chroma and lightness on each base, and how many degrees of hue each keeps
- * from the hot color, which says working, and from the accent a crewmate with
- * no repository keeps.
- */
+/** OKLCH; hues keep these degrees from the hot color, which says working, and from the accent, which says no repository. */
 export const REPOSITORY_COLORS = {
   order: [1, 5, 3, 7, 0, 4, 2, 6],
   chroma: 0.15,
@@ -367,11 +361,6 @@ export const REPOSITORY_COLORS = {
 
 const hueGap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
 
-/**
- * Colors that tell a stage's repositories apart on `ground`, worked out from
- * the theme's own accent and hot color so every theme gets them, each at the
- * state floor.
- */
 export function repositoryColors(accent: string, hot: string, ground: string): string[] {
   const { order, chroma, lightness, fromHot, fromAccent } = REPOSITORY_COLORS;
   const [a, h] = [toLch(accent), toLch(hot)];

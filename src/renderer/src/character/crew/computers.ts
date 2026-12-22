@@ -56,11 +56,9 @@ export const CLUSTER_LAYOUT = {
   labelPx: 20,
   /** Room for that name between stacked clusters, on top of the gap, px. */
   stackPx: 22,
-  /** A project group's border runs this far beyond its outer orbit, clear of a wait ring there, px... */
+  /** Clears a wait ring on the outer orbit, 21.4 px at its nearest. */
   borderPx: 26,
-  /** ...and its name sits this far under the border, px. */
   borderLabelPx: 4,
-  /** The share of their pace the crew travel their orbits at while grouped by project. */
   projectPace: 0.25,
   /** Clear air the scene keeps from the room's sides, px... */
   sideMarginPx: 24,
@@ -91,7 +89,6 @@ export type ComputerCluster = {
   /** The cluster's outer orbit as painted, px. */
   radius: number;
 };
-/** How far a group's border runs beyond its outer orbit, px: a project's group has one, a computer's none. */
 const borderOf = (id: string) => (id.startsWith(PROJECT_GROUP) ? CLUSTER_LAYOUT.borderPx : 0);
 /** Where a cluster is headed, and its springs that carry it there. */
 type Seat = { x: Spring; y: Spring; radius: number };
@@ -152,7 +149,7 @@ export class ComputerOrbits extends CrewOrbit {
    */
   setGrouping(grouping: CrewGroupingInput | null): void {
     this.boardProjectOf = grouping?.projectOf ?? (() => undefined);
-    // Only the board knows the repository a task works in, whose project seats it; its change names the project until the board arrives.
+    // Only the board knows a task's repository, whose project seats it; the change's word serves until the board arrives.
     this.grouping = grouping && {
       ...grouping,
       projectOf: (id) => grouping.projectOf(id) ?? this.projectIds.get(id),

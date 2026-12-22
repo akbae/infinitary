@@ -34,7 +34,6 @@ export type TaskSeed = {
   prompt?: string;
   kind?: TaskKind;
   repoId?: string | null;
-  /** The project that keys it when that is not its repository's own, as a Scratch task working in a repository. */
   projectId?: string;
   /** The parent edge - on a review row, the builder it reads. */
   parentId?: string;

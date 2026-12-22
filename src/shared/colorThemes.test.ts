@@ -243,8 +243,7 @@ describe("the built-in themes", () => {
   });
 });
 
-// The captain's ask to "color code" the stage's crew by project, readable on
-// every built-in theme (docs/crew-orbits.md, "Repository colors").
+// The captain's ask to "color code" the crew by project, readable on every built-in theme (docs/crew-orbits.md, "Repository colors").
 describe("the repository colors", () => {
   const looks: Array<[string, Record<string, string>]> = [
     ["dark", shippedTokens("dark")],

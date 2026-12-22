@@ -3,9 +3,7 @@ import type { CrewColors } from "./crewmate";
 import type { CrewmateFrame, OrbitFrame } from "./orbit";
 import { holdRepoColors, type RepoColorState, tintFrame } from "./repoColors";
 
-// The captain's ask: "can there be more visual distinction between projects /
-// can we color code them", by the repository a crewmate works in even when
-// its task is keyed to Scratch (docs/crew-orbits.md, "Repository colors").
+// The captain's ask: "can we color code them", by the repository a crewmate works in (docs/crew-orbits.md, "Repository colors").
 
 const DARK: CrewColors = {
   accent: [127, 220, 255],

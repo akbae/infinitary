@@ -178,7 +178,7 @@ export const HomeMate = memo(function HomeMate() {
               name: project.name,
               builtIn: builtInProject(project),
             })),
-            // A crewmate sits with the project of the repository it works in, as its color says, wherever its task is keyed.
+            // The repository a crewmate works in seats it, wherever its task is keyed.
             projectOf: (taskId: string) => {
               const task = facts[taskId]?.task;
               return repoProjects.get(task?.repo?.name ?? "") ?? task?.projectId;

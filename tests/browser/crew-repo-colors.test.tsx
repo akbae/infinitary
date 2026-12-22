@@ -23,7 +23,6 @@ type Rgb = [number, number, number];
 
 const CREW = ["atlas-1", "atlas-2", "harbor-1", "harbor-2", "scratch-plain", "scratch-harbor"];
 
-/** The mean color the stage's layers hold within `reach` px of a point, or null where they hold none. */
 function ink(x: number, y: number, reach: { x: number; y: number }): Rgb | null {
   const sum = [0, 0, 0];
   let count = 0;
@@ -60,13 +59,11 @@ function crewInk(id: string): Rgb | null {
 const groupOf = (id: string) =>
   document.querySelector(`[data-crew-model-name="${id}"]`)?.getAttribute("data-crew-computer");
 
-/** The color of the border just above a project group's name. */
 function borderInk(group: string): Rgb | null {
   const box = document.querySelector(`[data-computer-cluster="${group}"]`)?.getBoundingClientRect();
   return box ? ink(box.x + box.width / 2, box.y - 5, { x: 2, y: 5 }) : null;
 }
 
-/** A token's color as the page resolves it. */
 function token(name: string): Rgb {
   const probe = document.createElement("span");
   probe.style.color = `var(${name})`;

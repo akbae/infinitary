@@ -216,9 +216,8 @@ export function solidFor(tier: Slot | undefined): Solid {
 }
 
 const WHITE_HOT: Rgb = [255, 244, 224];
-/** The filament tick's cycle: one edge lights per period, for the first 30% of it. */
-/** The ember halo's strength behind a working crewmate whose wires wear a repository's color. */
 const TONED_HALO = 0.32;
+/** The filament tick's cycle: one edge lights per period, for the first 30% of it. */
 const TICK_PERIOD_MS = 900;
 const TICK_ON = 0.3;
 
@@ -433,7 +432,6 @@ function drawGlint(
 
 export const REGION = { line: 0.5, wash: 0.05 } as const;
 
-/** A project group's border: a hairline round its region over a faint wash, in its crew's repository color or the quiet one. */
 export function drawRegion(
   ctx: CanvasRenderingContext2D,
   region: RegionFrame,
@@ -599,7 +597,7 @@ export function drawCrewmate(
   // a completed request's flicker is a filament on the wires, so only a
   // whisper of it spills here (../flicker `glowSpill`).
   const spill = flick * FLICKER_TUNING.glowSpill;
-  // Toned wires cannot turn ember, so the heat they would have shown glows here instead.
+  // Toned wires cannot turn ember, so their heat glows here instead.
   const heat = f.tone
     ? TONED_HALO * Math.max(work, (f.wait ?? 0) * (f.job ?? 0) * WAIT_LIGHT.strength)
     : 0.14 * work;

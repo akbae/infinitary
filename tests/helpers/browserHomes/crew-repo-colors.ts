@@ -6,11 +6,6 @@ import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
 import { seedProject } from "../../../src/core/workspace/seedProject";
 
-/**
- * Two projects kept on this computer, atlas and harbor, each with two idle
- * crew; one Scratch crewmate with no repository; and one keyed to Scratch
- * that works in harbor. The crew animation is grouped by project.
- */
 export default function seed(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   try {

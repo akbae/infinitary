@@ -156,7 +156,6 @@ export type CrewOrbitProps = {
    * of other projects dim, their names with them. Absent lights everyone.
    */
   focus?: FocusLightInput;
-  /** The repository each crewmate works in, which colors it (./repoColors.ts); absent colors none. */
   repos?: StageRepos;
 };
 
@@ -251,8 +250,8 @@ function paintFrame(
   });
   if (supernova) drawSupernovaBlast(far.ctx, supernova, cx, cy, lightOf(supernova.heat));
   if (meteors) drawMeteorSky(far.ctx, meteors, cx, cy, lightOf(meteors.heat), false);
-  // The large fleet's star dust lies along the galaxy's arms, behind every crewmate.
   for (const region of frame.regions ?? []) drawRegion(far.ctx, region, cx, cy, colors);
+  // The large fleet's star dust lies along the galaxy's arms, behind every crewmate.
   if (frame.galaxy) drawGalaxyDust(far.ctx, frame.galaxy.dust, cx, cy, colors);
   const byId = new Map(frame.crew.map((cm) => [cm.id, cm]));
   // A constellation lies flat at its mark's depth, under the crew it seats.

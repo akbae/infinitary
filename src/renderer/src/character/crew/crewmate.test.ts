@@ -124,7 +124,6 @@ function recordingContext() {
   const dashes: number[][] = [];
   let dash: number[] = [];
   const fills: { style: string; alpha: number }[] = [];
-  /** The color at the center of each glow. */
   const glows: string[] = [];
   /** Every call in order, with its arguments: two identical logs paint identical pixels. */
   const log: string[] = [];
@@ -344,10 +343,7 @@ describe("a crewmate's solid follows the slot it is served on", () => {
   });
 });
 
-// The captain's ask to tell projects apart on the stage: "can we color code
-// them", then "some dividing borders" (docs/crew-orbits.md, "Repository
-// colors" and "Project regions"). Working still reads ember, as the top bar
-// counts it.
+// The captain's asks: "can we color code them", then "some dividing borders" (docs/crew-orbits.md, "Repository colors").
 describe("a crewmate in its repository's color", () => {
   const tone: [number, number, number] = [104, 202, 120];
   const TONE = "rgba(104,202,120,1)";

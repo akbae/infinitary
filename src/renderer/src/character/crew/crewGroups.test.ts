@@ -307,9 +307,7 @@ describe("the stage grouped by project", () => {
     },
   );
 
-  // The captain's ask to tell projects apart by the repository a crewmate
-  // works in, "even when their tasks sit in Scratch": only the board knows
-  // the repository, so its word seats a crewmate over its change's.
+  // The ask to tell projects apart by the repository a crewmate works in, wherever its task is keyed.
   it("seats a crewmate in the project the board names for it, whatever project its change is keyed to", () => {
     const model = stage(["web-home", "shop-home", "web-studio"]);
     const keyedToScratch: FmEvent = {
@@ -332,8 +330,7 @@ describe("the stage grouped by project", () => {
     expect(model.groupOf("web-studio")).toBe("project:website");
   });
 
-  // The captain's ask for "some dividing borders" between project groups
-  // (docs/crew-orbits.md, "Project regions").
+  // The captain's ask for "some dividing borders" (docs/crew-orbits.md, "Project regions").
   it("borders each project group's region beyond its outer orbit, with its name under the border, and no computer's group", () => {
     const model = stage(["web-home", "web-studio", "shop-home", "web-away"]);
     const frame = model.update(0, true);
@@ -382,7 +379,6 @@ describe("the stage grouped by project", () => {
 
   // The captain's ask for "less movement" among the groups.
   it("slows every group's travel round its orbit to a quarter while grouped by project, and gives the pace back by computer", () => {
-    /** A crewmate's seat angle on its orbit, read back from where it is painted round its group's center. */
     const seat = (model: ComputerOrbits, c: CrewmateFrame) => {
       const center = model.clusters().find((cl) => cl.id === c.computerId) ?? { x: 0, y: 0 };
       const p = CROWDED_PLANES[c.plane ?? 0];
@@ -393,7 +389,6 @@ describe("the stage grouped by project", () => {
       return Math.atan2(v / Math.cos((p.inclination * Math.PI) / 180), u);
     };
     const wrapped = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
-    /** How far each crewmate's seat travels in the second of the stage's time after `from`, by its group. */
     const sweep = (model: ComputerOrbits, from: number) => {
       const before = model.update(from);
       const seats = new Map(before.crew.map((c) => [c.id, seat(model, c)]));
@@ -405,7 +400,6 @@ describe("the stage grouped by project", () => {
         swept: wrapped(seat(model, c) - (seats.get(c.id) ?? 0)),
       }));
     };
-    /** Steps the stage until its seats have settled on their orbits. */
     const run = (model: ComputerOrbits, from: number, until: number) => {
       for (let now = from; now <= until; now += 8) model.update(now);
     };
