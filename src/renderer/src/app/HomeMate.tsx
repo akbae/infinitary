@@ -157,6 +157,17 @@ export const HomeMate = memo(function HomeMate() {
   // the middle.
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const projects = useBoardProjects();
+  const repoProjects = useMemo(
+    () =>
+      new Map(
+        projects.flatMap((project) =>
+          (project.repos ?? (project.repo ? [project.repo] : [])).map(
+            (repo) => [repo.name, project.id] as const,
+          ),
+        ),
+      ),
+    [projects],
+  );
   const grouping = useMemo(
     () =>
       crewGrouping !== "computer"
@@ -167,13 +178,24 @@ export const HomeMate = memo(function HomeMate() {
               name: project.name,
               builtIn: builtInProject(project),
             })),
-            projectOf: (taskId: string) => facts[taskId]?.task.projectId,
+            // A crewmate sits with the project of the repository it works in, as its color says, wherever its task is keyed.
+            projectOf: (taskId: string) => {
+              const task = facts[taskId]?.task;
+              return repoProjects.get(task?.repo?.name ?? "") ?? task?.projectId;
+            },
             focus,
           }
         : null,
-    [crewGrouping, projects, facts, focus],
+    [crewGrouping, projects, repoProjects, facts, focus],
   );
   useEffect(() => orbit.setGrouping(grouping), [orbit, grouping]);
+  const crewRepos = useMemo(
+    () => ({
+      order: [...repoProjects.keys()],
+      repoOf: (taskId: string) => facts[taskId]?.task.repo?.name,
+    }),
+    [repoProjects, facts],
+  );
   const openRecord = useShellStore((s) => s.openRecord);
   const theme = useShellStore((s) => s.theme);
   // Naming the colors for someone new (docs/first-launch.md): only once the
@@ -235,6 +257,7 @@ export const HomeMate = memo(function HomeMate() {
           theme={theme}
           teach={teach}
           focus={crewFocus}
+          repos={crewRepos}
         >
           <Firstmate
             listening={listening}

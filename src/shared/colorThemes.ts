@@ -350,6 +350,54 @@ function lift(color: string, ground: string, floor: number, dark: boolean) {
   return { color: out, moved: Math.abs(toLch(out).L - c.L) };
 }
 
+/**
+ * The crew stage's repository colors: how many it holds, their OKLCH chroma
+ * and lightness on each base, and how many degrees of hue each keeps from the
+ * hot color, which says working, and from the accent a crewmate with no
+ * repository keeps.
+ */
+export const REPOSITORY_COLORS = {
+  count: 8,
+  chroma: 0.15,
+  lightness: { dark: 0.76, light: 0.55 },
+  fromHot: 50,
+  fromAccent: 22,
+} as const;
+
+const hueGap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
+
+/**
+ * Colors that tell a stage's repositories apart on `ground`, worked out from
+ * the theme's own accent and hot color so every theme gets them, each at the
+ * state floor. They come farthest apart first: each next hue is the one
+ * farthest from the hues before it, the accent's and the hot color's.
+ */
+export function repositoryColors(accent: string, hot: string, ground: string): string[] {
+  const { count, chroma, lightness, fromHot, fromAccent } = REPOSITORY_COLORS;
+  const [a, h] = [toLch(accent), toLch(hot)];
+  const base = themeBase(ground);
+  const free: number[] = [];
+  for (let d = fromHot; d <= 360 - fromHot; d++) {
+    const hue = (h.H + d) % 360;
+    if (hueGap(hue, a.H) >= fromAccent) free.push(hue);
+  }
+  const left = Array.from(
+    { length: count },
+    (_, i) => free[Math.floor(((i + 0.5) * free.length) / count)] as number,
+  );
+  const taken = [a.H, h.H];
+  const colors: string[] = [];
+  while (left.length > 0) {
+    const far = (hue: number) => Math.min(...taken.map((t) => hueGap(hue, t)));
+    const next = left.reduce((best, hue) => (far(hue) > far(best) ? hue : best));
+    left.splice(left.indexOf(next), 1);
+    taken.push(next);
+    const color = fromLch({ L: lightness[base], C: chroma, H: next });
+    colors.push(lift(color, ground, FLOORS.state, base === "dark").color);
+  }
+  return colors;
+}
+
 export type WorkedOutTheme = {
   /** Dark or Light: whatever knows only those two follows this. */
   base: Theme;

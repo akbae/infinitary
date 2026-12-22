@@ -338,6 +338,8 @@ export class CrewOrbit {
   readonly fleet = new FleetLook({ px: PLANES_GLYPH_PX, share: 1 });
   /** Extra travel the black hole's rush and the warps have added to the orbit's clock, ms. */
   private lead = 0;
+  /** The share of its pace the crew travel their orbits at; spin and every clip keep theirs. */
+  pace = 1;
   /** This frame's warp on the orbits: how far they open face-on, and how much they draw in. */
   private warpFlat = 0;
   private warpShrink = 1;
@@ -1084,7 +1086,7 @@ export class CrewOrbit {
       ? 1 - (w.variant === "tunnel" ? 0.12 : w.variant === "sphere" ? 0.05 : 0) * w.k
       : 1;
     const travel = 1 + (CREW_RUSH.peak - 1) * level + (w ? warpCrewTravel(w.variant, w.sp) - 1 : 0);
-    const lead = (travel - 1) * dt * 1000;
+    const lead = (travel * this.pace - 1) * dt * 1000;
     this.lead += lead;
     const targetBlend = this.crowded ? 1 : 0;
     follow(this.planeBlend, targetBlend, dt, settled);

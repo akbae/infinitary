@@ -38,6 +38,7 @@ import {
   drawDependencyLink,
   drawGalaxyDust,
   drawPacket,
+  drawRegion,
   drawStarJoin,
   type Rgb,
 } from "./crewmate";
@@ -55,6 +56,7 @@ import { crewMeteors } from "./meteors";
 import { CREW_MODEL_LABEL, crewModelLabelPlacement, crewModelLabelsVisible } from "./modelLabels";
 import type { CrewOrbit as CrewOrbitModel, OrbitFrame } from "./orbit";
 import { CROWDED_PLANES } from "./orbitalPlanes";
+import { type RepoColorState, type StageRepos, tintFrame } from "./repoColors";
 import { crewRush } from "./rush";
 import {
   boundCamera,
@@ -154,6 +156,8 @@ export type CrewOrbitProps = {
    * of other projects dim, their names with them. Absent lights everyone.
    */
   focus?: FocusLightInput;
+  /** The repository each crewmate works in, which colors it (./repoColors.ts); absent colors none. */
+  repos?: StageRepos;
 };
 
 const NO_FOCUS: FocusLightInput = { project: null, projectOf: () => undefined };
@@ -248,6 +252,7 @@ function paintFrame(
   if (supernova) drawSupernovaBlast(far.ctx, supernova, cx, cy, lightOf(supernova.heat));
   if (meteors) drawMeteorSky(far.ctx, meteors, cx, cy, lightOf(meteors.heat), false);
   // The large fleet's star dust lies along the galaxy's arms, behind every crewmate.
+  for (const region of frame.regions ?? []) drawRegion(far.ctx, region, cx, cy, colors);
   if (frame.galaxy) drawGalaxyDust(far.ctx, frame.galaxy.dust, cx, cy, colors);
   const byId = new Map(frame.crew.map((cm) => [cm.id, cm]));
   // A constellation lies flat at its mark's depth, under the crew it seats.
@@ -396,6 +401,7 @@ export function CrewOrbit({
   theme,
   teach = null,
   focus,
+  repos,
 }: CrewOrbitProps) {
   // A command bumps the version: the loop restarts on it, so a reduced-motion
   // still repaints the new roster.
@@ -1036,6 +1042,9 @@ export function CrewOrbit({
   );
   const focusRef = useRef(lit);
   focusRef.current = lit;
+  const reposRef = useRef(repos);
+  reposRef.current = repos;
+  const repoColorsRef = useRef<RepoColorState>({ held: new Map() });
   const lightRef = useRef<{ state: FocusLightState; at: number; duration: number | null }>({
     state: new Map(),
     at: 0,
@@ -1060,12 +1069,17 @@ export function CrewOrbit({
       const warp = reducedMotion ? null : crewWarp.frame(now);
       const supernova = reducedMotion ? null : crewSupernova.frame(now);
       const meteors = reducedMotion ? null : crewMeteors.frame(now);
-      const frame = lightFrame(
-        model.update(now, reducedMotion, crewRush.level(now), warp, supernova, meteors),
-        focusRef.current,
-        light.state,
-        light.at === 0 ? 0 : real - light.at,
-        reducedMotion ? 0 : light.duration,
+      const frame = tintFrame(
+        lightFrame(
+          model.update(now, reducedMotion, crewRush.level(now), warp, supernova, meteors),
+          focusRef.current,
+          light.state,
+          light.at === 0 ? 0 : real - light.at,
+          reducedMotion ? 0 : light.duration,
+        ),
+        reposRef.current,
+        colorsRef.current,
+        repoColorsRef.current,
       );
       light.at = real;
       // Stopped while nothing can be seen, a step keeps the model, its cues

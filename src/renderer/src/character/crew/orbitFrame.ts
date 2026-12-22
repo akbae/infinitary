@@ -110,6 +110,8 @@ export type CrewmateFrame = {
   computerId?: string;
   /** Last-known remote appearance is not evidence of current activity. */
   activityUnknown?: boolean;
+  /** Its repository's color (./repoColors.ts), which its wires wear; absent with no repository. */
+  tone?: [number, number, number];
 };
 
 export type PacketFrame = {
@@ -149,6 +151,16 @@ export type ProgramFrame = {
   rings: Array<Array<{ x: number; y: number; near: boolean }>>;
 };
 
+/** A project group's region: its center, px from the Firstmate's, and its border's radius. */
+export type RegionFrame = {
+  id: string;
+  x: number;
+  y: number;
+  radius: number;
+  /** Its crew's repository color (./repoColors.ts), when they share one. */
+  tone?: [number, number, number];
+};
+
 export type OrbitFrame = {
   /** Multi-computer fitted scene; absent on the unchanged single-computer path. */
   clustered?: boolean;
@@ -158,6 +170,8 @@ export type OrbitFrame = {
    * the width to the room the panels leave (./sceneFrame.ts).
    */
   scene?: { halfWidth: number; halfHeight: number };
+  /** The project groups' bordered regions (./computers.ts); absent on the single-computer path. */
+  regions?: RegionFrame[];
   crew: CrewmateFrame[];
   /**
    * The occupied orbits: one for each plane a crewmate that is not leaving
