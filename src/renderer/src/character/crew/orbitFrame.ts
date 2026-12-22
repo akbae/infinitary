@@ -110,7 +110,7 @@ export type CrewmateFrame = {
   computerId?: string;
   /** Last-known remote appearance is not evidence of current activity. */
   activityUnknown?: boolean;
-  /** Its repository's color (./repoColors.ts). */
+  /** Its overarching task's color (./overarching.ts). */
   tone?: [number, number, number];
 };
 
@@ -157,7 +157,6 @@ export type RegionFrame = {
   x: number;
   y: number;
   radius: number;
-  tone?: [number, number, number];
 };
 
 export type OrbitFrame = {

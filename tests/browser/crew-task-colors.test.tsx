@@ -4,15 +4,17 @@ import { seededHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * The captain's ask for telling projects apart on the stage: "can we color
- * code them", then "some dividing borders" (docs/crew-orbits.md, "Repository
- * colors" and "Project regions"). Grouped by project, each crewmate wears
- * the color of the repository it works in, a crewmate keyed to Scratch that
- * works in a repository wears that repository's color and sits in its
- * project's region, and each region's border is drawn in its color.
+ * The captain's ask for telling groups of work apart on the stage: "can we
+ * color code them", "just by the logical group of work of the overarching
+ * task", then "some dividing borders" (docs/crew-orbits.md, "Overarching
+ * task colors" and "Project regions"). Grouped by project, a task with parts
+ * and each of its parts wear one color, whichever repository a part works
+ * in, another such task's crew wear a different one, a crewmate on a task
+ * of its own keeps the accent, and each region's border is the quiet color.
  *
- * Data: the seed's two projects of two idle crew each, a Scratch crewmate
- * with no repository and a Scratch crewmate working in harbor.
+ * Data: the seed's Scratch task with a part in each of two repositories, a
+ * task in harbor with two parts, two tasks of their own in atlas and one in
+ * Scratch.
  * Completion signal: both project groups named on the stage, and every
  * crewmate's anchor painted.
  * Platform prerequisites: none.
@@ -21,7 +23,17 @@ import { openSize, openWindow } from "./window";
 
 type Rgb = [number, number, number];
 
-const CREW = ["atlas-1", "atlas-2", "harbor-1", "harbor-2", "scratch-plain", "scratch-harbor"];
+const CREW = [
+  "launch",
+  "launch-atlas",
+  "launch-harbor",
+  "audit",
+  "audit-logs",
+  "audit-keys",
+  "atlas-own",
+  "atlas-chore",
+  "scratch-own",
+];
 
 function ink(x: number, y: number, reach: { x: number; y: number }): Rgb | null {
   const sum = [0, 0, 0];
@@ -78,7 +90,7 @@ const apart = (a: Rgb | null, b: Rgb | null) =>
 const SAME = 14;
 const DIFFERENT = 40;
 
-test("grouped by project, crew wear their repository's color inside its bordered region, a Scratch task in a repository included", async () => {
+test("grouped by project, a task with parts and its parts wear one color inside the bordered regions, and a task of its own keeps the accent", async () => {
   const bridge = fakeBridge(subscribed(await seededHome()));
   await openSize();
   await openWindow(bridge);
@@ -92,41 +104,44 @@ test("grouped by project, crew wear their repository's color inside its bordered
     .poll(() => CREW.filter((id) => crewInk(id) === null), { timeout: 30_000 })
     .toEqual([]);
 
-  const [atlas, harbor] = [groupOf("atlas-1"), groupOf("harbor-1")];
+  const [atlas, harbor] = [groupOf("atlas-own"), groupOf("audit")];
   expect(atlas).toMatch(/^project:/);
   expect(harbor).toMatch(/^project:/);
   expect(harbor).not.toBe(atlas);
-  expect(groupOf("atlas-2")).toBe(atlas);
-  expect(groupOf("harbor-2")).toBe(harbor);
-  expect(groupOf("scratch-harbor"), "a Scratch task in harbor sits in harbor's region").toBe(
-    harbor,
-  );
-  expect(groupOf("scratch-plain"), "a Scratch task with no repository stays home").toBe("home");
+  expect(groupOf("atlas-chore")).toBe(atlas);
+  expect(groupOf("audit-logs")).toBe(harbor);
+  expect(groupOf("audit-keys")).toBe(harbor);
+  for (const id of ["launch", "launch-atlas", "launch-harbor", "scratch-own"])
+    expect(groupOf(id), `${id} is keyed in Scratch and stays home`).toBe("home");
 
-  const accent = token("--wire-accent");
+  const [accent, quiet] = [token("--wire-accent"), token("--fg-3")];
   await expect
     .poll(
       () => ({
-        atlas: apart(crewInk("atlas-1"), crewInk("atlas-2")) < SAME,
-        harbor: apart(crewInk("harbor-1"), crewInk("harbor-2")) < SAME,
-        scratchInHarbor: apart(crewInk("scratch-harbor"), crewInk("harbor-1")) < SAME,
-        projectsApart: apart(crewInk("atlas-1"), crewInk("harbor-1")) > DIFFERENT,
-        atlasNotAccent: apart(crewInk("atlas-1"), accent) > DIFFERENT,
-        harborNotAccent: apart(crewInk("harbor-1"), accent) > DIFFERENT,
-        noRepositoryKeepsAccent: apart(crewInk("scratch-plain"), accent) < SAME,
-        atlasBorder: apart(borderInk(atlas ?? ""), crewInk("atlas-1")) < SAME,
-        harborBorder: apart(borderInk(harbor ?? ""), crewInk("harbor-1")) < SAME,
+        launchAcrossRepositories: apart(crewInk("launch-atlas"), crewInk("launch-harbor")) < SAME,
+        launchItself: apart(crewInk("launch"), crewInk("launch-atlas")) < SAME,
+        auditParts: apart(crewInk("audit-logs"), crewInk("audit-keys")) < SAME,
+        auditItself: apart(crewInk("audit"), crewInk("audit-logs")) < SAME,
+        tasksApart: apart(crewInk("launch"), crewInk("audit")) > DIFFERENT,
+        launchNotAccent: apart(crewInk("launch"), accent) > DIFFERENT,
+        auditNotAccent: apart(crewInk("audit"), accent) > DIFFERENT,
+        ownInProjectKeepsAccent: apart(crewInk("atlas-own"), accent) < SAME,
+        ownInScratchKeepsAccent: apart(crewInk("scratch-own"), accent) < SAME,
+        atlasBorder: apart(borderInk(atlas ?? ""), quiet) < SAME,
+        harborBorder: apart(borderInk(harbor ?? ""), quiet) < SAME,
       }),
       { timeout: 30_000 },
     )
     .toEqual({
-      atlas: true,
-      harbor: true,
-      scratchInHarbor: true,
-      projectsApart: true,
-      atlasNotAccent: true,
-      harborNotAccent: true,
-      noRepositoryKeepsAccent: true,
+      launchAcrossRepositories: true,
+      launchItself: true,
+      auditParts: true,
+      auditItself: true,
+      tasksApart: true,
+      launchNotAccent: true,
+      auditNotAccent: true,
+      ownInProjectKeepsAccent: true,
+      ownInScratchKeepsAccent: true,
       atlasBorder: true,
       harborBorder: true,
     });

@@ -56,7 +56,7 @@ import { crewMeteors } from "./meteors";
 import { CREW_MODEL_LABEL, crewModelLabelPlacement, crewModelLabelsVisible } from "./modelLabels";
 import type { CrewOrbit as CrewOrbitModel, OrbitFrame } from "./orbit";
 import { CROWDED_PLANES } from "./orbitalPlanes";
-import { type RepoColorState, type StageRepos, tintFrame } from "./repoColors";
+import { type OverarchingColorState, type OverarchingOf, tintFrame } from "./overarching";
 import { crewRush } from "./rush";
 import {
   boundCamera,
@@ -156,7 +156,7 @@ export type CrewOrbitProps = {
    * of other projects dim, their names with them. Absent lights everyone.
    */
   focus?: FocusLightInput;
-  repos?: StageRepos;
+  overarchingOf?: OverarchingOf;
 };
 
 const NO_FOCUS: FocusLightInput = { project: null, projectOf: () => undefined };
@@ -400,7 +400,7 @@ export function CrewOrbit({
   theme,
   teach = null,
   focus,
-  repos,
+  overarchingOf,
 }: CrewOrbitProps) {
   // A command bumps the version: the loop restarts on it, so a reduced-motion
   // still repaints the new roster.
@@ -1041,9 +1041,9 @@ export function CrewOrbit({
   );
   const focusRef = useRef(lit);
   focusRef.current = lit;
-  const reposRef = useRef(repos);
-  reposRef.current = repos;
-  const repoColorsRef = useRef<RepoColorState>({ held: new Map() });
+  const overarchingRef = useRef(overarchingOf);
+  overarchingRef.current = overarchingOf;
+  const toneRef = useRef<OverarchingColorState>({ held: new Map() });
   const lightRef = useRef<{ state: FocusLightState; at: number; duration: number | null }>({
     state: new Map(),
     at: 0,
@@ -1076,9 +1076,9 @@ export function CrewOrbit({
           light.at === 0 ? 0 : real - light.at,
           reducedMotion ? 0 : light.duration,
         ),
-        reposRef.current,
+        overarchingRef.current,
         colorsRef.current,
-        repoColorsRef.current,
+        toneRef.current,
       );
       light.at = real;
       // Stopped while nothing can be seen, a step keeps the model, its cues

@@ -149,10 +149,11 @@ export class ComputerOrbits extends CrewOrbit {
    */
   setGrouping(grouping: CrewGroupingInput | null): void {
     this.boardProjectOf = grouping?.projectOf ?? (() => undefined);
-    // Only the board knows a task's repository, whose project seats it; the change's word serves until the board arrives.
+    // A task's change is committed before the board that names its project is
+    // pushed, so its word on the project is the newer one.
     this.grouping = grouping && {
       ...grouping,
-      projectOf: (id) => grouping.projectOf(id) ?? this.projectIds.get(id),
+      projectOf: (id) => this.projectIds.get(id) ?? grouping.projectOf(id),
     };
     this.regroup();
   }

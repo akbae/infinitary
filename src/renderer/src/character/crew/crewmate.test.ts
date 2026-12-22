@@ -343,8 +343,8 @@ describe("a crewmate's solid follows the slot it is served on", () => {
   });
 });
 
-// The captain's asks: "can we color code them", then "some dividing borders" (docs/crew-orbits.md, "Repository colors").
-describe("a crewmate in its repository's color", () => {
+// The captain's asks: "can we color code them", "just by the logical group of work of the overarching task", then "some dividing borders" (docs/crew-orbits.md, "Overarching task colors").
+describe("a crewmate in its overarching task's color", () => {
   const tone: [number, number, number] = [104, 202, 120];
   const TONE = "rgba(104,202,120,1)";
   const EMBER = "rgba(255,162,87,1)";
@@ -383,16 +383,15 @@ describe("a crewmate in its repository's color", () => {
     expect(checks.glows).toEqual([]);
   });
 
-  it("borders a region with a hairline over a faint wash, in its crew's color or the quiet one", () => {
-    const region = { id: "project:atlas", x: 300, y: -40, radius: 120 };
-    const toned = recordingContext();
-    drawRegion(toned.ctx, { ...region, tone }, 500, 400, colors);
-    expect(toned.arcs).toEqual([{ x: 800, y: 360, r: 120, start: 0, end: 2 * Math.PI }]);
-    expect(toned.fills.map((f) => f.style)).toEqual(["rgba(104,202,120,0.05)"]);
-    expect(toned.strokes.map((s) => s.style)).toEqual(["rgba(104,202,120,0.5)"]);
-    const quiet = recordingContext();
-    drawRegion(quiet.ctx, region, 500, 400, { ...colors, quiet: [107, 115, 133] });
-    expect(quiet.strokes.map((s) => s.style)).toEqual(["rgba(107,115,133,0.5)"]);
+  it("borders a region with a hairline over a faint wash in the quiet color", () => {
+    const rec = recordingContext();
+    drawRegion(rec.ctx, { id: "project:atlas", x: 300, y: -40, radius: 120 }, 500, 400, {
+      ...colors,
+      quiet: [107, 115, 133],
+    });
+    expect(rec.arcs).toEqual([{ x: 800, y: 360, r: 120, start: 0, end: 2 * Math.PI }]);
+    expect(rec.fills.map((f) => f.style)).toEqual(["rgba(107,115,133,0.05)"]);
+    expect(rec.strokes.map((s) => s.style)).toEqual(["rgba(107,115,133,0.5)"]);
   });
 });
 

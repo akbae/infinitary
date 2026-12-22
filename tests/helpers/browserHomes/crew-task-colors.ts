@@ -24,16 +24,21 @@ export default function seed(userDataDir: string): void {
         key,
       });
     const tasks = new TaskService({ db, strict: true });
-    const idle = (id: string, more: { repoId?: string; projectId?: string }) => {
+    const idle = (id: string, more: { repoId?: string; parentId?: string }) => {
       // A real idle task has a workspace, or boot starts it again.
       const worktreeDir = join(userDataDir, "crew", id);
       mkdirSync(worktreeDir, { recursive: true });
       seedTask(tasks, { id, title: id, status: "idle", worktreeDir, ...more });
     };
+    // A part is keyed in its parent's project, whichever repository it works in.
+    idle("launch", {});
     for (const name of ["atlas", "harbor"])
-      for (const n of [1, 2]) idle(`${name}-${n}`, { repoId: `repo-${name}` });
-    idle("scratch-plain", {});
-    idle("scratch-harbor", { repoId: "repo-harbor", projectId: tasks.projects.scratch().id });
+      idle(`launch-${name}`, { repoId: `repo-${name}`, parentId: "launch" });
+    idle("audit", { repoId: "repo-harbor" });
+    for (const part of ["audit-logs", "audit-keys"])
+      idle(part, { repoId: "repo-harbor", parentId: "audit" });
+    for (const own of ["atlas-own", "atlas-chore"]) idle(own, { repoId: "repo-atlas" });
+    idle("scratch-own", {});
   } finally {
     db.close();
   }

@@ -6,7 +6,8 @@ import { CrewOrbit } from "../character/crew/CrewOrbit";
 import { builtInProject } from "../character/crew/crewGroups";
 import { crewOrbit } from "../character/crew/crewSignal";
 import type { SummaryRoom } from "../character/crew/hover";
-import { useBoardProjects, useCrewBoard } from "../character/crew/useCrewBoard";
+import { overarchingTasks } from "../character/crew/overarching";
+import { useBoardProjects, useBoardTasks, useCrewBoard } from "../character/crew/useCrewBoard";
 import { requestStageClearedFidget } from "../character/emoteSignal";
 import { Firstmate } from "../character/Firstmate";
 import { motionToken } from "../design/motion";
@@ -157,17 +158,6 @@ export const HomeMate = memo(function HomeMate() {
   // the middle.
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const projects = useBoardProjects();
-  const repoProjects = useMemo(
-    () =>
-      new Map(
-        projects.flatMap((project) =>
-          (project.repos ?? (project.repo ? [project.repo] : [])).map(
-            (repo) => [repo.name, project.id] as const,
-          ),
-        ),
-      ),
-    [projects],
-  );
   const grouping = useMemo(
     () =>
       crewGrouping !== "computer"
@@ -178,24 +168,18 @@ export const HomeMate = memo(function HomeMate() {
               name: project.name,
               builtIn: builtInProject(project),
             })),
-            // The repository a crewmate works in seats it, wherever its task is keyed.
-            projectOf: (taskId: string) => {
-              const task = facts[taskId]?.task;
-              return repoProjects.get(task?.repo?.name ?? "") ?? task?.projectId;
-            },
+            projectOf: (taskId: string) => facts[taskId]?.task.projectId,
             focus,
           }
         : null,
-    [crewGrouping, projects, repoProjects, facts, focus],
+    [crewGrouping, projects, facts, focus],
   );
   useEffect(() => orbit.setGrouping(grouping), [orbit, grouping]);
-  const crewRepos = useMemo(
-    () => ({
-      order: [...repoProjects.keys()],
-      repoOf: (taskId: string) => facts[taskId]?.task.repo?.name,
-    }),
-    [repoProjects, facts],
-  );
+  const boardTasks = useBoardTasks();
+  const overarchingOf = useMemo(() => {
+    const overarching = overarchingTasks(boardTasks);
+    return (taskId: string) => overarching.get(taskId);
+  }, [boardTasks]);
   const openRecord = useShellStore((s) => s.openRecord);
   const theme = useShellStore((s) => s.theme);
   // Naming the colors for someone new (docs/first-launch.md): only once the
@@ -257,7 +241,7 @@ export const HomeMate = memo(function HomeMate() {
           theme={theme}
           teach={teach}
           focus={crewFocus}
-          repos={crewRepos}
+          overarchingOf={overarchingOf}
         >
           <Firstmate
             listening={listening}

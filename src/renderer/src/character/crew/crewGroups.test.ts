@@ -307,29 +307,6 @@ describe("the stage grouped by project", () => {
     },
   );
 
-  // The ask to tell projects apart by the repository a crewmate works in, wherever its task is keyed.
-  it("seats a crewmate in the project the board names for it, whatever project its change is keyed to", () => {
-    const model = stage(["web-home", "shop-home", "web-studio"]);
-    const keyedToScratch: FmEvent = {
-      type: "task_changed",
-      taskId: "web-studio",
-      key: "SCR-2",
-      kind: "work",
-      status: "active",
-      from: "active",
-      activity: "running",
-      tier: null,
-      reviewOf: null,
-      executionDeviceId: "studio",
-      projectId: "scratch",
-      closedReason: null,
-      seq: 2,
-    };
-    applyCrewEvent(model, keyedToScratch, 16);
-    model.update(16, true);
-    expect(model.groupOf("web-studio")).toBe("project:website");
-  });
-
   // The captain's ask for "some dividing borders" (docs/crew-orbits.md, "Project regions").
   it("borders each project group's region beyond its outer orbit, with its name under the border, and no computer's group", () => {
     const model = stage(["web-home", "web-studio", "shop-home", "web-away"]);

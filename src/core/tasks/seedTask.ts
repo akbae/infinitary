@@ -34,7 +34,6 @@ export type TaskSeed = {
   prompt?: string;
   kind?: TaskKind;
   repoId?: string | null;
-  projectId?: string;
   /** The parent edge - on a review row, the builder it reads. */
   parentId?: string;
   /** Tasks that must close before this one is ready (`blocks` edges). */
@@ -74,7 +73,6 @@ export function seedTask(tasks: TaskService, seed: TaskSeed): TaskRecord {
     ...(seed.shortTitle ? { shortTitle: seed.shortTitle } : {}),
     prompt: seed.prompt ?? "",
     repoId: seed.repoId ?? null,
-    ...(seed.projectId ? { projectId: seed.projectId } : {}),
     ...(seed.parentId ? { parentId: seed.parentId } : {}),
     ...(seed.blockedBy ? { blockedBy: seed.blockedBy } : {}),
     difficulty: seed.difficulty ?? null,

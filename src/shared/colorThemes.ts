@@ -350,8 +350,8 @@ function lift(color: string, ground: string, floor: number, dark: boolean) {
   return { color: out, moved: Math.abs(toLch(out).L - c.L) };
 }
 
-/** OKLCH; hues keep these degrees from the hot color, which says working, and from the accent, which says no repository. */
-export const REPOSITORY_COLORS = {
+/** OKLCH; hues keep these degrees from the hot color, which says working, and from the accent, which says a task of its own. */
+export const OVERARCHING_COLORS = {
   order: [1, 5, 3, 7, 0, 4, 2, 6],
   chroma: 0.15,
   lightness: { dark: 0.76, light: 0.55 },
@@ -361,8 +361,8 @@ export const REPOSITORY_COLORS = {
 
 const hueGap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
 
-export function repositoryColors(accent: string, hot: string, ground: string): string[] {
-  const { order, chroma, lightness, fromHot, fromAccent } = REPOSITORY_COLORS;
+export function overarchingColors(accent: string, hot: string, ground: string): string[] {
+  const { order, chroma, lightness, fromHot, fromAccent } = OVERARCHING_COLORS;
   const [a, h] = [toLch(accent), toLch(hot)];
   const base = themeBase(ground);
   const free: number[] = [];

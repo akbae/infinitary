@@ -439,7 +439,7 @@ export function drawRegion(
   cy: number,
   colors: CrewColors,
 ): void {
-  const color = region.tone ?? colors.quiet ?? colors.accent;
+  const color = colors.quiet ?? colors.accent;
   ctx.beginPath();
   ctx.arc(cx + region.x, cy + region.y, region.radius, 0, TAU);
   ctx.fillStyle = rgba(color, REGION.wash);

@@ -214,8 +214,7 @@ The rule is `groupPlanOf` and `groupOf` in `character/crew/crewGroups.ts`, pure 
 - With No grouping, every other crewmate sits on the first mate's ring, which has no name (the captain: "everything grouped under the default first mate cluster"); no board is needed, and the rest of this list is By project's.
 - The built-in projects, Scratch and the app's own workspace (`builtInProject`: no repository, or a `personal` one), always sit with the first mate (the captain: "the default built-in projects should always stay with first mate").
 - So does the middle project: the only project of the person's own with crew outside an away computer's frozen group, else the window's focused project, else none (the captain's written-in answer).
-- A crewmate that works in a repository sits with that repository's project, wherever its task is keyed, so a Scratch task in a repository leaves the first mate's ring for that project's group (`HomeMate`'s `projectOf`); one with no repository sits by its task's project.
-- A starting crewmate takes its project's group from its first frame: its start's change (`task_changed`'s `projectId`) names its project ahead of the board, which is pushed after it, and the stage takes the change's word until the board names the crewmate, since only the board knows its repository (`ComputerOrbits.setProject`, `setGrouping`).
+- A starting crewmate takes its project's group from its first frame: its start's change (`task_changed`'s `projectId`) names its project ahead of the board, which is pushed after it, and the stage prefers the change's word (`ComputerOrbits.setProject`).
 - A crewmate whose project nothing names yet, as when an older core's change carries no project and its spawn arrives before its board row, keeps its computer's group until the row arrives; the others keep theirs.
 - A crewmate the board has named a project for keeps the group it sits in, a project group or the first mate's ring, when the board stops naming it, as when a closing task's row goes before its fall home starts, so it falls home from there (`ComputerOrbits.groupOf`); one the board has never named still follows its computer's group, so a late placement moves it.
 - Every other crewmate sits in its project's group, `project:` and the project's id, named for the project and seated in the board's order.
@@ -227,26 +226,28 @@ A project group whose last crewmate is leaving stays on the stage until its fall
 With one group of the person's own, or No grouping, and nothing away, everyone sits on the first mate's ring and the stage is the single-computer one.
 Until the board names any project, as before the first board or with an older home, By project stays grouped by computer.
 By project, while a crewmate's summary is open, the light falls on its computer's crew across every group (the captain's answer: "Its computer's crew, across every group"; `restedLight` with the stage's `computerOf`), in place of its project's.
-`crewGroups.test.ts` holds the rule and the stage: one project across two computers in one group, an away computer's frozen group, a starting crewmate seated in its project's group from its start's change, a crewmate seated where the board names it whatever its change is keyed to, a crewmate whose project is not named yet and its late placement, one the board stops naming as it closes in a project group or on the first mate's ring, a stage of one group, a program drawn once, a leaving group's fall home, switching off, the rest light, No grouping's single unnamed ring beside an away computer's group, and a seeded check of No grouping's rule over generated rosters on the real stage.
+`crewGroups.test.ts` holds the rule and the stage: one project across two computers in one group, an away computer's frozen group, a starting crewmate seated in its project's group from its start's change, a crewmate whose project is not named yet and its late placement, one the board stops naming as it closes in a project group or on the first mate's ring, a stage of one group, a program drawn once, a leaving group's fall home, switching off, the rest light, No grouping's single unnamed ring beside an away computer's group, and a seeded check of No grouping's rule over generated rosters on the real stage.
 
-## Repository colors
+## Overarching task colors
 
-The captain's ask on this fork: "can there be more visual distinction between projects / can we color code them".
-On the desktop stage a crewmate's wires wear the color of the repository it works in, in every grouping, so two projects' crew read apart while they orbit.
+The captain's ask on this fork: "can there be more visual distinction between projects / can we color code them", then "just by the logical group of work of the overarching task".
+On the desktop stage the crew of one overarching task wear one color on their wires, in every grouping, so one group of work reads apart from the next while they orbit.
 The iPhone, iPad and Android apps keep the upstream look, the accent for every idle crewmate.
 
-- **The colors.**
-  `repositoryColors` in `src/shared/colorThemes.ts` works out eight from the theme's own accent, hot color and ground (`REPOSITORY_COLORS`): one lightness and chroma in OKLCH for a dark ground and one for a light one, hues at least 50° from the hot color, which says working, and 22° from the accent, which says no repository, each lifted to the theme's state contrast floor on its ground.
-  The eight are dealt far apart first, so a stage of two or three repositories opens with colors that differ most, and a place is the same color family on Dark and on Light.
 - **Whose color.**
-  `tintFrame` in `character/crew/repoColors.ts` reads each crewmate's repository off its board row (`HomeMate`'s `crewRepos`), not its task's project key, so a Scratch task that works in a repository wears that repository's color.
-  A repository asks for the place it has in the board's order of projects and takes the next free one when that is held; it keeps its place while it has a crewmate on the stage, whoever arrives or leaves around it, and two repositories share a color only once all eight are held (`holdRepoColors`).
-  A crewmate with no repository keeps the accent and the ember.
+  `overarchingTasks` in `character/crew/overarching.ts` reads the board's parent edges: the overarching task is the task at the top of a crewmate's own, when a task under it is a part, work that is not a host-commissioned review, as `programsOf` counts parts.
+  That task, its parts at every depth and their reviews wear its color, whichever repository or computer each works in.
+  A crewmate on a task of its own, and that task's reviewer, keep the accent and the ember.
+- **Which color.**
+  An overarching task takes the first free of eight places when its first crewmate reaches the stage and keeps it while it has one there, whoever arrives or leaves around it; two share a color only once all eight are held (`holdColors`).
+- **The colors.**
+  `overarchingColors` in `src/shared/colorThemes.ts` works out the eight from the theme's own accent, hot color and ground (`OVERARCHING_COLORS`): one lightness and chroma in OKLCH for a dark ground and one for a light one, hues at least 50° from the hot color, which says working, and 22° from the accent, which says a task of its own, each lifted to the theme's state contrast floor on its ground.
+  The eight are dealt far apart first, so a stage of two or three overarching tasks opens with colors that differ most, and a place is the same color family on Dark and on Light.
 - **Working still reads as working.**
   A colored crewmate's wires stay in its color while it works, since they say whose it is; its nodes turn ember and it carries a stronger ember glow than an uncolored crewmate's (`TONED_HALO` in `crewmate.ts`), and its spin, filament tick and rings are unchanged.
   A background command's wait glows a banked ember, and a checks wait does not glow.
 
-`colorThemes.test.ts` holds the eight colors' contrast and distances on every built-in theme, `repoColors.test.ts` the places and the frame's colors, `crewmate.test.ts` the painted wires, nodes and glow, and `tests/browser/crew-repo-colors.test.tsx` reads the colors off the painted stage.
+`overarching.test.ts` holds the overarching task read from a board, the places and the frame's colors, `colorThemes.test.ts` the eight colors' contrast and distances on every built-in theme, `crewmate.test.ts` the painted wires, nodes and glow, and `tests/browser/crew-task-colors.test.tsx` reads the colors off the painted stage.
 
 ## Project regions
 
@@ -254,7 +255,7 @@ The captain's follow-up: "maybe less movement, some dividing borders".
 Both apply By project ("Grouping the crew" above), on the desktop stage only.
 
 - **The border.**
-  Each project group draws a ring 26 px beyond its outer orbit (`CLUSTER_LAYOUT.borderPx`, `drawRegion`): a 1 px line at 0.5 over a 0.05 wash, in its crew's repository color, or the quiet color when its crew wear more than one.
+  Each project group draws a ring 26 px beyond its outer orbit (`CLUSTER_LAYOUT.borderPx`, `drawRegion`): a 1 px line at 0.5 over a 0.05 wash, in the quiet color.
   The wings space groups by the border, the group's name sits 4 px under it, and the fitted scene keeps the border inside the room.
   A computer's group and the first mate's ring have no border.
   A name inside a bordered group is outlined in the ground color (`computers.css`), so the border never runs through its letters.
@@ -262,7 +263,7 @@ Both apply By project ("Grouping the crew" above), on the desktop stage only.
   Every orbit travels at a quarter of its pace while the crew are grouped by project (`CLUSTER_LAYOUT.projectPace`, `CrewOrbit.pace`), and at its own pace again by computer or with no grouping.
   Each solid's spin, working signals and cues keep their pace.
 
-`crewGroups.test.ts` holds the borders, their spacing and the pace on the stage, `orbitalPlanes.test.ts` that the pace changes travel and not spin, and the browser test above reads a border in its crew's color.
+`crewGroups.test.ts` holds the borders, their spacing and the pace on the stage, `orbitalPlanes.test.ts` that the pace changes travel and not spin, `crewmate.test.ts` the painted border, and the browser test above reads a border off the painted stage.
 
 ## Visible seats
 
