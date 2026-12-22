@@ -156,8 +156,14 @@ function messageRow(ask: IntegrationAsk): string {
 export function messageAndRequest(ask: IntegrationAsk): string {
   const row = messageRow(ask);
   if (!row) return inputLines(ask.input);
-  const summary = escapeCardText(INTEGRATION_ASK_WORDS.whole);
-  return `${row}<details class="inf-grants-more" data-inf-ask-whole><summary>${summary}</summary>${inputLines(ask.input)}</details>`;
+  return [
+    row,
+    '<details class="inf-grants-more" data-inf-ask-whole><summary>',
+    escapeCardText(INTEGRATION_ASK_WORDS.whole),
+    "</summary>",
+    inputLines(ask.input),
+    "</details>",
+  ].join("");
 }
 
 function messageOf(ask: IntegrationAsk): string | undefined {
