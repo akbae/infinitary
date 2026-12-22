@@ -55,12 +55,13 @@ const projectSchema = z.object({
 });
 
 /** The same project facts guard text publication and optional protected uploads. */
-export function gitlabStoryDestination(
+export async function gitlabStoryDestination(
   value: unknown,
   fullName: string,
   host: string,
   purpose: "upload" | "describe" = "upload",
-): { destination: AttachmentDestination; mediaSignedIn: boolean } {
+  effectiveRole?: (projectId: number) => Promise<unknown>,
+): Promise<{ destination: AttachmentDestination; mediaSignedIn: boolean }> {
   const result = projectSchema.safeParse(value);
   if (!result.success)
     throw new ForgeError(
@@ -77,12 +78,15 @@ export function gitlabStoryDestination(
     project.permissions?.project_access?.access_level,
     project.permissions?.group_access?.access_level,
   ].filter((level): level is number => typeof level === "number");
-  // An inherited role GitLab does not list leaves the decision to GitLab's own answer.
-  if (purpose === "upload" && levels.length > 0 && Math.max(...levels) < DEVELOPER)
-    throw new ForgeError(
-      "permission",
-      "Uploading evidence needs at least the Developer role in this GitLab project.",
-    );
+  // GitLab lists only direct memberships; a role inherited through an invited group shows only in the effective read.
+  if (purpose === "upload" && levels.length > 0 && Math.max(...levels) < DEVELOPER) {
+    const effective = effectiveRole ? await effectiveRole(project.id) : undefined;
+    if (typeof effective !== "number" || effective < DEVELOPER)
+      throw new ForgeError(
+        "permission",
+        "Uploading evidence needs at least the Developer role in this GitLab project.",
+      );
+  }
   return {
     destination: {
       host,
@@ -110,6 +114,8 @@ export class GitLabAttachments implements ForgeAttachments {
       token: () => Promise<string | undefined>;
       /** The owning forge's redirect-refusing, bounded project read. */
       readProject: () => Promise<unknown>;
+      /** The signed-in person's effective role in the project: its access level, or undefined with no membership. */
+      effectiveRole: (projectId: number) => Promise<number | undefined>;
       fetch?: typeof fetch;
       /** The owning client's check of a 401, the one it makes for every other route. */
       unauthorized: AttachmentUnauthorized;
@@ -125,6 +131,8 @@ export class GitLabAttachments implements ForgeAttachments {
       await this.options.readProject(),
       this.options.fullName,
       "gitlab.com",
+      "upload",
+      this.options.effectiveRole,
     );
   }
 

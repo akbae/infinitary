@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "gitlab-inherited-developer-role-uploads",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A GitLab Developer role you get through an invited group no longer blocks evidence",
+      "body": "When GitLab listed only a lower direct role, such as Minimal Access on the parent group, preparing a story was refused even though your role through an invited group is Developer. The app now reads your effective role in the project and refuses only when it is below Developer or you are not a member.",
+      "noPicture": "No screen changes: the same refusal appears only when the effective role is below Developer.",
+      "noDocsSite": "The GitLab pages name no role-listing detail; the check still needs the Developer role.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
