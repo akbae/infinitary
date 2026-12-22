@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "tmux-prefix-reply-key",
+      "kind": "improvement",
+      "title": "With Tmux keys, the prefix then R goes to the card's reply",
+      "body": "With the Tmux keyboard preset, press the prefix, Control+B, then R to put the caret in the reply field of the card on screen. It works anywhere, even in the middle of a sentence in the message box, and the words you were typing stay as they were. Before, R alone went there, and only while you were not typing. Shift+Command+L still goes to the reply in every preset.",
+      "area": "cards",
+      "picture": {
+        "dark": "tmux-prefix-reply-key-dark.webp",
+        "light": "tmux-prefix-reply-key-light.webp",
+        "alt": "A note card with its reply field, above the strip that shows along the bottom of the window after Control+B, which lists R for Go to the card's reply right after the colon for Search commands"
+      },
+      "noDocsSite": "The Keyboard page, which a script writes from the app's own keys, now lists the key, and no hand-written page says how to reach a card's reply by key.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

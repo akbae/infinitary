@@ -12,7 +12,14 @@ import { type PresetId, presetKeys, TMUX_PREFIX } from "../../src/shared/keyPres
 import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
+import {
+  KEYBOARD_CARD_TITLES,
+  KEYBOARD_CARDS_PROMPT_MARKER,
+  keyboardCards,
+} from "./scenarios/keyboardCards";
+import { cardReply, pager, showCard } from "./stack";
 import { boardCard } from "./taskBoard";
 import {
   commandSearch,
@@ -255,7 +262,7 @@ test("VS Code: picked in the Preset row, and driven by ⇧⌘P and ⌘K ⌘S", a
 });
 
 test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefix changed in one place", async () => {
-  const launched = await launchApp({ withMockProvider: true });
+  const launched = await launchApp({ scenarios: [keyboardCards], withMockProvider: true });
   const { app, page } = launched;
   const keyboard = keyboardSettings(page);
   const search = commandSearch(page);
@@ -331,6 +338,26 @@ test("tmux: picked in the Preset row, driven by ⌃B mid-sentence, and its prefi
         prefixShown(TMUX_PREFIX),
       );
       await showsPresetKeys(page, "tmux", "cards.next");
+    });
+
+    await test.step("⌃B then R goes to the shown card's reply mid-sentence, and the sentence stays as typed", async () => {
+      await showsPresetKeys(page, "tmux", "focus.card-reply");
+      await runFromSearch(app, page, "focus.main-message");
+      await prompt.fill(`${SPAWN_PROMPT_MARKER} ${KEYBOARD_CARDS_PROMPT_MARKER}`);
+      await prompt.press("Enter");
+      await expect(pager(page, 2)).toBeVisible({ timeout: 30_000 });
+      await showCard(page, KEYBOARD_CARD_TITLES.inline);
+      const reply = cardReply(page).field;
+      await focusOn(prompt);
+      await prompt.fill("half a sent");
+      await pressWindowKey(app, "b", ["control"]);
+      await expect(hint.locator('[data-next-key="focus.card-reply"]')).toBeVisible();
+      await expect(reply).not.toBeFocused();
+      await pressWindowKey(app, "r");
+      await expect(reply).toBeFocused();
+      await expect(hint).toHaveCount(0);
+      await expect(reply).toHaveValue("");
+      await expect(prompt).toHaveValue("half a sent");
     });
   } finally {
     await launched.close();

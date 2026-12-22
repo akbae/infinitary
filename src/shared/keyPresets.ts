@@ -284,7 +284,8 @@ export const TMUX_PREFIX: KeyChord = { key: "b", ctrl: true };
  * tmux: Vim's keys for moving inside content, as tmux borrows them, and
  * tmux's prefix layer, which works anywhere, mid-sentence too, as it does
  * in a terminal. A session is a project, a window is a card and a pane is a
- * part of the window: the prefix, then : searches commands, ? opens the
+ * part of the window: the prefix, then : searches commands, r goes to the
+ * card's reply (Vim's r, which works only outside typing), ? opens the
  * keys, s the project focus, w or f finds a task, n and p the next and the
  * previous card, o the next part and an arrow the part that way, z
  * maximizes a card, d puts it aside (tmux's detach) and [ starts the
@@ -292,6 +293,7 @@ export const TMUX_PREFIX: KeyChord = { key: "b", ctrl: true };
  */
 const TMUX_LAYER: Partial<Readonly<Record<AnyCommandId, readonly KeyChord[]>>> = {
   "commands.search": [{ key: ":" }],
+  "focus.card-reply": [{ key: "r" }],
   "settings.keyboard": [{ key: "?" }],
   "project-focus.open": [{ key: "s" }],
   "panel:now/find": [{ key: "w" }, { key: "f" }],
