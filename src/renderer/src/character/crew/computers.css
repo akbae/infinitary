@@ -29,6 +29,11 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+/* A project group's border runs behind its crew's names, so each name clears the line around its own letters. */
+.fm-crew-model-name[data-crew-computer^="project:"] {
+  -webkit-text-stroke: 5px var(--bg-0);
+  paint-order: stroke fill;
+}
 .fm-crew-model-name.fm-computer-crew-target {
   transform: translate(-50%, -50%) scale(calc(1 / var(--crew-fit-scale)));
 }

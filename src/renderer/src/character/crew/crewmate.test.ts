@@ -5,6 +5,7 @@ import {
   crewmateLight,
   drawCrewmate,
   drawDependencyLink,
+  drawRegion,
   solidFor,
   TIER_SOLIDS,
 } from "./crewmate";
@@ -123,6 +124,8 @@ function recordingContext() {
   const dashes: number[][] = [];
   let dash: number[] = [];
   const fills: { style: string; alpha: number }[] = [];
+  /** The color at the center of each glow. */
+  const glows: string[] = [];
   /** Every call in order, with its arguments: two identical logs paint identical pixels. */
   const log: string[] = [];
   const ctx = {
@@ -131,7 +134,11 @@ function recordingContext() {
     globalAlpha: 1,
     lineWidth: 1,
     lineCap: "butt",
-    createRadialGradient: () => ({ addColorStop: () => {} }),
+    createRadialGradient: () => ({
+      addColorStop: (at: number, color: string) => {
+        if (at === 0) glows.push(color);
+      },
+    }),
     save: () => {},
     restore: () => {},
     beginPath: () => {},
@@ -155,7 +162,15 @@ function recordingContext() {
       log.push(`S${String(ctx.strokeStyle)}@${ctx.globalAlpha}/${ctx.lineWidth}`);
     },
   };
-  return { ctx: ctx as unknown as CanvasRenderingContext2D, strokes, fills, log, dashes, arcs };
+  return {
+    ctx: ctx as unknown as CanvasRenderingContext2D,
+    strokes,
+    fills,
+    glows,
+    log,
+    dashes,
+    arcs,
+  };
 }
 
 const settled: CrewmateFrame = {
@@ -326,6 +341,62 @@ describe("a crewmate's solid follows the slot it is served on", () => {
       expect(new Set(lit.strokes.map((s) => s.style)).size).toBeGreaterThan(2);
       expect(sum(lit.strokes)).toBeGreaterThan(sum(rest.strokes) * 1.5);
     }
+  });
+});
+
+// The captain's ask to tell projects apart on the stage: "can we color code
+// them", then "some dividing borders" (docs/crew-orbits.md, "Repository
+// colors" and "Project regions"). Working still reads ember, as the top bar
+// counts it.
+describe("a crewmate in its repository's color", () => {
+  const tone: [number, number, number] = [104, 202, 120];
+  const TONE = "rgba(104,202,120,1)";
+  const EMBER = "rgba(255,162,87,1)";
+  const paint = (frame: CrewmateFrame) => {
+    const rec = recordingContext();
+    drawCrewmate(rec.ctx, frame, 0, 0, colors, 5_000);
+    return rec;
+  };
+  const alphaOf = (style: string) => Number(style.split(",")[3]?.replace(")", ""));
+  const solidFills = (rec: ReturnType<typeof paint>) =>
+    new Set(rec.fills.map((f) => f.style).filter((style) => style.startsWith("rgba")));
+
+  it("wears the color on its wires and nodes while idle, with no glow", () => {
+    const idle = paint({ ...settled, tone });
+    expect(new Set(idle.strokes.map((s) => s.style))).toEqual(new Set([TONE]));
+    expect(solidFills(idle)).toEqual(new Set([TONE]));
+    expect(idle.glows).toEqual([]);
+  });
+
+  it("keeps the color on its wires while working, with ember nodes in a stronger ember glow than an uncolored crewmate's", () => {
+    const working = paint({ ...settled, tone, work: 1, status: "working" });
+    expect(new Set(working.strokes.map((s) => s.style))).toEqual(new Set([TONE]));
+    expect(solidFills(working)).toEqual(new Set([EMBER]));
+    const plain = paint({ ...settled, work: 1, status: "working" });
+    expect(working.glows.map(channels)).toEqual([colors.hot]);
+    expect(alphaOf(working.glows[0] ?? "")).toBeGreaterThan(alphaOf(plain.glows[0] ?? ""));
+  });
+
+  it("glows a banked ember through a background command's wait, and not at all through a checks wait", () => {
+    const working = paint({ ...settled, tone, work: 1, status: "working" });
+    const job = paint({ ...settled, tone, status: "working", wait: 1, job: 1 });
+    expect(job.glows.map(channels)).toEqual([colors.hot]);
+    expect(alphaOf(job.glows[0] ?? "")).toBeLessThan(alphaOf(working.glows[0] ?? ""));
+    expect(new Set(job.strokes.slice(1).map((s) => s.style))).toEqual(new Set([TONE]));
+    const checks = paint({ ...settled, tone, status: "working", wait: 1, job: 0 });
+    expect(checks.glows).toEqual([]);
+  });
+
+  it("borders a region with a hairline over a faint wash, in its crew's color or the quiet one", () => {
+    const region = { id: "project:atlas", x: 300, y: -40, radius: 120 };
+    const toned = recordingContext();
+    drawRegion(toned.ctx, { ...region, tone }, 500, 400, colors);
+    expect(toned.arcs).toEqual([{ x: 800, y: 360, r: 120, start: 0, end: 2 * Math.PI }]);
+    expect(toned.fills.map((f) => f.style)).toEqual(["rgba(104,202,120,0.05)"]);
+    expect(toned.strokes.map((s) => s.style)).toEqual(["rgba(104,202,120,0.5)"]);
+    const quiet = recordingContext();
+    drawRegion(quiet.ctx, region, 500, 400, { ...colors, quiet: [107, 115, 133] });
+    expect(quiet.strokes.map((s) => s.style)).toEqual(["rgba(107,115,133,0.5)"]);
   });
 });
 

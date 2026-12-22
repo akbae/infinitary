@@ -1118,7 +1118,7 @@ export class CrewOrbit {
         if (c.status === "working") working += 1;
         else idle += 1;
       }
-      if (lead > 0) c.angle.x += this.slotRate(c) * lead;
+      if (lead !== 0) c.angle.x += this.slotRate(c) * lead;
       // Working blend and own spin: the rig's dt*4 ease, spin easing over ~0.3s.
       // The rush lends the spin a share of its boost. A background wait
       // keeps it working at an idle pace, banked, on the same ease; a

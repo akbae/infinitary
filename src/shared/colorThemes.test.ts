@@ -9,6 +9,8 @@ import {
   contrast,
   FLOORS,
   frameThemeRule,
+  repositoryColors,
+  shippedTokens,
   shownTheme,
   workOutTheme,
 } from "./colorThemes";
@@ -238,6 +240,55 @@ describe("the built-in themes", () => {
   it("states the plan's floors and distances", () => {
     expect(FLOORS).toEqual({ text: 7, quietText: 4.5, faintText: 3, state: 3, onAccent: 4.5 });
     expect(APART).toEqual({ accentHot: 0.12, accentDanger: 0.12, hotDanger: 0.06 });
+  });
+});
+
+// The captain's ask to "color code" the stage's crew by project, readable on
+// every built-in theme (docs/crew-orbits.md, "Repository colors").
+describe("the repository colors", () => {
+  const looks: Array<[string, Record<string, string>]> = [
+    ["dark", shippedTokens("dark")],
+    ["light", shippedTokens("light")],
+    ...BUILT_IN_THEME_IDS.map((id): [string, Record<string, string>] => [
+      id,
+      builtInTheme(id).tokens,
+    ]),
+  ];
+  const paletteOf = (t: Record<string, string>) =>
+    repositoryColors(t["--wire-accent"] ?? "", t["--wire-hot"] ?? "", t["--bg-0"] ?? "");
+
+  for (const [look, t] of looks) {
+    it(`gives ${look} eight colors that read on its ground and apart from each other, the accent and the hot color`, () => {
+      const colors = paletteOf(t);
+      expect(colors).toHaveLength(8);
+      for (const [i, color] of colors.entries()) {
+        expect(contrast(color, t["--bg-0"] ?? ""), color).toBeGreaterThanOrEqual(3);
+        // Working reads ember: no repository's color may pass for it.
+        expect(colorDistance(color, t["--wire-hot"] ?? ""), color).toBeGreaterThanOrEqual(0.12);
+        expect(colorDistance(color, t["--wire-accent"] ?? ""), color).toBeGreaterThanOrEqual(0.045);
+        for (const other of colors.slice(i + 1))
+          expect(colorDistance(color, other), `${color} ${other}`).toBeGreaterThanOrEqual(0.04);
+      }
+    });
+  }
+
+  it("keeps each place the same color family on Dark and on Light, so a repository does not swap colors with the look", () => {
+    const [dark, light] = [paletteOf(shippedTokens("dark")), paletteOf(shippedTokens("light"))];
+    const nearest = light.map((color) => {
+      const distances = dark.map((other) => colorDistance(color, other));
+      return distances.indexOf(Math.min(...distances));
+    });
+    expect(nearest).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it("opens with colors far apart, for a stage of two or three repositories", () => {
+    const [first = "", second = "", third = ""] = paletteOf(shippedTokens("dark"));
+    for (const [a, b] of [
+      [first, second],
+      [first, third],
+      [second, third],
+    ])
+      expect(colorDistance(a, b)).toBeGreaterThanOrEqual(0.12);
   });
 });
 
