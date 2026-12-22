@@ -77,6 +77,11 @@ export const SLACK_USER_SCOPES: readonly string[] = [
   "users:read.email",
 ];
 
+export function slackScopesIn(pasted: string): string[] {
+  const named = new Set(pasted.split(/[^\w:.]+/));
+  return SLACK_USER_SCOPES.filter((scope) => named.has(scope));
+}
+
 /**
  * The app the setup asks Slack to make: user scopes only and no bot, since
  * Slack's MCP server takes only a person's sign-in; the one return address

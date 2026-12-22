@@ -837,6 +837,8 @@ export function mcpIntegration(
       again,
       (signIn, token, form) => exchangeKept(id, name, { signIn, token }, form),
     );
+    const appScopes =
+      (choice && "clientId" in choice ? choice.scopes : undefined) ?? again?.appScopes;
     const issued = await signInToServer({
       name,
       server: reachOf(url),
@@ -848,11 +850,13 @@ export function mcpIntegration(
       restrictLoopback: restrict(),
       ...(app ? { app } : {}),
       appPort: ownAppPort,
-      ...(isSlackAddress(url)
-        ? { declared: SLACK_USER_SCOPES }
-        : isXAddress(url)
-          ? { declared: X_SCOPES }
-          : {}),
+      ...(appScopes
+        ? { declared: appScopes }
+        : isSlackAddress(url)
+          ? { declared: SLACK_USER_SCOPES }
+          : isXAddress(url)
+            ? { declared: X_SCOPES }
+            : {}),
       open: async (page, to, tokenHost) => {
         await open(page, to);
         handle.opened({ page, ...(tokenHost ? { tokenHost } : {}), again: () => open(page, to) });
@@ -886,6 +890,7 @@ export function mcpIntegration(
       ...(key ? { key } : {}),
       signedInAt: now(),
       ...(app ? { ownApp: true as const } : {}),
+      ...(app && appScopes ? { appScopes } : {}),
     };
     if ((issued.refreshToken && !key) || (issued.clientSecret && !clientKey)) {
       for (const ref of kept) await keys.forgetHidden(ref).catch(() => false);

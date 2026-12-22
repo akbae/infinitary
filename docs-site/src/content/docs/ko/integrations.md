@@ -265,6 +265,10 @@ Infinitary는 이 로그인을 [비밀 정보](/ko/secrets/)에 보관하고 스
 4. 앱의 **Basic Information** 페이지에서 **Client ID**와 **Client Secret**을 설정에 복사합니다.
 5. **연결**을 누르고 브라우저에서 Slack에 로그인한 뒤 **Allow**를 누릅니다.
 
+이미 있는 앱을 연결하려면 2단계를 건너뛰고, 그 앱의 **OAuth & Permissions** 페이지에 있는 **User Token Scopes**를 설정에 붙여 넣습니다.
+그러면 로그인할 때 그것만 요청하므로 Slack이 새 승인을 요구하지 않으며, Slack은 그 스코프로 할 수 있는 것만 제공합니다.
+그 앱에는 Redirect URL `http://localhost:47613/callback`과 켜 둔 MCP 서버도 필요합니다.
+
 Infinitary는 Client Secret을 [비밀 정보](/ko/secrets/)에 보관하며, 일등항해사와 선원들은 그것을 볼 수 없습니다.
 Slack 작업은 Slack에서 사용자 본인으로 실행됩니다.
 검색과 읽기는 읽기, 메시지 보내기와 예약, 파일 공유는 보내기, 반응이나 캔버스 같은 나머지는 변경입니다.

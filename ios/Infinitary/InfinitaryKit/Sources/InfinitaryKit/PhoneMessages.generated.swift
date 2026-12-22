@@ -2486,6 +2486,10 @@ public enum PhoneMessages {
     public static func `integrationsSlackSetupLead`() -> String { PhoneWords.format("integrationsSlackSetupLead", []) }
     public static func `integrationsSlackSetupName`() -> String { PhoneWords.format("integrationsSlackSetupName", []) }
     public static func `integrationsSlackSetupOpenPage`() -> String { PhoneWords.format("integrationsSlackSetupOpenPage", []) }
+    public static func `integrationsSlackSetupScopes`() -> String { PhoneWords.format("integrationsSlackSetupScopes", []) }
+    public static func `integrationsSlackSetupScopesAsks`(`scopes`: String) -> String { PhoneWords.format("integrationsSlackSetupScopesAsks", [`scopes`]) }
+    public static func `integrationsSlackSetupScopesHint`(`address`: String) -> String { PhoneWords.format("integrationsSlackSetupScopesHint", [`address`]) }
+    public static func `integrationsSlackSetupScopesNone`() -> String { PhoneWords.format("integrationsSlackSetupScopesNone", []) }
     public static func `integrationsSlackSetupStays`() -> String { PhoneWords.format("integrationsSlackSetupStays", []) }
     public static func `integrationsSlackSetupStepAdmin`() -> String { PhoneWords.format("integrationsSlackSetupStepAdmin", []) }
     public static func `integrationsSlackSetupStepConnect`() -> String { PhoneWords.format("integrationsSlackSetupStepConnect", []) }
@@ -10677,6 +10681,10 @@ extension PhoneWords {
         "integrationsSlackSetupLead": [],
         "integrationsSlackSetupName": [],
         "integrationsSlackSetupOpenPage": [],
+        "integrationsSlackSetupScopes": [],
+        "integrationsSlackSetupScopesAsks": ["scopes"],
+        "integrationsSlackSetupScopesHint": ["address"],
+        "integrationsSlackSetupScopesNone": [],
         "integrationsSlackSetupStays": [],
         "integrationsSlackSetupStepAdmin": [],
         "integrationsSlackSetupStepConnect": [],

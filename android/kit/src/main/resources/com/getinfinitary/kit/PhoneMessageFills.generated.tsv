@@ -2480,6 +2480,10 @@ integrationsSlackSetupConnecting
 integrationsSlackSetupLead		
 integrationsSlackSetupName		
 integrationsSlackSetupOpenPage		
+integrationsSlackSetupScopes		
+integrationsSlackSetupScopesAsks	scopes	
+integrationsSlackSetupScopesHint	address	
+integrationsSlackSetupScopesNone		
 integrationsSlackSetupStays		
 integrationsSlackSetupStepAdmin		
 integrationsSlackSetupStepConnect		

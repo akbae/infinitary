@@ -63407,6 +63407,16 @@
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 4096
+                      },
+                      "scopes": {
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^[\\x21\\x23-\\x5b\\x5d-\\x7e]+$"
+                        }
                       }
                     },
                     "required": [

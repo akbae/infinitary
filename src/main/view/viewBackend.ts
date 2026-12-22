@@ -5,6 +5,7 @@ import { AUTOMATION_SEVERAL_TIMES, previewArgsFor } from "@core/connection/autom
 import {
   HOME_ADDED_ADDRESSES,
   MCP_OWN_APPS,
+  OWN_APP_SCOPES,
   SIGN_IN_ATTEMPTS,
   X_INTEGRATION,
 } from "@core/connection/cardCompatibility";
@@ -853,6 +854,7 @@ export class ViewBackend {
         : {}),
       ...(listsChange(state.homeChanges, MCP_OWN_APPS) ? { mcpOwnApps: true as const } : {}),
       ...(listsChange(state.homeChanges, X_INTEGRATION) ? { xIntegration: true as const } : {}),
+      ...(listsChange(state.homeChanges, OWN_APP_SCOPES) ? { ownAppScopes: true as const } : {}),
       ...(listsChange(state.homeChanges, USAGE_TASK_SORT)
         ? { homeUsageTaskSort: true as const }
         : {}),

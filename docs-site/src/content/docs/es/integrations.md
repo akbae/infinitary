@@ -265,6 +265,10 @@ Quitar el servidor olvida el inicio de sesión, y le pone fin en el servicio cua
 4. En la página **Basic Information** de la app, copia su **Client ID** y su **Client Secret** en la configuración.
 5. Pulsa **Conectar**, inicia sesión en Slack en tu navegador y pulsa **Allow**.
 
+Para conectar una app que ya tienes, sáltate el paso 2 y pega en la configuración sus **User Token Scopes**, de su página **OAuth & Permissions**.
+El inicio de sesión pide entonces solo esos, así que Slack no pide una nueva aprobación, y Slack ofrece solo lo que esos scopes cubren.
+Esa app también necesita la Redirect URL `http://localhost:47613/callback` y su servidor MCP activado.
+
 Infinitary guarda el Client Secret en [Secretos](/es/secrets/), y tu primer oficial y tu tripulación nunca lo ven.
 Las acciones de Slack actúan en Slack como tú.
 Buscar y leer leen, enviar o programar un mensaje y compartir un archivo envían, y todo lo demás, como una reacción o un canvas, cambia.

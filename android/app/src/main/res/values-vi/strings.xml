@@ -2666,6 +2666,10 @@
     <string name="integrationsSlackSetupLead">Slack chỉ cho một ứng dụng như Infinitary vào qua một ứng dụng được tạo trong workspace của bạn. Trang của Slack mở ra đã điền sẵn, mất khoảng hai phút.</string>
     <string name="integrationsSlackSetupName">Tên trong Infinitary</string>
     <string name="integrationsSlackSetupOpenPage">Mở trang của Slack</string>
+    <string name="integrationsSlackSetupScopes">User Token Scopes của ứng dụng bạn đã có (không bắt buộc)</string>
+    <string name="integrationsSlackSetupScopesAsks">Lần đăng nhập sẽ chỉ yêu cầu: %1$s</string>
+    <string name="integrationsSlackSetupScopesHint">Để trống với ứng dụng mà trang của Slack tạo. Với ứng dụng bạn đã có, hãy dán User Token Scopes từ trang OAuth &amp; Permissions của nó, và lần đăng nhập sẽ chỉ yêu cầu những quyền đó. Ứng dụng đó cũng cần Redirect URL %1$s và máy chủ MCP của nó được bật.</string>
+    <string name="integrationsSlackSetupScopesNone">Ở đây không có User Token Scopes nào mà máy chủ của Slack dùng, chẳng hạn channels:history. Hãy dán danh sách từ trang OAuth &amp; Permissions của ứng dụng.</string>
     <string name="integrationsSlackSetupStays">Infinitary giữ Client Secret trong mục Bí mật trên máy tính này. Thuyền phó và thủy thủ đoàn của bạn không bao giờ thấy được.</string>
     <string name="integrationsSlackSetupStepAdmin">Nếu workspace của bạn cần quản trị viên duyệt ứng dụng mới, Slack sẽ hỏi họ. Hãy chờ họ duyệt rồi mới kết nối.</string>
     <string name="integrationsSlackSetupStepConnect">Nhấn Kết nối, rồi đăng nhập Slack trong trình duyệt và nhấn Allow.</string>

@@ -265,6 +265,10 @@ Infinitary はサインインを[シークレット](/ja/secrets/)に保管し�
 4. アプリの **Basic Information** ページで、**Client ID** と **Client Secret** を設定にコピーします。
 5. **接続** を押し、ブラウザで Slack にサインインして **Allow** を押します。
 
+すでにあるアプリを接続するには、手順 2 を飛ばし、そのアプリの **OAuth & Permissions** ページにある **User Token Scopes** を設定に貼り付けます。
+サインインはそれだけを求めるので、Slack が新しい承認を求めることはなく、Slack はそのスコープでできることだけを提供します。
+そのアプリには、Redirect URL `http://localhost:47613/callback` と、MCP サーバーをオンにすることも必要です。
+
 Infinitary は Client Secret を[シークレット](/ja/secrets/)に保管し、一等航海士と乗組員がそれを見ることはありません。
 Slack の操作は、Slack であなたとして行われます。
 検索と読み取りは読み取り、メッセージの送信と予約、ファイルの共有は送信、それ以外のリアクションやキャンバスなどは変更です。

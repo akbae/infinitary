@@ -265,6 +265,10 @@ Infinitary 會把這個登入保存在 [機密](/zh-hant/secrets/) 裡，並自�
 4. 在應用程式的 **Basic Information** 頁面，把它的 **Client ID** 和 **Client Secret** 複製到設定中。
 5. 按下 **連線**，在瀏覽器中登入 Slack，然後按 **Allow**。
 
+要連線你已有的應用程式，請跳過第 2 步，把它的 **OAuth & Permissions** 頁面上的 **User Token Scopes** 貼到設定中。
+登入時就只要求這些，因此 Slack 不會要求新的核准，Slack 也只提供這些權限涵蓋的功能。
+該應用程式還需要 Redirect URL `http://localhost:47613/callback`，並開啟它的 MCP 伺服器。
+
 Infinitary 把 Client Secret 保存在[機密](/zh-hant/secrets/)中，你的大副和船員永遠看不到它。
 Slack 的操作在 Slack 中以你的身分進行。
 搜尋和讀取屬於讀取，傳送和排程傳送訊息以及分享檔案屬於傳送，其餘的，例如表情回應或畫布，屬於變更。

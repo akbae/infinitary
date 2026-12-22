@@ -265,6 +265,10 @@ Wenn du den Server entfernst, vergisst Infinitary die Anmeldung und beendet sie 
 4. Kopiere auf der Seite **Basic Information** der App ihre **Client ID** und ihr **Client Secret** in die Einrichtung.
 5. Drück **Verbinden**, melde dich im Browser bei Slack an und drück **Allow**.
 
+Um eine App zu verbinden, die du schon hast, überspring Schritt 2 und füge ihre **User Token Scopes** von ihrer Seite **OAuth & Permissions** in die Einrichtung ein.
+Die Anmeldung fragt dann nur nach diesen, sodass Slack keine neue Genehmigung verlangt, und Slack bietet nur an, was diese Scopes abdecken.
+Diese App braucht außerdem die Redirect URL `http://localhost:47613/callback` und einen eingeschalteten MCP-Server.
+
 Infinitary bewahrt das Client Secret in [Geheimnisse](/de/secrets/) auf, und dein erster Offizier und deine Crew sehen es nie.
 Die Aktionen von Slack handeln in Slack als du.
 Suchen und Lesen liest, eine Nachricht senden oder planen und eine Datei teilen sendet, und alles andere, etwa eine Reaktion oder ein Canvas, ändert.

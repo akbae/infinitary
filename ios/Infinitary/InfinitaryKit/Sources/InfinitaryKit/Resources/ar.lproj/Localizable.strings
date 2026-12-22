@@ -2390,6 +2390,10 @@
 "integrationsSlackSetupLead" = "لا يسمح Slack لتطبيق مثل Infinitary بالدخول إلا عبر تطبيق أُنشئ في مساحة عملك. تصل صفحة Slack معبّأة، ويستغرق الأمر نحو دقيقتين.";
 "integrationsSlackSetupName" = "الاسم في Infinitary";
 "integrationsSlackSetupOpenPage" = "فتح صفحة Slack";
+"integrationsSlackSetupScopes" = "الـ User Token Scopes لتطبيق لديك من قبل (اختياري)";
+"integrationsSlackSetupScopesAsks" = "سيطلب تسجيل الدخول فقط: %1$@";
+"integrationsSlackSetupScopesHint" = "اتركه فارغًا للتطبيق الذي تنشئه صفحة Slack. لتطبيق لديك من قبل، الصق الـ User Token Scopes من صفحة OAuth & Permissions الخاصة به، فيطلب تسجيل الدخول هذه فقط. يحتاج ذلك التطبيق أيضًا إلى الـ Redirect URL %1$@ وإلى تشغيل خادم MCP فيه.";
+"integrationsSlackSetupScopesNone" = "لا شيء هنا من الـ User Token Scopes التي يستخدمها خادم Slack، مثل channels:history. الصق القائمة من صفحة OAuth & Permissions للتطبيق.";
 "integrationsSlackSetupStays" = "يحفظ Infinitary الـ Client Secret في الأسرار على هذا الحاسوب. لا يراه نائب القبطان ولا الطاقم أبدًا.";
 "integrationsSlackSetupStepAdmin" = "إذا كانت مساحة عملك تحتاج إلى موافقة مسؤول على التطبيقات الجديدة، فسيطلبها Slack منه. انتظر موافقته قبل أن تتصل.";
 "integrationsSlackSetupStepConnect" = "اضغط اتصال، ثم سجّل الدخول إلى Slack في متصفحك واضغط Allow.";

@@ -2666,6 +2666,10 @@
     <string name="integrationsSlackSetupLead">Slack は、ワークスペースで作られたアプリを通してのみ Infinitary のようなアプリを受け入れます。Slack のページは記入済みで開き、2 分ほどで終わります。</string>
     <string name="integrationsSlackSetupName">Infinitary での名前</string>
     <string name="integrationsSlackSetupOpenPage">Slack のページを開く</string>
+    <string name="integrationsSlackSetupScopes">すでにあるアプリの User Token Scopes（任意）</string>
+    <string name="integrationsSlackSetupScopesAsks">サインインが求めるのは次だけです: %1$s</string>
+    <string name="integrationsSlackSetupScopesHint">Slack のページが作るアプリでは空のままにします。すでにあるアプリでは、その OAuth &amp; Permissions ページの User Token Scopes を貼り付けると、サインインはそれだけを求めます。そのアプリには、Redirect URL %1$s と、MCP サーバーをオンにすることも必要です。</string>
+    <string name="integrationsSlackSetupScopesNone">ここには、channels:history のような、Slack のサーバーが使う User Token Scopes がありません。アプリの OAuth &amp; Permissions ページの一覧を貼り付けてください。</string>
     <string name="integrationsSlackSetupStays">Infinitary は Client Secret をこのコンピュータのシークレットに保管します。一等航海士と乗組員がそれを見ることはありません。</string>
     <string name="integrationsSlackSetupStepAdmin">ワークスペースで新しいアプリに管理者の承認が必要な場合、Slack が管理者に依頼します。承認されてから接続してください。</string>
     <string name="integrationsSlackSetupStepConnect">接続を押し、ブラウザで Slack にサインインして Allow を押します。</string>
