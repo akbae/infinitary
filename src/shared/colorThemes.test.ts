@@ -286,7 +286,7 @@ describe("the repository colors", () => {
       [first, second],
       [first, third],
       [second, third],
-    ])
+    ] as const)
       expect(colorDistance(a, b)).toBeGreaterThanOrEqual(0.12);
   });
 });
