@@ -300,3 +300,27 @@ describe("what of a shell command leaves (bounded check)", () => {
     });
   });
 });
+
+// INFI-8 part editable-send-words: the line that leaves carries the reworded mark, and the words only with content on.
+describe("a send the captain reworded on its card", () => {
+  const event = {
+    ...BASE,
+    name: "integration.call",
+    kind: "mcp",
+    connection: "Slack",
+    action: "slack_send_message",
+    effect: "sends",
+    caller: "task",
+    approval: "captain-once",
+    outcome: "ran",
+    reworded: true,
+    input: { channel_id: "D0REVIEWER", message: "Can you review !3002?" },
+  } as const;
+
+  it("marks the line reworded, and leaves the words out unless content is on", () => {
+    const off = sent(event, false);
+    expect(off.flat["integration.reworded"]).toBe("true");
+    expect(off.text).not.toContain("Can you review");
+    expect(sent(event, true).text).toContain("Can you review !3002?");
+  });
+});

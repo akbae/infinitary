@@ -578,8 +578,19 @@ export class CardActions {
       chosen.effect?.kind === "request_write" &&
       chosen.effect.integration &&
       chosen.effect.integration !== "deny"
-    )
+    ) {
       unreadable.push(...unreadableWords(answers));
+      const rowId = card.taskId ?? associated?.id;
+      if (rowId)
+        unreadable.push(
+          ...this.writeAsks.missingWords(
+            rowId,
+            card.taskId ? card.id : undefined,
+            chosen.effect.ask,
+            answers,
+          ),
+        );
+    }
     // A Secrets card's rows: a box read as no answer it offers runs nothing,
     // and an allow with every row unticked allows nothing.
     const rows =
@@ -931,6 +942,7 @@ export class CardActions {
             takenFirstmateAsk = this.core.options.tasks.delivery.takeWriteAsk(
               firstmateAsk.rowId,
               firstmateAsk.ask,
+              firstmateAsk.declined ? undefined : wordsOf(answers).get(firstmateAsk.ask),
             );
           if (
             card.taskId &&

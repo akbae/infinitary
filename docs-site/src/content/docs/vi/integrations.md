@@ -25,7 +25,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "d726f966f2c13e3d"
+    "e69707ec754d4d49"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -341,7 +341,7 @@ Máy chủ có nhiều thao tác lúc đầu hiện các nhóm thu gọn dưới
 Khi thuyền phó hoặc một thủy thủ dùng một thao tác cần hỏi bạn, Infinitary đưa ra thẻ phê duyệt riêng của nó.
 Thẻ hiển thị chính xác những gì sẽ chạy, và lý do đã được đưa ra.
 Một thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket đang chờ bạn sẽ đến trên cùng thẻ đó, với cùng các lựa chọn, dù thủy thủ đã thực hiện nó theo cách nào.
-Khi thẻ dành cho việc gửi một tin nhắn Slack, tin nhắn hiện trong ô **Tin nhắn** để bạn sửa lời trước khi chọn. Lựa chọn của bạn gửi lời của bạn, tới cùng cuộc trò chuyện, đúng một lần.
+Khi thẻ dành cho việc gửi một tin nhắn Slack, tin nhắn hiện trong ô **Tin nhắn** để bạn sửa lời trước khi chọn. Việc chấp thuận gửi lời của bạn, tới cùng cuộc trò chuyện, đúng một lần; **Để sau** không gửi gì. Một hành động Slack không có tin nhắn văn bản vẫn giữ thẻ như cũ.
 
 - **Luôn cho phép tại đây**, với một thao tác thêm, thay đổi hoặc gửi ở một nơi, sẽ chạy nó, và sau đó thuyền phó, bất kỳ thủy thủ nào và các bảng của bạn chạy cùng thao tác đó ở nơi đó mà không hỏi, cho đến khi bạn gỡ bỏ nó trong Cài đặt.
   Trên GitHub, GitLab và Bitbucket, nơi đó là một dự án: xóa bất cứ thứ gì và thay đổi chính dự án vẫn cần hỏi, và thẻ của chúng không có **Luôn cho phép**. Một thay đổi ở dự án khác cũng cần hỏi, và thẻ của nó đề xuất dự án đó như một nơi riêng. Bên ngoài một dự án, nơi đó là cùng loại yêu cầu đến địa chỉ đó, chẳng hạn tạo bất kỳ kho lưu trữ nào.

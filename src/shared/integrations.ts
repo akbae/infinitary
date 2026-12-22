@@ -1291,9 +1291,13 @@ export function wordsFieldOf(askId: string): string {
 export function wordsOf(
   answers: readonly { name: string; values: readonly string[] }[] | undefined,
 ): Map<string, string> {
+  const named = (answers ?? []).filter((answer) => answer.name.startsWith(WORDS_FIELD));
   return new Map(
-    (answers ?? [])
-      .filter((answer) => answer.name.startsWith(WORDS_FIELD) && answer.values.length === 1)
+    named
+      .filter(
+        (answer) =>
+          answer.values.length === 1 && named.filter((o) => o.name === answer.name).length === 1,
+      )
       .map((answer) => [answer.name.slice(WORDS_FIELD.length), answer.values[0] as string]),
   );
 }
@@ -1315,6 +1319,7 @@ export function unreadableWords(
         !unticked.has(answer.name.slice(WORDS_FIELD.length)) &&
         (answer.written !== undefined ||
           answer.values.length !== 1 ||
+          answers?.filter((other) => other.name === answer.name).length !== 1 ||
           (answer.values[0] as string).trim() === ""),
     )
     .map((answer) => answer.name);

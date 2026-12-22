@@ -37,10 +37,11 @@ describe("a Slack send's Message field on its approval card", () => {
   it("draws the kept words, escaped, in a named text field above the folded whole request", () => {
     const body = integrationApprovalCard(send, task).body;
     const name = wordsFieldOf("dm-1");
-    expect(body).toContain(`<textarea id="${name}" name="${name}" rows="4" required>`);
+    expect(body).toContain(`<textarea id="${name}" name="${name}" rows="4">`);
     expect(body).toContain("chore: &lt;b&gt;x&lt;/b&gt;</textarea>");
     expect(body.indexOf("<textarea")).toBeLessThan(body.indexOf("data-inf-ask-whole"));
     expect(body).toContain("data-inf-ask-whole");
+    expect(body).not.toContain("required");
   });
 
   it("draws a field for each row of a grouped card, named by its ask", () => {
@@ -58,6 +59,11 @@ describe("a Slack send's Message field on its approval card", () => {
     expect(body).toContain(`name="${wordsFieldOf("dm-1")}"`);
     expect(body).toContain(`name="${wordsFieldOf("dm-2")}"`);
     expect(body.match(/<textarea/g)).toHaveLength(2);
+    expect(body.match(/<details class="inf-grants-more" data-inf-ask-whole>/g)).toHaveLength(2);
+    expect(body.indexOf("<textarea")).toBeLessThan(body.indexOf("data-inf-ask-whole"));
+    const open = body.replace(/<details[\s\S]*?<\/details>/g, "");
+    expect(open).not.toContain("<dt>channel_id</dt>");
+    expect(body).toContain("<dt>channel_id</dt>");
   });
 
   it("draws none for a send that declares no editable field, or whose input holds no text there", () => {
@@ -71,7 +77,8 @@ describe("a Slack send's Message field on its approval card", () => {
     ).not.toContain("<textarea");
   });
 
-  it("draws none on the brain's own card", () => {
-    expect(integrationApprovalCard({ ...send, by: "firstmate" }).body).not.toContain("<textarea");
+  it("draws the field on the brain's own card, whose click takes the same words", () => {
+    const body = integrationApprovalCard({ ...send, by: "firstmate" }).body;
+    expect(body).toContain(`name="${wordsFieldOf("dm-1")}"`);
   });
 });

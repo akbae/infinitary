@@ -695,6 +695,47 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     expect(ran(send)).toEqual(["send-a once"]);
   });
 
+  it("refuses a yes with no readable Message answer for a ticked row, or two for one, and never takes a row on the old words", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    const ask = slackSend("send-a");
+    h.tasks.delivery.keepWriteAsk(taskId, ask);
+    h.supervisor.integrationAsks.askIntegration(taskId, ask);
+    await endTurn(crewmate, taskId, "The hand-off waits on the captain's click.");
+    const card = h.supervisor.cards.get("integration-ask-send-a");
+    const press = (answers: unknown[]) =>
+      h.supervisor.cardActions.act(
+        "integration-ask-send-a",
+        "once",
+        "chrome",
+        { answers } as never,
+        gestureOf(card),
+      );
+    const field = (value: string) => ({
+      name: wordsFieldOf("send-a"),
+      values: [value],
+      changed: true,
+    });
+    expect(() => press([])).toThrow(wordsFieldOf("send-a"));
+    expect(() => press([field("one"), field("two")])).toThrow();
+    await tick();
+    expect(ran(send)).toEqual([]);
+    expect(h.tasks.get(taskId)?.delivery?.writeAsks?.some((kept) => kept.sentAt)).toBe(false);
+    expect(h.supervisor.cards.get("integration-ask-send-a")?.status).toBe("ready");
+
+    press([field("Final words")]);
+    await tick();
+    await tick();
+    expect(ran(send)).toEqual(["send-a once"]);
+    try {
+      press([field("Again")]);
+    } catch {
+      // a refused second click is as good as a quiet one: neither sends
+    }
+    await tick();
+    expect(ran(send)).toEqual(["send-a once"]);
+  });
+
   it("leaves the kept words as asked when the captain presses Not now after editing them", async () => {
     const send = sendTaken();
     const { h, crewmate, taskId } = await started(send);

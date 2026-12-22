@@ -18,7 +18,16 @@ export function rewordRefusal(
   const words = field ? input[field] : undefined;
   const kept = { ...input, [field ?? ""]: ask.reworded.was };
   const key = scopeOf(spec, input).key;
+  const bounds = (spec.schema?.properties as Record<string, Record<string, unknown>> | undefined)?.[
+    field ?? ""
+  ];
+  const [min, max] = [bounds?.minLength, bounds?.maxLength];
+  const outOfBounds =
+    typeof words === "string" &&
+    ((typeof min === "number" && words.length < min) ||
+      (typeof max === "number" && words.length > max));
   const moved =
+    outOfBounds ||
     !field ||
     field !== ask.editable ||
     typeof words !== "string" ||

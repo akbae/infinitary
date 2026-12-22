@@ -21,7 +21,12 @@ import {
 } from "@shared/writeAsk";
 import { escapeCardText } from "./cardText";
 import { HOST_CARD_PRIORITY } from "./hostCards";
-import { APPROVAL_CARD_META, inputLines, moreWaitingFold } from "./integrationApprovalCard";
+import {
+  APPROVAL_CARD_META,
+  inputLines,
+  messageAndRequest,
+  moreWaitingFold,
+} from "./integrationApprovalCard";
 
 /**
  * The asks an approval card drew, by the row marks it carries, each with
@@ -103,7 +108,7 @@ export function readerApprovalCard(
       "</div>",
       ask.kind === "integration" ? `<p class="inf-ask-why">${text(callEffect(ask))}</p>` : "",
       ask.kind === "integration"
-        ? inputLines(ask.input)
+        ? messageAndRequest(ask)
         : ask.kind !== "web" && ask.body !== undefined
           ? inputLines(ask.body)
           : "",

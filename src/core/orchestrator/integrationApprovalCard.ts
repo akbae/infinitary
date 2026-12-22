@@ -99,7 +99,7 @@ export function integrationApprovalCard(
             `<p>${asker} wants to use this action. ${effect}</p>`,
             accountLine(ask),
             `<p>${text(ask.description ?? "")}</p>`,
-            task ? messageRow(ask) : "",
+            messageRow(ask),
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
             ask.once ? askFirstParagraph() : alwaysParagraph(ask),
             writeAskStrip(ask),
@@ -146,7 +146,18 @@ function messageRow(ask: IntegrationAsk): string {
   if (words === undefined) return "";
   const text = escapeCardText;
   const name = text(wordsFieldOf(ask.id));
-  return `<div class="inf-ask-words" data-inf-ask-words><label for="${name}">${text(INTEGRATION_ASK_WORDS.message)}</label><textarea id="${name}" name="${name}" rows="4" required>\n${text(words)}</textarea><p class="inf-muted">${text(INTEGRATION_ASK_WORDS.messageHelp)}</p></div>`;
+  return `<div class="inf-ask-words" data-inf-ask-words><label for="${name}">${text(INTEGRATION_ASK_WORDS.message)}</label><textarea id="${name}" name="${name}" rows="4">\n${text(words)}</textarea><p class="inf-muted">${text(INTEGRATION_ASK_WORDS.messageHelp)}</p></div>`;
+}
+
+/**
+ * A grouped row's lines: the Message field, then the whole request folded
+ * under it like a single ask's, or the request in the open where the row has no field.
+ */
+export function messageAndRequest(ask: IntegrationAsk): string {
+  const row = messageRow(ask);
+  if (!row) return inputLines(ask.input);
+  const summary = escapeCardText(INTEGRATION_ASK_WORDS.whole);
+  return `${row}<details class="inf-grants-more" data-inf-ask-whole><summary>${summary}</summary>${inputLines(ask.input)}</details>`;
 }
 
 function messageOf(ask: IntegrationAsk): string | undefined {
@@ -387,8 +398,7 @@ function integrationApprovalsCard(
         : "",
       `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
       "</div>",
-      messageRow(ask),
-      inputLines(ask.input),
+      messageAndRequest(ask),
       ask.reason ? `<p class="inf-ask-why">${text(ask.reason)}</p>` : "",
       "</li>",
     ].join(""),
