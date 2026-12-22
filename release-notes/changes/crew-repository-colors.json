@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "crew-repository-colors",
+      "kind": "feature",
+      "title": "Crewmates wear their repository's color",
+      "body": "In the crew animation, each crewmate's wires take the color of the repository it works in, on every theme, and a working crewmate still glows ember. With Group crew animation set to By project, each project's crewmates sit inside a bordered region in that color, a Scratch task that works in a repository sits with that repository's project, and the crew travel their orbits at a quarter of the pace.",
+      "area": "crewmates",
+      "picture": {
+        "dark": "crew-repository-colors-dark.webp",
+        "light": "crew-repository-colors-light.webp",
+        "alt": "Four project groups of crewmates, each inside a thin ring in its own color, with two Scratch crewmates in the middle"
+      },
+      "noDocsSite": "The docs site describes the upstream app, which draws every idle crewmate in the accent color.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
