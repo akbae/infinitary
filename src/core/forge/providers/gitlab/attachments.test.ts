@@ -45,6 +45,7 @@ function arrange(
     token?: string | null;
     response?: () => Promise<Response>;
     project?: Record<string, unknown>;
+    effectiveRole?: number | undefined;
   } = {},
 ) {
   const fetcher = vi.fn<typeof fetch>(
@@ -63,6 +64,7 @@ function arrange(
       token: async () =>
         options.token === null ? undefined : (options.token ?? "glpat-test-only"),
       readProject,
+      effectiveRole: async () => options.effectiveRole,
       fetch: fetcher,
       unauthorized,
     }),
@@ -134,12 +136,34 @@ describe("GitLab native evidence", () => {
       { path_with_namespace: "infinitary-labs/infinitary-evidence-test-private" },
       { permissions: { project_access: { access_level: 20 }, group_access: null } },
     ]) {
-      const { client, fetcher } = arrange({ project: changed });
+      const { client, fetcher } = arrange({ project: changed, effectiveRole: 20 });
       await expect(client.upload(destination, attachment())).rejects.toMatchObject({
         outcome: "failed",
       });
       expect(fetcher).not.toHaveBeenCalled();
     }
+  });
+
+  describe("a role GitLab lists below Developer", () => {
+    const minimal = { permissions: { project_access: null, group_access: { access_level: 5 } } };
+
+    it("sends when the effective role is Developer, as for a role inherited through an invited group", async () => {
+      const { client, fetcher } = arrange({ project: minimal, effectiveRole: 30 });
+      await client.upload(destination, attachment());
+      expect(fetcher).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ["an effective role of Reporter", 20],
+      ["no membership", undefined],
+    ])("refuses with %s, sending nothing", async (_case, effectiveRole) => {
+      const { client, fetcher } = arrange({ project: minimal, effectiveRole });
+      await expect(client.upload(destination, attachment())).rejects.toMatchObject({
+        failure: "permission",
+        message: expect.stringContaining("Uploading evidence needs at least the Developer role"),
+      });
+      expect(fetcher).not.toHaveBeenCalled();
+    });
   });
 
   it("records a read that failed before sending as failed, never as an uncertain upload", async () => {

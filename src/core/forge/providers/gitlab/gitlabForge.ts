@@ -207,6 +207,7 @@ export class GitLabForge implements Forge {
         apiBaseUrl: options.apiBaseUrl,
         token: options.token,
         readProject: () => this.read(this.projectPath()),
+        effectiveRole: (projectId) => this.effectiveRole(projectId),
         fetch: options.fetch,
         unauthorized: () => this.client.unauthorized(),
       });
@@ -227,11 +228,12 @@ export class GitLabForge implements Forge {
 
   async storyDestination() {
     const fullName = `${this.location.owner}/${this.location.name}`;
-    const { destination } = gitlabStoryDestination(
+    const { destination } = await gitlabStoryDestination(
       await this.read(this.projectPath()),
       fullName,
       this.host,
       this.location.source ? "describe" : "upload",
+      (projectId) => this.effectiveRole(projectId),
     );
     return {
       ...destination,
@@ -725,14 +727,36 @@ export class GitLabForge implements Forge {
     await this.close(change);
   }
 
-  async ownComments(number: number, marker: string): Promise<ForgeComment[]> {
+  private async signedInUserId(): Promise<number | undefined> {
     this.userId ??= (this.read("/user") as Promise<{ id?: number } | null>).then(
       (user) => user?.id,
     );
-    const me = await this.userId.catch((caught: unknown) => {
+    return this.userId.catch((caught: unknown) => {
       this.userId = undefined;
       throw caught;
     });
+  }
+
+  /** GitLab's effective role, which counts groups invited to the project; no membership reads as undefined. */
+  private async effectiveRole(projectId: number): Promise<number | undefined> {
+    const me = await this.signedInUserId();
+    if (!Number.isSafeInteger(me) || (me as number) <= 0)
+      throw new ForgeError("refused", "GitLab did not confirm the signed-in person's identity.");
+    try {
+      const member = (await this.read(`/projects/${projectId}/members/all/${me}`)) as {
+        access_level?: number;
+      } | null;
+      if (typeof member?.access_level !== "number")
+        throw new ForgeError("refused", "GitLab did not confirm effective project membership.");
+      return member.access_level;
+    } catch (error) {
+      if (error instanceof ForgeError && error.failure === "not-found") return undefined;
+      throw error;
+    }
+  }
+
+  async ownComments(number: number, marker: string): Promise<ForgeComment[]> {
+    const me = await this.signedInUserId();
     // With no account to match, every note would read as someone else's and be written again.
     if (me === undefined) throw unreadable(this.place, "the signed-in account");
     const found: ForgeComment[] = [];
