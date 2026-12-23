@@ -67,6 +67,7 @@ function checker(
     self?: SelfUpdate;
     now?: () => number;
     fetches?: { count: number };
+    gits?: string[][];
   } = {},
 ) {
   const starterDir = scratchDir("infinitary-starter-");
@@ -88,10 +89,11 @@ function checker(
     openExternal: () => undefined,
     ...(options.self ? { self: options.self } : {}),
     ...(options.now ? { now: options.now } : {}),
-    ...(fetches
+    ...(fetches || options.gits
       ? {
           git: (args: string[]) => {
-            if (args[0] === "fetch") fetches.count++;
+            options.gits?.push(args);
+            if (args[0] === "fetch" && fetches) fetches.count++;
             return Promise.resolve(run(copy, ...args));
           },
         }
@@ -303,8 +305,14 @@ describe("Update by itself when no work is running", () => {
     on: boolean;
     idle?: boolean;
     pending?: { from: string; to: string };
+    failed?: string;
   }) {
-    const state = { ...initial, idle: initial.idle ?? true, pending: initial.pending ?? null };
+    const state = {
+      on: initial.on,
+      idle: initial.idle ?? true,
+      pending: initial.pending ?? null,
+      failed: initial.failed ?? (null as string | null),
+    };
     const told: string[] = [];
     const self: SelfUpdate = {
       on: () => state.on,
@@ -318,56 +326,71 @@ describe("Update by itself when no work is running", () => {
           state.pending = update;
         },
       },
+      failed: {
+        get: () => state.failed,
+        set: (commit) => {
+          state.failed = commit;
+        },
+      },
       tell: (from, to) => void told.push(`${from} ${to}`),
     };
     return { state, self, told };
   }
 
-  /** Moves the clock and lets the check that fires and its git reads finish. */
+  /** Moves the clock and lets the check that fires finish. */
   async function pass(clock: { at: number }, to: number) {
     clock.at = to;
     await vi.advanceTimersByTimeAsync(2000);
-    await real(250);
+    await real(100);
   }
 
-  async function setUp(options: {
-    on: boolean;
-    idle?: boolean;
-    last?: StarterSession["last"];
-    pending?: { from: string; to: string };
-  }) {
+  /** The project with its newer commit, and the checker already switched on and read once. */
+  async function setUp(
+    options: {
+      on: boolean;
+      idle?: boolean;
+      last?: StarterSession["last"];
+      failed?: string;
+      work?: CrewWorkForUpdate;
+    },
+    newer: string | null = "two\n",
+  ) {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     const made = project();
+    const from = run(made.copy, "rev-parse", "HEAD");
+    const to = newer ? made.advance(newer) : from;
     const clock = { at: 0 };
     const fakes = selfUpdate(options);
+    const gits: string[][] = [];
     const built = checker(made.copy, {
       self: fakes.self,
       now: () => clock.at,
+      gits,
       ...(options.last ? { last: options.last } : {}),
+      ...(options.work ? { work: options.work } : {}),
     });
-    return { ...made, ...built, ...fakes, clock };
+    await real(400);
+    return { ...made, ...built, ...fakes, clock, from, to, gits };
   }
 
   it("starts the update with no click once idle for 60 seconds, switch on and an install offered", async () => {
     const f = await setUp({ on: true });
-    const from = run(f.copy, "rev-parse", "HEAD");
-    const to = f.advance("two\n");
     try {
       await pass(f.clock, 0);
       await pass(f.clock, 59_000);
       expect(f.request(), "59 seconds is not yet 60").toBeNull();
       await pass(f.clock, 60_000);
       await vi.waitFor(() => expect(f.end).toHaveBeenCalledTimes(1));
-      expect(f.request()).toEqual({ from, to });
-      expect(f.state.pending).toEqual({ from, to });
+      expect(f.request()).toEqual({ from: f.from, to: f.to });
+      expect(f.state.pending).toEqual({ from: f.from, to: f.to });
     } finally {
+      f.updates.stop?.();
       vi.useRealTimers();
     }
   });
 
   it("counts the 60 seconds again after work ran in between", async () => {
     const f = await setUp({ on: true });
-    f.advance("two\n");
     try {
       await pass(f.clock, 0);
       f.state.idle = false;
@@ -379,13 +402,13 @@ describe("Update by itself when no work is running", () => {
       await pass(f.clock, 115_000);
       await vi.waitFor(() => expect(f.end).toHaveBeenCalledTimes(1));
     } finally {
+      f.updates.stop?.();
       vi.useRealTimers();
     }
   });
 
   it("leaves the offer and the click while work runs, however long", async () => {
     const f = await setUp({ on: true, idle: false });
-    f.advance("two\n");
     try {
       await pass(f.clock, 0);
       await pass(f.clock, 600_000);
@@ -397,13 +420,13 @@ describe("Update by itself when no work is running", () => {
       });
       expect(await f.updates.install()).toEqual({ ok: true });
     } finally {
+      f.updates.stop?.();
       vi.useRealTimers();
     }
   });
 
   it("leaves the offer and the click with the switch off, and starts once it is turned on", async () => {
     const f = await setUp({ on: false });
-    f.advance("two\n");
     try {
       await pass(f.clock, 0);
       await pass(f.clock, 600_000);
@@ -411,35 +434,120 @@ describe("Update by itself when no work is running", () => {
       expect((await f.updates.getStatus()).selfUpdate).toBe(false);
       expect((await f.updates.getStatus()).install).toBeDefined();
       expect((await f.updates.setBySelf?.(true))?.selfUpdate).toBe(true);
+      await real(300);
       await pass(f.clock, 601_000);
       await pass(f.clock, 661_000);
       await vi.waitFor(() => expect(f.end).toHaveBeenCalledTimes(1));
     } finally {
+      f.updates.stop?.();
       vi.useRealTimers();
     }
   });
 
-  it("does not try a commit that went back again by itself, but tries a newer one", async () => {
-    const made = project();
-    const from = run(made.copy, "rev-parse", "HEAD");
-    const to = made.advance("two\n");
-    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+  it("does not try a commit that went back again by itself, even after a new launch, but tries a newer one", async () => {
+    // The starter's own record of the last update is gone in a fresh launch; the kept one stands.
+    const f = await setUp({ on: true, failed: "x" });
+    f.state.failed = f.to;
     try {
-      const clock = { at: 0 };
-      const fakes = selfUpdate({ on: true });
-      const built = checker(made.copy, {
-        self: fakes.self,
-        now: () => clock.at,
-        last: { outcome: "went-back", from, to, step: "build" },
-      });
-      await pass(clock, 0);
-      await pass(clock, 600_000);
-      expect(built.request()).toBeNull();
-      expect((await built.updates.getStatus()).install).toBeDefined();
-      const newer = made.advance("three\n");
-      await pass(clock, 700_000);
-      await pass(clock, 1_000_000);
-      await vi.waitFor(() => expect(built.request()).toEqual({ from, to: newer }));
+      await pass(f.clock, 0);
+      await pass(f.clock, 600_000);
+      expect(f.request()).toBeNull();
+      expect((await f.updates.getStatus()).install).toBeDefined();
+      const newer = f.advance("three\n");
+      await f.updates.checkNow();
+      await pass(f.clock, 700_000);
+      await pass(f.clock, 761_000);
+      await vi.waitFor(() => expect(f.request()).toEqual({ from: f.from, to: newer }));
+    } finally {
+      f.updates.stop?.();
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the commit the starter went back from for later launches", async () => {
+    const f = await setUp({
+      on: true,
+      last: { outcome: "went-back", from: "a".repeat(40), to: "b".repeat(40), step: "build" },
+    });
+    try {
+      expect(f.state.failed).toBe("b".repeat(40));
+    } finally {
+      f.updates.stop?.();
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not restart when work starts or the switch goes off while it saves", async () => {
+    for (const interrupt of ["work", "switch"] as const) {
+      const holder: { f?: Awaited<ReturnType<typeof setUp>> } = {};
+      const work: CrewWorkForUpdate = {
+        save: async () => {
+          if (interrupt === "switch" && holder.f) holder.f.state.on = false;
+          return "saved";
+        },
+        release: vi.fn(),
+        resuming: () => [],
+      };
+      const f = await setUp({ on: true, work });
+      holder.f = f;
+      try {
+        await pass(f.clock, 0);
+        // Work starts after the minute held, before the starter is asked.
+        if (interrupt === "work") f.state.idle = false;
+        await pass(f.clock, 60_000);
+        await real(200);
+        expect(f.request(), interrupt).toBeNull();
+        expect(f.end, interrupt).not.toHaveBeenCalled();
+        if (interrupt === "switch") expect(work.release).toHaveBeenCalled();
+      } finally {
+        f.updates.stop?.();
+        vi.useRealTimers();
+      }
+    }
+  });
+
+  it("records the commit pair it sends the starter, and only for the commit it waited for", async () => {
+    const f = await setUp({ on: true });
+    try {
+      await pass(f.clock, 0);
+      // A commit lands after the minute's offer was read; the next read has not run.
+      const landed = f.advance("three\n");
+      await pass(f.clock, 60_000);
+      await real(200);
+      expect(f.request()).toBeNull();
+      expect(f.state.pending).toBeNull();
+      await f.updates.checkNow();
+      await pass(f.clock, 62_000);
+      await pass(f.clock, 123_000);
+      await vi.waitFor(() => expect(f.request()).toEqual({ from: f.from, to: landed }));
+      expect(f.state.pending).toEqual({ from: f.from, to: landed });
+    } finally {
+      f.updates.stop?.();
+      vi.useRealTimers();
+    }
+  });
+
+  it("reads git only on its scheduled reads, never on a two-second check", async () => {
+    const f = await setUp({ on: true, idle: false });
+    try {
+      const after = f.gits.length;
+      f.clock.at = 120_000;
+      await vi.advanceTimersByTimeAsync(120_000);
+      await real(100);
+      expect(f.gits.length).toBe(after);
+    } finally {
+      f.updates.stop?.();
+      vi.useRealTimers();
+    }
+  });
+
+  it("starts nothing once its core is closed", async () => {
+    const f = await setUp({ on: true });
+    try {
+      await pass(f.clock, 0);
+      f.updates.stop?.();
+      await pass(f.clock, 600_000);
+      expect(f.request()).toBeNull();
     } finally {
       vi.useRealTimers();
     }
@@ -455,11 +563,12 @@ describe("Update by itself when no work is running", () => {
       const fetches = { count: 0 };
       const fakes = selfUpdate({ on });
       const { updates } = checker(made.copy, { self: fakes.self, now: () => clock.at, fetches });
-      await updates.getStatus();
+      await real(300);
       for (const at of [4 * 60_000, 5 * 60_000, 10 * 60_000]) {
         clock.at = at;
         await updates.getStatus();
       }
+      updates.stop?.();
       expect(fetches.count, `switch ${on}`).toBe(expected);
     }
   });
@@ -469,14 +578,14 @@ describe("Update by itself when no work is running", () => {
     const to = "b".repeat(40);
     const { copy } = project();
     const updated = { outcome: "updated", from, to, installed: false } as const;
-    const own = selfUpdate({ on: true, pending: { from, to } });
+    const own = selfUpdate({ on: false, pending: { from, to } });
     checker(copy, { self: own.self, last: updated });
     expect(own.told).toEqual([`${from} ${to}`]);
     expect(own.state.pending).toBeNull();
     // A click's update, or one that went back, leaves the feed alone.
-    const clicked = selfUpdate({ on: true });
+    const clicked = selfUpdate({ on: false });
     checker(copy, { self: clicked.self, last: updated });
-    const back = selfUpdate({ on: true, pending: { from, to } });
+    const back = selfUpdate({ on: false, pending: { from, to } });
     checker(copy, {
       self: back.self,
       last: { outcome: "went-back", from, to, step: "install" },

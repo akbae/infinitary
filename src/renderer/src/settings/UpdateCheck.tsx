@@ -16,8 +16,8 @@ import { SettingError } from "./settingRows";
  * (docs/alpha.md "Update channels"): the ladder's line under the version,
  * and the step's buttons in the row's control, drawn from the same step as
  * the top-right update notice (../app/UpdateStepView.tsx). Every state names its
- * next step beside a button that takes it; installing still waits for its
- * own click.
+ * next step beside a button that takes it; a manual install still waits for
+ * its own click.
  */
 
 export function UpdateRowLine() {

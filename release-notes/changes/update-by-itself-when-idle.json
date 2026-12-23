@@ -6,9 +6,15 @@
       "area": "updates",
       "title": "A copy run from source can update itself when no work is running",
       "body": "On a copy run with pnpm dev, Settings has a new switch on the Version row: Update by itself when no work is running. It is off until you turn it on. While it is on, Infinitary checks for merged changes every 5 minutes, and once no worker turn, background job or first mate reply has run and no window holds unsent words for a minute, it updates and restarts without a click, then says so in the feed.",
-      "noPicture": "The switch appears only on a copy run from source, which this environment cannot show on screen.",
+      "picture": {
+        "dark": "update-by-itself-when-idle-dark.webp",
+        "light": "update-by-itself-when-idle-light.webp",
+        "alt": "Settings, General: the Version row with Check for updates and Update and restart buttons, and an unchecked switch labelled Update by itself when no work is running with a one-sentence explanation beneath it"
+      },
       "noDocsSite": "The docs site has no page on updating a copy run from source.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

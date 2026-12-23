@@ -128,6 +128,8 @@ export type UpdateChecker = {
    * source"): only a copy run from source has it.
    */
   setBySelf?: (on: boolean) => Promise<UpdateStatus>;
+  /** The core closed: nothing starts by itself after this. */
+  stop?: () => void;
   /**
    * Turns off updates with no password (docs/linux-packages.md, "Updates
    * with no password"): only a deb or rpm whose package ships the updater.

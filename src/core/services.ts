@@ -1621,6 +1621,10 @@ export async function createServices(
         get: () => settings.getSelfUpdate(),
         set: (update) => settings.setSelfUpdate(update),
       },
+      failed: {
+        get: () => settings.getSelfUpdateFailed(),
+        set: (commit) => settings.setSelfUpdateFailed(commit),
+      },
       tell: (from, to) =>
         eventSeam.broadcastEvent({
           type: "firstmate_note",
@@ -1678,6 +1682,7 @@ export async function createServices(
       stopAccountIntervals();
       // The daily read of each phone's box of letters (docs/phone-push.md, "Letters").
       notifier.stop();
+      updateChecker.stop?.();
       return usageRoutes.stop(() => usage.usageReporter.stop().then(() => org.telemetry.stop()));
     },
     stopWorkPresentation: () => workPresentation.dispose(),

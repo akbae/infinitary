@@ -41,6 +41,8 @@ export type SelfUpdate = {
     get: () => { from: string; to: string } | null;
     set: (update: { from: string; to: string } | null) => void;
   };
+  /** The newest commit the starter went back from, kept across launches: never tried again by itself. */
+  failed: { get: () => string | null; set: (commit: string) => void };
   /** Says once in the feed that the copy updated itself. */
   tell: (from: string, to: string) => void;
 };
@@ -130,14 +132,14 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
   const now = options.now ?? (() => Date.now());
   const saving = options.saving;
   const self = options.end ? options.self : undefined;
-  // A commit the starter went back from is never tried again by itself.
-  const wentBackTo =
-    options.session.last?.outcome === "went-back" ? options.session.last.to : undefined;
   // Said until the person starts another update.
   let lastProblem = wentBackWords(options.session.last);
   let fetchedAt: number | undefined;
   let checkedAt: number | undefined;
   let installing = false;
+  // The newest read of the copy: what an update by itself decides on between scheduled reads.
+  let lastCopy: SourceRead | undefined;
+  let closed = false;
   let reading: { fetch: boolean; read: Promise<SourceRead> } | undefined;
 
   const quiet = async (args: string[]): Promise<string | null> => {
@@ -149,6 +151,12 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
   };
 
   async function readCopy(fetch: boolean): Promise<SourceRead> {
+    const copy = await readOnce(fetch);
+    lastCopy = copy;
+    return copy;
+  }
+
+  async function readOnce(fetch: boolean): Promise<SourceRead> {
     const head = (await git(["rev-parse", "HEAD"])).trim();
     const branch = await quiet(["symbolic-ref", "--quiet", "--short", "HEAD"]);
     if (!branch) return { kind: "detached", head };
@@ -284,16 +292,21 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
   /** The update under way, which Update later waits on to answer once it let go. */
   let inFlight: Promise<UpdateInstallResult> | undefined;
 
-  function install(): Promise<UpdateInstallResult> {
+  function install(auto?: { to: string }): Promise<UpdateInstallResult> {
     if (inFlight) return Promise.resolve({ ok: false, problem: m.updateSourceAlreadyUpdating() });
-    const run = installOnce().finally(() => {
+    const run = installOnce(auto).finally(() => {
       inFlight = undefined;
     });
     inFlight = run;
     return run;
   }
 
-  async function installOnce(): Promise<UpdateInstallResult> {
+  /**
+   * `auto` is an update by itself: it goes ahead only for the commit the minute
+   * of quiet was held for, and only while the switch is on and nothing runs,
+   * checked again once the starter's request is about to be written.
+   */
+  async function installOnce(auto?: { to: string }): Promise<UpdateInstallResult> {
     if (installing) return { ok: false, problem: m.updateSourceAlreadyUpdating() };
     let copy: SourceRead;
     try {
@@ -304,16 +317,32 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
     }
     if (copy.kind !== "following" || !offers(copy))
       return { ok: false, problem: m.updateSourceNothingToTake() };
+    const stillWanted = (quiet: boolean) =>
+      !auto ||
+      (!closed &&
+        !!self?.on() &&
+        copy.target === auto.to &&
+        copy.target !== self.failed.get() &&
+        (!quiet || self.idle()));
+    if (!stillWanted(true)) return { ok: false, problem: m.updateSourceNothingToTake() };
     lastProblem = undefined;
     installing = true;
     if (!(await saving.save())) {
       installing = false;
       return { ok: false, later: true, problem: UPDATE_LATER };
     }
+    // The save itself stops the turns that ran, so only the switch and the close are asked again.
+    if (!stillWanted(false)) {
+      installing = false;
+      saving.release();
+      return { ok: false, problem: m.updateSourceNothingToTake() };
+    }
     try {
+      if (auto) self?.pending.set({ from: copy.head, to: copy.target });
       requestSourceUpdate(options.starterDir, { from: copy.head, to: copy.target });
     } catch {
       installing = false;
+      if (auto) self?.pending.set(null);
       // Nothing changed: the work the save stopped carries on.
       saving.release();
       return { ok: false, problem: m.updateSourceNotAsked() };
@@ -324,48 +353,73 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
 
   let idleSince: number | undefined;
   let ticking = false;
-  let timer: ReturnType<typeof setInterval> | undefined;
+  let tickTimer: ReturnType<typeof setInterval> | undefined;
+  let readTimer: ReturnType<typeof setInterval> | undefined;
 
+  /** The scheduled read of the followed branch while the switch is on; a failure waits for the next. */
+  async function refresh(): Promise<void> {
+    if (closed || !self?.on() || installing) return;
+    try {
+      await read(true);
+      checkedAt = now();
+    } catch {
+      // The next scheduled read tries again.
+    }
+  }
+
+  /** Reads only what is in memory: the typed facts and the newest read of the copy. */
   async function tick(): Promise<void> {
-    if (!self?.on() || installing || ticking) return;
+    if (closed || !self?.on() || installing || ticking) return;
+    if (!self.idle()) {
+      idleSince = undefined;
+      return;
+    }
+    idleSince ??= now();
+    const copy = lastCopy;
+    if (
+      now() - idleSince < IDLE_HOLD_MS ||
+      copy?.kind !== "following" ||
+      !offers(copy) ||
+      copy.target === self.failed.get()
+    )
+      return;
     ticking = true;
     try {
-      await current("stale");
-      if (!self.idle()) {
-        idleSince = undefined;
-        return;
-      }
-      idleSince ??= now();
-      if (now() - idleSince < IDLE_HOLD_MS) return;
-      const copy = await read(false);
-      if (copy.kind !== "following" || !offers(copy) || copy.target === wentBackTo) return;
-      self.pending.set({ from: copy.head, to: copy.target });
-      const result = await install();
-      if (!result.ok) {
-        self.pending.set(null);
-        idleSince = undefined;
-      }
+      const result = await install({ to: copy.target });
+      if (!result.ok) idleSince = undefined;
+    } catch {
+      idleSince = undefined;
     } finally {
       ticking = false;
     }
   }
 
   function follow(): void {
-    if (self?.on() && !timer) {
-      timer = setInterval(() => void tick(), SELF_TICK_MS);
-      timer.unref?.();
-    } else if (!self?.on() && timer) {
-      clearInterval(timer);
-      timer = undefined;
-      idleSince = undefined;
+    if (!closed && self?.on() && !tickTimer) {
+      tickTimer = setInterval(() => void tick(), SELF_TICK_MS);
+      readTimer = setInterval(() => void refresh(), SELF_INTERVAL_MS);
+      tickTimer.unref?.();
+      readTimer.unref?.();
+      void refresh();
+    } else if (!self?.on() && tickTimer) {
+      stopTimers();
     }
   }
 
+  function stopTimers(): void {
+    clearInterval(tickTimer);
+    clearInterval(readTimer);
+    tickTimer = undefined;
+    readTimer = undefined;
+    idleSince = undefined;
+  }
+
   if (self) {
+    const last = options.session.last;
+    if (last?.outcome === "went-back") self.failed.set(last.to);
     const started = self.pending.get();
     if (started) {
       self.pending.set(null);
-      const last = options.session.last;
       if (last?.outcome === "updated" && last.from === started.from && last.to === started.to)
         self.tell(started.from, started.to);
     }
@@ -388,7 +442,11 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
       const copy = await read(false);
       if (copy.kind === "following" && copy.compareUrl) await options.openExternal(copy.compareUrl);
     },
-    install,
+    install: () => install(),
+    stop: () => {
+      closed = true;
+      stopTimers();
+    },
     later: async () => {
       // A save let go ends its update: answer once it has, not while it still says it updates.
       if (saving.later()) await inFlight;

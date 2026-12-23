@@ -248,8 +248,13 @@ Only the person's own click sets it (`inf:update:by-itself`, a consent no model 
 While it is on, the check reads the followed branch every 5 minutes instead of every 4 hours.
 While it is on and the status offers Update and restart, the app starts the same install path, unchanged, once all of these have held for 60 seconds, checked every 2 seconds: no worker turn runs here (`CrewUpdates.wouldStopHere`), no background job runs (`jobs.runningCount`), the first mate is not busy (`FirstmateAgent.isBusy`) and no window holds unsent words (`inf:update:unsent`).
 Otherwise the offer and the click stay as they were.
-A commit the starter went back from is not tried again by itself; the offer and the click stay, and a newer commit is tried.
-The app records the update before it asks the starter, and the copy that starts next says once in the feed that Infinitary updated itself, naming both commits; an update that went back says nothing there.
+The scheduled 5-minute read keeps the newest read of the copy, and the 2-second check reads only that and the four facts, never Git; a failed scheduled read waits for the next one.
+The card overlay's box counts as a window: its unsent words hold the update too.
+Before the starter is asked, the app reads the copy once more and goes ahead only for the commit the minute was held for, with the switch still on and nothing running; otherwise the work the save stopped carries on and the minute starts again.
+A commit the starter went back from is kept across launches and not tried again by itself; the offer and the click stay, and a newer commit is tried.
+The switch is the person's own click: `infinitary-axi` never reaches it (`PERSON_HERE_CHANNELS`).
+The checker stops when the core closes.
+The app records the commit pair it sends the starter, and the copy that starts next says once in the feed that Infinitary updated itself, naming both commits; an update that went back says nothing there.
 
 Update and restart saves the crew's work as an installed update does ("Saving work before an update"), writes its request naming both commits into the starter's folder and quits.
 The starter moves the copy forward only when it is still on the offered commit and clean, with a fast-forward merge.

@@ -1389,6 +1389,16 @@ export class SettingsStore {
     this.set("self-update", update);
   }
 
+  /** The newest commit an update by itself went back from, kept across launches. */
+  getSelfUpdateFailed(): string | null {
+    const value = this.get("self-update-failed");
+    return typeof value === "string" ? value : null;
+  }
+
+  setSelfUpdateFailed(commit: string): void {
+    this.set("self-update-failed", commit);
+  }
+
   getFlag(key: string): boolean {
     return this.get(`flag:${key}`) === true;
   }

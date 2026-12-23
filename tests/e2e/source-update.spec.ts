@@ -9,7 +9,7 @@ import { UPDATE_STEP_WORDS, UPDATE_WORDS } from "../../src/shared/updateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { regionShot } from "./pictures";
+import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import { UPDATE_RESUME_MARKER, updateResume } from "./scenarios/updateResume";
@@ -174,6 +174,46 @@ test("a copy run from source saves a crewmate's running work before it asks its 
           .all(taskId) as { id: number }[],
     );
     expect(paused).toHaveLength(1);
+  } finally {
+    await launched.close();
+  }
+});
+
+// INFI-26's approved plan, part self-update-when-idle: the Version row's switch is off
+// until the person's own click; with it on and nothing running, the app hands an offered
+// update to its starter with no click.
+// Fixture: the same throwaway project one commit behind, a starter folder, and an
+// isolated app with no work running and no words left unsent.
+// Completion: the checked switch, its status, and the starter's request and the app's own exit.
+test("a copy run from source updates itself once the Version row's switch is on and nothing runs", async () => {
+  test.setTimeout(240_000);
+  const { from, to, starter } = sourceCopy(1);
+  const launched = await launchApp({
+    withMockProvider: true,
+    env: { INFINITARY_DEV_STARTER: starter },
+  });
+  const { app, page } = launched;
+  try {
+    await runFromSearch(app, page, "updates.check");
+    const version = page.locator('[data-setting="version"]');
+    const box = version.getByRole("checkbox", { name: new RegExp(m.settingsUpdateBySelf()) });
+    await expect(box).not.toBeChecked();
+    expect(await page.evaluate(() => window.infinitary.update.status())).toMatchObject({
+      selfUpdate: false,
+    });
+    await version.scrollIntoViewIfNeeded();
+    await heroShot(app, page, { region: version, name: "update-by-itself-when-idle" });
+    // Off until the person's click: nothing was handed to the starter.
+    expect(existsSync(join(starter, "update.json"))).toBe(false);
+
+    const child = app.process();
+    const exited = once(child, "exit");
+    await box.click();
+    await expect
+      .poll(() => page.evaluate(() => window.infinitary.update.status()))
+      .toMatchObject({ selfUpdate: true });
+    await exited;
+    expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
   } finally {
     await launched.close();
   }

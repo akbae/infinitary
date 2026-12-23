@@ -271,6 +271,8 @@ export const WORK_INVOKE_CHANNELS = CORE_INVOKE_CHANNELS.filter(isWorkInvokeChan
 export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
   "inf:local-yes:answer",
   "inf:local-yes:end",
+  // The switch that lets a copy run from source update with no click stands in for that click.
+  "inf:update:by-itself",
 ]);
 
 /**
