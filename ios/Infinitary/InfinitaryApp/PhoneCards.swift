@@ -967,7 +967,11 @@ struct PhoneCardPane: View {
     var canSendReply: Bool { !host.changing && session.canChange && host.drawn && replyFits }
     /// The words, photos or notes alone, which the send checks again once its change has begun and the card counts as changing.
     var replyFits: Bool {
-        reply.utf16.count <= PhoneLimits.reply && (!replyWords.isEmpty || !photos.isEmpty || !notes.isEmpty)
+        reply.utf16.count <= PhoneLimits.reply && (!replyWords.isEmpty || !photos.isEmpty || !notes.isEmpty || feedback)
+    }
+    /// Words under a Something else row: the send then submits them as feedback, with no choice, as the Mac's Submit feedback does.
+    var feedback: Bool {
+        host.reading["answers"].list.contains { $0["name"].text != PhoneCardWords.anythingElse && $0["written"].text != nil }
     }
     var takesReply: Bool { card.takesReplies && !card.isPast }
     /// INF-5608 piece 2: whether the card's buttons carry the field's photos and notes, or wait; a past card sends none.

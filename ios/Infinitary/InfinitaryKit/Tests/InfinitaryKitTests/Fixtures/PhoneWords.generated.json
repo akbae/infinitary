@@ -1182,6 +1182,7 @@
   {"said":{"m":"cardStandingStripLead","a":{"button":"‹button›"}},"words":"‹button› also asks your brain to keep this as a standing direction for this project"},
   {"said":{"m":"cardStandingStripNote"},"words":"Later writes it covers go without asking you. Ask your brain to take it back."},
   {"said":{"m":"cardStandingYes"},"words":"Yes, and make it standing"},
+  {"said":{"m":"cardSubmitFeedback"},"words":"Submit feedback"},
   {"said":{"m":"cardTabStripLabel"},"words":"Task card"},
   {"said":{"m":"cardThreadAddFiles"},"words":"Add files to this reply"},
   {"said":{"m":"cardThreadCard"},"words":"card"},

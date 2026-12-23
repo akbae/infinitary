@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "card-submit-feedback",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Send a Something else answer as feedback without choosing",
+      "body": "When you write your own answer under Something else on a decision card, the Chat button reads Submit feedback. It sends what you wrote to the card's author, who revises the card, and the card stays up with its choices unsent.",
+      "picture": {
+        "dark": "card-submit-feedback-dark.webp",
+        "light": "card-submit-feedback-light.webp",
+        "alt": "A decision card with a written Something else answer and a Submit feedback button beside the card's choices"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

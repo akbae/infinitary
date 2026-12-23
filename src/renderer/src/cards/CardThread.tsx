@@ -1,4 +1,5 @@
 import type { AttachedFile } from "@shared/attachments";
+import { ANYTHING_ELSE_ANSWER } from "@shared/cardAnswers";
 import { markNumbers, placeKey, queuedNotesWords, sendNotesLabel } from "@shared/cardNotes";
 import {
   CARD_REPLY_MAX_CHARS,
@@ -223,7 +224,9 @@ const fieldIn = (from: Element, cardId: string) =>
  * key; it shows ⏎, which does the same from the field, and lights once there is something
  * to send. With nothing to send it puts the caret in the field. While notes
  * wait it reads Send 2 notes as the primary button (INF-3786), so the send is
- * named; the notes and the field's words still leave as one reply.
+ * named; the notes and the field's words still leave as one reply. Once a
+ * Something else answer holds words it reads Submit feedback and sends the
+ * answers, with the field's words if any, so the author revises the card.
  */
 export function ChatButton({
   cardId,
@@ -251,13 +254,18 @@ export function ChatButton({
   const over = limitBand(length, CARD_REPLY_MAX_CHARS) === "over";
   const notes = useShellStore((s) => s.replyNotes[cardId] ?? NO_NOTES);
   const asking = useAsking(cardId);
+  const feedback = useShellStore((s) =>
+    (s.cardAnswers[cardId]?.answers ?? []).some(
+      (answer) => answer.written !== undefined && answer.name !== ANYTHING_ELSE_ANSWER,
+    ),
+  );
   const something =
     length > 0 ||
     images.length > 0 ||
     pastes.length > 0 ||
     attachedFiles.length > 0 ||
     notes.length > 0;
-  const lit = something && !over;
+  const lit = (something || feedback) && !over;
   const naming = notes.length > 0;
   if (onOpen)
     return (
@@ -292,10 +300,10 @@ export function ChatButton({
         // The caret goes to the field either way, as a send by Enter leaves it.
         if (focusField) focusField();
         else fieldIn(event.currentTarget, cardId)?.focus();
-        if (lit) void sendReply(cardId, collect);
+        if (lit) void sendReply(cardId, collect, feedback);
       }}
     >
-      {naming ? sendNotesLabel(notes.length) : m.cardChat()}
+      {naming ? sendNotesLabel(notes.length) : feedback ? m.cardSubmitFeedback() : m.cardChat()}
     </Button>
   );
 }

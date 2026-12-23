@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
   按鈕在一列中放不下時，數字和 **拒絕** 會移到回覆欄旁邊。
 - 每個有選項的問題最後都有 **其他**。
   選它之後，在打開的欄位裡寫下你自己的答案。
+  欄位有文字後，**聊天** 按鈕會變成 **送出意見回饋**：它把你的答案送給卡片的作者，由作者修改卡片，你的選擇不會送出。
 
 ## 舊措辭和新措辭 {#old-and-new-wording}
 

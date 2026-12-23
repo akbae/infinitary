@@ -1203,6 +1203,7 @@ object PhoneMessages {
     fun `cardStandingStripLead`(`button`: String): String = PhoneWords.format("cardStandingStripLead", listOf(`button`))
     fun `cardStandingStripNote`(): String = PhoneWords.format("cardStandingStripNote", listOf())
     fun `cardStandingYes`(): String = PhoneWords.format("cardStandingYes", listOf())
+    fun `cardSubmitFeedback`(): String = PhoneWords.format("cardSubmitFeedback", listOf())
     fun `cardTabStripLabel`(): String = PhoneWords.format("cardTabStripLabel", listOf())
     fun `cardThreadAddFiles`(): String = PhoneWords.format("cardThreadAddFiles", listOf())
     fun `cardThreadCard`(): String = PhoneWords.format("cardThreadCard", listOf())

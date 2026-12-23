@@ -1333,6 +1333,7 @@
     <string name="cardStandingStripLead">%1$s cũng yêu cầu thuyền phó của bạn giữ điều này làm chỉ dẫn cố định cho dự án này</string>
     <string name="cardStandingStripNote">Những thao tác ghi sau này thuộc phạm vi đó sẽ chạy mà không cần hỏi bạn. Hãy bảo thuyền phó nếu bạn muốn rút lại.</string>
     <string name="cardStandingYes">Có, và đặt làm chỉ dẫn cố định</string>
+    <string name="cardSubmitFeedback">Gửi phản hồi</string>
     <string name="cardTabStripLabel">Thẻ tác vụ</string>
     <string name="cardThreadAddFiles">Thêm tệp vào phản hồi này</string>
     <string name="cardThreadCard">thẻ</string>

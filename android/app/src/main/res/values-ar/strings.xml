@@ -1663,6 +1663,7 @@
     <string name="cardStandingStripLead">يطلب %1$s أيضًا من نائب القبطان حفظ هذا توجيهًا دائمًا لهذا المشروع</string>
     <string name="cardStandingStripNote">تُرسَل الكتابات اللاحقة التي يشملها دون سؤالك. اطلب من نائب القبطان التراجع عنه.</string>
     <string name="cardStandingYes">نعم، واجعلها دائمة</string>
+    <string name="cardSubmitFeedback">تقديم الملاحظات</string>
     <string name="cardTabStripLabel">بطاقة المهمة</string>
     <string name="cardThreadAddFiles">إضافة ملفات إلى هذا الرد</string>
     <string name="cardThreadCard">بطاقة</string>

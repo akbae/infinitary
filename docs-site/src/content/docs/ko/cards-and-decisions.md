@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Esc는 이전에 있던 열로 돌아가요. 두 열일 때 대화에서 Esc를 
   버튼이 한 줄에 다 들어가지 않으면, 숫자와 **거절**이 답장 칸 옆에 놓여요.
 - 선택지가 있는 질문은 모두 **기타**로 끝나요.
   그것을 고르고 열리는 칸에 직접 답을 쓰세요.
+  칸에 글이 있으면 **채팅** 버튼이 **피드백 제출**로 바뀌어요. 누르면 답이 카드 작성자에게 가고 작성자가 카드를 고쳐요. 고른 선택은 보내지지 않아요.
 
 ## 이전 문구와 새 문구 {#old-and-new-wording}
 

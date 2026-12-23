@@ -1465,6 +1465,7 @@
     <string name="cardStandingStripLead">%1$s também pede ao seu imediato que guarde isto como uma diretriz permanente para este projeto</string>
     <string name="cardStandingStripNote">Escritas futuras que ela cobre seguem sem perguntar a você. Peça ao seu imediato para desfazer.</string>
     <string name="cardStandingYes">Sim, e tornar permanente</string>
+    <string name="cardSubmitFeedback">Enviar feedback</string>
     <string name="cardTabStripLabel">Cartão da tarefa</string>
     <string name="cardThreadAddFiles">Adicionar arquivos a esta resposta</string>
     <string name="cardThreadCard">cartão</string>

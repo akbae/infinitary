@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Para enviar suas respostas sem escolher, pressione ⌘Enter (Ctrl+Enter no Linux
   Quando os botões não cabem em uma linha, a contagem e **Recusar** ficam ao lado do campo de resposta.
 - Cada pergunta com opções termina com **Outra coisa**.
   Escolha essa opção e escreva sua própria resposta no campo que se abre.
+  Quando ele tem texto, o botão **Conversar** passa a dizer **Enviar feedback**: ele envia sua resposta ao autor do cartão, que revisa o cartão, e sua escolha não é enviada.
 
 ## Redação antiga e nova {#old-and-new-wording}
 

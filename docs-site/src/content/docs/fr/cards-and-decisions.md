@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Pour envoyer vos réponses sans choisir, appuyez sur ⌘Enter (Ctrl+Enter sous L
   Quand les boutons ne tiennent pas sur une ligne, le compteur et **Refuser** se placent à côté du champ de réponse.
 - Chaque question à options se termine par **Autre chose**.
   Choisissez-la et écrivez votre propre réponse dans le champ qui s’ouvre.
+  Dès qu’il contient du texte, le bouton **Discuter** devient **Envoyer l’avis** : il envoie votre réponse à l’auteur de la carte, qui la révise, et votre choix reste non envoyé.
 
 ## Ancienne et nouvelle formulation {#old-and-new-wording}
 

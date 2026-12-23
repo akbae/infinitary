@@ -859,6 +859,7 @@
   "cardStandingStripLead": "يطلب {button} أيضًا من نائب القبطان حفظ هذا توجيهًا دائمًا لهذا المشروع",
   "cardStandingStripNote": "تُرسَل الكتابات اللاحقة التي يشملها دون سؤالك. اطلب من نائب القبطان التراجع عنه.",
   "cardStandingYes": "نعم، واجعلها دائمة",
+  "cardSubmitFeedback": "تقديم الملاحظات",
   "cardTabStripLabel": "بطاقة المهمة",
   "cardThreadAddFiles": "إضافة ملفات إلى هذا الرد",
   "cardThreadCard": "بطاقة",

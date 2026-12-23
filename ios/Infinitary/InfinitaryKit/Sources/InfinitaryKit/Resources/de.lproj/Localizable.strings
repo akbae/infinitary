@@ -1132,6 +1132,7 @@
 "cardStandingStripLead" = "%1$@ bittet deinen ersten Offizier außerdem, dies als dauerhafte Vorgabe für dieses Projekt zu behalten";
 "cardStandingStripNote" = "Spätere Schreibvorgänge, die es abdeckt, gehen ohne Rückfrage raus. Bitte deinen ersten Offizier, es zurückzunehmen.";
 "cardStandingYes" = "Ja, und dauerhaft erlauben";
+"cardSubmitFeedback" = "Feedback absenden";
 "cardTabStripLabel" = "Aufgabenkarte";
 "cardThreadAddFiles" = "Dateien zu dieser Antwort hinzufügen";
 "cardThreadCard" = "Karte";

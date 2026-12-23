@@ -45713,6 +45713,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Yes, and make it standing`;
   }
+  function cardSubmitFeedback() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تقديم الملاحظات`;
+      case "de":
+        return `Feedback absenden`;
+      case "es":
+        return `Enviar comentarios`;
+      case "fr":
+        return `Envoyer l’avis`;
+      case "ja":
+        return `フィードバックを送信`;
+      case "ko":
+        return `피드백 제출`;
+      case "pl":
+        return `Wyślij opinię`;
+      case "pt-BR":
+        return `Enviar feedback`;
+      case "ru":
+        return `Отправить отзыв`;
+      case "vi":
+        return `Gửi phản hồi`;
+      case "zh-Hans":
+        return `提交反馈`;
+      case "zh-Hant":
+        return `送出意見回饋`;
+      case "en-XA":
+        return `[Šûƀɱîţ ƒééðƀáçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮Submit feedback‬`;
+    }
+    return `Submit feedback`;
+  }
   function cardTabStripLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -252959,6 +252992,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardStandingStripLead,
     cardStandingStripNote,
     cardStandingYes,
+    cardSubmitFeedback,
     cardTabStripLabel,
     cardThreadAddFiles,
     cardThreadCard,
@@ -259770,6 +259804,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardStandingStripLead": ["button"],
     "cardStandingStripNote": [],
     "cardStandingYes": [],
+    "cardSubmitFeedback": [],
     "cardTabStripLabel": [],
     "cardThreadAddFiles": [],
     "cardThreadCard": [],

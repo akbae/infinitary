@@ -1465,6 +1465,7 @@
     <string name="cardStandingStripLead">%1$s demande aussi à votre second de garder ceci comme consigne permanente pour ce projet</string>
     <string name="cardStandingStripNote">Les écritures suivantes qu’elle couvre partent sans vous demander. Demandez à votre second de la retirer.</string>
     <string name="cardStandingYes">Oui, et de façon permanente</string>
+    <string name="cardSubmitFeedback">Envoyer l’avis</string>
     <string name="cardTabStripLabel">Carte de la tâche</string>
     <string name="cardThreadAddFiles">Ajouter des fichiers à cette réponse</string>
     <string name="cardThreadCard">carte</string>

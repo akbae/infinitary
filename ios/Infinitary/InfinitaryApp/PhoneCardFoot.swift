@@ -252,7 +252,7 @@ extension PhoneCardPane {
                         .frame(width: 32, height: 32)
                         .background(canSendReply ? PhoneTheme.accent : PhoneTheme.muted, in: Circle())
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                }.accessibilityLabel(PhoneMessages.phoneCardsSendReply()).accessibilityIdentifier("send-reply")
+                }.accessibilityLabel(feedback ? PhoneMessages.cardSubmitFeedback() : PhoneMessages.phoneCardsSendReply()).accessibilityIdentifier("send-reply")
                     .disabled(!canSendReply)
                     .hidesKeyboardBefore(replyFocus == side && messageContext.keyboardUp, diameter: 32)
             }.phoneInput()

@@ -1333,6 +1333,7 @@
     <string name="cardStandingStripLead">%1$s還會請你的大副把這句話保存為此專案的長期指引</string>
     <string name="cardStandingStripNote">之後它涵蓋的寫入會直接送出，不再問你。要收回，請告訴你的大副。</string>
     <string name="cardStandingYes">同意，並長期有效</string>
+    <string name="cardSubmitFeedback">送出意見回饋</string>
     <string name="cardTabStripLabel">任務卡片</string>
     <string name="cardThreadAddFiles">在這則回覆加入檔案</string>
     <string name="cardThreadCard">卡片</string>

@@ -155,6 +155,7 @@ internal fun CardField(
     refusal: String?,
     photos: List<PhonePhoto>,
     canSend: Boolean,
+    sendWords: String = PhoneMessages.`phoneCardsSendReply`(),
     onType: (String) -> Unit,
     onSend: () -> Unit,
     onAddPhotos: (() -> Unit)?,
@@ -228,7 +229,7 @@ internal fun CardField(
                 IconButton(
                     onClick = onSend, enabled = lit,
                     modifier = Modifier.size(48.dp).testTag("card-send")
-                        .semantics { contentDescription = PhoneMessages.`phoneCardsSendReply`() },
+                        .semantics { contentDescription = sendWords },
                 ) {
                     Box(
                         Modifier.size(32.dp).background(if (lit) palette.accent else palette.line, CircleShape),
