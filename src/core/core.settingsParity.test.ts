@@ -10,13 +10,14 @@ import { inLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
 import type { IntegrationsView } from "@shared/integrations";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import { keymapSnapshot, presetKeymap } from "@shared/keymap";
 import type { ModelCheck } from "@shared/modelCheck";
 import { knownPanels } from "@shared/panelArrangement";
 import type { Appearance, Layout } from "@shared/preferences";
 import type { SecretsView } from "@shared/secrets";
 import type { StandbyViews } from "@shared/standby";
 import type { UpdateStatus } from "@shared/update";
-import { answerKeyReminders, answerWindowAsk } from "@shared/windowAnswer";
+import { answerKeyChange, answerKeyReminders, answerWindowAsk } from "@shared/windowAnswer";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
@@ -1186,6 +1187,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
    * answer (`answerWindowAsk`), from a look and key reminder of its own, as
    * `ViewBackend` answers from that Mac's own look.
    */
+  const untouchedKeys = {
+    system: "mac" as const,
+    current: () => keymapSnapshot({ saved: presetKeymap("legacy"), unreadable: false }, 1),
+    save: () => {
+      throw new Error("This window's keys are read only here.");
+    },
+  };
   const playWindow = (
     deviceId: string,
     own: {
@@ -1193,6 +1201,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       layout?: Layout;
       reminders?: boolean;
       typingMark?: boolean;
+      keys?: Parameters<typeof answerKeyChange>[0];
       update?: UpdateStatus;
       /** The window's own Settings edit, made after the first mate read its look. */
       editsAfterRead?: (appearance: Appearance) => Appearance;
@@ -1203,7 +1212,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     vi
       .spyOn(core.services.workDevices, "liveToView")
       .mockImplementation((to, channel, payload, change, one) => {
-        if (to !== deviceId || channel !== "inf:view:ask" || change !== "window-asks" || !one)
+        if (
+          to !== deviceId ||
+          channel !== "inf:view:ask" ||
+          !["window-asks", "window-key-change"].includes(change as string) ||
+          !one
+        )
           return false;
         void answerWindowAsk(
           payload,
@@ -1221,6 +1235,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
             }
             if ((asked === "inf:update:check" || asked === "inf:update:status") && own.update)
               return own.update;
+            if (asked === "inf:keyboard:keys" || asked === "inf:keyboard:change")
+              return answerKeyChange(own.keys ?? untouchedKeys, asked, args);
             return answerKeyReminders(
               {
                 current: () => ({
@@ -1491,6 +1507,54 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       action: "key-reminders",
       value: { on: true },
       evidence: "Turn key reminders on.",
+    });
+    expect(unanswered.text).toContain("is not connected now");
+  });
+
+  // The captain asked the first mate to bind Open the conversation to ⌃B B (INF-29).
+  it("asks this computer's own window to change a command's keys, one Activity line each, and says when no window answers", async () => {
+    let snapshot = keymapSnapshot({ saved: presetKeymap("tmux"), unreadable: false }, 1);
+    const keys = {
+      system: "mac" as const,
+      current: () => snapshot,
+      save: (saved: ReturnType<typeof presetKeymap>) => {
+        snapshot = keymapSnapshot({ saved, unreadable: false }, snapshot.version + 1);
+        return snapshot;
+      },
+    };
+    const window = playWindow("local", { appearance: await appearance(), keys });
+    try {
+      const bound = await asked("command-keys", {
+        command: "firstmate.reply",
+        key: { key: "b", ctrl: true, second: { key: "b" } },
+        mode: "add",
+      });
+      expect(bound.lines).toEqual([expect.stringContaining("Open the conversation: keys are now")]);
+      expect(bound.lines[0]).toContain("⌃B B");
+      expect(snapshot.bindings["firstmate.reply"]).toContainEqual({
+        key: "b",
+        ctrl: true,
+        second: { key: "b" },
+      });
+      const refused = await tool("app_change").run({
+        action: "command-keys",
+        value: {
+          command: "firstmate.reply",
+          key: { key: "b", ctrl: true, second: { key: "r" } },
+          mode: "add",
+        },
+        evidence: "Bind it to prefix r.",
+      });
+      expect(refused.text).toContain("Go to the card's reply");
+      const removed = await asked("command-keys", { command: "firstmate.reply", remove: true });
+      expect(removed.lines).toEqual(["Open the conversation: every key removed on this computer"]);
+    } finally {
+      window.mockRestore();
+    }
+    const unanswered = await tool("app_change").run({
+      action: "command-keys",
+      value: { command: "firstmate.reply", reset: true },
+      evidence: "Reset it.",
     });
     expect(unanswered.text).toContain("is not connected now");
   });

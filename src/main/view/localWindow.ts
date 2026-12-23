@@ -9,7 +9,13 @@ import {
 } from "@core/devices/homeLink";
 import type { DeviceGrant } from "@shared/devices";
 import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc";
-import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
+import type { WindowKeymap } from "@shared/keyChange";
+import {
+  answerKeyChange,
+  answerKeyReminders,
+  answerWindowAsk,
+  type WindowKeyReminders,
+} from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import { CallsOverLink } from "../callsHere";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
@@ -53,6 +59,8 @@ export type LocalWindowOptions = {
   onWelcome?: () => void;
   /** This computer's key reminder, which the first mate may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
+  /** This computer's installed keys, which the first mate asks this window to change. */
+  keymap?: () => WindowKeymap | null;
   /** Opens the link; tests stand in their own. */
   link?: (options: HomeLinkOptions) => Link;
 };
@@ -125,7 +133,9 @@ export class LocalWindow {
             LOCAL_CLIENT,
             async (asked, args) => {
               if (!WINDOW_ONLY_CHANNELS.has(asked)) throw new Error(WINDOW_ASK_WORDS.notAsked);
-              return answerKeyReminders(options.keyReminders?.(), asked, args);
+              return asked === "inf:keyboard:keys" || asked === "inf:keyboard:change"
+                ? answerKeyChange(options.keymap?.(), asked, args)
+                : answerKeyReminders(options.keyReminders?.(), asked, args);
             },
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );

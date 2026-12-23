@@ -6652,6 +6652,8 @@
     <string name="settingsKeyboardFree">No other command uses it.</string>
     <string name="settingsKeyboardHeading">Keyboard</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">switches workspaces</string>
+    <string name="settingsKeyboardKeysNone">%1$s: every key removed</string>
+    <string name="settingsKeyboardKeysSet">%1$s: keys are now %2$s</string>
     <string name="settingsKeyboardNoKey">No key</string>
     <string name="settingsKeyboardNoMatch">No command matches</string>
     <string name="settingsKeyboardNotTyping">When not typing</string>

@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
 "settingsKeyboardHeading" = "Clavier";
 "settingsKeyboardJobSwitchesWorkspaces" = "change d’espace de travail";
+"settingsKeyboardKeysNone" = "%1$@ : toutes les touches retirées";
+"settingsKeyboardKeysSet" = "%1$@ : les touches sont maintenant %2$@";
 "settingsKeyboardNoKey" = "Aucun raccourci";
 "settingsKeyboardNoMatch" = "Aucune commande ne correspond";
 "settingsKeyboardNotTyping" = "Hors saisie";

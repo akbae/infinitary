@@ -67,6 +67,7 @@ import {
   signInEndedSchema,
   signInPageSchema,
 } from "@shared/ipc";
+import type { WindowKeymap } from "@shared/keyChange";
 import { namedCards } from "@shared/namedCards";
 import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownList";
 import { personalSnapshotSchema } from "@shared/personal/manifest";
@@ -76,6 +77,7 @@ import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
 import {
+  answerKeyChange,
   answerKeyReminders,
   answerLocalTailscale,
   answerWindowAsk,
@@ -363,6 +365,8 @@ export type ViewBackendOptions = {
   onSetUpWork?: () => void;
   /** This Mac's own key reminder, which the first mate there may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
+  /** This computer's installed keys, which the first mate asks this window to change. */
+  keymap?: () => WindowKeymap | null;
   /**
    * Whether nobody uses this app now (docs/view.md, "Following the home's
    * version"): no window of it in front and none holding words not yet sent.
@@ -695,7 +699,11 @@ export class ViewBackend {
                       options.remoteAccessSignal,
                     )
                   : WINDOW_ONLY_CHANNELS.has(asked)
-                    ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                    ? Promise.resolve(
+                        asked === "inf:keyboard:keys" || asked === "inf:keyboard:change"
+                          ? answerKeyChange(options.keymap?.(), asked, args)
+                          : answerKeyReminders(options.keyReminders?.(), asked, args),
+                      )
                     : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );

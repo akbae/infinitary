@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "Nie używa go żadne inne polecenie.";
 "settingsKeyboardHeading" = "Klawiatura";
 "settingsKeyboardJobSwitchesWorkspaces" = "przełącza przestrzenie robocze";
+"settingsKeyboardKeysNone" = "%1$@: usunięto wszystkie klawisze";
+"settingsKeyboardKeysSet" = "%1$@: klawisze to teraz %2$@";
 "settingsKeyboardNoKey" = "Brak skrótu";
 "settingsKeyboardNoMatch" = "Żadne polecenie nie pasuje";
 "settingsKeyboardNotTyping" = "Poza pisaniem";

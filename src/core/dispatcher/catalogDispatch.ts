@@ -156,7 +156,7 @@ export function createCatalogDispatch({
               return result;
             })
         : WINDOW_ONLY_CHANNELS.has(asked)
-          ? Promise.reject(new Error("A key reminder is asked of a window."))
+          ? Promise.reject(new Error("A key reminder or a command's keys are asked of a window."))
           : Promise.resolve(
               (services.step ?? unstepped)(
                 `handler:${asked}`,

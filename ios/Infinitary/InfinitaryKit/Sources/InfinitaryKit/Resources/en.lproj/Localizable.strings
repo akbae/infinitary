@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "No other command uses it.";
 "settingsKeyboardHeading" = "Keyboard";
 "settingsKeyboardJobSwitchesWorkspaces" = "switches workspaces";
+"settingsKeyboardKeysNone" = "%1$@: every key removed";
+"settingsKeyboardKeysSet" = "%1$@: keys are now %2$@";
 "settingsKeyboardNoKey" = "No key";
 "settingsKeyboardNoMatch" = "No command matches";
 "settingsKeyboardNotTyping" = "When not typing";

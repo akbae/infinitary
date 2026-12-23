@@ -181,6 +181,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   language: { unreadable: "later" },
   "usage-unit": { unreadable: "later" },
   "key-reminders": { unreadable: "later" },
+  "command-keys": { unreadable: "later" },
   "update-channel": { unreadable: "home" },
   "update-check": { unreadable: "act" },
   "models-check": { unreadable: "act" },

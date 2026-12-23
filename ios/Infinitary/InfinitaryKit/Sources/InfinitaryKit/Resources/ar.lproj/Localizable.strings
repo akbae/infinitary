@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
 "settingsKeyboardHeading" = "لوحة المفاتيح";
 "settingsKeyboardJobSwitchesWorkspaces" = "يبدّل مساحات العمل";
+"settingsKeyboardKeysNone" = "%1$@: أُزيلت كل المفاتيح";
+"settingsKeyboardKeysSet" = "%1$@: المفاتيح الآن %2$@";
 "settingsKeyboardNoKey" = "بلا مفتاح";
 "settingsKeyboardNoMatch" = "لا يطابق أي أمر";
 "settingsKeyboardNotTyping" = "في غير أثناء الكتابة";

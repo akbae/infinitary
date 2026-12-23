@@ -1290,6 +1290,8 @@
   "settingsKeyboardFree": "沒有其他指令使用它。",
   "settingsKeyboardHeading": "鍵盤",
   "settingsKeyboardJobSwitchesWorkspaces": "切換工作區",
+  "settingsKeyboardKeysNone": "{command}：已移除所有按鍵",
+  "settingsKeyboardKeysSet": "{command}：按鍵現為 {keys}",
   "settingsKeyboardNoKey": "沒有按鍵",
   "settingsKeyboardNoMatch": "沒有符合的指令",
   "settingsKeyboardNotTyping": "沒在打字時",

@@ -1320,6 +1320,8 @@
   "settingsKeyboardFree": "Kein anderer Befehl nutzt sie.",
   "settingsKeyboardHeading": "Tastatur",
   "settingsKeyboardJobSwitchesWorkspaces": "wechselt den Arbeitsbereich",
+  "settingsKeyboardKeysNone": "{command}: alle Tasten entfernt",
+  "settingsKeyboardKeysSet": "{command}: Tasten jetzt {keys}",
   "settingsKeyboardNoKey": "Keine Taste",
   "settingsKeyboardNoMatch": "Kein Befehl passt",
   "settingsKeyboardNotTyping": "Außer beim Tippen",

@@ -5040,6 +5040,8 @@
   {"said":{"m":"settingsKeyboardFree"},"words":"No other command uses it."},
   {"said":{"m":"settingsKeyboardHeading"},"words":"Keyboard"},
   {"said":{"m":"settingsKeyboardJobSwitchesWorkspaces"},"words":"switches workspaces"},
+  {"said":{"m":"settingsKeyboardKeysNone","a":{"command":"‹command›"}},"words":"‹command›: every key removed"},
+  {"said":{"m":"settingsKeyboardKeysSet","a":{"command":"‹command›","keys":"‹keys›"}},"words":"‹command›: keys are now ‹keys›"},
   {"said":{"m":"settingsKeyboardNoKey"},"words":"No key"},
   {"said":{"m":"settingsKeyboardNoMatch"},"words":"No command matches"},
   {"said":{"m":"settingsKeyboardNotTyping"},"words":"When not typing"},

@@ -6426,6 +6426,8 @@
     <string name="settingsKeyboardFree">Không có lệnh nào khác dùng phím này.</string>
     <string name="settingsKeyboardHeading">Bàn phím</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">chuyển không gian làm việc</string>
+    <string name="settingsKeyboardKeysNone">%1$s: đã xóa mọi phím</string>
+    <string name="settingsKeyboardKeysSet">%1$s: phím hiện là %2$s</string>
     <string name="settingsKeyboardNoKey">Không có phím</string>
     <string name="settingsKeyboardNoMatch">Không có lệnh nào khớp</string>
     <string name="settingsKeyboardNotTyping">Khi không gõ</string>

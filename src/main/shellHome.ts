@@ -6,6 +6,7 @@ import { HOME_MOVING, setAsideRecord, WAY_BACK_KEY } from "@core/homeMove/record
 import { HERE } from "@shared/deviceNames";
 import { replayedPointing } from "@shared/events";
 import type { PushChannel } from "@shared/ipc";
+import type { WindowKeymap } from "@shared/keyChange";
 import type { Attendance } from "./attendance";
 import type { OwnedRun } from "./runCommand";
 import { followHomeNetwork } from "./shellHomeNetwork";
@@ -18,6 +19,7 @@ export type ShellHomeHost = {
   mode: HomeMode | ViewMode | BesideMode | null;
   readonly attendance: Attendance | null;
   preferences: SwitchablePreferences;
+  readonly keymap: WindowKeymap;
   now: () => number;
   firstMates: FirstMates;
   ownPush: (channel: PushChannel, payload: unknown) => void;
@@ -89,6 +91,7 @@ export class ShellHome {
             if (!replayedPointing(channel, payload, replayed)) this.host.ownPush(channel, payload);
           },
           ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
+          keymap: () => this.host.keymap,
           // A gap the first mate could not replay: the window reads everything again.
           onReload: () => this.host.readAgainHere(),
           // A drop the link dialed through: the window asks its one-time reads again.

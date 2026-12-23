@@ -5970,6 +5970,8 @@ settingsKeyboardClashMovesNoKey	clash,command
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobSwitchesWorkspaces		
+settingsKeyboardKeysNone	command	
+settingsKeyboardKeysSet	command,keys	
 settingsKeyboardNoKey		
 settingsKeyboardNoMatch		
 settingsKeyboardNotTyping		

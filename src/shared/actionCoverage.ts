@@ -497,7 +497,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:settings:keys:set": [
     "window",
-    "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
+    "The saved keys, written whole by Keyboard settings; the first mate changes one command's keys through the window with command-keys",
   ],
   "inf:settings:web-search:set": [
     "consent",
@@ -851,7 +851,7 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   ],
   "inf:keyboard:save": [
     "window",
-    "The keys installed in this computer's window, saved and installed whole there (docs/keyboard.md)",
+    "The keys installed in this computer's window, saved and installed whole there; the first mate changes one command's keys with command-keys (docs/keyboard.md)",
   ],
   "inf:keyboard:panels": ["window", "The panels' commands the window installs with the catalog's"],
   "inf:keyboard:offer": [

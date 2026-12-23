@@ -170,6 +170,10 @@ export const PANEL_CHANGES = {
     "window",
     "The key reminder is kept by each window's own program, which a panel's change does not reach",
   ],
+  "command-keys": [
+    "window",
+    "A command's keys are kept by each window's own program, which a panel's change does not reach",
+  ],
   "panel-collapse": true,
   "automation-edit": true,
   "automation-state": true,

@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
 "settingsKeyboardHeading" = "Tastatur";
 "settingsKeyboardJobSwitchesWorkspaces" = "wechselt den Arbeitsbereich";
+"settingsKeyboardKeysNone" = "%1$@: alle Tasten entfernt";
+"settingsKeyboardKeysSet" = "%1$@: Tasten jetzt %2$@";
 "settingsKeyboardNoKey" = "Keine Taste";
 "settingsKeyboardNoMatch" = "Kein Befehl passt";
 "settingsKeyboardNotTyping" = "Außer beim Tippen";

@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "没有其他命令使用它。";
 "settingsKeyboardHeading" = "键盘";
 "settingsKeyboardJobSwitchesWorkspaces" = "切换工作区";
+"settingsKeyboardKeysNone" = "%1$@：已移除所有按键";
+"settingsKeyboardKeysSet" = "%1$@：按键现为 %2$@";
 "settingsKeyboardNoKey" = "无按键";
 "settingsKeyboardNoMatch" = "没有匹配的命令";
 "settingsKeyboardNotTyping" = "不在打字时";

@@ -6878,6 +6878,8 @@
     <string name="settingsKeyboardFree">Aucune autre commande ne l’utilise.</string>
     <string name="settingsKeyboardHeading">Clavier</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">change d’espace de travail</string>
+    <string name="settingsKeyboardKeysNone">%1$s : toutes les touches retirées</string>
+    <string name="settingsKeyboardKeysSet">%1$s : les touches sont maintenant %2$s</string>
     <string name="settingsKeyboardNoKey">Aucun raccourci</string>
     <string name="settingsKeyboardNoMatch">Aucune commande ne correspond</string>
     <string name="settingsKeyboardNotTyping">Hors saisie</string>

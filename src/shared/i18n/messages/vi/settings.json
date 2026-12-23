@@ -1290,6 +1290,8 @@
   "settingsKeyboardFree": "Không có lệnh nào khác dùng phím này.",
   "settingsKeyboardHeading": "Bàn phím",
   "settingsKeyboardJobSwitchesWorkspaces": "chuyển không gian làm việc",
+  "settingsKeyboardKeysNone": "{command}: đã xóa mọi phím",
+  "settingsKeyboardKeysSet": "{command}: phím hiện là {keys}",
   "settingsKeyboardNoKey": "Không có phím",
   "settingsKeyboardNoMatch": "Không có lệnh nào khớp",
   "settingsKeyboardNotTyping": "Khi không gõ",

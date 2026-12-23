@@ -1,4 +1,11 @@
 import { parseInvokeRequest } from "./ipc";
+import {
+  changedKeys,
+  type KeysNow,
+  keymapAfterChange,
+  keysNowOf,
+  type WindowKeymap,
+} from "./keyChange";
 import type { KeyReminderChange, KeyReminders } from "./keyReminders";
 import type { TailscaleStatus } from "./tailscale";
 import {
@@ -25,6 +32,24 @@ export function answerKeyReminders(
   if (channel === "inf:keyboard:reminders:set")
     return reminders.change(parseInvokeRequest(channel, args)[0]);
   return reminders.current();
+}
+
+/** A command's keys changed in this window, saved through its installed keymap whole or refused (docs/keyboard.md, "The first mate changes keys"). */
+export function answerKeyChange(
+  keymap: WindowKeymap | null | undefined,
+  channel: WindowChannel,
+  args: readonly unknown[],
+): KeysNow {
+  if (!keymap)
+    throw new Error("This window has not installed its keys yet. Ask again in a moment.");
+  if (channel !== "inf:keyboard:change") return keysNowOf(keymap.current());
+  const [change] = parseInvokeRequest("inf:keyboard:change", args);
+  const next = keymapAfterChange(keymap.current(), change, keymap.system);
+  const installed = keymap.save(next);
+  return {
+    ...keysNowOf(installed),
+    changed: changedKeys(installed, change.command, keymap.system),
+  };
 }
 
 /** This window's own built-in Tailscale device, asked remotely from the home or another controlling app. */

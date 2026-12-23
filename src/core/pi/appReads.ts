@@ -289,7 +289,7 @@ export const APP_READS = {
   },
   "keyboard.keys": {
     about:
-      "Each keyboard command's keys as Keyboard settings shows them and whether the captain changed them; source saved means no window installed them, so a panel's key may differ. Read only: the keys are the captain's to change.",
+      "Each keyboard command's keys as Keyboard settings shows them and whether the captain changed them; source saved means no window installed them, so a panel's key may differ. Read only: change one command's keys with the command-keys action when the captain asks.",
     args: z.strictObject({}),
     run: (dispatch, _args, host) => keyboardKeys(dispatch, host),
   },

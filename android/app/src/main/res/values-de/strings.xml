@@ -6652,6 +6652,8 @@
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
     <string name="settingsKeyboardHeading">Tastatur</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">wechselt den Arbeitsbereich</string>
+    <string name="settingsKeyboardKeysNone">%1$s: alle Tasten entfernt</string>
+    <string name="settingsKeyboardKeysSet">%1$s: Tasten jetzt %2$s</string>
     <string name="settingsKeyboardNoKey">Keine Taste</string>
     <string name="settingsKeyboardNoMatch">Kein Befehl passt</string>
     <string name="settingsKeyboardNotTyping">Außer beim Tippen</string>

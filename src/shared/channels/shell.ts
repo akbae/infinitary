@@ -9,6 +9,7 @@ import {
 import { crewWordSchema, firstRunViewSchema } from "../firstRun";
 import { MAIN_COMMAND_IDS, type MainCommandId } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";
+import { keyChangeSchema, keysNowSchema } from "../keyChange";
 import { keymapSnapshotSchema, panelCommandsSchema, savedKeymapSchema } from "../keymap";
 import { keyReminderChangeSchema, keyRemindersSchema } from "../keyReminders";
 import { OPEN_EXTERNAL_HREF_MAX } from "../linkify";
@@ -182,6 +183,21 @@ export const shellChannels = {
     surface: "host",
     request: z.tuple([keyReminderChangeSchema]),
     response: keyRemindersSchema,
+  },
+  // The preset and prefix in use, and one command's keys the first mate
+  // changed, each answered by this computer's own window (docs/keyboard.md,
+  // "The first mate changes keys").
+  "inf:keyboard:keys": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: keysNowSchema,
+  },
+  "inf:keyboard:change": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([keyChangeSchema]),
+    response: keysNowSchema,
   },
   // The card overlay's switch and key, this computer's own (docs/card-overlay.md).
   "inf:overlay:settings": {

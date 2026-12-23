@@ -18,6 +18,13 @@ import type { CoreActor } from "./dispatcher";
 /** A window answers asks (`window-asks.md`). */
 export const WINDOW_ASKS = contractChange("window-asks");
 
+/** A window's keys changed (`window-key-change.md`); a window from before is never asked it. */
+const WINDOW_KEY_CHANGE = contractChange("window-key-change");
+const WINDOW_ASK_CHANGES: Partial<Record<WindowChannel, string>> = {
+  "inf:keyboard:keys": WINDOW_KEY_CHANGE,
+  "inf:keyboard:change": WINDOW_KEY_CHANGE,
+};
+
 type Waiting = {
   deviceId: string;
   resolve: (answer: WindowAnswer) => void;
@@ -86,7 +93,7 @@ export class ViewWindows {
         window.deviceId,
         WINDOW_ASK_LIVE,
         asked,
-        options.change ?? WINDOW_ASKS,
+        options.change ?? WINDOW_ASK_CHANGES[channel] ?? WINDOW_ASKS,
       )
     ) {
       this.waiting.delete(asked.id);

@@ -6,7 +6,13 @@ import {
   panelCommandId,
   SHELL_COMMAND_IDS,
 } from "@shared/keyboard";
-import { DEFAULT_SAVED_KEYMAP, resolveBindings, type SavedKeymap } from "@shared/keymap";
+import {
+  DEFAULT_SAVED_KEYMAP,
+  presetKeymap,
+  resolveBindings,
+  type SavedKeymap,
+} from "@shared/keymap";
+import { answerKeyChange } from "@shared/windowAnswer";
 import type { BrowserWindow, Input, WebContents } from "electron";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -451,6 +457,29 @@ describe("InstalledKeymap", () => {
     expect(keymap.save(next).bindings["commands.search"]).toEqual([{ key: "p", meta: true }]);
     expect(kept.setKeymap).toHaveBeenCalledWith(next);
     expect(installs).toEqual([2]);
+  });
+
+  // The captain asked the first mate to bind Open the conversation to ⌃B B (INF-29).
+  it("installs the key the first mate binds through the window's answer, and keeps the map when refused", () => {
+    const kept = source(presetKeymap("tmux"));
+    const keymap = new InstalledKeymap(kept);
+    const prefixB = { key: "b", ctrl: true, second: { key: "b" } };
+    const answer = answerKeyChange(keymap, "inf:keyboard:change", [
+      { command: "firstmate.reply", key: prefixB, mode: "add" },
+    ]);
+    expect(answer.changed).toEqual({
+      command: "firstmate.reply",
+      label: "Open the conversation",
+      keys: expect.arrayContaining(["⌃B B"]),
+    });
+    expect(keymap.bindings()["firstmate.reply"]).toContainEqual(prefixB);
+    expect(keymap.current().version).toBe(2);
+    expect(() =>
+      answerKeyChange(keymap, "inf:keyboard:change", [
+        { command: "firstmate.reply", key: { key: "q", meta: true }, mode: "add" },
+      ]),
+    ).toThrow(/Quit/i);
+    expect(keymap.current().version).toBe(2);
   });
 
   it("refuses a change with its reason and keeps the installed map", () => {

@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "ほかのコマンドでは使われていません。";
 "settingsKeyboardHeading" = "キーボード";
 "settingsKeyboardJobSwitchesWorkspaces" = "ワークスペースを切り替えます";
+"settingsKeyboardKeysNone" = "%1$@：すべてのキーを削除しました";
+"settingsKeyboardKeysSet" = "%1$@：キーは %2$@ になりました";
 "settingsKeyboardNoKey" = "キーなし";
 "settingsKeyboardNoMatch" = "一致するコマンドはありません";
 "settingsKeyboardNotTyping" = "入力中以外";

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-changes-keys",
+      "kind": "feature",
+      "title": "Ask your first mate to change a command's keys",
+      "body": "Tell your first mate to bind a command to a key, add or remove one, or put a command's keys back to its preset's, and it does what that command's row in Settings → Keyboard does. A key another command holds is refused until you say to take it.",
+      "area": "firstmate",
+      "noPicture": "The change is an app action the first mate runs; Settings → Keyboard looks the same and shows the new key marked Changed.",
+      "noDocsSite": "The docs site has no page on Settings → Keyboard.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -834,7 +834,8 @@ A hint draws both keys (`⌘K S`); a menu cannot show two keys, so it shows the 
 
 Settings → Keyboard lists every command in the catalog's order: its words, where it works (`SCOPE_WORDS`), its keys as key caps, and "Changed" when a person changed them; a search narrows it by words or keys.
 Each row has Record, Remove (no key at all) and Reset (the chosen preset's keys); Reset all keys, beside the search, asks once ("Confirm reset") and puts every command back to the chosen preset's keys.
-The customization is Keyboard settings only (the captain's `customization=ui-only` on FI3-800): there is no file to import or export, and the first mate never changes keys.
+There is no file to import or export.
+The first mate changes one command's keys only when the captain asks ("The first mate changes keys"); the preset, tmux's prefix and Reset all keys stay the captain's.
 
 ### Presets
 
@@ -902,6 +903,14 @@ Two commands clash when their scopes share a place a key is pressed (`scopesOver
 The recorder names both commands, the keys and where both work (`clashWords`: "⌘L already runs “Go to the main message” anywhere in the window").
 A `prefix` clash is refused; a `same` clash says that saving moves the key here and whether the other command keeps keys or will have none, and saving is the explicit choice that changes both commands (`withKeyMoved`).
 Nothing is replaced silently.
+
+### The first mate changes keys
+
+The app action `command-keys` (`app_change`) sets, adds, removes or resets one command's keys as that command's row does: `{command, key, mode: "add" | "replace", move?}`, `{command, remove: true}` or `{command, reset: true}`.
+`key` is the saved binding's shape (`bindingSchema`); code never parses key text, so the first mate turns the captain's words into it (⌃B then B is `{key: "b", ctrl: true, second: {key: "b"}}`).
+The window whose keyboard it is answers (`inf:keyboard:change`, `answerKeyChange` in `src/shared/windowAnswer.ts`) and saves through its installed keymap, whole or refused (`InstalledKeymap.save`); `computer` names the window, this computer's when omitted, and no window open changes nothing.
+`keymapAfterChange` (`src/shared/keyChange.ts`) shares Record's rule (`recorderVerdict`, `src/shared/keyRecording.ts`): a key another command holds is refused naming it unless `move` is true, a prefix clash and a key the command may not take always refuse.
+Each change writes one Activity line.
 
 ### Recording a key
 
