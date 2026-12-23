@@ -11,6 +11,7 @@ import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { feedLineOf } from "./rails";
 import { readSavedData } from "./savedData";
 import { UPDATE_RESUME_MARKER, updateResume } from "./scenarios/updateResume";
 import { commandSearch, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
@@ -221,6 +222,120 @@ test("a copy run from source updates itself once the Version row's switch is on 
       .toMatchObject({ selfUpdate: true });
     await exited;
     expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
+  } finally {
+    await launched.close();
+  }
+});
+
+async function switchOnByKeys(page: import("@playwright/test").Page) {
+  const box = page
+    .locator('[data-setting="version"]')
+    .getByRole("switch", { name: new RegExp(m.settingsUpdateBySelf()) });
+  for (
+    let tabs = 0;
+    tabs < 80 && !(await box.evaluate((el) => el === document.activeElement));
+    tabs++
+  )
+    await page.keyboard.press("Tab");
+  await expect(box).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect
+    .poll(() => page.evaluate(() => window.infinitary.update.status()))
+    .toMatchObject({ selfUpdate: true });
+}
+
+// INFI-26's approved plan, part self-update-when-idle: words typed and not yet sent hold the
+// update, leaving the offer; once they are cleared the update starts with no click, and the
+// copy that starts next says in the feed, once, that Infinitary updated itself.
+// Fixture: the same throwaway project one commit behind and an isolated app; the test writes the
+// starter's record of the finished update as the starter does, and relaunches over the same data.
+// Completion: no request while words stand, the request and exit after, then one feed line.
+test("typed words hold an update by itself until cleared, and the next start tells the feed once", async () => {
+  test.setTimeout(420_000);
+  const { copy, from, to, starter } = sourceCopy(1);
+  let launched = await launchApp({
+    withMockProvider: true,
+    env: { INFINITARY_DEV_STARTER: starter },
+  });
+  const { userDataDir, homeDir } = launched;
+  try {
+    const { app, page } = launched;
+    const input = promptInput(page);
+    await expect(input).toBeEnabled({ timeout: 30_000 });
+    await input.fill("half a message I have not sent");
+    await runFromSearch(app, page, "updates.check");
+    await switchOnByKeys(page);
+    await page.waitForTimeout(80_000);
+    expect(app.process().exitCode).toBeNull();
+    expect(existsSync(join(starter, "update.json"))).toBe(false);
+    expect(await page.evaluate(() => window.infinitary.update.status())).toMatchObject({
+      updateAvailable: true,
+      install: { restarts: true },
+    });
+
+    await page.keyboard.press("Escape");
+    await promptInput(page).fill("");
+    const exited = once(app.process(), "exit");
+    await exited;
+    expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
+  } finally {
+    await launched.close();
+  }
+
+  git(copy, "pull", "--quiet");
+  writeStarterSession(starter, {
+    root: copy,
+    commit: to,
+    edited: false,
+    lockDigest: "",
+    last: { outcome: "updated", from, to, installed: false },
+  });
+  launched = await launchApp({
+    withMockProvider: true,
+    userDataDir,
+    homeDir,
+    env: { INFINITARY_DEV_STARTER: starter },
+  });
+  try {
+    const note = {
+      type: "firstmate_note",
+      text: m.feedUpdatedItself({ from: from.slice(0, 7), to: to.slice(0, 7) }),
+    } as const;
+    await expect(feedLineOf(launched.page, note)).toHaveCount(1);
+  } finally {
+    await launched.close();
+  }
+});
+
+// INFI-26's approved plan, part self-update-when-idle: a worker's turn still running holds the
+// update by itself, however long, and the app stays up with its offer.
+// Fixture: the same throwaway project one commit behind and an isolated app whose worker's turn
+// the stand-in model holds open.
+// Completion: the held turn counted, no request after the minute and a half, the app still running.
+test("a worker's running turn holds an update by itself", async () => {
+  test.setTimeout(300_000);
+  const { starter } = sourceCopy(1);
+  const launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [updateResume(1)],
+    env: { INFINITARY_DEV_STARTER: starter },
+  });
+  const { app, page } = launched;
+  try {
+    const input = promptInput(page);
+    await expect(input).toBeEnabled({ timeout: 30_000 });
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${UPDATE_RESUME_MARKER} on the release checklist`);
+    await input.press("Enter");
+    await expect.poll(() => launched.mockProvider?.heldRequests(), { timeout: 60_000 }).toBe(1);
+    await runFromSearch(app, page, "updates.check");
+    await switchOnByKeys(page);
+    await page.waitForTimeout(90_000);
+    expect(app.process().exitCode).toBeNull();
+    expect(existsSync(join(starter, "update.json"))).toBe(false);
+    expect(await page.evaluate(() => window.infinitary.update.status())).toMatchObject({
+      updateAvailable: true,
+      install: { restarts: true },
+    });
   } finally {
     await launched.close();
   }
