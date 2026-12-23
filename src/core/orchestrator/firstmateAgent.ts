@@ -16,6 +16,7 @@ import {
   type ServedSegmentInput,
   type ServedWakeOrigin,
 } from "@shared/servedFrame";
+import { type SkillCommand, skillRequestOf } from "@shared/skillCommand";
 import type { TakeBackResult } from "@shared/takeBack";
 import { AttachmentUnavailableError, keepImages, loadImages } from "../attachments";
 import { withSeatWords } from "../axi/appToolWords";
@@ -587,6 +588,7 @@ export class FirstmateAgent {
           ? keepImages(randomUUID(), images)
           : undefined;
     const tagSuggestion = typeof turn === "string" ? undefined : turn.tagSuggestion;
+    const skillRequest = skillRequestOf(trimmed, await this.skillCommands());
     const captainPlace = typeof turn === "string" ? undefined : turn.captainPlace;
     // The ask row exists before anything runs (capture, P1): the open card
     // or the record card is the hint the fallback prefers.
@@ -637,6 +639,7 @@ export class FirstmateAgent {
       aboutCardId,
       askId: ask.id,
       ...(tagSuggestion ? { tagSuggestion } : {}),
+      ...(skillRequest ? { skillRequest } : {}),
       ...(captainPlace ? { place: captainPlace } : {}),
     };
     this.witnessAcceptance();
@@ -698,6 +701,7 @@ export class FirstmateAgent {
         tagSuggestion,
         undefined,
         ask.spoken,
+        skillRequest,
       ),
     );
     const userSegment: ServedSegmentInput = { kind: "user", body: userBody, origin: "captain" };
@@ -865,6 +869,7 @@ export class FirstmateAgent {
     aboutCardId,
     askId,
     tagSuggestion,
+    skillRequest,
     place,
   }: AcceptedSteer): number {
     const saved = askId ? this.options.tasks.capture.getAsk(askId) : undefined;
@@ -879,6 +884,7 @@ export class FirstmateAgent {
         tagSuggestion,
         place,
         saved?.spoken,
+        skillRequest,
       ),
       captainTurnRef(aboutCardId),
       "captain",
@@ -1041,6 +1047,11 @@ export class FirstmateAgent {
     this.seat.detach();
     await session?.closed().catch(() => {});
     return true;
+  }
+
+  /** The skills `/name` runs (docs/composer.md, "Skill commands"); none while the setting is off. */
+  skillCommands(): Promise<SkillCommand[]> {
+    return this.options.skillCommands?.() ?? Promise.resolve([]);
   }
 
   /** Peek for Observe: the orchestrator is mid-turn. */

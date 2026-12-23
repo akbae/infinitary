@@ -29,6 +29,7 @@ import { ATTACHMENTS_DROPPED_NOTE, TURN_IMAGES_MAX } from "@shared/cards";
 import { isFeedbackRequest } from "@shared/feedback";
 import { ridingAndMore } from "@shared/pictureSets";
 import { SERVED_WORDS_MARK, type ServedOrigin, typedWords } from "@shared/servedFrame";
+import type { SkillCommand } from "@shared/skillCommand";
 import type { Through } from "@shared/through";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
@@ -64,6 +65,7 @@ import { NOTICE_WORDS, type NoticeFacts } from "./noticeWakes";
 import { OUTAGE_WORDS, type OutageFacts } from "./outageWakes";
 import { QUIET_LOOK_WORDS, type QuietLookFactsKind } from "./quietLook";
 import { REPORT_WORDS, type ReportFacts } from "./reportWakes";
+import { skillRequestNote } from "./skillRequestNote";
 import { START_WORDS, type StartFacts } from "./startWakes";
 import { type TagSuggestionFacts, tagSuggestionNote } from "./tagSuggestionNote";
 import { TURN_WORDS, type TurnFacts } from "./turnWakes";
@@ -148,6 +150,8 @@ type CarrierFacts =
       through?: Through;
       /** The captain pressed Suggest tags, which sent these words (docs/task-tags.md, "Suggesting tags"). */
       tagSuggestion?: TagSuggestionFacts;
+      /** The first word named one of the captain's own skills (docs/composer.md, "Skill commands"). */
+      skillRequest?: SkillCommand;
       /** Where the captain wrote from (docs/devices.md, "Where the captain is"); absent with one computer. */
       place?: CaptainInputPlace;
       /** Spoken on a call with the first mate (docs/live-voice.md). */
@@ -298,6 +302,7 @@ export function captainTurn(
   tagSuggestion?: TagSuggestionFacts,
   place?: CaptainInputPlace,
   spoken?: true,
+  skillRequest?: SkillCommand,
 ): TypedWake {
   return {
     facts: {
@@ -308,6 +313,7 @@ export function captainTurn(
       ...(askId ? { askId } : {}),
       ...(through ? { through } : {}),
       ...(tagSuggestion ? { tagSuggestion } : {}),
+      ...(skillRequest ? { skillRequest } : {}),
       ...(place ? { place } : {}),
       ...(spoken ? { spoken } : {}),
     },
@@ -370,7 +376,7 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
       facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
     }${facts.spoken ? `\n\n(${spokenOnACallNote()})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
-    }${
+    }${facts.skillRequest ? `\n\n${skillRequestNote(facts.skillRequest)}` : ""}${
       (facts.attachments?.length ?? 0) > TURN_IMAGES_MAX
         ? `\n\n${morePicturesFirstmateHint((facts.attachments?.length ?? 0) - TURN_IMAGES_MAX)}`
         : ""

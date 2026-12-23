@@ -1438,11 +1438,15 @@
 "commandViewsRightWords" = "lista, stos, rozmowa, widok, w prawo";
 "commandWhatsNewShow" = "Pokaż nowości";
 "commandWhatsNewShowWords" = "wydanie, informacje, zmiany, wersja, nowości";
+"composerCommandsLabel" = "Polecenia umiejętności";
 "composerContinueWriting" = "Pisz dalej";
 "composerFileOver1gb" = "Ten plik ma ponad 1 GB, a tyle najwyżej może skopiować członek załogi.";
 "composerFilesBudget" = "Wiadomość mieści łącznie do %1$@ MB plików.";
 "composerFolderNotProject" = "Tego folderu nie udało się dodać jako projektu.";
 "composerFolderProject" = "Ten folder jest już jednym z twoich projektów.";
+"composerHintCommandsClose" = "zamyka";
+"composerHintCommandsComplete" = "uzupełnia ·";
+"composerHintCommandsPick" = "wybiera ·";
 "composerHintFeedback" = "%1$@: powiedz twórcy Infinitary o problemie lub pomyśle";
 "composerHintReplaces" = "zastępuje ·";
 "composerHintSendsAsNew" = "wysyła jako nową";

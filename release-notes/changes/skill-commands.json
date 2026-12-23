@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "skill-commands",
+      "kind": "feature",
+      "area": "message-box",
+      "title": "Run one of your skills by typing its name after a slash",
+      "body": "Start a message to your brain with / and the name of one of your own skills, and a worker runs that skill with your words. A list of matching skills opens as you type: arrow keys choose, Enter or Tab completes, Esc closes it. It works while Global instructions and skills is on.",
+      "noPicture": "A list of matching commands opens above the message box while a slash is typed; the entry is a text change, with no hero picture yet.",
+      "noDocsSite": "The message box page of the docs site is updated with the next documentation sweep.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

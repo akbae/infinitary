@@ -116,8 +116,18 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 - The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 6 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
 - Multi-line means a line break, a wrap, or a chip.
   Then the foot row appears (hint, count, send).
-  A first word that starts with `/` and could still be `/feedback` shows the foot row too, its hint naming the command: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`; `docs/feedback.md`).
-  The text keeps the send control's column clear at every height, so it wraps at the same width in both layouts and cannot flip between them.
+  A first word that starts with `/` and could still be a command opens the command list (below) and shows the foot row too, its hint naming the keys.
+  A finished `/feedback ` keeps the foot row with its hint: "/feedback: tell Infinitary's maker about a problem or an idea" (`docs/feedback.md`).
+
+### Skill commands
+
+A message to the first mate whose first word is `/name`, with name one of the captain's own skills, runs that skill (`docs/personal-resources.md`, "Skill commands").
+Typing `/` in the main message box opens a list above the field of the commands whose names begin with what is typed (`slashChoices`, `src/shared/composer.ts`): `/feedback` first, then the skills with the first line of each description.
+The list is read through `inf:composer:commands` when a slash is first typed.
+Up and Down move the choice, Enter or Tab completes the first word to `/name ` and Esc closes the list until the draft changes.
+Enter on a first word that already is the whole name of the choice sends the message as it stands.
+A message under the first mate's own card takes the same path, since the home reads the first word; the list is the main box's.
+The text keeps the send control's column clear at every height, so it wraps at the same width in both layouts and cannot flip between them.
 - The input is pinned by its bottom, `--prompt-floor` above the floor: at least `--space-9` in a page 864 px tall or taller.
   A shorter page gives back up to 84 px of it, all of it at 720 px (`docs/renderer.md`, "Short windows").
   With no card up it stands on a collapsed side panel header it shares columns with rather than cover it, and while a card is up that header steps aside instead (`docs/renderer.md`, "Collapsed headers under the input").

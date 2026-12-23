@@ -1786,11 +1786,15 @@
     <string name="commandViewsRightWords">lista, pila, conversación, vista, derecha</string>
     <string name="commandWhatsNewShow">Mostrar las novedades</string>
     <string name="commandWhatsNewShowWords">lanzamiento, notas, cambios, versión</string>
+    <string name="composerCommandsLabel">Comandos de habilidades</string>
     <string name="composerContinueWriting">Seguir escribiendo</string>
     <string name="composerFileOver1gb">Ese archivo supera 1 GB, el máximo que un compañero puede copiar.</string>
     <string name="composerFilesBudget">Un mensaje lleva hasta %1$s MB de archivos en total.</string>
     <string name="composerFolderNotProject">No se pudo añadir esa carpeta como proyecto.</string>
     <string name="composerFolderProject">Esa carpeta ya es uno de tus proyectos.</string>
+    <string name="composerHintCommandsClose">cierra</string>
+    <string name="composerHintCommandsComplete">completa ·</string>
+    <string name="composerHintCommandsPick">elige ·</string>
     <string name="composerHintFeedback">%1$s: cuéntale al creador de Infinitary un problema o una idea</string>
     <string name="composerHintReplaces">reemplaza ·</string>
     <string name="composerHintSendsAsNew">envía como nuevo</string>

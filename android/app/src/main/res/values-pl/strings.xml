@@ -1855,11 +1855,15 @@
     <string name="commandViewsRightWords">lista, stos, rozmowa, widok, w prawo</string>
     <string name="commandWhatsNewShow">Pokaż nowości</string>
     <string name="commandWhatsNewShowWords">wydanie, informacje, zmiany, wersja, nowości</string>
+    <string name="composerCommandsLabel">Polecenia umiejętności</string>
     <string name="composerContinueWriting">Pisz dalej</string>
     <string name="composerFileOver1gb">Ten plik ma ponad 1 GB, a tyle najwyżej może skopiować członek załogi.</string>
     <string name="composerFilesBudget">Wiadomość mieści łącznie do %1$s MB plików.</string>
     <string name="composerFolderNotProject">Tego folderu nie udało się dodać jako projektu.</string>
     <string name="composerFolderProject">Ten folder jest już jednym z twoich projektów.</string>
+    <string name="composerHintCommandsClose">zamyka</string>
+    <string name="composerHintCommandsComplete">uzupełnia ·</string>
+    <string name="composerHintCommandsPick">wybiera ·</string>
     <string name="composerHintFeedback">%1$s: powiedz twórcy Infinitary o problemie lub pomyśle</string>
     <string name="composerHintReplaces">zastępuje ·</string>
     <string name="composerHintSendsAsNew">wysyła jako nową</string>

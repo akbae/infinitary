@@ -55957,6 +55957,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `release, notes, changes, version`;
   }
+  function composerCommandsLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوامر المهارات`;
+      case "de":
+        return `Skill-Befehle`;
+      case "es":
+        return `Comandos de habilidades`;
+      case "fr":
+        return `Commandes de compétences`;
+      case "ja":
+        return `スキルコマンド`;
+      case "ko":
+        return `스킬 명령`;
+      case "pl":
+        return `Polecenia umiejętności`;
+      case "pt-BR":
+        return `Comandos de habilidades`;
+      case "ru":
+        return `Команды навыков`;
+      case "vi":
+        return `Lệnh kỹ năng`;
+      case "zh-Hans":
+        return `技能命令`;
+      case "zh-Hant":
+        return `技能指令`;
+      case "en-XA":
+        return `[Šķîļļ çöɱɱáñðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Skill commands‬`;
+    }
+    return `Skill commands`;
+  }
   function composerContinueWriting() {
     switch (currentLanguage()) {
       case "ar":
@@ -56122,6 +56155,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮That folder is already one of your projects.‬`;
     }
     return `That folder is already one of your projects.`;
+  }
+  function composerHintCommandsClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يغلق`;
+      case "de":
+        return `schließt`;
+      case "es":
+        return `cierra`;
+      case "fr":
+        return `ferme`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `zamyka`;
+      case "pt-BR":
+        return `fecha`;
+      case "ru":
+        return `закрыть`;
+      case "vi":
+        return `đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[çļöšéš ~~]`;
+      case "ar-XB":
+        return `‮closes‬`;
+    }
+    return `closes`;
+  }
+  function composerHintCommandsComplete() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكمل ·`;
+      case "de":
+        return `vervollständigt ·`;
+      case "es":
+        return `completa ·`;
+      case "fr":
+        return `complète ·`;
+      case "ja":
+        return `補完 ·`;
+      case "ko":
+        return `완성 ·`;
+      case "pl":
+        return `uzupełnia ·`;
+      case "pt-BR":
+        return `completa ·`;
+      case "ru":
+        return `дополнить ·`;
+      case "vi":
+        return `hoàn tất ·`;
+      case "zh-Hans":
+        return `补全 ·`;
+      case "zh-Hant":
+        return `補全 ·`;
+      case "en-XA":
+        return `[çöɱþļéţéš · ~~~~]`;
+      case "ar-XB":
+        return `‮completes ·‬`;
+    }
+    return `completes ·`;
+  }
+  function composerHintCommandsPick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يختار ·`;
+      case "de":
+        return `wählt ·`;
+      case "es":
+        return `elige ·`;
+      case "fr":
+        return `choisit ·`;
+      case "ja":
+        return `選ぶ ·`;
+      case "ko":
+        return `선택 ·`;
+      case "pl":
+        return `wybiera ·`;
+      case "pt-BR":
+        return `escolhe ·`;
+      case "ru":
+        return `выбор ·`;
+      case "vi":
+        return `chọn ·`;
+      case "zh-Hans":
+        return `选择 ·`;
+      case "zh-Hant":
+        return `選擇 ·`;
+      case "en-XA":
+        return `[çĥööšéš · ~~~]`;
+      case "ar-XB":
+        return `‮chooses ·‬`;
+    }
+    return `chooses ·`;
   }
   function composerHintFeedback(input2) {
     const command = input2.command;
@@ -253130,11 +253262,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandViewsRightWords,
     commandWhatsNewShow,
     commandWhatsNewShowWords,
+    composerCommandsLabel,
     composerContinueWriting,
     composerFileOver1gb,
     composerFilesBudget,
     composerFolderNotProject,
     composerFolderProject,
+    composerHintCommandsClose,
+    composerHintCommandsComplete,
+    composerHintCommandsPick,
     composerHintFeedback,
     composerHintReplaces,
     composerHintSendsAsNew,
@@ -259944,11 +260080,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandViewsRightWords": [],
     "commandWhatsNewShow": [],
     "commandWhatsNewShowWords": [],
+    "composerCommandsLabel": [],
     "composerContinueWriting": [],
     "composerFileOver1gb": [],
     "composerFilesBudget": ["max"],
     "composerFolderNotProject": [],
     "composerFolderProject": [],
+    "composerHintCommandsClose": [],
+    "composerHintCommandsComplete": [],
+    "composerHintCommandsPick": [],
     "composerHintFeedback": ["command"],
     "composerHintReplaces": [],
     "composerHintSendsAsNew": [],
@@ -289138,6 +289278,7 @@ ${startersHtml()}`;
   }
   const PICTURE_SET_REFUSAL = `A message takes pictures up to ${MESSAGE_PICTURES_MAX_BYTES / (1024 * 1024)} MB together.`;
   array(turnImageSchema).refine(picturesFit, { message: PICTURE_SET_REFUSAL });
+  object({ name: string(), description: string() });
   const PASTE_FILE_MAX_BYTES = 5 * 1024 * 1024;
   const PASTE_FILES_MAX = 4;
   array(

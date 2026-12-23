@@ -1438,11 +1438,15 @@
 "commandViewsRightWords" = "Liste, Stapel, Unterhaltung, Ansicht, rechts";
 "commandWhatsNewShow" = "Neuigkeiten anzeigen";
 "commandWhatsNewShowWords" = "Versionshinweise, Neuigkeiten, Änderungen, Version";
+"composerCommandsLabel" = "Skill-Befehle";
 "composerContinueWriting" = "Weiterschreiben";
 "composerFileOver1gb" = "Diese Datei ist größer als 1 GB, das Maximum, das ein Crewmate kopieren kann.";
 "composerFilesBudget" = "Eine Nachricht nimmt Dateien bis zu %1$@ MB zusammen auf.";
 "composerFolderNotProject" = "Dieser Ordner konnte nicht als Projekt hinzugefügt werden.";
 "composerFolderProject" = "Dieser Ordner ist schon eines deiner Projekte.";
+"composerHintCommandsClose" = "schließt";
+"composerHintCommandsComplete" = "vervollständigt ·";
+"composerHintCommandsPick" = "wählt ·";
 "composerHintFeedback" = "%1$@: dem Macher von Infinitary ein Problem oder eine Idee mitteilen";
 "composerHintReplaces" = "ersetzt ·";
 "composerHintSendsAsNew" = "sendet als neue";

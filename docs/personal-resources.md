@@ -68,6 +68,15 @@ When a crewmate's conversation opens with the switch on, the supervisor writes w
 The Info tab names the newest of those as Global instructions and skills: the version's first twelve characters, since when the home has had it, and the computer, `home` worded as this computer in the window's language, or by the home's name in a view of it.
 A timeline's fold keeps the newest such version on its `compacted` row, so a long task still names it.
 
+## Skill commands
+
+A message to the first mate whose first word is `/name` runs one of the captain's skills.
+`personalCommands` (`src/core/pi/personalCommands.ts`) lists the personal and plugin skills a new crewmate reads, each with its SKILL.md description read by Pi's `loadSkillsFromDir` and cut to 1,536 characters; it lists none while Global instructions and skills is off or a policy turns it off (`disablePersonalResources`, `disableClaudePluginSkills`), and `/feedback` keeps its own name.
+`FirstmateAgent.converse` reads the first word against that list, in any letter case, and adds the typed `skillRequest` to the captain-turn facts beside `isFeedbackRequest`.
+The wake then appends a `[skill request]` note (`skillRequestNote.ts`) naming the skill and carrying its description as data: the first mate has a crewmate run the skill now with the message verbatim, steering an open task's crewmate when the skill acts on that task's work and otherwise starting one task.
+A `/word` naming no skill, or any command while the switch is off, goes as plain words.
+The read channel `inf:composer:commands` lists the same commands for the message box (`docs/composer.md`, "Skill commands").
+
 ## Ranking
 
 The personal file is framed as `personal_instructions` with its local path.

@@ -1648,11 +1648,15 @@
     <string name="commandViewsRightWords">danh sách, xếp chồng, cuộc trò chuyện, chế độ xem, phải</string>
     <string name="commandWhatsNewShow">Xem có gì mới</string>
     <string name="commandWhatsNewShowWords">phát hành, ghi chú, thay đổi, phiên bản</string>
+    <string name="composerCommandsLabel">Lệnh kỹ năng</string>
     <string name="composerContinueWriting">Tiếp tục viết</string>
     <string name="composerFileOver1gb">Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.</string>
     <string name="composerFilesBudget">Một tin nhắn nhận tối đa tổng cộng %1$s MB tệp.</string>
     <string name="composerFolderNotProject">Không thể thêm thư mục đó làm dự án.</string>
     <string name="composerFolderProject">Thư mục đó đã là một trong các dự án của bạn.</string>
+    <string name="composerHintCommandsClose">đóng</string>
+    <string name="composerHintCommandsComplete">hoàn tất ·</string>
+    <string name="composerHintCommandsPick">chọn ·</string>
     <string name="composerHintFeedback">%1$s: báo cho người tạo Infinitary về một vấn đề hoặc ý tưởng</string>
     <string name="composerHintReplaces">thay thế ·</string>
     <string name="composerHintSendsAsNew">gửi như tin mới</string>

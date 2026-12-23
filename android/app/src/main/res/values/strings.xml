@@ -1717,11 +1717,15 @@
     <string name="commandViewsRightWords">list, stack, conversation, view, right</string>
     <string name="commandWhatsNewShow">Show what\'s new</string>
     <string name="commandWhatsNewShowWords">release, notes, changes, version</string>
+    <string name="composerCommandsLabel">Skill commands</string>
     <string name="composerContinueWriting">Continue writing</string>
     <string name="composerFileOver1gb">That file is over 1 GB, the most a crewmate can copy.</string>
     <string name="composerFilesBudget">A message takes up to %1$s MB of files together.</string>
     <string name="composerFolderNotProject">That folder could not be added as a project.</string>
     <string name="composerFolderProject">That folder is already one of your projects.</string>
+    <string name="composerHintCommandsClose">closes</string>
+    <string name="composerHintCommandsComplete">completes ·</string>
+    <string name="composerHintCommandsPick">chooses ·</string>
     <string name="composerHintFeedback">%1$s: tell Infinitary\'s maker about a problem or an idea</string>
     <string name="composerHintReplaces">replaces ·</string>
     <string name="composerHintSendsAsNew">sends as new</string>

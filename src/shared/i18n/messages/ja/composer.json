@@ -1,9 +1,13 @@
 {
+  "composerCommandsLabel": "スキルコマンド",
   "composerContinueWriting": "入力を続ける",
   "composerFileOver1gb": "このファイルは1 GBを超えています。クルーメイトがコピーできる上限は1 GBです。",
   "composerFilesBudget": "1 件のメッセージに付けられるファイルは合計 {max} MB までです。",
   "composerFolderNotProject": "そのフォルダをプロジェクトとして追加できませんでした。",
   "composerFolderProject": "そのフォルダはすでにプロジェクトに入っています。",
+  "composerHintCommandsClose": "閉じる",
+  "composerHintCommandsComplete": "補完 ·",
+  "composerHintCommandsPick": "選ぶ ·",
   "composerHintFeedback": "{command}：Infinitary の開発者に問題やアイデアを伝えます",
   "composerHintReplaces": "置き換え ·",
   "composerHintSendsAsNew": "新しく送信",

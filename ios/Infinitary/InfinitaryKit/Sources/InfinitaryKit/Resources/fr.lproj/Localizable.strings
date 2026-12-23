@@ -1438,11 +1438,15 @@
 "commandViewsRightWords" = "liste, pile, conversation, vue, droite";
 "commandWhatsNewShow" = "Afficher les nouveautés";
 "commandWhatsNewShowWords" = "version, notes, nouveautés, modifications";
+"composerCommandsLabel" = "Commandes de compétences";
 "composerContinueWriting" = "Continuer à écrire";
 "composerFileOver1gb" = "Ce fichier dépasse 1 Go, le maximum qu’un équipier peut copier.";
 "composerFilesBudget" = "Un message porte jusqu’à %1$@ Mo de fichiers au total.";
 "composerFolderNotProject" = "Impossible d’ajouter ce dossier comme projet.";
 "composerFolderProject" = "Ce dossier fait déjà partie de vos projets.";
+"composerHintCommandsClose" = "ferme";
+"composerHintCommandsComplete" = "complète ·";
+"composerHintCommandsPick" = "choisit ·";
 "composerHintFeedback" = "%1$@ : signalez un problème ou une idée au créateur d’Infinitary";
 "composerHintReplaces" = "remplace ·";
 "composerHintSendsAsNew" = "envoie comme nouveau";

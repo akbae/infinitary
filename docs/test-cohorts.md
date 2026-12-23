@@ -461,6 +461,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.wiring.test.ts` | the whole core, a loopback GitHub and GitLab stand-in, the e2e mock provider | 120 s on its boot and its one first mate turn |
 | `tests/e2e-provider-addresses.bounded.test.ts` | the whole core, booted once per launch case on what the journey launcher prepares, with every request held in the test | 120 s on each boot |
 | `src/core/core.feedback.test.ts` | the whole core and its connection on loopback, the e2e mock provider, a paired phone | 120 s on its boot and on each first mate turn |
+| `src/core/core.skillCommands.test.ts` | the whole core, the e2e mock provider, a scratch home folder holding one skill | 120 s on its boot and on each first mate turn |
 | `tests/replay-gate-catches-lint.test.ts` | the replay CLI, git | 60 s |
 | `src/core/batches/combine.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.1 s) |
 | `src/core/batches/combine.stack.test.ts` | eight real Git parent/child and intervening-change combinations, at the run's own priority | 40 s (Mac matrix 7.9 s) |

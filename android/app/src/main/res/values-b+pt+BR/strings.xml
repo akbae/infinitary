@@ -1786,11 +1786,15 @@
     <string name="commandViewsRightWords">lista, pilha, conversa, visualização, direita</string>
     <string name="commandWhatsNewShow">Mostrar as novidades</string>
     <string name="commandWhatsNewShowWords">lançamento, notas, novidades, alterações, versão</string>
+    <string name="composerCommandsLabel">Comandos de habilidades</string>
     <string name="composerContinueWriting">Continuar escrevendo</string>
     <string name="composerFileOver1gb">Esse arquivo passa de 1 GB, o máximo que um tripulante pode copiar.</string>
     <string name="composerFilesBudget">Uma mensagem leva até %1$s MB de arquivos no total.</string>
     <string name="composerFolderNotProject">Não foi possível adicionar essa pasta como projeto.</string>
     <string name="composerFolderProject">Essa pasta já é um dos seus projetos.</string>
+    <string name="composerHintCommandsClose">fecha</string>
+    <string name="composerHintCommandsComplete">completa ·</string>
+    <string name="composerHintCommandsPick">escolhe ·</string>
     <string name="composerHintFeedback">%1$s: conte ao criador do Infinitary um problema ou uma ideia</string>
     <string name="composerHintReplaces">substitui ·</string>
     <string name="composerHintSendsAsNew">envia como nova</string>

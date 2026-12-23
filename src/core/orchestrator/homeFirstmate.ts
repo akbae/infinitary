@@ -60,6 +60,7 @@ import type { Ticker } from "./ticker";
  */
 export function startHomeFirstmate({
   step,
+  skillCommands,
   corrections,
   decisions,
   workDevices,
@@ -179,9 +180,11 @@ export function startHomeFirstmate({
   projectChanges: Pick<ProjectChanges, "request">;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
+  skillCommands: FirstmateAgentOptions["skillCommands"];
 }): FirstmateAgent {
   const firstmate = new FirstmateAgent({
     step,
+    skillCommands,
     captainThinking: readFirstmateEffort(paths.userData),
     correctionCase: (request) => corrections.cases.handle(request),
     computerVersions: () =>
