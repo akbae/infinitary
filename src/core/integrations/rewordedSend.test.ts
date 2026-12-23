@@ -56,3 +56,19 @@ describe("a reworded send's words against the tool's current schema", () => {
     expect(rewordRefusal(ask, patterned, input("NOT OK"), "Slack")).toContain("Nothing was sent");
   });
 });
+
+describe("a reworded send's whole advertised schema", () => {
+  it("refuses an enum value that breaks a sibling pattern and a conditional the words fail", () => {
+    const enumPattern = spec({ type: "string", enum: ["ok", "NO"], pattern: "^[a-z]+$" });
+    expect(rewordRefusal(ask, enumPattern, input("ok"), "Slack")).toBeUndefined();
+    expect(rewordRefusal(ask, enumPattern, input("NO"), "Slack")).toContain("Nothing was sent");
+    const conditional = {
+      ...enumPattern,
+      schema: JSON.parse(
+        '{"type":"object","properties":{"message":{"type":"string"},"channel_id":{"type":"string"}},"if":{"properties":{"channel_id":{"const":"C0SUMMARY"}}},"then":{"properties":{"message":{"maxLength":4}}}}',
+      ),
+    } as IntegrationActionSpec;
+    expect(rewordRefusal(ask, conditional, input("four"), "Slack")).toBeUndefined();
+    expect(rewordRefusal(ask, conditional, input("five!"), "Slack")).toContain("Nothing was sent");
+  });
+});
