@@ -117,11 +117,6 @@ export const updateStatusSchema = z.object({
       held: z.enum(["edited", "ahead"]).optional(),
     })
     .optional(),
-  /**
-   * Whether this copy run from source updates itself when no work runs
-   * (docs/alpha.md, "Updates from source"). Absent for any other copy, and
-   * from an older core.
-   */
   selfUpdate: z.boolean().optional(),
   /**
    * The paired phone or Mac, by its name, that started the update under way

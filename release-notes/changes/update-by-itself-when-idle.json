@@ -9,7 +9,7 @@
       "picture": {
         "dark": "update-by-itself-when-idle-dark.webp",
         "light": "update-by-itself-when-idle-light.webp",
-        "alt": "Settings, General: the Version row with Check for updates and Update and restart buttons, and an unchecked switch labelled Update by itself when no work is running with a one-sentence explanation beneath it"
+        "alt": "Settings, General: the Version row with Check for updates and Update and restart buttons, and an off switch labelled Update by itself when no work is running with a one-sentence explanation beneath it"
       },
       "noDocsSite": "The docs site has no page on updating a copy run from source.",
       "provenance": {

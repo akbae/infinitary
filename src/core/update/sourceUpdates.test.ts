@@ -68,6 +68,7 @@ function checker(
     now?: () => number;
     fetches?: { count: number };
     gits?: string[][];
+    onFetch?: () => void;
   } = {},
 ) {
   const starterDir = scratchDir("infinitary-starter-");
@@ -89,10 +90,11 @@ function checker(
     openExternal: () => undefined,
     ...(options.self ? { self: options.self } : {}),
     ...(options.now ? { now: options.now } : {}),
-    ...(fetches || options.gits
+    ...(fetches || options.gits || options.onFetch
       ? {
           git: (args: string[]) => {
             options.gits?.push(args);
+            if (args[0] === "fetch") options.onFetch?.();
             if (args[0] === "fetch" && fetches) fetches.count++;
             return Promise.resolve(run(copy, ...args));
           },
@@ -352,6 +354,7 @@ describe("Update by itself when no work is running", () => {
       last?: StarterSession["last"];
       failed?: string;
       work?: CrewWorkForUpdate;
+      onFetch?: () => void;
     },
     newer: string | null = "two\n",
   ) {
@@ -368,6 +371,7 @@ describe("Update by itself when no work is running", () => {
       gits,
       ...(options.last ? { last: options.last } : {}),
       ...(options.work ? { work: options.work } : {}),
+      ...(options.onFetch ? { onFetch: options.onFetch } : {}),
     });
     await real(400);
     return { ...made, ...built, ...fakes, clock, from, to, gits };
@@ -477,7 +481,7 @@ describe("Update by itself when no work is running", () => {
     }
   });
 
-  it("does not restart when work starts or the switch goes off while it saves", async () => {
+  it("does not restart when work starts while it reads or the switch goes off while it saves", async () => {
     for (const interrupt of ["work", "switch"] as const) {
       const holder: { f?: Awaited<ReturnType<typeof setUp>> } = {};
       const work: CrewWorkForUpdate = {
@@ -488,12 +492,19 @@ describe("Update by itself when no work is running", () => {
         release: vi.fn(),
         resuming: () => [],
       };
-      const f = await setUp({ on: true, work });
+      const armed = { start: false };
+      const f = await setUp({
+        on: true,
+        work,
+        onFetch: () => {
+          if (armed.start && holder.f) holder.f.state.idle = false;
+        },
+      });
       holder.f = f;
       try {
         await pass(f.clock, 0);
-        // Work starts after the minute held, before the starter is asked.
-        if (interrupt === "work") f.state.idle = false;
+        // Work starts while the install reads the branch, after the minute held.
+        armed.start = interrupt === "work";
         await pass(f.clock, 60_000);
         await real(200);
         expect(f.request(), interrupt).toBeNull();
@@ -538,6 +549,23 @@ describe("Update by itself when no work is running", () => {
     } finally {
       f.updates.stop?.();
       vi.useRealTimers();
+    }
+  });
+
+  it("reads the branch on its own five-minute timer with nobody asking, and not with the switch off", async () => {
+    for (const on of [true, false]) {
+      const f = await setUp({ on, idle: false });
+      try {
+        const fetched = () => f.gits.filter((args) => args[0] === "fetch").length;
+        const before = fetched();
+        f.clock.at = 5 * 60_000;
+        await vi.advanceTimersByTimeAsync(5 * 60_000);
+        await real(200);
+        expect(fetched() - before, `switch ${on}`).toBe(on ? 1 : 0);
+      } finally {
+        f.updates.stop?.();
+        vi.useRealTimers();
+      }
     }
   });
 

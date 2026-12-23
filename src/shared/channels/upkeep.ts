@@ -124,10 +124,6 @@ export const upkeepChannels = {
     request: z.tuple([]),
     response: updateStatusSchema,
   },
-  // Update by itself when no work is running (docs/alpha.md, "Updates from
-  // source"): only the person's own click on the Version row switch sets it,
-  // on a copy run from source; answers the status. An app controlling another
-  // computer sets its own, never the other's.
   "inf:update:by-itself": {
     effect: "change",
     surface: "core",

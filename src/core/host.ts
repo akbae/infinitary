@@ -731,10 +731,6 @@ export type HostCapabilities = {
    * command ends with 75 as for any update. Absent on a host that cannot.
    */
   endForInstaller?: () => void;
-  /**
-   * Whether a window of this app holds words not yet sent (`inf:update:unsent`);
-   * absent where no window runs, which holds none.
-   */
   windowsHoldUnsent?: () => boolean;
   /**
    * Opens this computer's window beside a first mate a command started, as a

@@ -1607,7 +1607,6 @@ export async function createServices(
     host,
     supervisor,
     policy,
-    // An update this copy starts by itself waits for no work to run and no words to be left unsent.
     self: {
       on: () => settings.getFlag("update-by-itself"),
       setOn: (on) => settings.setFlag("update-by-itself", on),

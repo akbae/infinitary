@@ -23,7 +23,6 @@ export function startHomeUpdateChecker({
   >;
   supervisor: Pick<CrewSupervisor, "updates">;
   policy: ManagedPolicyOwner;
-  /** Update by itself on a copy run from source (docs/alpha.md, "Updates from source"). */
   self?: SelfUpdate;
 }) {
   return createInstalledUpdateChecker({

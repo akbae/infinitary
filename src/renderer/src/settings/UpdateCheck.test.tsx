@@ -12,12 +12,11 @@ describe("the Update by itself switch on the Version row", () => {
   it("is off until the person turns it on", () => {
     const row = html(false);
     expect(row).toContain("Update by itself when no work is running");
-    expect(row).toMatch(/<input[^>]*type="checkbox"/);
-    expect(row).not.toMatch(/checked/);
+    expect(row).toMatch(/role="switch"[^>]*aria-checked="false"/);
   });
 
   it("shows on when the copy updates itself", () => {
-    expect(html(true)).toMatch(/checked/);
+    expect(html(true)).toMatch(/role="switch"[^>]*aria-checked="true"/);
   });
 
   it("is absent on an installed copy, which says nothing about it", () => {

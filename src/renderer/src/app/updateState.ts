@@ -188,7 +188,6 @@ export async function updateLater(): Promise<void> {
   await refreshUpdateStatus();
 }
 
-/** The Version row's switch for a copy run from source (`inf:update:by-itself`): the person's own click. */
 export async function setUpdateBySelf(on: boolean): Promise<void> {
   try {
     useUpdateState.setState({ status: await window.infinitary.update.bySelf(on) });

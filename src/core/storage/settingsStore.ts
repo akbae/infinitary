@@ -1379,7 +1379,6 @@ export class SettingsStore {
     this.set("dock", { showInDock });
   }
 
-  /** The update this copy started by itself, until the copy that starts next has told the feed. */
   getSelfUpdate(): { from: string; to: string } | null {
     const parsed = selfUpdateSchema.safeParse(this.get("self-update"));
     return parsed.success ? parsed.data : null;
@@ -1389,7 +1388,6 @@ export class SettingsStore {
     this.set("self-update", update);
   }
 
-  /** The newest commit an update by itself went back from, kept across launches. */
   getSelfUpdateFailed(): string | null {
     const value = this.get("self-update-failed");
     return typeof value === "string" ? value : null;

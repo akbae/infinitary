@@ -21,33 +21,22 @@ import { type UpdateSaving, withUpdateWork } from "./updateWork";
 
 // A check at most every 4 hours, as an installed copy's.
 const DEFAULT_INTERVAL_MS = 4 * 60 * 60 * 1000;
-// While Update by itself is on, the followed branch is read this often instead.
 const SELF_INTERVAL_MS = 5 * 60 * 1000;
-// How long no work must run before an update starts by itself, checked every tick.
 const IDLE_HOLD_MS = 60 * 1000;
 const SELF_TICK_MS = 2000;
 
-/**
- * Update by itself when no work is running (docs/alpha.md, "Updates from
- * source"): the person's own switch, which counts as the click.
- */
 export type SelfUpdate = {
   on: () => boolean;
   setOn: (on: boolean) => void;
-  /** No worker turn, background job or first mate turn runs here and no window holds unsent words. */
   idle: () => boolean;
-  /** The update this copy started by itself, kept until the copy that starts next tells the feed. */
   pending: {
     get: () => { from: string; to: string } | null;
     set: (update: { from: string; to: string } | null) => void;
   };
-  /** The newest commit the starter went back from, kept across launches: never tried again by itself. */
   failed: { get: () => string | null; set: (commit: string) => void };
-  /** Says once in the feed that the copy updated itself. */
   tell: (from: string, to: string) => void;
 };
 
-/** Whether no work runs here, from the four typed facts an update by itself waits on. */
 export function noWorkRuns(here: {
   turns: () => string[];
   jobs: () => number;
@@ -74,7 +63,6 @@ export type SourceUpdateOptions = {
   openExternal: (url: string) => void | Promise<void>;
   /** Git in the copy; the work substrate's runner by default. */
   git?: SourceGit;
-  /** Present on the home's copy, whose person may switch on updating by itself. */
   self?: SelfUpdate;
   intervalMs?: number;
   now?: () => number;
@@ -137,7 +125,6 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
   let fetchedAt: number | undefined;
   let checkedAt: number | undefined;
   let installing = false;
-  // The newest read of the copy: what an update by itself decides on between scheduled reads.
   let lastCopy: SourceRead | undefined;
   let closed = false;
   let reading: { fetch: boolean; read: Promise<SourceRead> } | undefined;
@@ -301,11 +288,6 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
     return run;
   }
 
-  /**
-   * `auto` is an update by itself: it goes ahead only for the commit the minute
-   * of quiet was held for, and only while the switch is on and nothing runs,
-   * checked again once the starter's request is about to be written.
-   */
   async function installOnce(auto?: { to: string }): Promise<UpdateInstallResult> {
     if (installing) return { ok: false, problem: m.updateSourceAlreadyUpdating() };
     let copy: SourceRead;
@@ -331,7 +313,7 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
       installing = false;
       return { ok: false, later: true, problem: UPDATE_LATER };
     }
-    // The save itself stops the turns that ran, so only the switch and the close are asked again.
+    // The save stops the turns that ran, so only the switch and the close are asked again.
     if (!stillWanted(false)) {
       installing = false;
       saving.release();
@@ -356,18 +338,14 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
   let tickTimer: ReturnType<typeof setInterval> | undefined;
   let readTimer: ReturnType<typeof setInterval> | undefined;
 
-  /** The scheduled read of the followed branch while the switch is on; a failure waits for the next. */
   async function refresh(): Promise<void> {
     if (closed || !self?.on() || installing) return;
     try {
       await read(true);
       checkedAt = now();
-    } catch {
-      // The next scheduled read tries again.
-    }
+    } catch {}
   }
 
-  /** Reads only what is in memory: the typed facts and the newest read of the copy. */
   async function tick(): Promise<void> {
     if (closed || !self?.on() || installing || ticking) return;
     if (!self.idle()) {
@@ -431,8 +409,9 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
       ? {
           setBySelf: async (on: boolean) => {
             self.setOn(on);
+            const status = statusOf(await read(false));
             follow();
-            return withUpdateWork(await current("stale"), saving);
+            return withUpdateWork(status, saving);
           },
         }
       : {}),

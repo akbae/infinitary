@@ -196,8 +196,8 @@ test("a copy run from source updates itself once the Version row's switch is on 
   try {
     await runFromSearch(app, page, "updates.check");
     const version = page.locator('[data-setting="version"]');
-    const box = version.getByRole("checkbox", { name: new RegExp(m.settingsUpdateBySelf()) });
-    await expect(box).not.toBeChecked();
+    const box = version.getByRole("switch", { name: new RegExp(m.settingsUpdateBySelf()) });
+    await expect(box).toHaveAttribute("aria-checked", "false");
     expect(await page.evaluate(() => window.infinitary.update.status())).toMatchObject({
       selfUpdate: false,
     });
@@ -208,7 +208,14 @@ test("a copy run from source updates itself once the Version row's switch is on 
 
     const child = app.process();
     const exited = once(child, "exit");
-    await box.click();
+    for (
+      let tabs = 0;
+      tabs < 80 && !(await box.evaluate((el) => el === document.activeElement));
+      tabs++
+    )
+      await page.keyboard.press("Tab");
+    await expect(box).toBeFocused();
+    await page.keyboard.press("Space");
     await expect
       .poll(() => page.evaluate(() => window.infinitary.update.status()))
       .toMatchObject({ selfUpdate: true });

@@ -103,8 +103,7 @@ export function CardOverlay() {
     };
   }, []);
 
-  // The overlay's own box holds words too, so an update by itself waits for them
-  // as for a window's (docs/alpha.md, "Updates from source"); it lets go as the overlay does.
+  // The overlay's own box holds words too; it lets go as the overlay does.
   const stopUnsent = useRef<() => void>(() => {});
   const leave = useCallback(() => {
     if (leaving.current) return;

@@ -7,7 +7,7 @@ import {
   turnOffPasswordFree,
   useUpdateState,
 } from "../app/updateState";
-import { Button } from "../design";
+import { Button, Switch } from "../design";
 import { PasswordFreeLine } from "./PasswordFreeLine";
 import { SettingError } from "./settingRows";
 
@@ -42,11 +42,6 @@ export function UpdateRowLine() {
   );
 }
 
-/**
- * Update by itself when no work is running (docs/alpha.md, "Updates from
- * source"): shown only by a copy run from source, off until the person's own
- * click, which stands in for the click on Update and restart.
- */
 function BySelf() {
   const on = useUpdateState((state) => state.status?.selfUpdate);
   return <BySelfView on={on} onChange={(next) => void setUpdateBySelf(next)} />;
@@ -61,30 +56,15 @@ export function BySelfView({
 }) {
   if (on === undefined) return null;
   return (
-    <label
+    <div
       data-update-by-itself=""
-      style={{
-        display: "flex",
-        alignItems: "flex-start",
-        gap: "var(--space-2)",
-        fontSize: "var(--text-sm)",
-        color: "var(--fg-1)",
-        cursor: "pointer",
-      }}
+      style={{ display: "flex", flexDirection: "column", gap: "var(--space-1)" }}
     >
-      <input
-        type="checkbox"
-        checked={on}
-        onChange={(event) => onChange(event.target.checked)}
-        style={{ marginTop: 2, accentColor: "var(--accent)" }}
-      />
-      <span>
-        {m.settingsUpdateBySelf()}
-        <span style={{ display: "block", color: "var(--fg-3)" }}>
-          {m.settingsUpdateBySelfAbout()}
-        </span>
+      <Switch checked={on} onChange={onChange} label={m.settingsUpdateBySelf()} />
+      <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
+        {m.settingsUpdateBySelfAbout()}
       </span>
-    </label>
+    </div>
   );
 }
 
