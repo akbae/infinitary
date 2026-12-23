@@ -312,7 +312,12 @@ describe("Update by itself when no work is running", () => {
         state.on = on;
       },
       idle: () => state.idle,
-      pending: { get: () => state.pending, set: (update) => void (state.pending = update) },
+      pending: {
+        get: () => state.pending,
+        set: (update) => {
+          state.pending = update;
+        },
+      },
       tell: (from, to) => void told.push(`${from} ${to}`),
     };
     return { state, self, told };

@@ -2,8 +2,8 @@ import type { HostCapabilities } from "../host";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { channelPolicyOf } from "./channelLock";
-import { createInstalledUpdateChecker } from "./updateChecker";
 import type { SelfUpdate } from "./sourceUpdates";
+import { createInstalledUpdateChecker } from "./updateChecker";
 import { crewWorkFor } from "./updateWork";
 
 /**
