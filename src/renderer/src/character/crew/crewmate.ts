@@ -430,7 +430,13 @@ function drawGlint(
   }
 }
 
-export const GROUP_ORBIT = { line: 0.26, dash: [4, 6] } as const;
+export const GROUP_ORBIT = {
+  base: 0.06,
+  line: 0.34,
+  span: 0.3,
+  segments: 12,
+  periodMs: 4000,
+} as const;
 
 export function drawGroupOrbits(
   ctx: CanvasRenderingContext2D,
@@ -438,16 +444,28 @@ export function drawGroupOrbits(
   cx: number,
   cy: number,
   colors: CrewColors,
+  now: number,
 ): void {
-  ctx.strokeStyle = rgba(group.tone ?? colors.quiet ?? colors.accent, GROUP_ORBIT.line);
+  const color = group.tone ?? colors.quiet ?? colors.accent;
+  const head = ((now / GROUP_ORBIT.periodMs) % 1) * TAU;
+  const step = (GROUP_ORBIT.span * TAU) / GROUP_ORBIT.segments;
   ctx.lineWidth = 1;
-  ctx.setLineDash([...GROUP_ORBIT.dash]);
   for (const orbit of group.orbits) {
-    ctx.beginPath();
-    ctx.ellipse(cx + orbit.x, cy + orbit.y, orbit.major, orbit.minor, orbit.angle, 0, TAU);
-    ctx.stroke();
+    const ellipse = (start: number, end: number, alpha: number) => {
+      ctx.strokeStyle = rgba(color, alpha);
+      ctx.beginPath();
+      ctx.ellipse(cx + orbit.x, cy + orbit.y, orbit.major, orbit.minor, orbit.angle, start, end);
+      ctx.stroke();
+    };
+    ellipse(0, TAU, GROUP_ORBIT.base);
+    for (let i = 0; i < GROUP_ORBIT.segments; i++) {
+      ellipse(
+        head - step * (i + 1),
+        head - step * i,
+        GROUP_ORBIT.line * (1 - i / GROUP_ORBIT.segments),
+      );
+    }
   }
-  ctx.setLineDash([]);
 }
 
 /**

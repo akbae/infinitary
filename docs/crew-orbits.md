@@ -252,11 +252,11 @@ The iPhone, iPad and Android apps keep the upstream look, the accent for every i
 
 ## Group orbits
 
-The captain's follow-ups: "maybe less movement, some dividing borders", then "rather than a circle containing the workers, can the orbit be lightly highlighted with the containing color", then "a fainter orbit, or maybe a dashed outline".
+The captain's follow-ups: "maybe less movement, some dividing borders", then "rather than a circle containing the workers, can the orbit be lightly highlighted with the containing color", then "animate it so that it does not highlight the whole orbit at once - it partially cycles, like a refresh animation".
 Both apply By project ("Grouping the crew" above), on the desktop stage only.
 
 - **The lit orbit.**
-  Each project or overarching task group's own orbit paths are lit (`groupOrbits` on the frame, `drawGroupOrbits` in `crewmate.ts`, `GROUP_ORBIT`): a dashed 1 px line at 0.26, with no halo.
+  Each project or overarching task group's own orbit paths are lit (`groupOrbits` on the frame, `drawGroupOrbits` in `crewmate.ts`, `GROUP_ORBIT`): a 1 px ring at 0.06 under a lit arc a third of the way round, bright at its head (0.34) and fading to its tail, that sweeps the orbit once every four seconds.
   The color is the one its crew share, an overarching task's, and the quiet color when they share none, as a project's crew of tasks of their own.
   A computer's group and the first mate's ring are not lit, and nothing encloses a group.
   A name in a project group is outlined in the ground color (`computers.css`), so the lit orbit never runs through its letters.
