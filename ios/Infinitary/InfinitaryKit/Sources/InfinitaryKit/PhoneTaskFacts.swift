@@ -145,7 +145,7 @@ public struct PhoneTaskFacts: Sendable {
         let onRequest = task.startPolicy == "on-request"
         if task.status == "done" { return reading("done", task.requiredAction?.result ?? (task.closedReason == "answered" ? PhoneMessages.phoneTaskFactsClosedAnswered() : "")) }
         if task.status == "dropped" { return reading("dropped", task.requiredAction?.result ?? (task.closedReason == "failed" ? PhoneMessages.phoneTaskFactsClosedFailed() : "")) }
-        if let required = task.requiredAction { return reading("waiting", stepStatusWords(required)) }
+        if let required = task.requiredAction { return reading(required.state == "blocked" ? "queued" : "waiting", stepStatusWords(required)) }
         // A note's answer waits on the captain, with how long (`answerWaitWords`, src/shared/cardLeave.ts).
         if task.answerNoteId != nil {
             guard let since = task.answerSince else { return reading("waiting", PhoneMessages.phoneTaskFactsAnswerReady()) }

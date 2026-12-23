@@ -283256,7 +283256,11 @@ ${FRAME_KEYBOARD_SCRIPT}
         task.requiredAction?.result ?? (task.closedReason === "failed" ? "Failed" : "")
       );
     }
-    if (task.requiredAction) return reading("waiting", stepStatusWords(task.requiredAction));
+    if (task.requiredAction)
+      return reading(
+        task.requiredAction.state === "blocked" ? "queued" : "waiting",
+        stepStatusWords(task.requiredAction)
+      );
     if (task.answerNoteId)
       return {
         ...reading(
@@ -287492,7 +287496,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   function presentProjects(projects, tasks) {
     const counts = /* @__PURE__ */ new Map();
     for (const task of tasks) {
-      if (task.answerNoteId || task.waitingCardId || task.minimizedCardId || task.requiredAction && (task.status === "open" || task.status === "active")) {
+      if (task.answerNoteId || task.waitingCardId || task.minimizedCardId || task.requiredAction && task.requiredAction.state !== "blocked" && (task.status === "open" || task.status === "active")) {
         counts.set(task.projectId, (counts.get(task.projectId) ?? 0) + 1);
       }
     }

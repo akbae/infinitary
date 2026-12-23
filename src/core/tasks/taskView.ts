@@ -29,7 +29,7 @@ import { savedStartNotice } from "./roomRetry";
 import { stepWayBack } from "./stepWaits";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
-import { type TaskWaitFacts, taskWaitsOf } from "./taskWaits";
+import { captainGateNow, type TaskWaitFacts, taskWaitsOf } from "./taskWaits";
 import { waitChainOf } from "./waitChain";
 
 /**
@@ -313,7 +313,7 @@ export function viewOf(
       captainWait ||
       graph.durableDecisions.has(record.id) ||
       gateCard !== null ||
-      (open && record.gate?.kind === "captain") ||
+      (open && captainGateNow(record)) ||
       deadBlocker);
   const filing = crewFilingStateOf(record, crewFilingOrigin(record, graph) !== undefined, () =>
     options.tasks.starts.stoppedByCaptain(record),

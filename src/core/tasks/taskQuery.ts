@@ -22,6 +22,7 @@ import type { ReportEntry } from "./reportEntry";
 import { servedHoldWords } from "./servedHold";
 import { TaskService } from "./taskService";
 import type { TaskTimeline } from "./taskTimeline";
+import { captainGateNow } from "./taskWaits";
 
 /**
  * The `tasks` query (task-system P2, design section 7): the full query
@@ -681,7 +682,7 @@ function toRow(
           ),
         )?.line
       : undefined) ??
-    (record.gate
+    (record.gate && (record.gate.kind !== "captain" || captainGateNow(record))
       ? record.gate.kind === "captain"
         ? (record.gate.reason ?? "waiting on you")
         : record.gate.kind === "quota-reset"

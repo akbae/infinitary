@@ -159,7 +159,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 return reading("dropped", task.requiredAction?.result ?: (if (task.closedReason == "failed") PhoneMessages.phoneTaskFactsClosedFailed() else ""))
             }
             task.requiredAction?.let { required ->
-                return reading("waiting", stepStatusWords(required))
+                return reading(if (required.state == "blocked") "queued" else "waiting", stepStatusWords(required))
             }
             // A note's answer waits on the captain, with how long (`answerWaitWords`, src/shared/cardLeave.ts).
             if (task.answerNoteId != null) {
