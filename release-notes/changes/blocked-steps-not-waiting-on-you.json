@@ -6,6 +6,7 @@
       "area": "tasks",
       "title": "Waiting on you lists only what you can act on now",
       "body": "A task whose step still waits on other work now reads as queued instead of waiting on you, on the Mac, iPhone, iPad and Android. Waiting on you counts only tasks you can act on now.",
+      "noPicture": "Only the group a blocked task sorts into changes; no view or control changes.",
       "provenance": { "origin": "change" }
     }
   ],
