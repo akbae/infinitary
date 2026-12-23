@@ -630,7 +630,6 @@ export class FirstmateAgent {
       this.witnessAcceptance();
       return;
     }
-    const skillRequest = skillRequestOf(trimmed, await this.skillCommands());
     this.takeBacks.handing(ask.id);
     if (correctionOf) this.takeBacks.replaced(correctionOf, trimmed);
     const accepted: AcceptedSteer = {
@@ -639,10 +638,11 @@ export class FirstmateAgent {
       aboutCardId,
       askId: ask.id,
       ...(tagSuggestion ? { tagSuggestion } : {}),
-      ...(skillRequest ? { skillRequest } : {}),
       ...(captainPlace ? { place: captainPlace } : {}),
     };
     this.witnessAcceptance();
+    const skillRequest = skillRequestOf(trimmed, await this.skillCommands());
+    if (skillRequest) accepted.skillRequest = skillRequest;
     const unavailable = this.options.knowledge?.availability();
     if (unavailable?.state === "unavailable") {
       const problem = `Your brain has paused new work because standing directions could not be read. ${unavailable.reason}`;
