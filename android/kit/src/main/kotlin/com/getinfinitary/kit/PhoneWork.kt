@@ -534,11 +534,14 @@ data class PhoneTask(
      * The Mac's `nowGroupOf` (src/shared/nowPanel.ts) through its generated table. A note's answer, like a card put
      * aside, lists under Waiting on you whatever the task's state, as the table's minimized input does.
      */
+    private val stepBlocked: Boolean get() = requiredAction?.state == "blocked"
+
+    /** A step still waiting on work it needs reads as queued, as the Mac's rule reads it. */
     val group: PhoneTaskGroup?
         get() = PhoneTaskGroup.reading(
-            status = status, work = kind == "work", required = requiredAction != null, waiting = waitingCardId != null,
+            status = status, work = kind == "work", required = requiredAction != null && !stepBlocked, waiting = waitingCardId != null,
             starting = startAttempt?.phase == "preparing" || startAttempt?.phase == "checking" || (status == "active" && activity == "starting"),
-            onRequest = startPolicy == "on-request", minimized = minimizedCardId != null || answerNoteId != null,
+            onRequest = startPolicy == "on-request" && !stepBlocked, minimized = minimizedCardId != null || answerNoteId != null,
             backlog = backlogSince != null, handed = firstmate == "handed",
         )
 

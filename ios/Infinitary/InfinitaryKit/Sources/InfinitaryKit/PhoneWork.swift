@@ -251,11 +251,13 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     public var canSteer: Bool { status == "active" && startedAt != nil }
     /// The Mac's `nowGroupOf` (src/shared/nowPanel.ts) through its generated table. A note's answer, like a card put
     /// aside, lists under Waiting on you whatever the task's state, as the table's minimized input does.
+    /// A step still waiting on work it needs reads as queued, as the Mac's rule reads it.
     public var group: PhoneTaskGroup? {
-        .reading(status: status, work: kind == "work", required: requiredAction != nil,
+        let stepBlocked = requiredAction?.state == "blocked"
+        return .reading(status: status, work: kind == "work", required: requiredAction != nil && !stepBlocked,
                  waiting: waitingCardId != nil,
                  starting: startAttempt?.phase == "preparing" || startAttempt?.phase == "checking" || (status == "active" && activity == "starting"),
-                 onRequest: startPolicy == "on-request", minimized: minimizedCardId != nil || answerNoteId != nil,
+                 onRequest: startPolicy == "on-request" && !stepBlocked, minimized: minimizedCardId != nil || answerNoteId != nil,
                  backlog: backlogSince != nil, handed: firstmate == "handed")
     }
     public struct StartAttempt: Decodable, Sendable {

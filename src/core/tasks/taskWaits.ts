@@ -47,6 +47,11 @@ export function crewFilingWaitWords(state: CrewFilingState): string {
   return state === "unread" ? m.taskQueueWaitFilingUnread() : m.taskQueueWaitFilingYours();
 }
 
+/** A captain gate the captain can answer now: a step still waiting on work it needs is not one. */
+export function captainGateNow(record: Pick<TaskRecord, "gate" | "delivery">): boolean {
+  return record.gate?.kind === "captain" && record.delivery?.captainAction?.state !== "blocked";
+}
+
 /** Pure projection of owner-held facts. No reads, command parsing or scheduling. */
 export function taskWaitsOf(input: {
   record: TaskRecord;
@@ -156,7 +161,7 @@ export function taskWaitsOf(input: {
     });
   if (
     decision ||
-    (record.status === "open" && gate?.kind === "captain") ||
+    (record.status === "open" && captainGateNow(record)) ||
     (posture?.state === "idle" && posture.reason === "captain")
   )
     waits.push({

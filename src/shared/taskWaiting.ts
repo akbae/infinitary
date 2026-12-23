@@ -86,7 +86,9 @@ export function presentProjects(
       task.answerNoteId ||
       task.waitingCardId ||
       task.minimizedCardId ||
-      (task.requiredAction && (task.status === "open" || task.status === "active"))
+      (task.requiredAction &&
+        task.requiredAction.state !== "blocked" &&
+        (task.status === "open" || task.status === "active"))
     ) {
       counts.set(task.projectId, (counts.get(task.projectId) ?? 0) + 1);
     }

@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "blocked-steps-not-waiting-on-you",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Waiting on you lists only what you can act on now",
+      "body": "A task whose step still waits on other work now reads as queued instead of waiting on you, on the Mac, iPhone, iPad and Android. Waiting on you counts only tasks you can act on now.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
