@@ -17,7 +17,7 @@ const ask = {
 const spec = (message: object) =>
   ({
     editable: "message",
-    schema: { properties: { message } },
+    schema: { type: "object", properties: { message } },
     scope: (input: unknown) => ({
       key: `channel ${(input as { channel_id: string }).channel_id}`,
       words: "x",
@@ -44,5 +44,15 @@ describe("a reworded send's words against the tool's current schema", () => {
         "Slack",
       ),
     ).toContain("another conversation");
+  });
+
+  it("counts characters, not UTF-16 units, and refuses a pattern the words break", () => {
+    const emoji = "\u{1F600}".repeat(5);
+    expect(
+      rewordRefusal(ask, spec({ type: "string", maxLength: 5 }), input(emoji), "Slack"),
+    ).toBeUndefined();
+    const patterned = spec({ type: "string", pattern: "^[a-z ]+$" });
+    expect(rewordRefusal(ask, patterned, input("ok words"), "Slack")).toBeUndefined();
+    expect(rewordRefusal(ask, patterned, input("NOT OK"), "Slack")).toContain("Nothing was sent");
   });
 });

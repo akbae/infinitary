@@ -68,6 +68,7 @@ export class CardWriteAsks {
     cardId: string | undefined,
     askId: string,
     answers: readonly { name: string; values: readonly string[] }[] | undefined,
+    fresh: boolean,
   ): string[] {
     const asks = this.core.options.tasks.get(rowId)?.delivery?.writeAsks;
     const on = cardId ? listedOn(asks, cardId) : (asks ?? []).filter((ask) => ask.id === askId);
@@ -78,9 +79,10 @@ export class CardWriteAsks {
         (ask) =>
           ask.kind === "integration" &&
           ask.editable &&
+          !ask.ahead &&
           ask.sentAt === undefined &&
           !unticked.has(ask.id) &&
-          !given.has(ask.id),
+          (!fresh || !given.has(ask.id)),
       )
       .map((ask) => wordsFieldOf(ask.id));
   }

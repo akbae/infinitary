@@ -102,7 +102,7 @@ export function integrationApprovalCard(
             messageRow(ask),
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
             ask.once ? askFirstParagraph() : alwaysParagraph(ask),
-            writeAskStrip(ask),
+            foldedStrip(ask),
           ].join("")) +
       (standing ? standingStrip(standing) : "") +
       moreWaitingFold(options.more),
@@ -153,6 +153,17 @@ function messageRow(ask: IntegrationAsk): string {
  * A grouped row's lines: the Message field, then the whole request folded
  * under it like a single ask's, or the request in the open where the row has no field.
  */
+function foldedStrip(ask: IntegrationAsk): string {
+  if (!messageRow(ask)) return writeAskStrip(ask);
+  return [
+    '<details class="inf-grants-more" data-inf-ask-whole><summary>',
+    escapeCardText(INTEGRATION_ASK_WORDS.whole),
+    "</summary>",
+    writeAskStrip(ask),
+    "</details>",
+  ].join("");
+}
+
 export function messageAndRequest(ask: IntegrationAsk): string {
   const row = messageRow(ask);
   if (!row) return inputLines(ask.input);

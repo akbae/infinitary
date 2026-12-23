@@ -80,5 +80,7 @@ describe("a Slack send's Message field on its approval card", () => {
   it("draws the field on the brain's own card, whose click takes the same words", () => {
     const body = integrationApprovalCard({ ...send, by: "firstmate" }).body;
     expect(body).toContain(`name="${wordsFieldOf("dm-1")}"`);
+    expect(body).toMatch(/<details[^>]*data-inf-ask-whole>[\s\S]*channel_id/);
+    expect(body.replace(/<details[\s\S]*?<\/details>/g, "")).not.toContain("channel_id");
   });
 });

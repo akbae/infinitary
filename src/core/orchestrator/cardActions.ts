@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { attachmentWords } from "@shared/attachments";
 import { replyWithSettings } from "@shared/cardAnswerLines";
+import { cardSubmissionSchema } from "@shared/cardAnswers";
 import { type CardNote, noteTexts } from "@shared/cardNotes";
 import {
   anythingElseOf,
@@ -588,6 +589,9 @@ export class CardActions {
             card.taskId ? card.id : undefined,
             chosen.effect.ask,
             answers,
+            !["fallback", "none"].includes(
+              cardSubmissionSchema.safeParse(submission).data?.reading ?? "",
+            ),
           ),
         );
     }

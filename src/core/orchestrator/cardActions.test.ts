@@ -736,6 +736,56 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     expect(ran(send)).toEqual(["send-a once"]);
   });
 
+  it("refuses a yes whose reading is the shell's last draft, never the frame's current one, and sends it when the reading is fresh", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    const ask = slackSend("send-a");
+    h.tasks.delivery.keepWriteAsk(taskId, ask);
+    h.supervisor.integrationAsks.askIntegration(taskId, ask);
+    await endTurn(crewmate, taskId, "The hand-off waits on the captain's click.");
+    const card = h.supervisor.cards.get("integration-ask-send-a");
+    const press = (reading: string) =>
+      h.supervisor.cardActions.act(
+        "integration-ask-send-a",
+        "once",
+        "chrome",
+        {
+          answers: [{ name: wordsFieldOf("send-a"), values: ["Cached draft"], changed: true }],
+        } as never,
+        { ...gestureOf(card), reading } as never,
+      );
+    expect(() => press("fallback")).toThrow(wordsFieldOf("send-a"));
+    expect(() => press("none")).toThrow(wordsFieldOf("send-a"));
+    await tick();
+    expect(ran(send)).toEqual([]);
+    press("fresh");
+    await tick();
+    await tick();
+    expect(ran(send)).toEqual(["send-a once"]);
+  });
+
+  it("takes a Slack row asked ahead with no Message answer, since its card draws no field and sends nothing", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    const ask = { ...slackSend("send-a"), ahead: { signature: "slack_send_message:sends" } };
+    h.tasks.delivery.keepWriteAsk(taskId, ask);
+    h.supervisor.integrationAsks.askIntegration(taskId, ask);
+    await endTurn(crewmate, taskId, "The ask-ahead row waits on the captain's click.");
+    const card = h.supervisor.cards.get("integration-ask-send-a");
+    expect(card?.body).not.toContain("<textarea");
+    h.supervisor.cardActions.act(
+      "integration-ask-send-a",
+      "task",
+      "chrome",
+      { answers: [] } as never,
+      gestureOf(card),
+    );
+    await tick();
+    expect(
+      h.tasks.get(taskId)?.delivery?.writeAsks?.find((kept) => kept.id === "send-a")?.sentAt,
+    ).toBeDefined();
+  });
+
   it("leaves the kept words as asked when the captain presses Not now after editing them", async () => {
     const send = sendTaken();
     const { h, crewmate, taskId } = await started(send);

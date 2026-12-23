@@ -120,6 +120,7 @@ export async function askAhead(
     const {
       signature: _signature,
       always: _always,
+      editable: _editable,
       ...asked
     } = askOf({ ...call, reason: row.reason });
     // A card lists its asks by `at`, and rows kept in one request share the
