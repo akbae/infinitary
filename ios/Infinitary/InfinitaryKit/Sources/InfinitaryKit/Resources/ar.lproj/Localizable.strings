@@ -2230,6 +2230,8 @@
 "integrationsAskChangeTitle" = "هل تسمح بتغيير على %1$@؟";
 "integrationsAskDeny" = "ليس الآن";
 "integrationsAskFirstLine" = "إجراءات الطاقم مضبوطة على السؤال أولًا، لذلك يطلب كل تغيير أو إرسال إذنك مرة واحدة.";
+"integrationsAskMessage" = "الرسالة";
+"integrationsAskMessageHelp" = "أعد صياغتها هنا. يتغير هذا الإرسال فقط، ويذهب إلى المحادثة نفسها.";
 "integrationsAskOnce" = "هذه المرة فقط";
 "integrationsAskOnceLine" = "هذا الطلب وحده";
 "integrationsAskProject" = "المشروع";

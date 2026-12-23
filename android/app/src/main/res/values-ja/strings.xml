@@ -2494,6 +2494,8 @@
     <string name="integrationsAskChangeTitle">%1$s での変更を許可しますか？</string>
     <string name="integrationsAskDeny">今はしない</string>
     <string name="integrationsAskFirstLine">乗組員の操作が「先に確認」なので、変更や送信は毎回一度ずつ確認します。</string>
+    <string name="integrationsAskMessage">メッセージ</string>
+    <string name="integrationsAskMessageHelp">ここで書き直せます。変わるのはこの送信だけで、同じ会話に送られます。</string>
     <string name="integrationsAskOnce">今回のみ</string>
     <string name="integrationsAskOnceLine">このリクエストのみ</string>
     <string name="integrationsAskProject">プロジェクト</string>

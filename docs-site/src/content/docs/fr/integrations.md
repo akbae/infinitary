@@ -25,7 +25,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a2c47461469ea377"
+    "e69707ec754d4d49"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -345,6 +345,7 @@ Un serveur aux nombreuses actions affiche d’abord ses groupes repliés sous **
 Quand votre second ou un équipier utilise une action qui vous demande, Infinitary affiche sa propre carte d’approbation.
 La carte montre exactement ce qui s’exécuterait, et la raison qui a été donnée.
 Une modification d’un équipier sur GitHub, GitLab ou Bitbucket qui vous attend arrive sur la même carte, avec les mêmes choix, quelle que soit la façon dont l’équipier l’a faite.
+Quand la carte sert à envoyer un message Slack, le message s’affiche dans une zone **Message** dont vous pouvez reformuler le texte avant de choisir. Approuver envoie vos mots, à la même conversation, une seule fois ; **Pas maintenant** n’envoie rien. Une action Slack sans message texte garde la carte comme avant.
 
 - **Toujours autoriser ici**, sur un ajout, une modification ou un envoi à un endroit, l’exécute, et votre second, tout équipier et vos panneaux exécutent ensuite la même action à cet endroit sans demander, jusqu’à ce que vous la retiriez dans les Réglages.
   Sur GitHub, GitLab et Bitbucket, l’endroit est un projet : supprimer quoi que ce soit et modifier le projet lui-même demandent toujours, et leurs cartes ne proposent pas **Toujours autoriser**. Une modification dans un autre projet demande aussi, et sa carte propose ce projet comme son propre endroit. Hors d’un projet, l’endroit est le même type de requête vers cette adresse, par exemple créer n’importe quel dépôt.

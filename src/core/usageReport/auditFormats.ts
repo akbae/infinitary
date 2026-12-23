@@ -110,6 +110,7 @@ function eventAttributes(
         "integration.caller": event.caller,
         "integration.approval": event.approval,
         "integration.outcome": event.outcome,
+        ...(event.reworded ? { "integration.reworded": "true" } : {}),
         ...(content ? { "integration.input": auditInput(event.input) } : {}),
       };
     case "shell.command":

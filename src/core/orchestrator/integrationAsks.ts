@@ -497,7 +497,8 @@ export function writeSentLine(sent: WriteAskSent): string {
     case "answered":
       return `Sent ${sent.call} to ${sent.place} once, on the captain's click: it answered ${sent.outcome.status}.`;
     case "ran":
-      return `Ran ${sent.call} on ${sent.place} once, on the captain's click.`;
+      // i18n-exempt: words served to the crew, which stay English
+      return `Ran ${sent.call} on ${sent.place} once, on the captain's click${sent.ask?.kind === "integration" && sent.ask.reworded ? ", with the message as the captain reworded it" : ""}.`;
     case "allowed":
       // i18n-exempt: words served to the crew, which stay English
       return `The captain allowed ${sent.call} on ${sent.place} for the rest of this task, asked ahead${sent.allowance ? `, for ${sent.allowance.words}` : ""}. Nothing ran.`;
@@ -673,7 +674,17 @@ export function writeAnsweredFacts(askId: string, sent: WriteAskSent): WriteAnsw
         }
       : {}),
     ...(sent.answer !== undefined ? { answer: sent.answer } : {}),
+    ...(sent.ask?.kind === "integration" && sent.ask.reworded && sent.ask.editable
+      ? { reworded: rewordedFacts(sent.ask) }
+      : {}),
     ...(sent.allowance ? { allowed: sent.allowance.words } : {}),
     ...(sent.ask?.kind === "web" ? { web: true as const } : {}),
   };
+}
+
+/** The words a reworded send went with, read off its rewritten input. */
+function rewordedFacts(ask: IntegrationAsk): { sent: string; field: string } {
+  const field = ask.editable ?? "";
+  const sent = (JSON.parse(ask.input) as Record<string, unknown>)[field];
+  return { sent: typeof sent === "string" ? sent : "", field };
 }

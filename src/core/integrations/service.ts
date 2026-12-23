@@ -90,6 +90,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
+import { rewordRefusal } from "./rewordedSend";
 import { grantRule, pressGroup } from "./rulePresses";
 import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
@@ -807,6 +808,8 @@ export class IntegrationsService {
     const parsed = spec.input.safeParse(JSON.parse(ask.input));
     if (!parsed.success)
       return done({ kind: "refused", why: `its input no longer fits ${view.name}'s ${spec.name}` });
+    const reworded = rewordRefusal(ask, spec, parsed.data as Record<string, unknown>, view.name);
+    if (reworded) return done({ kind: "refused", why: reworded });
     // Before the click keeps any yes, so a limit saved while the ask waited holds.
     const outside = this.useOn.refused(caller, row);
     if (outside) return done({ kind: "refused", why: outside.text });
@@ -866,7 +869,14 @@ export class IntegrationsService {
     const outcome = callOutcome(answer, unknown);
     this.options.audit?.(
       caller,
-      callAudit(caller, { row, view, spec }, parsed.data, takenApproval(choice), outcome),
+      callAudit(
+        caller,
+        { row, view, spec },
+        parsed.data,
+        takenApproval(choice),
+        outcome,
+        ask.reworded ? true : undefined,
+      ),
     );
     if (answer.confirm) {
       const now = (this.options.now ?? Date.now)();

@@ -15,7 +15,7 @@ import {
   type IntegrationMedia,
   mediaWords,
 } from "../../binding";
-import { slackChannelScope, slackEffect, slackScoped } from "./slack";
+import { slackChannelScope, slackEditable, slackEffect, slackScoped } from "./slack";
 import { SLACK_EVENTS } from "./slackEvents";
 import type { McpSavedResource, McpSavedServer, McpSavedTool } from "./store";
 import { xEffect, xOffers, xSendScope } from "./x";
@@ -49,6 +49,11 @@ function scopeOf(tool: McpSavedTool, service: McpKnownService | undefined) {
   if (service === "x" && xEffect(tool.tool) === "sends")
     return { scope: (input: unknown) => xSendScope(tool.tool, input) };
   return {};
+}
+
+function editableOf(tool: McpSavedTool, service: McpKnownService | undefined) {
+  const field = service === "slack" ? slackEditable(tool.tool, tool.schema) : undefined;
+  return field ? { editable: field } : {};
 }
 
 /** What an MCP server's lists, tools and resources become as an integration's actions, events and answers. */
@@ -189,6 +194,7 @@ export function actionsOf(
       schema: tool.schema,
       mcpTool: tool.tool,
       ...scopeOf(tool, service),
+      ...editableOf(tool, service),
     };
   });
   if (server.resources.length > 0 || server.noResources) {

@@ -15,6 +15,7 @@ export function callAudit(
   input: unknown,
   approval: CallApproval,
   outcome: CallOutcome,
+  reworded?: true,
 ): IntegrationCallAudit {
   return {
     name: "integration.call",
@@ -25,6 +26,7 @@ export function callAudit(
     caller: caller.kind,
     approval,
     outcome,
+    ...(reworded ? { reworded } : {}),
     input,
   };
 }

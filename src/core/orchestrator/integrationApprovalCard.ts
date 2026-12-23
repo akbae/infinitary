@@ -12,6 +12,7 @@ import {
   integrationApprovalsTitle,
   integrationApprovalTitle,
   placeWords,
+  wordsFieldOf,
 } from "@shared/integrations";
 import { placeOf } from "@shared/placeFacts";
 import type { IntegrationAsk, SavedScope } from "@shared/writeAsk";
@@ -98,9 +99,10 @@ export function integrationApprovalCard(
             `<p>${asker} wants to use this action. ${effect}</p>`,
             accountLine(ask),
             `<p>${text(ask.description ?? "")}</p>`,
+            messageRow(ask),
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
             ask.once ? askFirstParagraph() : alwaysParagraph(ask),
-            writeAskStrip(ask),
+            foldedStrip(ask),
           ].join("")) +
       (standing ? standingStrip(standing) : "") +
       moreWaitingFold(options.more),
@@ -131,6 +133,57 @@ export function integrationApprovalCard(
     status: "ready",
     createdAt: ask.at,
   };
+}
+
+/**
+ * The Message row of a crewmate's send whose action declares its words
+ * editable (`IntegrationAsk.editable`): a named text field holding the kept
+ * words, which a yes sends as they read when the captain clicks. It draws
+ * above the folded whole request, so the request still shows what else runs.
+ */
+function messageRow(ask: IntegrationAsk): string {
+  const words = ask.editable ? messageOf(ask) : undefined;
+  if (words === undefined) return "";
+  const text = escapeCardText;
+  const name = text(wordsFieldOf(ask.id));
+  return `<div class="inf-ask-words" data-inf-ask-words><label for="${name}">${text(INTEGRATION_ASK_WORDS.message)}</label><textarea id="${name}" name="${name}" rows="4">\n${text(words)}</textarea><p class="inf-muted">${text(INTEGRATION_ASK_WORDS.messageHelp)}</p></div>`;
+}
+
+/**
+ * A grouped row's lines: the Message field, then the whole request folded
+ * under it like a single ask's, or the request in the open where the row has no field.
+ */
+function foldedStrip(ask: IntegrationAsk): string {
+  if (!messageRow(ask)) return writeAskStrip(ask);
+  return [
+    '<details class="inf-grants-more" data-inf-ask-whole><summary>',
+    escapeCardText(INTEGRATION_ASK_WORDS.whole),
+    "</summary>",
+    writeAskStrip(ask),
+    "</details>",
+  ].join("");
+}
+
+export function messageAndRequest(ask: IntegrationAsk): string {
+  const row = messageRow(ask);
+  if (!row) return inputLines(ask.input);
+  return [
+    row,
+    '<details class="inf-grants-more" data-inf-ask-whole><summary>',
+    escapeCardText(INTEGRATION_ASK_WORDS.whole),
+    "</summary>",
+    inputLines(ask.input),
+    "</details>",
+  ].join("");
+}
+
+function messageOf(ask: IntegrationAsk): string | undefined {
+  try {
+    const value = (JSON.parse(ask.input) as Record<string, unknown> | null)?.[ask.editable ?? ""];
+    return typeof value === "string" ? value : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** A button's label; Always allow reads Always allow here where it keeps a place (INF-7339 piece 2). */
@@ -215,6 +268,7 @@ function scopedAskBody(ask: IntegrationAsk, scope: SavedScope): string {
       );
   return [
     accountLine(ask),
+    messageRow(ask),
     '<dl class="inf-grants" data-inf-ask-facts>',
     place?.container
       ? `<dt>${text(words.project)}</dt><dd><span class="inf-mono">${text(place.container)}</span></dd>`
@@ -361,7 +415,7 @@ function integrationApprovalsCard(
         : "",
       `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${ASK_ROW_WORDS.allow}</label>`,
       "</div>",
-      inputLines(ask.input),
+      messageAndRequest(ask),
       ask.reason ? `<p class="inf-ask-why">${text(ask.reason)}</p>` : "",
       "</li>",
     ].join(""),

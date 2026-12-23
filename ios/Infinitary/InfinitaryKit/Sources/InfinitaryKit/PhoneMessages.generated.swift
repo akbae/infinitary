@@ -2322,6 +2322,8 @@ public enum PhoneMessages {
     public static func `integrationsAskChangeTitle`(`place`: String) -> String { PhoneWords.format("integrationsAskChangeTitle", [`place`]) }
     public static func `integrationsAskDeny`() -> String { PhoneWords.format("integrationsAskDeny", []) }
     public static func `integrationsAskFirstLine`() -> String { PhoneWords.format("integrationsAskFirstLine", []) }
+    public static func `integrationsAskMessage`() -> String { PhoneWords.format("integrationsAskMessage", []) }
+    public static func `integrationsAskMessageHelp`() -> String { PhoneWords.format("integrationsAskMessageHelp", []) }
     public static func `integrationsAskOnce`() -> String { PhoneWords.format("integrationsAskOnce", []) }
     public static func `integrationsAskOnceLine`() -> String { PhoneWords.format("integrationsAskOnceLine", []) }
     public static func `integrationsAskProject`() -> String { PhoneWords.format("integrationsAskProject", []) }
@@ -10518,6 +10520,8 @@ extension PhoneWords {
         "integrationsAskChangeTitle": ["place"],
         "integrationsAskDeny": [],
         "integrationsAskFirstLine": [],
+        "integrationsAskMessage": [],
+        "integrationsAskMessageHelp": [],
         "integrationsAskOnce": [],
         "integrationsAskOnceLine": [],
         "integrationsAskProject": [],

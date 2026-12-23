@@ -2581,6 +2581,8 @@
     <string name="integrationsAskChangeTitle">Eine Änderung auf %1$s erlauben?</string>
     <string name="integrationsAskDeny">Nicht jetzt</string>
     <string name="integrationsAskFirstLine">Crew-Aktionen steht auf Vorher fragen, daher fragt jede Änderung und jedes Senden dich einmal.</string>
+    <string name="integrationsAskMessage">Nachricht</string>
+    <string name="integrationsAskMessageHelp">Formuliere sie hier um. Nur dieses Senden ändert sich, und es geht an dieselbe Unterhaltung.</string>
     <string name="integrationsAskOnce">Nur dieses Mal</string>
     <string name="integrationsAskOnceLine">Nur diese eine Anfrage</string>
     <string name="integrationsAskProject">Projekt</string>

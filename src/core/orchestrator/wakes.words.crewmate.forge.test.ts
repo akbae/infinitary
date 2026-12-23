@@ -499,6 +499,23 @@ const CASES: WordsCases<CrewmateForgeWakeKind> = {
         "[fm-op] the captain sent ask w-14 (POST /repos/infinitary-labs/infinitary/releases) to GitHub, once, and what came of it is unknown: the connection closed before an answer. It is never sent again; read GitHub to see what happened before you do anything that depends on it.",
     },
     {
+      // INFI-8 part editable-send-words: an unknown outcome names the text as attempted, never as sent.
+      name: "unknown after the captain reworded a Slack send",
+      wake: {
+        facts: {
+          kind: "write-answered",
+          ask: "w-15",
+          call: "slack_send_message",
+          place: "Slack",
+          outcome: "unknown",
+          why: "the connection closed before an answer",
+          reworded: { sent: "Can you review !3002?", field: "message" },
+        },
+      },
+      words:
+        '[fm-op] the captain sent ask w-15 (slack_send_message) to Slack, once, and what came of it is unknown: the connection closed before an answer. It is never sent again; read Slack to see what happened before you do anything that depends on it. The captain reworded the message on the card; the text sent was "Can you review !3002?", which is not confirmed to have gone.',
+    },
+    {
       name: "unknown with no reason",
       wake: {
         facts: {

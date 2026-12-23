@@ -41,6 +41,7 @@ import {
   NEVER_SENT_AGAIN,
   refuseWaiting,
   replacesRefusal,
+  rewordedAsk,
   type WriteAsk,
   type WriteAskOutcome,
   withWriteAsk,
@@ -658,9 +659,11 @@ export class TaskDeliveries {
    * transaction it checks the task is open and the ask was never taken, and
    * marks it taken before anything is sent, so a second click, a restart or
    * a revised card never sends it again. The refusal says why, in the
-   * host's words.
+   * host's words. `words` are the captain's words for the ask's editable
+   * field (`IntegrationAsk.editable`), written into its input in the same
+   * transaction, so a restart never sends the earlier words.
    */
-  takeWriteAsk(id: string, askId: string): { ask: WriteAsk } | { refused: string } {
+  takeWriteAsk(id: string, askId: string, words?: string): { ask: WriteAsk } | { refused: string } {
     const at = this.writer.now();
     let result: { ask: WriteAsk } | { refused: string } = { refused: "" };
     const run = this.writer.write(() => {
@@ -679,7 +682,10 @@ export class TaskDeliveries {
         result = { refused: `ask ${askId} was already sent once and is ${NEVER_SENT_AGAIN}.` };
         return;
       }
-      const taken = { ...ask, sentAt: at };
+      const taken = {
+        ...(words === undefined ? ask : (rewordedAsk(ask, words) ?? ask)),
+        sentAt: at,
+      };
       this.writer.patch(id, {
         delivery: this.writer.mergeDelivery(record, {
           writeAsks: asks.map((kept) => (kept.id === askId ? taken : kept)),

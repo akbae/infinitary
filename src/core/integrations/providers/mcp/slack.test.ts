@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { mcpOwnAppReturn } from "@shared/integrations";
 import { SLACK_MCP_ADDRESS, SLACK_USER_SCOPES } from "@shared/slack";
-import type { IntegrationAllowance, IntegrationAsk } from "@shared/writeAsk";
+import { type IntegrationAllowance, type IntegrationAsk, rewordedAsk } from "@shared/writeAsk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { claimedPort } from "../../../../../tests/helpers/claimedPort";
 import { integrationKeys } from "../../../../../tests/helpers/integrationKeys";
@@ -10,7 +10,9 @@ import { SLACK_UNKNOWN_TOOL, serveSlack } from "../../../../../tests/helpers/sla
 import { hostEnv } from "../../../hostEnv";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
+import type { IntegrationCallAudit } from "../../serviceTypes";
 import { mcpIntegration } from "./mcpIntegration";
+import { slackEditable } from "./slack";
 
 /**
  * Slack through the team's own Slack app (docs/integrations.md, "Slack";
@@ -56,6 +58,7 @@ async function slackWorld(listed?: readonly string[], has?: readonly string[]) {
   let service: IntegrationsService | undefined;
   const kept = new Map<string, IntegrationAsk>();
   const allowances = new Map<string, IntegrationAllowance[]>();
+  const audits: IntegrationCallAudit[] = [];
   const binding = mcpIntegration({
     root,
     env: () => hostEnv(),
@@ -74,6 +77,9 @@ async function slackWorld(listed?: readonly string[], has?: readonly string[]) {
   const integrations = new IntegrationsService({
     bindings: [binding],
     store: new IntegrationSettingsStore(root),
+    audit: (_caller, call) => {
+      audits.push(call);
+    },
     asks: {
       keep: (_taskId, ask) => {
         kept.set(ask.id, ask);
@@ -116,6 +122,7 @@ async function slackWorld(listed?: readonly string[], has?: readonly string[]) {
     slack,
     secrets,
     kept,
+    audits,
     add,
     signedIn,
     latest,
@@ -267,6 +274,91 @@ describe("Slack through the team's own app", () => {
       ]);
     },
   );
+
+  // Intent: the captain's 3:08 PM ask under common !3002 (INFI-8, part
+  // editable-send-words): a Slack send's message is editable on its approval
+  // card, and a yes sends the words as edited, once, to the conversation the
+  // ask named.
+  describe("a send whose message the captain reworded on its card", () => {
+    const askedSend = async () => {
+      const world = await slackWorld();
+      await world.add("Slack", SLACK_MCP_ADDRESS);
+      expect((await world.send("task-1", "C0SUMMARY", "Original")).refused).toBe("refused");
+      return { world, ask: world.latest() };
+    };
+    const takenAs = (ask: IntegrationAsk) => ({ ask: { ...ask, sentAt: 1 } });
+
+    it("declares the message field on Slack's two sends only, when the tool's schema lists it as text", async () => {
+      const { ask } = await askedSend();
+      expect(ask.editable).toBe("message");
+      const text = { properties: { message: { type: "string" } } };
+      expect(slackEditable("slack_schedule_message", text)).toBe("message");
+      expect(slackEditable("slack_read_channel", text)).toBeUndefined();
+      expect(
+        slackEditable("slack_send_message", { properties: { message: { type: "number" } } }),
+      ).toBeUndefined();
+      expect(
+        slackEditable("slack_send_message", { properties: { text: { type: "string" } } }),
+      ).toBeUndefined();
+    });
+
+    it("sends the edited words once, as audited and reported, and not the words it was asked with", async () => {
+      const { world, ask } = await askedSend();
+      const reworded = rewordedAsk(ask, "Can you review common !3002?");
+      if (!reworded) throw new Error("the ask has a field to reword");
+      const sent = await world.service.sendTaken("task-1", takenAs(reworded), "once");
+      expect(sent.outcome).toEqual({ kind: "ran" });
+      expect(sent.ask?.reworded).toEqual({ was: "Original" });
+      expect(world.slack.notes.sent.map((one) => [one.channel, one.text])).toEqual([
+        ["C0SUMMARY", "Can you review common !3002?"],
+      ]);
+      expect(world.audits.at(-1)).toMatchObject({
+        approval: "captain-once",
+        reworded: true,
+        input: { channel_id: "C0SUMMARY", message: "Can you review common !3002?" },
+      });
+    });
+
+    it("sends the kept words unchanged, with no reworded mark, when the captain left them as they were", async () => {
+      const { world, ask } = await askedSend();
+      expect(rewordedAsk(ask, "Original")).toBeUndefined();
+      expect((await world.service.sendTaken("task-1", takenAs(ask), "once")).outcome).toEqual({
+        kind: "ran",
+      });
+      expect(world.audits.at(-1)?.reworded).toBeUndefined();
+      expect(world.slack.notes.sent.map((one) => one.text)).toEqual(["Original"]);
+    });
+
+    it.each([
+      ["another conversation", { channel_id: "C0ELSEWHERE", message: "Moved" }],
+      ["no message", { channel_id: "C0SUMMARY", message: "  " }],
+      ["no text there", { channel_id: "C0SUMMARY", message: 7 }],
+    ])("sends nothing when the reworded input holds %s", async (_name, input) => {
+      const { world, ask } = await askedSend();
+      const reworded = rewordedAsk(ask, "Edited");
+      if (!reworded) throw new Error("the ask has a field to reword");
+      const sent = await world.service.sendTaken(
+        "task-1",
+        takenAs({ ...reworded, input: JSON.stringify(input) }),
+        "once",
+      );
+      expect(sent.outcome.kind).toBe("refused");
+      expect(world.slack.notes.sent).toEqual([]);
+    });
+
+    it("sends nothing when the action no longer declares the field the ask reworded", async () => {
+      const { world, ask } = await askedSend();
+      const reworded = rewordedAsk(ask, "Edited");
+      if (!reworded) throw new Error("the ask has a field to reword");
+      const sent = await world.service.sendTaken(
+        "task-1",
+        takenAs({ ...reworded, editable: "text" }),
+        "once",
+      );
+      expect(sent.outcome.kind).toBe("refused");
+      expect(world.slack.notes.sent).toEqual([]);
+    });
+  });
 
   // Finishing an upload can share the file in a conversation, so its yes covers
   // the one conversation it names, as a message's does.

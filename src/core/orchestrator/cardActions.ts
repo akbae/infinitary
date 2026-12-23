@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { attachmentWords } from "@shared/attachments";
 import { replyWithSettings } from "@shared/cardAnswerLines";
+import { cardSubmissionSchema } from "@shared/cardAnswers";
 import { type CardNote, noteTexts } from "@shared/cardNotes";
 import {
   anythingElseOf,
@@ -25,7 +26,12 @@ import { readyPresentation } from "@shared/changePresentation";
 import { isFeedbackRequest } from "@shared/feedback";
 import { choiceWords } from "@shared/holds";
 import * as m from "@shared/i18n/messages.generated";
-import { notAllowedAsks, unreadableRowAnswers } from "@shared/integrations";
+import {
+  notAllowedAsks,
+  unreadableRowAnswers,
+  unreadableWords,
+  wordsOf,
+} from "@shared/integrations";
 import type { InvokeRequest } from "@shared/ipc";
 import { VALIDATION_GAPS_FIELD } from "@shared/liveValidation";
 import { heldMerges } from "@shared/mergeHeld";
@@ -566,6 +572,29 @@ export class CardActions {
             card.taskId ? this.core.buildRows.offeredChoices(card.taskId, card.id) : () => [],
           )
         : [];
+    // A yes sends the Message field as it reads, so an empty or unreadable one refuses the click
+    // here; Not now sends nothing and reads no field.
+    if (
+      card.author === "host" &&
+      chosen.effect?.kind === "request_write" &&
+      chosen.effect.integration &&
+      chosen.effect.integration !== "deny"
+    ) {
+      unreadable.push(...unreadableWords(answers));
+      const rowId = card.taskId ?? associated?.id;
+      if (rowId)
+        unreadable.push(
+          ...this.writeAsks.missingWords(
+            rowId,
+            card.taskId ? card.id : undefined,
+            chosen.effect.ask,
+            answers,
+            !["fallback", "none"].includes(
+              cardSubmissionSchema.safeParse(submission).data?.reading ?? "",
+            ),
+          ),
+        );
+    }
     // A Secrets card's rows: a box read as no answer it offers runs nothing,
     // and an allow with every row unticked allows nothing.
     const rows =
@@ -917,6 +946,7 @@ export class CardActions {
             takenFirstmateAsk = this.core.options.tasks.delivery.takeWriteAsk(
               firstmateAsk.rowId,
               firstmateAsk.ask,
+              firstmateAsk.declined ? undefined : wordsOf(answers).get(firstmateAsk.ask),
             );
           if (
             card.taskId &&
@@ -930,6 +960,7 @@ export class CardActions {
               card.taskId,
               effect.integration,
               notAllowedAsks(answers),
+              wordsOf(answers),
             );
           if (validationDecision && card.taskId && card.offerId)
             checkYes = this.core.options.tasks.delivery.decideLiveValidation(card.taskId, {

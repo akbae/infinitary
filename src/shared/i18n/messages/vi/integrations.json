@@ -15,6 +15,8 @@
   "integrationsAskChangeTitle": "Cho phép thay đổi trên {place}?",
   "integrationsAskDeny": "Để sau",
   "integrationsAskFirstLine": "Thao tác của thủy thủ đoàn đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.",
+  "integrationsAskMessage": "Tin nhắn",
+  "integrationsAskMessageHelp": "Hãy sửa lại ở đây. Chỉ lần gửi này thay đổi và nó vẫn đến cùng cuộc trò chuyện.",
   "integrationsAskOnce": "Chỉ lần này",
   "integrationsAskOnceLine": "Chỉ một yêu cầu này",
   "integrationsAskProject": "Dự án",

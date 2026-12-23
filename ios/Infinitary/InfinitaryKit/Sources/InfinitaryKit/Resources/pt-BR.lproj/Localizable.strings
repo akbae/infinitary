@@ -2230,6 +2230,8 @@
 "integrationsAskChangeTitle" = "Permitir uma alteração no %1$@?";
 "integrationsAskDeny" = "Agora não";
 "integrationsAskFirstLine" = "Ações da tripulação está em Perguntar antes, então cada alteração ou envio pede sua permissão uma vez.";
+"integrationsAskMessage" = "Mensagem";
+"integrationsAskMessageHelp" = "Reescreva aqui. Só este envio muda, e ele vai para a mesma conversa.";
 "integrationsAskOnce" = "Só desta vez";
 "integrationsAskOnceLine" = "Só esta solicitação";
 "integrationsAskProject" = "Projeto";

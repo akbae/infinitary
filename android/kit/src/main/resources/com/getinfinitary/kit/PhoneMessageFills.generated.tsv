@@ -2316,6 +2316,8 @@ integrationsAskChangeProject
 integrationsAskChangeTitle	place	
 integrationsAskDeny		
 integrationsAskFirstLine		
+integrationsAskMessage		
+integrationsAskMessageHelp		
 integrationsAskOnce		
 integrationsAskOnceLine		
 integrationsAskProject		
