@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
   按钮在一行中放不下时，计数和 **拒绝** 会移到回复栏旁边。
 - 每个带选项的问题最后都有 **其他**。
   选择它，在打开的输入栏中写下你自己的答案。
+  输入栏有文字后，**聊天** 按钮会变成 **提交反馈**：它把你的答案发给卡片的作者，由作者修改卡片，你的选择不会发送。
 
 ## 旧措辞和新措辞 {#old-and-new-wording}
 

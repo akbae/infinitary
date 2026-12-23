@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Para enviar tus respuestas sin elegir, presiona ⌘Enter (Ctrl+Enter en Linux y 
   Cuando los botones no caben en una fila, el contador y **Rechazar** se colocan junto al campo de respuesta.
 - Cada pregunta con opciones termina con **Otra cosa**.
   Elígela y escribe tu propia respuesta en el campo que se abre.
+  Cuando tiene texto, el botón **Chat** pasa a decir **Enviar comentarios**: envía tu respuesta al autor de la tarjeta, que la revisa, y tu elección queda sin enviar.
 
 ## Redacción antigua y nueva {#old-and-new-wording}
 

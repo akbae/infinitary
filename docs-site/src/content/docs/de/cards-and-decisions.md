@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "27659f570cb7b6b8"
+    "f6db4104fcef1ce3"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -132,6 +132,7 @@ Um deine Antworten zu senden, ohne zu wählen, drück in einer Frage ⌘Enter (C
   Passen die Schaltflächen nicht in eine Zeile, stehen die Zahl und **Ablehnen** neben dem Antwortfeld.
 - Jede Frage mit Möglichkeiten endet mit **Etwas anderes**.
   Wähl es und schreib deine eigene Antwort in das Feld, das sich öffnet.
+  Sobald es Wörter enthält, heißt die Schaltfläche **Chat** **Feedback absenden**: Sie schickt deine Antwort an den Verfasser der Karte, der die Karte überarbeitet, und deine Wahl bleibt ungesendet.
 
 ## Alte und neue Formulierung {#old-and-new-wording}
 
