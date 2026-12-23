@@ -6,7 +6,7 @@
       "area": "settings",
       "title": "Reword a Slack message on its approval card before it sends",
       "body": "When a worker asks to send or schedule a Slack message, the approval card now shows the message in a Message box. Change the words there, then choose Only this time, and Infinitary sends your words to the same conversation, once. An empty message is refused and Not now sends nothing.",
-      "noPicture": "The change is one text box on an approval card that shows only while a worker waits to send a Slack message; no picture pair was taken because the stand-in journey could not run while another program held Slack's sign-in port.",
+      "noPicture": "The change is one text box on an approval card that shows only while a worker waits to send a Slack message; the note stays text-only by the captain's choice.",
       "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
