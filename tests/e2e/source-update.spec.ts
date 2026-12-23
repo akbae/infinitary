@@ -8,12 +8,16 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { UPDATE_STEP_WORDS, UPDATE_WORDS } from "../../src/shared/updateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { type Scenario, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { feedLineOf } from "./rails";
 import { readSavedData } from "./savedData";
-import { UPDATE_RESUME_MARKER, updateResume } from "./scenarios/updateResume";
+import {
+  MOCK_UPDATE_RESUME_REPORT,
+  UPDATE_RESUME_MARKER,
+  updateResume,
+} from "./scenarios/updateResume";
 import { commandSearch, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 const GIT_ENV = {
@@ -209,17 +213,7 @@ test("a copy run from source updates itself once the Version row's switch is on 
 
     const child = app.process();
     const exited = once(child, "exit");
-    for (
-      let tabs = 0;
-      tabs < 80 && !(await box.evaluate((el) => el === document.activeElement));
-      tabs++
-    )
-      await page.keyboard.press("Tab");
-    await expect(box).toBeFocused();
-    await page.keyboard.press("Space");
-    await expect
-      .poll(() => page.evaluate(() => window.infinitary.update.status()))
-      .toMatchObject({ selfUpdate: true });
+    await switchOnByKeys(page);
     await exited;
     expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
   } finally {
@@ -311,13 +305,24 @@ test("typed words hold an update by itself until cleared, and the next start tel
 // update by itself, however long, and the app stays up with its offer.
 // Fixture: the same throwaway project one commit behind and an isolated app whose worker's turn
 // the stand-in model holds open.
-// Completion: the held turn counted, no request after the minute and a half, the app still running.
+// Completion: the held turn counted, no request after the minute and a half and the app still
+// running; once the turn ends, the request and the app's own exit with no click.
 test("a worker's running turn holds an update by itself", async () => {
   test.setTimeout(300_000);
-  const { starter } = sourceCopy(1);
+  const { from, to, starter } = sourceCopy(1);
+  const turn = { open: false };
+  const heldWorker: Scenario =
+    () =>
+    ({ body, isFirstmate, wantsStream, hasToolResults }) => {
+      if (isFirstmate || !wantsStream || !body.includes(UPDATE_RESUME_MARKER)) return undefined;
+      if (hasToolResults) return { text: "Reported." };
+      return turn.open
+        ? { calls: [{ name: "report", args: { text: MOCK_UPDATE_RESUME_REPORT } }] }
+        : { held: true };
+    };
   const launched = await launchApp({
     withMockProvider: true,
-    scenarios: [updateResume(1)],
+    scenarios: [heldWorker],
     env: { INFINITARY_DEV_STARTER: starter },
   });
   const { app, page } = launched;
@@ -336,6 +341,12 @@ test("a worker's running turn holds an update by itself", async () => {
       updateAvailable: true,
       install: { restarts: true },
     });
+
+    const exited = once(app.process(), "exit");
+    turn.open = true;
+    launched.mockProvider?.releaseHeldCrew();
+    await exited;
+    expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
   } finally {
     await launched.close();
   }
