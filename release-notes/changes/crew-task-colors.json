@@ -4,12 +4,12 @@
       "id": "crew-task-colors",
       "kind": "feature",
       "title": "Crewmates wear their overarching task's color",
-      "body": "In the crew animation, a task with parts and every crewmate working under it share one color on their wires, on every theme, so each group of work reads apart from the next. A crewmate on a task of its own keeps the usual colors, and a working crewmate still glows ember. With Group crew animation set to By project, a task with parts sits with its crew in a group of its own, each group's orbit is lightly lit in its color, and the crew travel their orbits at a quarter of the pace.",
+      "body": "In the crew animation, a task with parts and every crewmate working under it share one color on their wires, on every theme, so each group of work reads apart from the next. A crewmate on a task of its own keeps the usual colors, and a working crewmate still glows ember. With Group crew animation set to By project, a task with parts sits with its crew in a group of its own, each group's orbit is traced in a faint dashed line of its color, and the crew travel their orbits at a quarter of the pace.",
       "area": "crewmates",
       "picture": {
         "dark": "crew-task-colors-dark.webp",
         "light": "crew-task-colors-light.webp",
-        "alt": "Crewmate groups grouped by project, each group's orbit lightly lit in its crew's color"
+        "alt": "Crewmate groups grouped by project, each group's orbit traced in a faint dashed line of its crew's color"
       },
       "noDocsSite": "The docs site describes the upstream app, which draws every idle crewmate in the accent color.",
       "provenance": { "origin": "change" }
