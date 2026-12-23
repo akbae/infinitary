@@ -37,7 +37,7 @@ afterEach(async () => {
   for (const close of closing.splice(0).reverse()) await close();
 });
 
-async function slackWorld(listed?: readonly string[]) {
+async function slackWorld(listed?: readonly string[], has?: readonly string[]) {
   const port = await claimedPort();
   const root = scratchDir("mcp-slack-");
   const secrets = integrationKeys();
@@ -48,6 +48,7 @@ async function slackWorld(listed?: readonly string[]) {
       secret: APP_SECRET,
     },
     listed,
+    has,
   );
   let clock = Date.parse("2026-12-08T10:00:00Z");
   let browsed: Promise<string> | undefined;
@@ -96,10 +97,11 @@ async function slackWorld(listed?: readonly string[]) {
     () => slack.close(),
     () => integrations.dispose(),
   );
-  const add = async (name: string, runs: string) => {
+  const add = async (name: string, runs: string, scopes?: string[]) => {
     const added = await integrations.add("mcp", { name, runs }, true, undefined, {
       clientId: APP_ID,
       clientSecret: APP_SECRET,
+      ...(scopes ? { scopes } : {}),
     });
     await browsed;
     return added;
@@ -205,6 +207,23 @@ describe("Slack through the team's own app", () => {
     expect(world.slack.scopesAsked).toEqual([
       SLACK_USER_SCOPES.join(" "),
       SLACK_USER_SCOPES.join(" "),
+    ]);
+  });
+
+  // The ask: an existing app connects with what it was approved for, so Slack asks for no new approval.
+  it("signs in and signs in again asking only for the scopes an existing app has", async () => {
+    const approved = ["users:read", "chat:write", "channels:history"];
+    const world = await slackWorld(undefined, approved);
+    await world.add("Slack", SLACK_MCP_ADDRESS, approved);
+    const slackRow = () => world.service.view().integrations.find((row) => row.name === "Slack");
+    expect(slackRow()?.health).toBe("ok");
+    world.slack.signOutThere();
+    const view = await world.service.signInAgain(slackRow()?.id ?? "");
+    expect(await world.signedIn()).toContain("Signed in to Slack.");
+    expect(view.integrations.find((row) => row.name === "Slack")?.health).toBe("ok");
+    expect(world.slack.scopesAsked).toEqual([
+      "channels:history chat:write users:read",
+      "channels:history chat:write users:read",
     ]);
   });
 

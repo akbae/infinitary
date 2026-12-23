@@ -712,6 +712,16 @@ export const integrationOwnAppSchema = z
     // The saved sign-in's own bound on an app's id (`McpSavedSignIn.clientId`).
     clientId: z.string().trim().min(1).max(1024),
     clientSecret: z.string().min(1).max(4096).optional(),
+    scopes: z
+      .array(
+        z
+          .string()
+          .max(128)
+          .regex(/^[\x21\x23-\x5b\x5d-\x7e]+$/),
+      )
+      .min(1)
+      .max(64)
+      .optional(),
   })
   .strict();
 export type IntegrationOwnApp = z.infer<typeof integrationOwnAppSchema>;

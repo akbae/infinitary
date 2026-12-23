@@ -90735,6 +90735,140 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open Slack's page`;
   }
+  function integrationsSlackSetupScopes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الـ User Token Scopes لتطبيق لديك من قبل (اختياري)`;
+      case "de":
+        return `User Token Scopes einer App, die du schon hast (optional)`;
+      case "es":
+        return `User Token Scopes de una app que ya tienes (opcional)`;
+      case "fr":
+        return `User Token Scopes d’une app que vous avez déjà (facultatif)`;
+      case "ja":
+        return `すでにあるアプリの User Token Scopes（任意）`;
+      case "ko":
+        return `이미 있는 앱의 User Token Scopes(선택 사항)`;
+      case "pl":
+        return `User Token Scopes aplikacji, którą już masz (opcjonalnie)`;
+      case "pt-BR":
+        return `User Token Scopes de um app que você já tem (opcional)`;
+      case "ru":
+        return `User Token Scopes приложения, которое у вас уже есть (необязательно)`;
+      case "vi":
+        return `User Token Scopes của ứng dụng bạn đã có (không bắt buộc)`;
+      case "zh-Hans":
+        return `已有应用的 User Token Scopes（可选）`;
+      case "zh-Hant":
+        return `已有應用程式的 User Token Scopes（選填）`;
+      case "en-XA":
+        return `[Ûšéŕ Ţöķéñ Šçöþéš öƒ áñ áþþ ýöû áļŕéáðý ĥáṽé (öþţîöñáļ) ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮User Token Scopes of an app you already have (optional)‬`;
+    }
+    return `User Token Scopes of an app you already have (optional)`;
+  }
+  function integrationsSlackSetupScopesAsks(input2) {
+    const scopes = input2.scopes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيطلب تسجيل الدخول فقط: ${scopes}`;
+      case "de":
+        return `Die Anmeldung fragt nur nach: ${scopes}`;
+      case "es":
+        return `El inicio de sesión pedirá solo: ${scopes}`;
+      case "fr":
+        return `La connexion ne demandera que : ${scopes}`;
+      case "ja":
+        return `サインインが求めるのは次だけです: ${scopes}`;
+      case "ko":
+        return `로그인할 때 요청하는 것: ${scopes}`;
+      case "pl":
+        return `Logowanie poprosi tylko o: ${scopes}`;
+      case "pt-BR":
+        return `O login pedirá só: ${scopes}`;
+      case "ru":
+        return `Вход запросит только: ${scopes}`;
+      case "vi":
+        return `Lần đăng nhập sẽ chỉ yêu cầu: ${scopes}`;
+      case "zh-Hans":
+        return `登录时只请求：${scopes}`;
+      case "zh-Hant":
+        return `登入時只要求：${scopes}`;
+      case "en-XA":
+        return `[Ţĥé šîĝñ-îñ ŵîļļ ášķ öñļý ƒöŕ: ${scopes} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The sign-in will ask only for: ‬${scopes}`;
+    }
+    return `The sign-in will ask only for: ${scopes}`;
+  }
+  function integrationsSlackSetupScopesHint(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتركه فارغًا للتطبيق الذي تنشئه صفحة Slack. لتطبيق لديك من قبل، الصق الـ User Token Scopes من صفحة OAuth & Permissions الخاصة به، فيطلب تسجيل الدخول هذه فقط. يحتاج ذلك التطبيق أيضًا إلى الـ Redirect URL ${address} وإلى تشغيل خادم MCP فيه.`;
+      case "de":
+        return `Lass das Feld leer für die App, die Slacks Seite erstellt. Für eine App, die du schon hast, füge die User Token Scopes von ihrer Seite OAuth & Permissions ein, dann fragt die Anmeldung nur nach diesen. Diese App braucht außerdem die Redirect URL ${address} und einen eingeschalteten MCP-Server.`;
+      case "es":
+        return `Déjalo vacío para la app que crea la página de Slack. Para una app que ya tienes, pega los User Token Scopes de su página OAuth & Permissions, y el inicio de sesión pedirá solo esos. Esa app también necesita la Redirect URL ${address} y su servidor MCP activado.`;
+      case "fr":
+        return `Laissez ce champ vide pour l’app que crée la page de Slack. Pour une app que vous avez déjà, collez les User Token Scopes de sa page OAuth & Permissions, et la connexion ne demandera que ceux-là. Cette app a aussi besoin de la Redirect URL ${address} et de son serveur MCP activé.`;
+      case "ja":
+        return `Slack のページが作るアプリでは空のままにします。すでにあるアプリでは、その OAuth & Permissions ページの User Token Scopes を貼り付けると、サインインはそれだけを求めます。そのアプリには、Redirect URL ${address} と、MCP サーバーをオンにすることも必要です。`;
+      case "ko":
+        return `Slack 페이지가 만드는 앱이라면 비워 두세요. 이미 있는 앱이라면 그 앱의 OAuth & Permissions 페이지에 있는 User Token Scopes를 붙여 넣으세요. 그러면 로그인할 때 그것만 요청해요. 그 앱에는 Redirect URL ${address}와 켜 둔 MCP 서버도 필요해요.`;
+      case "pl":
+        return `Zostaw to pole puste dla aplikacji, którą tworzy strona Slacka. Dla aplikacji, którą już masz, wklej User Token Scopes z jej strony „OAuth & Permissions”, a logowanie poprosi tylko o nie. Ta aplikacja potrzebuje też Redirect URL ${address} i włączonego serwera MCP.`;
+      case "pt-BR":
+        return `Deixe em branco para o app que a página do Slack cria. Para um app que você já tem, cole os User Token Scopes da página OAuth & Permissions dele, e o login pedirá só esses. Esse app também precisa da Redirect URL ${address} e do servidor MCP dele ativado.`;
+      case "ru":
+        return `Оставьте поле пустым для приложения, которое создаёт страница Slack. Для приложения, которое у вас уже есть, вставьте User Token Scopes с его страницы OAuth & Permissions, и вход запросит только их. Этому приложению также нужны Redirect URL ${address} и включённый сервер MCP.`;
+      case "vi":
+        return `Để trống với ứng dụng mà trang của Slack tạo. Với ứng dụng bạn đã có, hãy dán User Token Scopes từ trang OAuth & Permissions của nó, và lần đăng nhập sẽ chỉ yêu cầu những quyền đó. Ứng dụng đó cũng cần Redirect URL ${address} và máy chủ MCP của nó được bật.`;
+      case "zh-Hans":
+        return `如果用的是 Slack 页面创建的应用，请留空。如果用的是你已有的应用，请粘贴它的 OAuth & Permissions 页面上的 User Token Scopes，登录时就只请求这些。该应用还需要 Redirect URL ${address}，并打开它的 MCP 服务器。`;
+      case "zh-Hant":
+        return `如果用的是 Slack 頁面建立的應用程式，請留空。如果用的是你已有的應用程式，請貼上它的 OAuth & Permissions 頁面上的 User Token Scopes，登入時就只要求這些。該應用程式還需要 Redirect URL ${address}，並開啟它的 MCP 伺服器。`;
+      case "en-XA":
+        return `[Ļéáṽé ţĥîš éɱþţý ƒöŕ ţĥé áþþ Šļáçķ'š þáĝé ɱáķéš. Ƒöŕ áñ áþþ ýöû áļŕéáðý ĥáṽé, þášţé ţĥé Ûšéŕ Ţöķéñ Šçöþéš ƒŕöɱ îţš ÖÅûţĥ & Þéŕɱîššîöñš þáĝé, áñð ţĥé šîĝñ-îñ ášķš öñļý ƒöŕ ţĥöšé. Ţĥáţ áþþ áļšö ñééðš ţĥé Ŕéðîŕéçţ ÛŔĻ ${address} áñð îţš ṀÇÞ šéŕṽéŕ ţûŕñéð öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Leave this empty for the app Slack's page makes. For an app you already have, paste the User Token Scopes from its OAuth & Permissions page, and the sign-in asks only for those. That app also needs the Redirect URL ‬${address}‮ and its MCP server turned on.‬`;
+    }
+    return `Leave this empty for the app Slack's page makes. For an app you already have, paste the User Token Scopes from its OAuth & Permissions page, and the sign-in asks only for those. That app also needs the Redirect URL ${address} and its MCP server turned on.`;
+  }
+  function integrationsSlackSetupScopesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء هنا من الـ User Token Scopes التي يستخدمها خادم Slack، مثل channels:history. الصق القائمة من صفحة OAuth & Permissions للتطبيق.`;
+      case "de":
+        return `Nichts davon gehört zu den User Token Scopes, die Slacks Server verwendet, etwa channels:history. Füge die Liste von der Seite OAuth & Permissions der App ein.`;
+      case "es":
+        return `Nada de esto es uno de los User Token Scopes que usa el servidor de Slack, como channels:history. Pega la lista de la página OAuth & Permissions de la app.`;
+      case "fr":
+        return `Rien ici ne fait partie des User Token Scopes qu’utilise le serveur de Slack, comme channels:history. Collez la liste de la page OAuth & Permissions de l’app.`;
+      case "ja":
+        return `ここには、channels:history のような、Slack のサーバーが使う User Token Scopes がありません。アプリの OAuth & Permissions ページの一覧を貼り付けてください。`;
+      case "ko":
+        return `여기에는 channels:history처럼 Slack 서버가 쓰는 User Token Scopes가 없어요. 앱의 OAuth & Permissions 페이지에 있는 목록을 붙여 넣으세요.`;
+      case "pl":
+        return `Nic tutaj nie należy do User Token Scopes, których używa serwer Slacka, takich jak channels:history. Wklej listę ze strony „OAuth & Permissions” aplikacji.`;
+      case "pt-BR":
+        return `Nada aqui é um dos User Token Scopes que o servidor do Slack usa, como channels:history. Cole a lista da página OAuth & Permissions do app.`;
+      case "ru":
+        return `Здесь нет ни одного из User Token Scopes, которые использует сервер Slack, например channels:history. Вставьте список со страницы приложения OAuth & Permissions.`;
+      case "vi":
+        return `Ở đây không có User Token Scopes nào mà máy chủ của Slack dùng, chẳng hạn channels:history. Hãy dán danh sách từ trang OAuth & Permissions của ứng dụng.`;
+      case "zh-Hans":
+        return `这里没有 Slack 的服务器使用的 User Token Scopes，例如 channels:history。请粘贴应用的 OAuth & Permissions 页面上的列表。`;
+      case "zh-Hant":
+        return `這裡沒有 Slack 的伺服器使用的 User Token Scopes，例如 channels:history。請貼上應用程式的 OAuth & Permissions 頁面上的清單。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥéŕé îš öñé öƒ ţĥé Ûšéŕ Ţöķéñ Šçöþéš Šļáçķ'š šéŕṽéŕ ûšéš, šûçĥ áš çĥáññéļš:ĥîšţöŕý. Þášţé ţĥé ļîšţ ƒŕöɱ ţĥé áþþ'š ÖÅûţĥ & Þéŕɱîššîöñš þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing here is one of the User Token Scopes Slack's server uses, such as channels:history. Paste the list from the app's OAuth & Permissions page.‬`;
+    }
+    return `Nothing here is one of the User Token Scopes Slack's server uses, such as channels:history. Paste the list from the app's OAuth & Permissions page.`;
+  }
   function integrationsSlackSetupStays() {
     switch (currentLanguage()) {
       case "ar":
@@ -253871,6 +254005,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsSlackSetupLead,
     integrationsSlackSetupName,
     integrationsSlackSetupOpenPage,
+    integrationsSlackSetupScopes,
+    integrationsSlackSetupScopesAsks,
+    integrationsSlackSetupScopesHint,
+    integrationsSlackSetupScopesNone,
     integrationsSlackSetupStays,
     integrationsSlackSetupStepAdmin,
     integrationsSlackSetupStepConnect,
@@ -260678,6 +260816,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsSlackSetupLead": [],
     "integrationsSlackSetupName": [],
     "integrationsSlackSetupOpenPage": [],
+    "integrationsSlackSetupScopes": [],
+    "integrationsSlackSetupScopesAsks": ["scopes"],
+    "integrationsSlackSetupScopesHint": ["address"],
+    "integrationsSlackSetupScopesNone": [],
     "integrationsSlackSetupStays": [],
     "integrationsSlackSetupStepAdmin": [],
     "integrationsSlackSetupStepConnect": [],
@@ -280246,6 +280388,7 @@ ${startersHtml()}`;
        * (docs/integrations.md, "X").
        */
       xIntegration: literal(true).optional(),
+      ownAppScopes: literal(true).optional(),
       homeUsageTaskSort: literal(true).optional(),
       /**
        * What this Mac's cards ask of the first mate there, read from its latest

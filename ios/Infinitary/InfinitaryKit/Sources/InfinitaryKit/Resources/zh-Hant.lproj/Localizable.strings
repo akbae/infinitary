@@ -2390,6 +2390,10 @@
 "integrationsSlackSetupLead" = "Slack 只透過在你的工作區中建立的應用程式接入 Infinitary 這樣的應用程式。Slack 的頁面會預先填好，大約需要兩分鐘。";
 "integrationsSlackSetupName" = "在 Infinitary 中的名稱";
 "integrationsSlackSetupOpenPage" = "開啟 Slack 的頁面";
+"integrationsSlackSetupScopes" = "已有應用程式的 User Token Scopes（選填）";
+"integrationsSlackSetupScopesAsks" = "登入時只要求：%1$@";
+"integrationsSlackSetupScopesHint" = "如果用的是 Slack 頁面建立的應用程式，請留空。如果用的是你已有的應用程式，請貼上它的 OAuth & Permissions 頁面上的 User Token Scopes，登入時就只要求這些。該應用程式還需要 Redirect URL %1$@，並開啟它的 MCP 伺服器。";
+"integrationsSlackSetupScopesNone" = "這裡沒有 Slack 的伺服器使用的 User Token Scopes，例如 channels:history。請貼上應用程式的 OAuth & Permissions 頁面上的清單。";
 "integrationsSlackSetupStays" = "Infinitary 把 Client Secret 保存在這台電腦的機密中。你的大副和船員永遠看不到它。";
 "integrationsSlackSetupStepAdmin" = "如果你的工作區要求管理員核准新應用程式，Slack 會請管理員核准。核准後再連線。";
 "integrationsSlackSetupStepConnect" = "按下連線，然後在瀏覽器中登入 Slack 並按 Allow。";

@@ -151,6 +151,25 @@ describe("mcp-sign-ins.json", () => {
     expect(new McpSignInStore(root).read()?.map((entry) => entry.account)).toEqual([undefined]);
   });
 
+  // An existing Slack app's approved scopes outlive a restart, so Sign in again asks within them.
+  it("keeps the scopes an own app has beside the sign-ins file, which keeps its older shape", () => {
+    const root = scratchDir("mcp-sign-in-app-scopes-");
+    new McpSignInStore(root).write([
+      { ...record("mcp-slack"), ownApp: true, appScopes: ["channels:history", "chat:write"] },
+      record("mcp-notes"),
+    ]);
+    expect(new McpSignInStore(root).read()?.map((entry) => [entry.id, entry.appScopes])).toEqual([
+      ["mcp-slack", ["channels:history", "chat:write"]],
+      ["mcp-notes", undefined],
+    ]);
+    expect(fileOf(root).signIns.map((entry) => Object.keys(entry).sort())).toEqual([
+      Object.keys(record("mcp-slack")).sort(),
+      Object.keys(record("mcp-notes")).sort(),
+    ]);
+    new McpSignInStore(root).write([record("mcp-notes")]);
+    expect(new McpSignInStore(root).read()?.map((entry) => entry.appScopes)).toEqual([undefined]);
+  });
+
   it("reads none of a file that is not a list of sign-ins", () => {
     const root = scratchDir("mcp-sign-in-unreadable-");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});

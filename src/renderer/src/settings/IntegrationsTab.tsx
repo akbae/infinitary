@@ -1091,6 +1091,7 @@ export function IntegrationsTab() {
                 key={mcpForm.current}
                 name={slackSetup.name}
                 attempts={!isView(thisMac) || thisMac.signInAttempts === true}
+                scopesOffered={!isView(thisMac) || thisMac.ownAppScopes === true}
                 waiting={formWait}
                 onSigningIn={formSigningIn}
                 onAdded={formAdded}

@@ -236,6 +236,18 @@ const accountsSchema = z
   })
   .strict();
 
+/** A file of its own, as `OWN_APPS_FILE` is, so an older build still reads `SIGN_INS_FILE` whole. */
+const APP_SCOPES_FILE = "mcp-sign-in-app-scopes.json";
+const appScopesSchema = z
+  .object({
+    apps: z.array(
+      z
+        .object({ id: z.string().min(1).max(48), scopes: z.array(z.string().min(1).max(128)) })
+        .strict(),
+    ),
+  })
+  .strict();
+
 /**
  * The longest scope this file keeps. An older build rejects the whole file
  * when a scope is longer, so this build never writes one past it, and a
@@ -280,7 +292,10 @@ export type McpSavedSignIn = z.infer<typeof signInSchema> & {
    * the sign-in. Kept in `ACCOUNTS_FILE`, never in `SIGN_INS_FILE`.
    */
   account?: string;
+  /** Its own app's only scopes. Kept in `APP_SCOPES_FILE`, never in `SIGN_INS_FILE`. */
+  appScopes?: readonly string[];
 };
+type StoredSignIn = Omit<McpSavedSignIn, "ownApp" | "account" | "appScopes">;
 
 const UNREADABLE = "[integrations] the MCP sign-ins file could not be read; using none";
 
@@ -292,9 +307,7 @@ function withoutOverlongScope(value: unknown): unknown {
   return rest;
 }
 
-function storedSignIn(
-  signIn: Omit<McpSavedSignIn, "ownApp" | "account">,
-): Omit<McpSavedSignIn, "ownApp" | "account"> {
+function storedSignIn(signIn: StoredSignIn): StoredSignIn {
   if (signIn.scope === undefined || signIn.scope.length <= SCOPE_MAX) return signIn;
   const { scope: _over, ...rest } = signIn;
   return rest;
@@ -368,14 +381,28 @@ export class McpSignInStore {
     }
     const marked = this.readOwnApps();
     const accounts = this.readAccounts();
+    const appScopes = this.readAppScopes();
     return kept.map((signIn) => {
       const account = accounts.get(signIn.id);
+      const scopes = appScopes.get(signIn.id);
       return {
         ...signIn,
         ...(marked.has(signIn.id) ? { ownApp: true as const } : {}),
         ...(account ? { account } : {}),
+        ...(scopes ? { appScopes: scopes } : {}),
       };
     });
+  }
+
+  private readAppScopes(): Map<string, string[]> {
+    try {
+      const raw = readFileSync(join(this.root, APP_SCOPES_FILE), "utf8");
+      return new Map(
+        appScopesSchema.parse(JSON.parse(raw)).apps.map((entry) => [entry.id, entry.scopes]),
+      );
+    } catch {
+      return new Map();
+    }
   }
 
   private readAccounts(): Map<string, string> {
@@ -411,7 +438,9 @@ export class McpSignInStore {
     );
     this.writeWhole(SIGN_INS_FILE, {
       signIns: [
-        ...signIns.map(({ ownApp: _mark, account: _account, ...signIn }) => storedSignIn(signIn)),
+        ...signIns.map(({ ownApp: _mark, account: _account, appScopes: _scopes, ...signIn }) =>
+          storedSignIn(signIn),
+        ),
         ...this.unread,
       ],
     });
@@ -419,6 +448,11 @@ export class McpSignInStore {
     else rmSync(join(this.root, OWN_APPS_FILE), { force: true });
     if (accounts.length > 0) this.writeWhole(ACCOUNTS_FILE, { accounts });
     else rmSync(join(this.root, ACCOUNTS_FILE), { force: true });
+    const apps = signIns.flatMap((signIn) =>
+      signIn.appScopes ? [{ id: signIn.id, scopes: signIn.appScopes }] : [],
+    );
+    if (apps.length > 0) this.writeWhole(APP_SCOPES_FILE, { apps });
+    else rmSync(join(this.root, APP_SCOPES_FILE), { force: true });
   }
 
   private writeWhole(name: string, value: unknown): void {

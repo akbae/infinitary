@@ -1,9 +1,9 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { INTEGRATION_NAME_MAX } from "@shared/integrations";
-import { SLACK_MCP_ADDRESS, SLACK_NAME, slackCreateAppPage } from "@shared/slack";
+import { INTEGRATION_NAME_MAX, mcpOwnAppReturn } from "@shared/integrations";
+import { SLACK_MCP_ADDRESS, SLACK_NAME, slackCreateAppPage, slackScopesIn } from "@shared/slack";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { Button, Input } from "../design";
+import { Button, Input, TextArea } from "../design";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { addSigningIn, type McpFormWait } from "./McpAddForm";
 
@@ -18,6 +18,7 @@ import { addSigningIn, type McpFormWait } from "./McpAddForm";
 export function SlackSetup({
   name: named,
   attempts,
+  scopesOffered,
   waiting,
   onSigningIn,
   onAdded,
@@ -27,6 +28,7 @@ export function SlackSetup({
   name: string | undefined;
   /** The home names a sign-in's attempt, so each connect makes its own. */
   attempts: boolean;
+  scopesOffered: boolean;
   /** The sign-in its connect waits on, which takes the place of Connect and Cancel. */
   waiting: ReactNode;
   onSigningIn: (attempt: Omit<McpFormWait, "form"> | null) => void;
@@ -40,14 +42,21 @@ export function SlackSetup({
   const [name, setName] = useState(named || SLACK_NAME);
   const [clientId, setClientId] = useState("");
   const [clientSecret, setClientSecret] = useState("");
+  const [pasted, setPasted] = useState("");
   const [connecting, setConnecting] = useState(false);
   const [problem, setProblem] = useState("");
   useEffect(() => {
     box.current?.focus();
   }, []);
   const nameTooLong = name.trim().length > INTEGRATION_NAME_MAX;
+  const scopes = slackScopesIn(pasted);
+  const noScopes = pasted.trim() !== "" && scopes.length === 0;
   const ready =
-    name.trim() !== "" && !nameTooLong && clientId.trim() !== "" && clientSecret.trim() !== "";
+    name.trim() !== "" &&
+    !nameTooLong &&
+    clientId.trim() !== "" &&
+    clientSecret.trim() !== "" &&
+    !noScopes;
 
   const connect = async (event: FormEvent) => {
     event.preventDefault();
@@ -58,7 +67,11 @@ export function SlackSetup({
       onAdded(
         await addSigningIn({
           server: { name, runs: SLACK_MCP_ADDRESS },
-          app: { clientId: clientId.trim(), clientSecret: clientSecret.trim() },
+          app: {
+            clientId: clientId.trim(),
+            clientSecret: clientSecret.trim(),
+            ...(scopes.length > 0 ? { scopes } : {}),
+          },
           attempts,
           onSigningIn,
         }),
@@ -132,6 +145,38 @@ export function SlackSetup({
                 onChange={(event) => setClientSecret(event.target.value)}
               />
             </div>
+            {scopesOffered && (
+              <div className="fm-forges-field">
+                <label htmlFor={`${ids}-scopes`}>{m.integrationsSlackSetupScopes()}</label>
+                <TextArea
+                  mono
+                  id={`${ids}-scopes`}
+                  value={pasted}
+                  autoComplete="off"
+                  spellCheck={false}
+                  disabled={connecting}
+                  aria-invalid={noScopes || undefined}
+                  aria-describedby={`${ids}-scopes-note`}
+                  data-integration-slack-scopes=""
+                  onChange={(event) => setPasted(event.target.value)}
+                />
+                <span
+                  id={`${ids}-scopes-note`}
+                  data-integration-slack-scopes-note=""
+                  style={{
+                    fontSize: "var(--text-xs)",
+                    color: noScopes ? "var(--danger)" : "var(--fg-3)",
+                    marginBottom: "var(--space-2)",
+                  }}
+                >
+                  {noScopes
+                    ? m.integrationsSlackSetupScopesNone()
+                    : scopes.length > 0
+                      ? m.integrationsSlackSetupScopesAsks({ scopes: scopes.join(" ") })
+                      : m.integrationsSlackSetupScopesHint({ address: mcpOwnAppReturn() })}
+                </span>
+              </div>
+            )}
             <div className="fm-forges-field">
               <label htmlFor={`${ids}-name`}>{m.integrationsSlackSetupName()}</label>
               <Input

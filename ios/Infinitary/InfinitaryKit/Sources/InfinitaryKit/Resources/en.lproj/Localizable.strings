@@ -2390,6 +2390,10 @@
 "integrationsSlackSetupLead" = "Slack lets an app like Infinitary in only through an app made in your workspace. Slack's page arrives filled in, and it takes about two minutes.";
 "integrationsSlackSetupName" = "Name in Infinitary";
 "integrationsSlackSetupOpenPage" = "Open Slack's page";
+"integrationsSlackSetupScopes" = "User Token Scopes of an app you already have (optional)";
+"integrationsSlackSetupScopesAsks" = "The sign-in will ask only for: %1$@";
+"integrationsSlackSetupScopesHint" = "Leave this empty for the app Slack's page makes. For an app you already have, paste the User Token Scopes from its OAuth & Permissions page, and the sign-in asks only for those. That app also needs the Redirect URL %1$@ and its MCP server turned on.";
+"integrationsSlackSetupScopesNone" = "Nothing here is one of the User Token Scopes Slack's server uses, such as channels:history. Paste the list from the app's OAuth & Permissions page.";
 "integrationsSlackSetupStays" = "Infinitary keeps the Client Secret in Secrets on this computer. Your brain and your crew never see it.";
 "integrationsSlackSetupStepAdmin" = "If your workspace needs an admin to approve new apps, Slack asks them. Wait for their approval before you connect.";
 "integrationsSlackSetupStepConnect" = "Press Connect, then sign in to Slack in your browser and press Allow.";

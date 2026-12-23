@@ -19,7 +19,7 @@ source:
   "#a-server-that-asks-you-to-sign-in":
     "d9e9e48f6b18ccb1"
   "#slack":
-    "ac4e0d07820e5b76"
+    "4216bb459781fb23"
   "#x":
     "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
@@ -264,6 +264,10 @@ Infinitary 會把這個登入保存在 [機密](/zh-hant/secrets/) 裡，並自�
 3. 如果你的工作區要求管理員核准新應用程式，請等待核准。
 4. 在應用程式的 **Basic Information** 頁面，把它的 **Client ID** 和 **Client Secret** 複製到設定中。
 5. 按下 **連線**，在瀏覽器中登入 Slack，然後按 **Allow**。
+
+要連線你已有的應用程式，請跳過第 2 步，把它的 **OAuth & Permissions** 頁面上的 **User Token Scopes** 貼到設定中。
+登入時就只要求這些，因此 Slack 不會要求新的核准，Slack 也只提供這些權限涵蓋的功能。
+該應用程式還需要 Redirect URL `http://localhost:47613/callback`，並開啟它的 MCP 伺服器。
 
 Infinitary 把 Client Secret 保存在[機密](/zh-hant/secrets/)中，你的大副和船員永遠看不到它。
 Slack 的操作在 Slack 中以你的身分進行。

@@ -19,7 +19,7 @@ source:
   "#a-server-that-asks-you-to-sign-in":
     "d9e9e48f6b18ccb1"
   "#slack":
-    "ac4e0d07820e5b76"
+    "4216bb459781fb23"
   "#x":
     "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
@@ -264,6 +264,10 @@ Remover o servidor esquece o login e o encerra no serviço, quando o serviço pe
 3. Se o seu workspace exige que um administrador aprove apps novos, espere a aprovação.
 4. Na página **Basic Information** do app, copie o **Client ID** e o **Client Secret** dele para a configuração.
 5. Pressione **Conectar**, entre no Slack no navegador e pressione **Allow**.
+
+Para conectar um app que você já tem, pule o passo 2 e cole na configuração os **User Token Scopes** dele, da página **OAuth & Permissions**.
+O login então pede só esses, de modo que o Slack não pede nova aprovação, e o Slack oferece só o que esses scopes cobrem.
+Esse app também precisa da Redirect URL `http://localhost:47613/callback` e do servidor MCP dele ativado.
 
 O Infinitary guarda o Client Secret em [Segredos](/pt-br/secrets/), e seu imediato e sua tripulação nunca o veem.
 As ações do Slack agem no Slack como você.

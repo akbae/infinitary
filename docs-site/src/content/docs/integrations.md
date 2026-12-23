@@ -228,6 +228,10 @@ Removing the server forgets the sign-in, and ends it at the service where the se
 4. On the app's **Basic Information** page, copy its **Client ID** and **Client Secret** into the setup.
 5. Press **Connect**, sign in to Slack in your browser and press **Allow**.
 
+To connect an app you already have, skip step 2 and paste its **User Token Scopes**, from its **OAuth & Permissions** page, into the setup.
+The sign-in then asks only for those, so Slack asks for no new approval, and Slack offers only what those scopes cover.
+That app also needs the Redirect URL `http://localhost:47613/callback` and its MCP server turned on.
+
 Infinitary keeps the Client Secret in [Secrets](/secrets/), and your first mate and your crew never see it.
 Slack's actions act in Slack as you.
 Searching and reading read, sending or scheduling a message and sharing a file send, and everything else, such as a reaction or a canvas, changes.

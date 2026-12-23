@@ -2848,6 +2848,10 @@
     <string name="integrationsSlackSetupLead">Slack ne laisse entrer une app comme Infinitary que par une app créée dans votre espace de travail. La page de Slack arrive remplie, et cela prend environ deux minutes.</string>
     <string name="integrationsSlackSetupName">Nom dans Infinitary</string>
     <string name="integrationsSlackSetupOpenPage">Ouvrir la page de Slack</string>
+    <string name="integrationsSlackSetupScopes">User Token Scopes d’une app que vous avez déjà (facultatif)</string>
+    <string name="integrationsSlackSetupScopesAsks">La connexion ne demandera que : %1$s</string>
+    <string name="integrationsSlackSetupScopesHint">Laissez ce champ vide pour l’app que crée la page de Slack. Pour une app que vous avez déjà, collez les User Token Scopes de sa page OAuth &amp; Permissions, et la connexion ne demandera que ceux-là. Cette app a aussi besoin de la Redirect URL %1$s et de son serveur MCP activé.</string>
+    <string name="integrationsSlackSetupScopesNone">Rien ici ne fait partie des User Token Scopes qu’utilise le serveur de Slack, comme channels:history. Collez la liste de la page OAuth &amp; Permissions de l’app.</string>
     <string name="integrationsSlackSetupStays">Infinitary garde le Client Secret dans Secrets sur cet ordinateur. Votre second et votre équipage ne le voient jamais.</string>
     <string name="integrationsSlackSetupStepAdmin">Si votre espace de travail exige qu\'un administrateur approuve les nouvelles apps, Slack le lui demande. Attendez son accord avant de vous connecter.</string>
     <string name="integrationsSlackSetupStepConnect">Appuyez sur Connecter, puis connectez-vous à Slack dans votre navigateur et appuyez sur Allow.</string>

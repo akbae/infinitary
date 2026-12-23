@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "slack-existing-app-scopes",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Connect Slack with an app you already have",
+      "body": "Slack's setup in Settings → Integrations now takes the User Token Scopes of an app you already have, pasted from its OAuth & Permissions page. The sign-in then asks only for those, so Slack asks for no reinstall or new admin approval, and Slack offers only what those scopes cover. Leave the field empty for the app Slack's page makes, which asks as before.",
+      "picture": {
+        "dark": "slack-existing-app-scopes-dark.webp",
+        "light": "slack-existing-app-scopes-light.webp",
+        "alt": "Slack's setup in Settings → Integrations with a User Token Scopes field under Client Secret, holding a pasted list, and a line below naming the scopes the sign-in will ask for"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

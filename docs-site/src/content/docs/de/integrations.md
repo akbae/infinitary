@@ -19,7 +19,7 @@ source:
   "#a-server-that-asks-you-to-sign-in":
     "d9e9e48f6b18ccb1"
   "#slack":
-    "ac4e0d07820e5b76"
+    "4216bb459781fb23"
   "#x":
     "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
@@ -264,6 +264,10 @@ Wenn du den Server entfernst, vergisst Infinitary die Anmeldung und beendet sie 
 3. Wenn in deinem Workspace ein Admin neue Apps genehmigen muss, warte auf die Genehmigung.
 4. Kopiere auf der Seite **Basic Information** der App ihre **Client ID** und ihr **Client Secret** in die Einrichtung.
 5. Drück **Verbinden**, melde dich im Browser bei Slack an und drück **Allow**.
+
+Um eine App zu verbinden, die du schon hast, überspring Schritt 2 und füge ihre **User Token Scopes** von ihrer Seite **OAuth & Permissions** in die Einrichtung ein.
+Die Anmeldung fragt dann nur nach diesen, sodass Slack keine neue Genehmigung verlangt, und Slack bietet nur an, was diese Scopes abdecken.
+Diese App braucht außerdem die Redirect URL `http://localhost:47613/callback` und einen eingeschalteten MCP-Server.
 
 Infinitary bewahrt das Client Secret in [Geheimnisse](/de/secrets/) auf, und dein erster Offizier und deine Crew sehen es nie.
 Die Aktionen von Slack handeln in Slack als du.

@@ -2390,6 +2390,10 @@
 "integrationsSlackSetupLead" = "Slack は、ワークスペースで作られたアプリを通してのみ Infinitary のようなアプリを受け入れます。Slack のページは記入済みで開き、2 分ほどで終わります。";
 "integrationsSlackSetupName" = "Infinitary での名前";
 "integrationsSlackSetupOpenPage" = "Slack のページを開く";
+"integrationsSlackSetupScopes" = "すでにあるアプリの User Token Scopes（任意）";
+"integrationsSlackSetupScopesAsks" = "サインインが求めるのは次だけです: %1$@";
+"integrationsSlackSetupScopesHint" = "Slack のページが作るアプリでは空のままにします。すでにあるアプリでは、その OAuth & Permissions ページの User Token Scopes を貼り付けると、サインインはそれだけを求めます。そのアプリには、Redirect URL %1$@ と、MCP サーバーをオンにすることも必要です。";
+"integrationsSlackSetupScopesNone" = "ここには、channels:history のような、Slack のサーバーが使う User Token Scopes がありません。アプリの OAuth & Permissions ページの一覧を貼り付けてください。";
 "integrationsSlackSetupStays" = "Infinitary は Client Secret をこのコンピュータのシークレットに保管します。一等航海士と乗組員がそれを見ることはありません。";
 "integrationsSlackSetupStepAdmin" = "ワークスペースで新しいアプリに管理者の承認が必要な場合、Slack が管理者に依頼します。承認されてから接続してください。";
 "integrationsSlackSetupStepConnect" = "接続を押し、ブラウザで Slack にサインインして Allow を押します。";

@@ -19,7 +19,7 @@ source:
   "#a-server-that-asks-you-to-sign-in":
     "d9e9e48f6b18ccb1"
   "#slack":
-    "ac4e0d07820e5b76"
+    "4216bb459781fb23"
   "#x":
     "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
@@ -264,6 +264,10 @@ Google تسجيل دخول واحد لكل من Gmail وCalendar وDrive وDocs 
 3. إذا كانت مساحة عملك تحتاج إلى موافقة مسؤول على التطبيقات الجديدة، فانتظر موافقته.
 4. في صفحة **Basic Information** للتطبيق، انسخ **Client ID** و**Client Secret** الخاصين به إلى الإعداد.
 5. اضغط **اتصال**، وسجّل الدخول إلى Slack في متصفحك، ثم اضغط **Allow**.
+
+لربط تطبيق لديك من قبل، تخطَّ الخطوة 2 والصق في الإعداد الـ **User Token Scopes** الخاصة به من صفحة **OAuth & Permissions**.
+عندها يطلب تسجيل الدخول هذه فقط، فلا يطلب Slack موافقة جديدة، ولا يقدّم Slack إلا ما تغطيه هذه الأذونات.
+يحتاج ذلك التطبيق أيضًا إلى الـ Redirect URL `http://localhost:47613/callback` وإلى تشغيل خادم MCP فيه.
 
 يحفظ Infinitary الـ Client Secret في [الأسرار](/ar/secrets/)، ولا يراه نائب القبطان ولا الطاقم أبدًا.
 تعمل إجراءات Slack في Slack باسمك.

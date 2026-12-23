@@ -119,6 +119,7 @@ export const MCP_OWN_APPS = contractChange("mcp-own-app");
 export const MCP_OWN_APP_TOKEN_HOST = contractChange("mcp-own-app-token-host");
 /** X's row: its credits line and a second row's kept app (`x-integration.md`). */
 export const X_INTEGRATION = contractChange("x-integration");
+export const OWN_APP_SCOPES = contractChange("own-app-scopes");
 
 /** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");

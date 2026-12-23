@@ -210,6 +210,7 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * (docs/integrations.md, "X").
      */
     xIntegration: z.literal(true).optional(),
+    ownAppScopes: z.literal(true).optional(),
     homeUsageTaskSort: z.literal(true).optional(),
     /**
      * What this Mac's cards ask of the first mate there, read from its latest

@@ -24389,6 +24389,7 @@ ${events}` : prompt;
        * (docs/integrations.md, "X").
        */
       xIntegration: literal(true).optional(),
+      ownAppScopes: literal(true).optional(),
       homeUsageTaskSort: literal(true).optional(),
       /**
        * What this Mac's cards ask of the first mate there, read from its latest

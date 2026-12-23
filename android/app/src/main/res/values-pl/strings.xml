@@ -2939,6 +2939,10 @@
     <string name="integrationsSlackSetupLead">Slack wpuszcza aplikację taką jak Infinitary tylko przez aplikację utworzoną w twojej przestrzeni roboczej. Strona Slacka otwiera się już wypełniona, a całość zajmuje około dwóch minut.</string>
     <string name="integrationsSlackSetupName">Nazwa w Infinitary</string>
     <string name="integrationsSlackSetupOpenPage">Otwórz stronę Slacka</string>
+    <string name="integrationsSlackSetupScopes">User Token Scopes aplikacji, którą już masz (opcjonalnie)</string>
+    <string name="integrationsSlackSetupScopesAsks">Logowanie poprosi tylko o: %1$s</string>
+    <string name="integrationsSlackSetupScopesHint">Zostaw to pole puste dla aplikacji, którą tworzy strona Slacka. Dla aplikacji, którą już masz, wklej User Token Scopes z jej strony „OAuth &amp; Permissions”, a logowanie poprosi tylko o nie. Ta aplikacja potrzebuje też Redirect URL %1$s i włączonego serwera MCP.</string>
+    <string name="integrationsSlackSetupScopesNone">Nic tutaj nie należy do User Token Scopes, których używa serwer Slacka, takich jak channels:history. Wklej listę ze strony „OAuth &amp; Permissions” aplikacji.</string>
     <string name="integrationsSlackSetupStays">Infinitary przechowuje Client Secret w Sekretach na tym komputerze. Twój pierwszy oficer i twoja załoga nigdy go nie widzą.</string>
     <string name="integrationsSlackSetupStepAdmin">Jeśli w twojej przestrzeni roboczej nowe aplikacje musi zatwierdzić administrator, Slack go o to poprosi. Zaczekaj na zatwierdzenie, zanim się połączysz.</string>
     <string name="integrationsSlackSetupStepConnect">Naciśnij „Połącz”, a potem zaloguj się do Slacka w przeglądarce i naciśnij „Allow”.</string>

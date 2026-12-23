@@ -19,7 +19,7 @@ source:
   "#a-server-that-asks-you-to-sign-in":
     "d9e9e48f6b18ccb1"
   "#slack":
-    "ac4e0d07820e5b76"
+    "4216bb459781fb23"
   "#x":
     "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
@@ -264,6 +264,10 @@ Gỡ bỏ máy chủ sẽ quên đăng nhập, và kết thúc nó tại dịch 
 3. Nếu workspace của bạn cần quản trị viên duyệt ứng dụng mới, hãy chờ họ duyệt.
 4. Trên trang **Basic Information** của ứng dụng, sao chép **Client ID** và **Client Secret** của nó vào phần thiết lập.
 5. Nhấn **Kết nối**, đăng nhập Slack trong trình duyệt rồi nhấn **Allow**.
+
+Để kết nối một ứng dụng bạn đã có, hãy bỏ qua bước 2 và dán **User Token Scopes** của nó, từ trang **OAuth & Permissions**, vào phần thiết lập.
+Khi đó lần đăng nhập chỉ yêu cầu những quyền ấy, nên Slack không đòi duyệt lại, và Slack chỉ cung cấp những gì các quyền ấy cho phép.
+Ứng dụng đó cũng cần Redirect URL `http://localhost:47613/callback` và máy chủ MCP của nó được bật.
 
 Infinitary giữ Client Secret trong [Bí mật](/vi/secrets/), và thuyền phó cùng thủy thủ đoàn của bạn không bao giờ thấy được.
 Các thao tác của Slack hành động trong Slack với tư cách là bạn.

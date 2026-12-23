@@ -2939,6 +2939,10 @@
     <string name="integrationsSlackSetupLead">Slack пускает приложение вроде Infinitary только через приложение, созданное в вашем рабочем пространстве. Страница Slack открывается заполненной, это займёт около двух минут.</string>
     <string name="integrationsSlackSetupName">Название в Infinitary</string>
     <string name="integrationsSlackSetupOpenPage">Открыть страницу Slack</string>
+    <string name="integrationsSlackSetupScopes">User Token Scopes приложения, которое у вас уже есть (необязательно)</string>
+    <string name="integrationsSlackSetupScopesAsks">Вход запросит только: %1$s</string>
+    <string name="integrationsSlackSetupScopesHint">Оставьте поле пустым для приложения, которое создаёт страница Slack. Для приложения, которое у вас уже есть, вставьте User Token Scopes с его страницы OAuth &amp; Permissions, и вход запросит только их. Этому приложению также нужны Redirect URL %1$s и включённый сервер MCP.</string>
+    <string name="integrationsSlackSetupScopesNone">Здесь нет ни одного из User Token Scopes, которые использует сервер Slack, например channels:history. Вставьте список со страницы приложения OAuth &amp; Permissions.</string>
     <string name="integrationsSlackSetupStays">Infinitary хранит Client Secret в Секретах на этом компьютере. Ваш старпом и экипаж никогда его не видят.</string>
     <string name="integrationsSlackSetupStepAdmin">Если в вашем рабочем пространстве новые приложения одобряет администратор, Slack спросит его. Дождитесь одобрения, прежде чем подключаться.</string>
     <string name="integrationsSlackSetupStepConnect">Нажмите «Подключить», затем войдите в Slack в браузере и нажмите Allow.</string>
