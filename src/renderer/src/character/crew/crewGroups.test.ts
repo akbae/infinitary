@@ -2,7 +2,7 @@ import type { DeviceView } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../../../../tests/helpers/seededRandom";
-import { CLUSTER_LAYOUT, ComputerOrbits, HOME_COMPUTER } from "./computers";
+import { ComputerOrbits, HOME_COMPUTER } from "./computers";
 import {
   builtInProject,
   type CrewGroupingInput,
@@ -13,7 +13,7 @@ import {
 import { applyCrewEvent } from "./crewSignal";
 import { lightFrame, OUT_OF_FOCUS_LIGHT, restedLight } from "./focusLight";
 import type { CrewmateFrame, OrbitFrame } from "./orbit";
-import { CROWDED_PLANES, formationRadius, planePhase } from "./orbitalPlanes";
+import { CROWDED_PLANES, planePhase } from "./orbitalPlanes";
 
 // Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"), as
 // the captain approved it on INF-6955: the middle ring holds the only project
@@ -307,51 +307,50 @@ describe("the stage grouped by project", () => {
     },
   );
 
-  // The captain's ask for "some dividing borders" (docs/crew-orbits.md, "Project regions").
-  it("borders each project group's region beyond its outer orbit, with its name under the border, and no computer's group", () => {
-    const model = stage(["web-home", "web-studio", "shop-home", "web-away"]);
-    const frame = model.update(0, true);
-    const clusters = new Map(model.clusters().map((c) => [c.id, c]));
-    expect(frame.regions?.map((r) => r.id)).toEqual(["project:website", "project:shop"]);
-    for (const region of frame.regions ?? []) {
-      const cluster = clusters.get(region.id);
-      expect([region.x, region.y]).toEqual([cluster?.x, cluster?.y]);
-      // A wait ring on the outer orbit reaches 0.8 of a 23 px glyph at its nearest: 21.4 px.
-      expect(region.radius - (cluster?.radius ?? 0)).toBeGreaterThan(21.4);
-      expect(cluster?.labelY).toBeGreaterThan(region.y + region.radius);
-    }
-    const away = clusters.get("away-mac");
-    expect(away?.labelY).toBe((away?.y ?? 0) + (away?.radius ?? 0) + CLUSTER_LAYOUT.labelPx);
+  // The captain's ask to group by "the overarching task", which only the board knows (docs/crew-orbits.md, "Overarching task colors").
+  it("seats a crewmate in the group the board names for it, whatever project its change names", () => {
+    const model = stage(["web-home", "shop-home", "web-studio"]);
+    const keyedToScratch: FmEvent = {
+      type: "task_changed",
+      taskId: "web-studio",
+      key: "SCR-2",
+      kind: "work",
+      status: "active",
+      from: "active",
+      activity: "running",
+      tier: null,
+      reviewOf: null,
+      executionDeviceId: "studio",
+      projectId: "scratch",
+      closedReason: null,
+      seq: 2,
+    };
+    applyCrewEvent(model, keyedToScratch, 16);
+    model.update(16, true);
+    expect(model.groupOf("web-studio")).toBe("project:website");
   });
 
-  it("keeps every bordered region clear of the first mate's own formation, and each name clear of the region under it", () => {
-    const own = ["website", "shop", "docs", "tools"].map((id) => ({
-      id,
-      name: id,
-      builtIn: false,
-    }));
-    const crew = own.flatMap(({ id }) => [`${id}-1-home`, `${id}-2-home`]);
-    const model = stage([...crew, "scratch-studio"], null, {
-      ...input(),
-      projects: [...PROJECTS.filter((p) => p.builtIn), ...own],
-      projectOf: (id) => (id === "scratch-studio" ? "scratch" : id.split("-")[0]),
-    });
-    const regions = model.update(0, true).regions ?? [];
-    expect(regions).toHaveLength(4);
-    const labelY = new Map(model.clusters().map((c) => [c.id, c.labelY]));
-    const homeEdge = formationRadius(1) + CLUSTER_LAYOUT.glyphPx;
-    // A name is one line of the 11 px label at the body's 1.55 leading.
-    const NAME_PX = 17.05;
-    let stacked = 0;
-    for (const upper of regions) {
-      expect(Math.hypot(upper.x, upper.y) - upper.radius).toBeGreaterThan(homeEdge);
-      for (const lower of regions) {
-        if (lower.x !== upper.x || lower.y <= upper.y) continue;
-        stacked += 1;
-        expect((labelY.get(upper.id) ?? 0) + NAME_PX).toBeLessThan(lower.y - lower.radius);
+  // The captain's ask: "rather than a circle containing the workers, can the orbit be lightly highlighted" (docs/crew-orbits.md, "Group orbits").
+  it("names each project group's orbits for the painter, every crewmate of the group on one of them, and no computer's group", () => {
+    const model = stage(["web-home", "web-studio", "shop-home", "web-away"]);
+    const frame = model.update(0, true);
+    expect(frame.groupOrbits?.map((group) => group.id)).toEqual([
+      "project:website",
+      "project:shop",
+    ]);
+    for (const group of frame.groupOrbits ?? []) {
+      const crew = frame.crew.filter((c) => c.computerId === group.id);
+      expect(crew.length).toBeGreaterThan(0);
+      for (const c of crew) {
+        const onOrbit = group.orbits.map((o) => {
+          const [dx, dy] = [c.x - o.x, c.y - o.y];
+          const along = dx * Math.cos(o.angle) + dy * Math.sin(o.angle);
+          const across = -dx * Math.sin(o.angle) + dy * Math.cos(o.angle);
+          return Math.hypot(along / o.major, across / o.minor);
+        });
+        expect(Math.min(...onOrbit.map((r) => Math.abs(r - 1))), c.id).toBeLessThan(0.01);
       }
     }
-    expect(stacked).toBe(2);
   });
 
   // The captain's ask for "less movement" among the groups.

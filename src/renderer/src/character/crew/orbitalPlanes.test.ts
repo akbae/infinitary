@@ -472,7 +472,7 @@ describe("the black hole's rush", () => {
     });
   });
 
-  // The captain's ask for "less movement" among project groups (docs/crew-orbits.md, "Project regions").
+  // The captain's ask for "less movement" among project groups (docs/crew-orbits.md, "Group orbits").
   it("travels each orbit at the share of its pace the stage sets, from the very frame it is set, while every solid spins as before", () => {
     const [paced, steady] = [adaptive(), adaptive()];
     seed(paced, 48);

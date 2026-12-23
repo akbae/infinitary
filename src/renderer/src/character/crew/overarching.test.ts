@@ -2,7 +2,14 @@ import type { TaskView } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
 import type { CrewColors } from "./crewmate";
 import type { CrewmateFrame, OrbitFrame } from "./orbit";
-import { holdColors, type OverarchingColorState, overarchingTasks, tintFrame } from "./overarching";
+import type { CrewGroupingInput } from "./crewGroups";
+import {
+  groupingByOverarching,
+  holdColors,
+  type OverarchingColorState,
+  overarchingTasks,
+  tintFrame,
+} from "./overarching";
 
 // The captain's ask: "can we color code them", then "just by the logical group of work of the overarching task" (docs/crew-orbits.md, "Overarching task colors").
 
@@ -48,6 +55,55 @@ describe("the overarching task of each task on the board", () => {
   });
 });
 
+// The captain's asks to group "the logical group of work of the overarching task" (docs/crew-orbits.md, "Grouping the crew").
+describe("grouping by project with overarching tasks", () => {
+  const PROJECT_OF: Record<string, string> = {
+    images: "scratch",
+    "images-mcp": "scratch",
+    "images-mcp-review": "scratch",
+    release: "tpe",
+    alone: "scratch",
+  };
+  const input: CrewGroupingInput = {
+    grouping: "project",
+    projects: [
+      { id: "scratch", name: "Scratch", builtIn: true },
+      { id: "tpe", name: "tpe", builtIn: false },
+    ],
+    projectOf: (id) => PROJECT_OF[id],
+    focus: null,
+  };
+  const titled = [
+    { id: "images", title: "Run every image on scratch", shortTitle: "Scratch images" },
+    { id: "images-mcp", title: "Run the mcp image on scratch" },
+    { id: "ticket", title: "Plan the lead notes ticket" },
+    { id: "release", title: "Release the schema" },
+    { id: "alone", title: "Recount the tags" },
+  ];
+
+  it("adds a group named for each overarching task on the board, after the projects", () => {
+    expect(groupingByOverarching(input, titled, overarchingTasks(BOARD)).projects).toEqual([
+      { id: "scratch", name: "Scratch", builtIn: true },
+      { id: "tpe", name: "tpe", builtIn: false },
+      { id: "task:images", name: "Scratch images", builtIn: false },
+      { id: "task:ticket", name: "Plan the lead…", builtIn: false },
+    ]);
+  });
+
+  it("seats an overarching task and the crew under it in its group, and everyone else by project", () => {
+    const { projectOf } = groupingByOverarching(input, titled, overarchingTasks(BOARD));
+    expect(
+      ["images", "images-mcp", "images-mcp-review", "release", "alone"].map(projectOf),
+    ).toEqual(["task:images", "task:images", "task:images", "tpe", "scratch"]);
+  });
+
+  it("seats a part by its project while the board does not hold its overarching task", () => {
+    const parts = titled.filter((task) => task.id !== "images");
+    const { projectOf } = groupingByOverarching(input, parts, overarchingTasks(BOARD));
+    expect(projectOf("images-mcp")).toBe("scratch");
+  });
+});
+
 describe("holding a color for each overarching task on the stage", () => {
   it("gives arriving tasks the first free places", () => {
     const held = new Map<string, number>();
@@ -86,6 +142,14 @@ describe("the frame's crew in their overarching task's color", () => {
   };
   const overarching = overarchingTasks(BOARD);
   const overarchingOf = (id: string) => overarching.get(id);
+  const GROUP_OF: Record<string, string> = {
+    "images-mcp": "project:task:images",
+    "images-tpe": "project:task:images",
+    "images-mcp-review": "project:task:images",
+    "ticket-connector": "project:tpe",
+    release: "project:tpe",
+  };
+  const orbit = { x: 0, y: 0, major: 90, minor: 60, angle: 0 };
   const frame = {
     crew: [
       "images-mcp",
@@ -94,7 +158,8 @@ describe("the frame's crew in their overarching task's color", () => {
       "ticket-connector",
       "release",
       "alone",
-    ].map((id) => ({ id })) as CrewmateFrame[],
+    ].map((id) => ({ id, computerId: GROUP_OF[id] })) as CrewmateFrame[],
+    groupOrbits: ["project:task:images", "project:tpe"].map((id) => ({ id, orbits: [orbit] })),
   } as OrbitFrame;
   const fresh = (): OverarchingColorState => ({ held: new Map() });
   const tones = (tinted: OrbitFrame) =>
@@ -109,6 +174,14 @@ describe("the frame's crew in their overarching task's color", () => {
     expect(tinted["ticket-connector"]).not.toBe(tinted["images-mcp"]);
     expect(tinted.release).toBeUndefined();
     expect(tinted.alone).toBeUndefined();
+  });
+
+  // The captain's ask: "can the orbit be lightly highlighted with the containing color" (docs/crew-orbits.md, "Group orbits").
+  it("gives a group's orbits its crew's color when they share one, and none when they do not", () => {
+    const tinted = tintFrame(frame, overarchingOf, DARK, fresh());
+    const orbitTone = (id: string) => tinted.groupOrbits?.find((g) => g.id === id)?.tone?.join();
+    expect(orbitTone("project:task:images")).toBe(tones(tinted)["images-mcp"]);
+    expect(orbitTone("project:tpe")).toBeUndefined();
   });
 
   it("colors nobody without the board's tasks or the theme's ground", () => {

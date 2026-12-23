@@ -1,5 +1,7 @@
 import { overarchingColors } from "@shared/colorThemes";
 import type { TaskView } from "@shared/tasks";
+import { taskShortTitle } from "@shared/taskTitle";
+import type { CrewGroupingInput } from "./crewGroups";
 import type { CrewColors, Rgb } from "./crewmate";
 import type { OrbitFrame } from "./orbit";
 
@@ -40,6 +42,27 @@ export function overarchingTasks(
   return new Map([...tops].filter(([, top]) => withParts.has(top)));
 }
 
+/** By project, an overarching task and the crew under it sit in a group of their own, named for that task. */
+export function groupingByOverarching(
+  input: CrewGroupingInput,
+  tasks: readonly Pick<TaskView, "id" | "title" | "shortTitle">[],
+  overarching: ReadonlyMap<string, string>,
+): CrewGroupingInput {
+  const tops = new Set(overarching.values());
+  const groups = tasks
+    .filter((task) => tops.has(task.id))
+    .map((task) => ({ id: `task:${task.id}`, name: taskShortTitle(task), builtIn: false }));
+  const named = new Set(groups.map((group) => group.id));
+  return {
+    ...input,
+    projects: [...input.projects, ...groups],
+    projectOf: (taskId) => {
+      const group = `task:${overarching.get(taskId)}`;
+      return named.has(group) ? group : input.projectOf(taskId);
+    },
+  };
+}
+
 /** An overarching task keeps its place while it has a crewmate on stage; a new one takes the first free place and shares only once all are held. */
 export function holdColors(
   held: Map<string, number>,
@@ -76,12 +99,24 @@ export function tintFrame(
   }
   holdColors(state.held, new Set(ofCrew.values()), palette.length);
   if (ofCrew.size === 0) return frame;
+  const crew = frame.crew.map((cm) => {
+    const task = ofCrew.get(cm.id);
+    const tone = task === undefined ? undefined : palette[state.held.get(task) ?? -1];
+    return tone ? { ...cm, tone } : cm;
+  });
   return {
     ...frame,
-    crew: frame.crew.map((cm) => {
-      const task = ofCrew.get(cm.id);
-      const tone = task === undefined ? undefined : palette[state.held.get(task) ?? -1];
-      return tone ? { ...cm, tone } : cm;
-    }),
+    crew,
+    ...(frame.groupOrbits
+      ? {
+          groupOrbits: frame.groupOrbits.map((group) => {
+            const tones = new Set(
+              crew.filter((cm) => cm.computerId === group.id).map((cm) => cm.tone),
+            );
+            const [tone] = tones;
+            return tones.size === 1 && tone ? { ...group, tone } : group;
+          }),
+        }
+      : {}),
   };
 }

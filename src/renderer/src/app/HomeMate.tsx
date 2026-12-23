@@ -1,12 +1,12 @@
 import { HERE } from "@shared/deviceNames";
-import { memo, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { callOn, useCallStore } from "../call/callController";
 import { setCharacterBehindCards } from "../character/behindCards";
 import { CrewOrbit } from "../character/crew/CrewOrbit";
 import { builtInProject } from "../character/crew/crewGroups";
 import { crewOrbit } from "../character/crew/crewSignal";
 import type { SummaryRoom } from "../character/crew/hover";
-import { overarchingTasks } from "../character/crew/overarching";
+import { groupingByOverarching, overarchingTasks } from "../character/crew/overarching";
 import { useBoardProjects, useBoardTasks, useCrewBoard } from "../character/crew/useCrewBoard";
 import { requestStageClearedFidget } from "../character/emoteSignal";
 import { Firstmate } from "../character/Firstmate";
@@ -158,28 +158,30 @@ export const HomeMate = memo(function HomeMate() {
   // the middle.
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const projects = useBoardProjects();
+  const boardTasks = useBoardTasks();
+  const overarching = useMemo(() => overarchingTasks(boardTasks), [boardTasks]);
+  const overarchingOf = useCallback((taskId: string) => overarching.get(taskId), [overarching]);
   const grouping = useMemo(
     () =>
       crewGrouping !== "computer"
-        ? {
-            grouping: crewGrouping,
-            projects: projects.map((project) => ({
-              id: project.id,
-              name: project.name,
-              builtIn: builtInProject(project),
-            })),
-            projectOf: (taskId: string) => facts[taskId]?.task.projectId,
-            focus,
-          }
+        ? groupingByOverarching(
+            {
+              grouping: crewGrouping,
+              projects: projects.map((project) => ({
+                id: project.id,
+                name: project.name,
+                builtIn: builtInProject(project),
+              })),
+              projectOf: (taskId: string) => facts[taskId]?.task.projectId,
+              focus,
+            },
+            boardTasks,
+            overarching,
+          )
         : null,
-    [crewGrouping, projects, facts, focus],
+    [crewGrouping, projects, facts, focus, boardTasks, overarching],
   );
   useEffect(() => orbit.setGrouping(grouping), [orbit, grouping]);
-  const boardTasks = useBoardTasks();
-  const overarchingOf = useMemo(() => {
-    const overarching = overarchingTasks(boardTasks);
-    return (taskId: string) => overarching.get(taskId);
-  }, [boardTasks]);
   const openRecord = useShellStore((s) => s.openRecord);
   const theme = useShellStore((s) => s.theme);
   // Naming the colors for someone new (docs/first-launch.md): only once the

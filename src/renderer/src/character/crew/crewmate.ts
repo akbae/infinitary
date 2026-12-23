@@ -44,7 +44,7 @@ import { CONSTELLATION } from "./constellation";
 import { FIXED_STARS } from "./fixedStars";
 import type { DustMote } from "./largeFleet";
 import type { CrewmateFrame, DependencyLink, PacketFrame, ProgramFrame } from "./orbit";
-import type { RegionFrame } from "./orbitFrame";
+import type { GroupOrbits } from "./orbitFrame";
 
 export type Rgb = [number, number, number];
 export type CrewColors = {
@@ -430,23 +430,28 @@ function drawGlint(
   }
 }
 
-export const REGION = { line: 0.5, wash: 0.05 } as const;
+export const GROUP_ORBIT = { line: 0.34, halo: 0.07, haloPx: 7 } as const;
 
-export function drawRegion(
+export function drawGroupOrbits(
   ctx: CanvasRenderingContext2D,
-  region: RegionFrame,
+  group: GroupOrbits,
   cx: number,
   cy: number,
   colors: CrewColors,
 ): void {
-  const color = colors.quiet ?? colors.accent;
-  ctx.beginPath();
-  ctx.arc(cx + region.x, cy + region.y, region.radius, 0, TAU);
-  ctx.fillStyle = rgba(color, REGION.wash);
-  ctx.fill();
-  ctx.strokeStyle = rgba(color, REGION.line);
-  ctx.lineWidth = 1;
-  ctx.stroke();
+  const color = group.tone ?? colors.quiet ?? colors.accent;
+  for (const [alpha, width] of [
+    [GROUP_ORBIT.halo, GROUP_ORBIT.haloPx],
+    [GROUP_ORBIT.line, 1],
+  ] as const) {
+    ctx.strokeStyle = rgba(color, alpha);
+    ctx.lineWidth = width;
+    for (const orbit of group.orbits) {
+      ctx.beginPath();
+      ctx.ellipse(cx + orbit.x, cy + orbit.y, orbit.major, orbit.minor, orbit.angle, 0, TAU);
+      ctx.stroke();
+    }
+  }
 }
 
 /**

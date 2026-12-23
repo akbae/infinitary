@@ -5,7 +5,7 @@ import {
   crewmateLight,
   drawCrewmate,
   drawDependencyLink,
-  drawRegion,
+  drawGroupOrbits,
   solidFor,
   TIER_SOLIDS,
 } from "./crewmate";
@@ -125,6 +125,7 @@ function recordingContext() {
   let dash: number[] = [];
   const fills: { style: string; alpha: number }[] = [];
   const glows: string[] = [];
+  const ellipses: { x: number; y: number; major: number; minor: number; angle: number }[] = [];
   /** Every call in order, with its arguments: two identical logs paint identical pixels. */
   const log: string[] = [];
   const ctx = {
@@ -147,6 +148,9 @@ function recordingContext() {
       log.push(`A${x},${y},${r}`);
       arcs.push({ x, y, r, start, end });
     },
+    ellipse: (x: number, y: number, major: number, minor: number, angle: number) => {
+      ellipses.push({ x, y, major, minor, angle });
+    },
     fill: () => {
       fills.push({ style: String(ctx.fillStyle), alpha: ctx.globalAlpha });
       log.push(`F${String(ctx.fillStyle)}@${ctx.globalAlpha}`);
@@ -166,6 +170,7 @@ function recordingContext() {
     strokes,
     fills,
     glows,
+    ellipses,
     log,
     dashes,
     arcs,
@@ -383,15 +388,25 @@ describe("a crewmate in its overarching task's color", () => {
     expect(checks.glows).toEqual([]);
   });
 
-  it("borders a region with a hairline over a faint wash in the quiet color", () => {
-    const rec = recordingContext();
-    drawRegion(rec.ctx, { id: "project:atlas", x: 300, y: -40, radius: 120 }, 500, 400, {
+  // The captain's ask: "can the orbit be lightly highlighted with the containing color" (docs/crew-orbits.md, "Group orbits").
+  it("lights a group's orbits with a hairline over a faint halo, in its crew's color or the quiet one", () => {
+    const orbit = { x: 300, y: -40, major: 120, minor: 80, angle: 0.5 };
+    const toned = recordingContext();
+    drawGroupOrbits(toned.ctx, { id: "project:atlas", orbits: [orbit], tone }, 500, 400, colors);
+    expect(toned.ellipses).toEqual([
+      { x: 800, y: 360, major: 120, minor: 80, angle: 0.5 },
+      { x: 800, y: 360, major: 120, minor: 80, angle: 0.5 },
+    ]);
+    expect(toned.log).toEqual(["Srgba(104,202,120,0.07)@1/7", "Srgba(104,202,120,0.34)@1/1"]);
+    const quiet = recordingContext();
+    drawGroupOrbits(quiet.ctx, { id: "project:atlas", orbits: [orbit] }, 500, 400, {
       ...colors,
       quiet: [107, 115, 133],
     });
-    expect(rec.arcs).toEqual([{ x: 800, y: 360, r: 120, start: 0, end: 2 * Math.PI }]);
-    expect(rec.fills.map((f) => f.style)).toEqual(["rgba(107,115,133,0.05)"]);
-    expect(rec.strokes.map((s) => s.style)).toEqual(["rgba(107,115,133,0.5)"]);
+    expect(quiet.strokes.map((s) => s.style)).toEqual([
+      "rgba(107,115,133,0.07)",
+      "rgba(107,115,133,0.34)",
+    ]);
   });
 });
 

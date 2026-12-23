@@ -352,7 +352,8 @@ function lift(color: string, ground: string, floor: number, dark: boolean) {
 
 /** OKLCH; hues keep these degrees from the hot color, which says working, and from the accent, which says a task of its own. */
 export const OVERARCHING_COLORS = {
-  order: [1, 5, 3, 7, 0, 4, 2, 6],
+  /** The first places sit far from the accent and each other on Dark and on Light, so a few tasks read apart. */
+  order: [0, 5, 7, 2, 1, 3, 4, 6],
   chroma: 0.15,
   lightness: { dark: 0.76, light: 0.55 },
   fromHot: 50,

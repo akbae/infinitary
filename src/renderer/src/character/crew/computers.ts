@@ -26,6 +26,7 @@ import {
   type OrbitFrame,
   type PacketDirection,
 } from "./orbit";
+import type { GroupOrbits } from "./orbitFrame";
 import { formationRadius } from "./orbitalPlanes";
 
 export const HOME_COMPUTER = HOME_GROUP;
@@ -56,9 +57,6 @@ export const CLUSTER_LAYOUT = {
   labelPx: 20,
   /** Room for that name between stacked clusters, on top of the gap, px. */
   stackPx: 22,
-  /** Clears a wait ring on the outer orbit, 21.4 px at its nearest. */
-  borderPx: 26,
-  borderLabelPx: 4,
   projectPace: 0.25,
   /** Clear air the scene keeps from the room's sides, px... */
   sideMarginPx: 24,
@@ -89,7 +87,6 @@ export type ComputerCluster = {
   /** The cluster's outer orbit as painted, px. */
   radius: number;
 };
-const borderOf = (id: string) => (id.startsWith(PROJECT_GROUP) ? CLUSTER_LAYOUT.borderPx : 0);
 /** Where a cluster is headed, and its springs that carry it there. */
 type Seat = { x: Spring; y: Spring; radius: number };
 type LocalOrbit = {
@@ -149,11 +146,10 @@ export class ComputerOrbits extends CrewOrbit {
    */
   setGrouping(grouping: CrewGroupingInput | null): void {
     this.boardProjectOf = grouping?.projectOf ?? (() => undefined);
-    // A task's change is committed before the board that names its project is
-    // pushed, so its word on the project is the newer one.
+    // Only the board knows a task's overarching task, whose group seats it; the change's word serves until the board arrives.
     this.grouping = grouping && {
       ...grouping,
-      projectOf: (id) => this.projectIds.get(id) ?? grouping.projectOf(id),
+      projectOf: (id) => grouping.projectOf(id) ?? this.projectIds.get(id),
     };
     this.regroup();
   }
@@ -391,7 +387,7 @@ export class ComputerOrbits extends CrewOrbit {
     const targets = new Map<string, { x: number; y: number; radius: number }>();
     const wing = (list: typeof seated, side: 1 | -1) => {
       if (list.length === 0) return;
-      const widest = Math.max(...list.map((peer) => radiusOf(peer.id) + borderOf(peer.id)));
+      const widest = Math.max(...list.map((peer) => radiusOf(peer.id)));
       const step = 2 * widest + CLUSTER_LAYOUT.gapPx + CLUSTER_LAYOUT.stackPx;
       const x = side * (homeEdge + CLUSTER_LAYOUT.gapPx + widest);
       list.forEach((peer, j) => {
@@ -461,12 +457,7 @@ export class ComputerOrbits extends CrewOrbit {
         ...peer,
         x,
         y,
-        labelY:
-          y +
-          seat.radius +
-          (borderOf(peer.id)
-            ? borderOf(peer.id) + CLUSTER_LAYOUT.borderLabelPx
-            : CLUSTER_LAYOUT.labelPx),
+        labelY: y + seat.radius + CLUSTER_LAYOUT.labelPx,
         radius: seat.radius,
       });
     }
@@ -492,9 +483,14 @@ export class ComputerOrbits extends CrewOrbit {
     let halfHeight = 1;
     for (const cluster of clusters) {
       if (cluster.id === HOME_COMPUTER) continue;
-      const reach = cluster.radius + borderOf(cluster.id);
-      halfWidth = Math.max(halfWidth, Math.abs(cluster.x) + reach + CLUSTER_LAYOUT.sideMarginPx);
-      halfHeight = Math.max(halfHeight, Math.abs(cluster.y) + reach + CLUSTER_LAYOUT.endMarginPx);
+      halfWidth = Math.max(
+        halfWidth,
+        Math.abs(cluster.x) + cluster.radius + CLUSTER_LAYOUT.sideMarginPx,
+      );
+      halfHeight = Math.max(
+        halfHeight,
+        Math.abs(cluster.y) + cluster.radius + CLUSTER_LAYOUT.endMarginPx,
+      );
     }
     return { halfWidth, halfHeight };
   }
@@ -739,6 +735,7 @@ export class ComputerOrbits extends CrewOrbit {
     const frames: OrbitFrame[] = [
       { ...legacy, crew: legacy.crew.map((c) => ({ ...c, computerId: HOME_COMPUTER })) },
     ];
+    const groupOrbits: GroupOrbits[] = [];
     // Read before the orbits step: a project group's last fall home landing
     // in this step takes the group off the stage, and its cue must still go.
     const cueing = this.multiple;
@@ -843,6 +840,8 @@ export class ComputerOrbits extends CrewOrbit {
         packets: computer.reachable ? frame.packets : [],
       };
       frames.push(frame);
+      if (computer.id.startsWith(PROJECT_GROUP))
+        groupOrbits.push({ id: computer.id, orbits: frame.orbits });
     }
     if (!this.multiple) {
       if (!cueing) this.clusterCues = [];
@@ -852,9 +851,7 @@ export class ComputerOrbits extends CrewOrbit {
       ...legacy,
       clustered: true,
       scene: this.sceneNeed(clusters),
-      regions: clusters.flatMap((c) =>
-        borderOf(c.id) ? [{ id: c.id, x: c.x, y: c.y, radius: c.radius + borderOf(c.id) }] : [],
-      ),
+      groupOrbits,
       crew: frames.flatMap((f) => f.crew).sort((a, b) => a.depth - b.depth),
       orbits: frames.flatMap((f) => f.orbits),
       packets: frames.flatMap((f) => f.packets),

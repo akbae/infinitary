@@ -289,6 +289,18 @@ describe("the overarching task colors", () => {
     ] as const)
       expect(colorDistance(a, b)).toBeGreaterThanOrEqual(0.12);
   });
+
+  // A task of its own wears the accent, so the first tasks' colors must not pass for it.
+  it("opens with colors far from the accent on Dark and on Light", () => {
+    for (const base of ["dark", "light"] as const) {
+      const t = shippedTokens(base);
+      for (const color of paletteOf(t).slice(0, 3))
+        expect(
+          colorDistance(color, t["--wire-accent"] ?? ""),
+          `${base} ${color}`,
+        ).toBeGreaterThanOrEqual(0.12);
+    }
+  });
 });
 
 describe("working out a theme", () => {

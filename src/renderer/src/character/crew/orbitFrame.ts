@@ -151,13 +151,8 @@ export type ProgramFrame = {
   rings: Array<Array<{ x: number; y: number; near: boolean }>>;
 };
 
-/** A project group's border, its center in px from the Firstmate's. */
-export type RegionFrame = {
-  id: string;
-  x: number;
-  y: number;
-  radius: number;
-};
+/** A project group's occupied orbits, lit in the color its crew share (./overarching.ts). */
+export type GroupOrbits = { id: string; orbits: OrbitPath[]; tone?: [number, number, number] };
 
 export type OrbitFrame = {
   /** Multi-computer fitted scene; absent on the unchanged single-computer path. */
@@ -168,7 +163,7 @@ export type OrbitFrame = {
    * the width to the room the panels leave (./sceneFrame.ts).
    */
   scene?: { halfWidth: number; halfHeight: number };
-  regions?: RegionFrame[];
+  groupOrbits?: GroupOrbits[];
   crew: CrewmateFrame[];
   /**
    * The occupied orbits: one for each plane a crewmate that is not leaving

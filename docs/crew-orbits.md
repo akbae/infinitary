@@ -214,7 +214,8 @@ The rule is `groupPlanOf` and `groupOf` in `character/crew/crewGroups.ts`, pure 
 - With No grouping, every other crewmate sits on the first mate's ring, which has no name (the captain: "everything grouped under the default first mate cluster"); no board is needed, and the rest of this list is By project's.
 - The built-in projects, Scratch and the app's own workspace (`builtInProject`: no repository, or a `personal` one), always sit with the first mate (the captain: "the default built-in projects should always stay with first mate").
 - So does the middle project: the only project of the person's own with crew outside an away computer's frozen group, else the window's focused project, else none (the captain's written-in answer).
-- A starting crewmate takes its project's group from its first frame: its start's change (`task_changed`'s `projectId`) names its project ahead of the board, which is pushed after it, and the stage prefers the change's word (`ComputerOrbits.setProject`).
+- On the desktop stage, an overarching task ("Overarching task colors" below) and every crewmate under it sit in a group of their own, `project:task:` and the task's id, named for the task's short title and seated after the projects, even when the task sits in Scratch (`groupingByOverarching` in `character/crew/overarching.ts`); the phones keep the project groups.
+- A starting crewmate takes its project's group from its first frame: its start's change (`task_changed`'s `projectId`) names its project until the board, which is pushed after it, arrives; the board's word then wins, since only the board knows a task's overarching task (`ComputerOrbits.setGrouping`, `setProject`).
 - A crewmate whose project nothing names yet, as when an older core's change carries no project and its spawn arrives before its board row, keeps its computer's group until the row arrives; the others keep theirs.
 - A crewmate the board has named a project for keeps the group it sits in, a project group or the first mate's ring, when the board stops naming it, as when a closing task's row goes before its fall home starts, so it falls home from there (`ComputerOrbits.groupOf`); one the board has never named still follows its computer's group, so a late placement moves it.
 - Every other crewmate sits in its project's group, `project:` and the project's id, named for the project and seated in the board's order.
@@ -226,7 +227,7 @@ A project group whose last crewmate is leaving stays on the stage until its fall
 With one group of the person's own, or No grouping, and nothing away, everyone sits on the first mate's ring and the stage is the single-computer one.
 Until the board names any project, as before the first board or with an older home, By project stays grouped by computer.
 By project, while a crewmate's summary is open, the light falls on its computer's crew across every group (the captain's answer: "Its computer's crew, across every group"; `restedLight` with the stage's `computerOf`), in place of its project's.
-`crewGroups.test.ts` holds the rule and the stage: one project across two computers in one group, an away computer's frozen group, a starting crewmate seated in its project's group from its start's change, a crewmate whose project is not named yet and its late placement, one the board stops naming as it closes in a project group or on the first mate's ring, a stage of one group, a program drawn once, a leaving group's fall home, switching off, the rest light, No grouping's single unnamed ring beside an away computer's group, and a seeded check of No grouping's rule over generated rosters on the real stage.
+`crewGroups.test.ts` holds the rule and the stage: one project across two computers in one group, an away computer's frozen group, a starting crewmate seated in its project's group from its start's change and then in the group the board names, a crewmate whose project is not named yet and its late placement, one the board stops naming as it closes in a project group or on the first mate's ring, a stage of one group, a program drawn once, a leaving group's fall home, switching off, the rest light, No grouping's single unnamed ring beside an away computer's group, and a seeded check of No grouping's rule over generated rosters on the real stage.
 
 ## Overarching task colors
 
@@ -247,23 +248,23 @@ The iPhone, iPad and Android apps keep the upstream look, the accent for every i
   A colored crewmate's wires stay in its color while it works, since they say whose it is; its nodes turn ember and it carries a stronger ember glow than an uncolored crewmate's (`TONED_HALO` in `crewmate.ts`), and its spin, filament tick and rings are unchanged.
   A background command's wait glows a banked ember, and a checks wait does not glow.
 
-`overarching.test.ts` holds the overarching task read from a board, the places and the frame's colors, `colorThemes.test.ts` the eight colors' contrast and distances on every built-in theme, `crewmate.test.ts` the painted wires, nodes and glow, and `tests/browser/crew-task-colors.test.tsx` reads the colors off the painted stage.
+`overarching.test.ts` holds the overarching task read from a board, its group, the places and the frame's colors, `colorThemes.test.ts` the eight colors' contrast and distances on every built-in theme, `crewmate.test.ts` the painted wires, nodes and glow, and `tests/browser/crew-task-colors.test.tsx` reads the colors off the painted stage.
 
-## Project regions
+## Group orbits
 
-The captain's follow-up: "maybe less movement, some dividing borders".
+The captain's follow-ups: "maybe less movement, some dividing borders", then "rather than a circle containing the workers, can the orbit be lightly highlighted with the containing color".
 Both apply By project ("Grouping the crew" above), on the desktop stage only.
 
-- **The border.**
-  Each project group draws a ring 26 px beyond its outer orbit (`CLUSTER_LAYOUT.borderPx`, `drawRegion`): a 1 px line at 0.5 over a 0.05 wash, in the quiet color.
-  The wings space groups by the border, the group's name sits 4 px under it, and the fitted scene keeps the border inside the room.
-  A computer's group and the first mate's ring have no border.
-  A name inside a bordered group is outlined in the ground color (`computers.css`), so the border never runs through its letters.
+- **The lit orbit.**
+  Each project or overarching task group's own orbit paths are lit (`groupOrbits` on the frame, `drawGroupOrbits` in `crewmate.ts`, `GROUP_ORBIT`): a 1 px line at 0.34 over a 7 px halo at 0.07.
+  The color is the one its crew share, an overarching task's, and the quiet color when they share none, as a project's crew of tasks of their own.
+  A computer's group and the first mate's ring are not lit, and nothing encloses a group.
+  A name in a project group is outlined in the ground color (`computers.css`), so the lit orbit never runs through its letters.
 - **The pace.**
   Every orbit travels at a quarter of its pace while the crew are grouped by project (`CLUSTER_LAYOUT.projectPace`, `CrewOrbit.pace`), and at its own pace again by computer or with no grouping.
   Each solid's spin, working signals and cues keep their pace.
 
-`crewGroups.test.ts` holds the borders, their spacing and the pace on the stage, `orbitalPlanes.test.ts` that the pace changes travel and not spin, `crewmate.test.ts` the painted border, and the browser test above reads a border off the painted stage.
+`crewGroups.test.ts` holds the lit orbits named for each project group and the pace on the stage, `orbitalPlanes.test.ts` that the pace changes travel and not spin, `overarching.test.ts` the overarching task groups and an orbit's color, `crewmate.test.ts` the painted orbit, and the browser test above reads each group's lit orbit off the painted stage.
 
 ## Visible seats
 
