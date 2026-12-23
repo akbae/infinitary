@@ -110,6 +110,8 @@ export type CrewmateFrame = {
   computerId?: string;
   /** Last-known remote appearance is not evidence of current activity. */
   activityUnknown?: boolean;
+  /** Its overarching task's color (./overarching.ts). */
+  tone?: [number, number, number];
 };
 
 export type PacketFrame = {
@@ -149,6 +151,9 @@ export type ProgramFrame = {
   rings: Array<Array<{ x: number; y: number; near: boolean }>>;
 };
 
+/** A project group's occupied orbits, lit in the color its crew share (./overarching.ts). */
+export type GroupOrbits = { id: string; orbits: OrbitPath[]; tone?: [number, number, number] };
+
 export type OrbitFrame = {
   /** Multi-computer fitted scene; absent on the unchanged single-computer path. */
   clustered?: boolean;
@@ -158,6 +163,7 @@ export type OrbitFrame = {
    * the width to the room the panels leave (./sceneFrame.ts).
    */
   scene?: { halfWidth: number; halfHeight: number };
+  groupOrbits?: GroupOrbits[];
   crew: CrewmateFrame[];
   /**
    * The occupied orbits: one for each plane a crewmate that is not leaving

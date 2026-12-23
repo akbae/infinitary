@@ -338,6 +338,8 @@ export class CrewOrbit {
   readonly fleet = new FleetLook({ px: PLANES_GLYPH_PX, share: 1 });
   /** Extra travel the black hole's rush and the warps have added to the orbit's clock, ms. */
   private lead = 0;
+  /** Scales orbital travel only; spin and clips keep their pace. */
+  pace = 1;
   /** This frame's warp on the orbits: how far they open face-on, and how much they draw in. */
   private warpFlat = 0;
   private warpShrink = 1;
@@ -1084,7 +1086,7 @@ export class CrewOrbit {
       ? 1 - (w.variant === "tunnel" ? 0.12 : w.variant === "sphere" ? 0.05 : 0) * w.k
       : 1;
     const travel = 1 + (CREW_RUSH.peak - 1) * level + (w ? warpCrewTravel(w.variant, w.sp) - 1 : 0);
-    const lead = (travel - 1) * dt * 1000;
+    const lead = (travel * this.pace - 1) * dt * 1000;
     this.lead += lead;
     const targetBlend = this.crowded ? 1 : 0;
     follow(this.planeBlend, targetBlend, dt, settled);
@@ -1116,7 +1118,7 @@ export class CrewOrbit {
         if (c.status === "working") working += 1;
         else idle += 1;
       }
-      if (lead > 0) c.angle.x += this.slotRate(c) * lead;
+      if (lead !== 0) c.angle.x += this.slotRate(c) * lead;
       // Working blend and own spin: the rig's dt*4 ease, spin easing over ~0.3s.
       // The rush lends the spin a share of its boost. A background wait
       // keeps it working at an idle pace, banked, on the same ease; a

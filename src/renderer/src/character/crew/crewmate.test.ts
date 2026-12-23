@@ -5,6 +5,7 @@ import {
   crewmateLight,
   drawCrewmate,
   drawDependencyLink,
+  drawGroupOrbits,
   solidFor,
   TIER_SOLIDS,
 } from "./crewmate";
@@ -123,6 +124,16 @@ function recordingContext() {
   const dashes: number[][] = [];
   let dash: number[] = [];
   const fills: { style: string; alpha: number }[] = [];
+  const glows: string[] = [];
+  const ellipses: {
+    x: number;
+    y: number;
+    major: number;
+    minor: number;
+    angle: number;
+    start: number;
+    end: number;
+  }[] = [];
   /** Every call in order, with its arguments: two identical logs paint identical pixels. */
   const log: string[] = [];
   const ctx = {
@@ -131,7 +142,11 @@ function recordingContext() {
     globalAlpha: 1,
     lineWidth: 1,
     lineCap: "butt",
-    createRadialGradient: () => ({ addColorStop: () => {} }),
+    createRadialGradient: () => ({
+      addColorStop: (at: number, color: string) => {
+        if (at === 0) glows.push(color);
+      },
+    }),
     save: () => {},
     restore: () => {},
     beginPath: () => {},
@@ -140,6 +155,17 @@ function recordingContext() {
     arc: (x: number, y: number, r: number, start: number, end: number) => {
       log.push(`A${x},${y},${r}`);
       arcs.push({ x, y, r, start, end });
+    },
+    ellipse: (
+      x: number,
+      y: number,
+      major: number,
+      minor: number,
+      angle: number,
+      start: number,
+      end: number,
+    ) => {
+      ellipses.push({ x, y, major, minor, angle, start, end });
     },
     fill: () => {
       fills.push({ style: String(ctx.fillStyle), alpha: ctx.globalAlpha });
@@ -155,7 +181,16 @@ function recordingContext() {
       log.push(`S${String(ctx.strokeStyle)}@${ctx.globalAlpha}/${ctx.lineWidth}`);
     },
   };
-  return { ctx: ctx as unknown as CanvasRenderingContext2D, strokes, fills, log, dashes, arcs };
+  return {
+    ctx: ctx as unknown as CanvasRenderingContext2D,
+    strokes,
+    fills,
+    glows,
+    ellipses,
+    log,
+    dashes,
+    arcs,
+  };
 }
 
 const settled: CrewmateFrame = {
@@ -326,6 +361,100 @@ describe("a crewmate's solid follows the slot it is served on", () => {
       expect(new Set(lit.strokes.map((s) => s.style)).size).toBeGreaterThan(2);
       expect(sum(lit.strokes)).toBeGreaterThan(sum(rest.strokes) * 1.5);
     }
+  });
+});
+
+// The captain's asks: "can we color code them", "just by the logical group of work of the overarching task", then "some dividing borders" (docs/crew-orbits.md, "Overarching task colors").
+describe("a crewmate in its overarching task's color", () => {
+  const tone: [number, number, number] = [104, 202, 120];
+  const TONE = "rgba(104,202,120,1)";
+  const EMBER = "rgba(255,162,87,1)";
+  const paint = (frame: CrewmateFrame) => {
+    const rec = recordingContext();
+    drawCrewmate(rec.ctx, frame, 0, 0, colors, 5_000);
+    return rec;
+  };
+  const alphaOf = (style: string) => Number(style.split(",")[3]?.replace(")", ""));
+  const solidFills = (rec: ReturnType<typeof paint>) =>
+    new Set(rec.fills.map((f) => f.style).filter((style) => style.startsWith("rgba")));
+
+  it("wears the color on its wires and nodes while idle, with no glow", () => {
+    const idle = paint({ ...settled, tone });
+    expect(new Set(idle.strokes.map((s) => s.style))).toEqual(new Set([TONE]));
+    expect(solidFills(idle)).toEqual(new Set([TONE]));
+    expect(idle.glows).toEqual([]);
+  });
+
+  it("keeps the color on its wires while working, with ember nodes in a stronger ember glow than an uncolored crewmate's", () => {
+    const working = paint({ ...settled, tone, work: 1, status: "working" });
+    expect(new Set(working.strokes.map((s) => s.style))).toEqual(new Set([TONE]));
+    expect(solidFills(working)).toEqual(new Set([EMBER]));
+    const plain = paint({ ...settled, work: 1, status: "working" });
+    expect(working.glows.map(channels)).toEqual([colors.hot]);
+    expect(alphaOf(working.glows[0] ?? "")).toBeGreaterThan(alphaOf(plain.glows[0] ?? ""));
+  });
+
+  it("glows a banked ember through a background command's wait, and not at all through a checks wait", () => {
+    const working = paint({ ...settled, tone, work: 1, status: "working" });
+    const job = paint({ ...settled, tone, status: "working", wait: 1, job: 1 });
+    expect(job.glows.map(channels)).toEqual([colors.hot]);
+    expect(alphaOf(job.glows[0] ?? "")).toBeLessThan(alphaOf(working.glows[0] ?? ""));
+    expect(new Set(job.strokes.slice(1).map((s) => s.style))).toEqual(new Set([TONE]));
+    const checks = paint({ ...settled, tone, status: "working", wait: 1, job: 0 });
+    expect(checks.glows).toEqual([]);
+  });
+
+  // The captain's asks: "can the orbit be lightly highlighted with the containing color", then "animate it so that it does not highlight the whole orbit at once - it partially cycles, like a refresh animation" (docs/crew-orbits.md, "Group orbits").
+  it("sweeps a fading lit arc round a group's orbit over a faint whole ring, in its crew's color or the quiet one", () => {
+    const orbit = { x: 300, y: -40, major: 120, minor: 80, angle: 0.5 };
+    const toned = recordingContext();
+    drawGroupOrbits(
+      toned.ctx,
+      { id: "project:atlas", orbits: [orbit], tone },
+      500,
+      400,
+      colors,
+      1000,
+    );
+    const [ring, ...arc] = toned.ellipses;
+    expect(ring).toEqual({
+      x: 800,
+      y: 360,
+      major: 120,
+      minor: 80,
+      angle: 0.5,
+      start: 0,
+      end: 2 * Math.PI,
+    });
+    expect(toned.strokes[0]?.style).toBe("rgba(104,202,120,0.06)");
+    // A quarter of the four-second turn puts the arc's bright head at a quarter round.
+    expect(arc[0]?.end).toBeCloseTo(Math.PI / 2);
+    expect(toned.strokes[1]?.style).toBe("rgba(104,202,120,0.34)");
+    const alphas = toned.strokes.slice(1).map((st) => alphaOf(st.style));
+    expect(alphas).toEqual([...alphas].sort((p, q) => q - p));
+    const covered = arc.reduce((sum, e) => sum + (e.end - e.start), 0);
+    expect(covered).toBeGreaterThan(0);
+    expect(covered).toBeLessThan(Math.PI);
+    const later = recordingContext();
+    drawGroupOrbits(
+      later.ctx,
+      { id: "project:atlas", orbits: [orbit], tone },
+      500,
+      400,
+      colors,
+      3000,
+    );
+    expect(later.ellipses[1]?.end).toBeCloseTo((3 * Math.PI) / 2);
+    const quiet = recordingContext();
+    drawGroupOrbits(
+      quiet.ctx,
+      { id: "project:atlas", orbits: [orbit] },
+      500,
+      400,
+      { ...colors, quiet: [107, 115, 133] },
+      1000,
+    );
+    expect(quiet.strokes[1]?.style).toBe("rgba(107,115,133,0.34)");
   });
 });
 

@@ -12,7 +12,8 @@ import {
 } from "./crewGroups";
 import { applyCrewEvent } from "./crewSignal";
 import { lightFrame, OUT_OF_FOCUS_LIGHT, restedLight } from "./focusLight";
-import type { OrbitFrame } from "./orbit";
+import type { CrewmateFrame, OrbitFrame } from "./orbit";
+import { CROWDED_PLANES, planePhase } from "./orbitalPlanes";
 
 // Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"), as
 // the captain approved it on INF-6955: the middle ring holds the only project
@@ -305,6 +306,92 @@ describe("the stage grouped by project", () => {
       }
     },
   );
+
+  // The captain's ask to group by "the overarching task", which only the board knows (docs/crew-orbits.md, "Overarching task colors").
+  it("seats a crewmate in the group the board names for it, whatever project its change names", () => {
+    const model = stage(["web-home", "shop-home", "web-studio"]);
+    const keyedToScratch: FmEvent = {
+      type: "task_changed",
+      taskId: "web-studio",
+      key: "SCR-2",
+      kind: "work",
+      status: "active",
+      from: "active",
+      activity: "running",
+      tier: null,
+      reviewOf: null,
+      executionDeviceId: "studio",
+      projectId: "scratch",
+      closedReason: null,
+      seq: 2,
+    };
+    applyCrewEvent(model, keyedToScratch, 16);
+    model.update(16, true);
+    expect(model.groupOf("web-studio")).toBe("project:website");
+  });
+
+  // The captain's ask: "rather than a circle containing the workers, can the orbit be lightly highlighted" (docs/crew-orbits.md, "Group orbits").
+  it("names each project group's orbits for the painter, every crewmate of the group on one of them, and no computer's group", () => {
+    const model = stage(["web-home", "web-studio", "shop-home", "web-away"]);
+    const frame = model.update(0, true);
+    expect(frame.groupOrbits?.map((group) => group.id)).toEqual([
+      "project:website",
+      "project:shop",
+    ]);
+    for (const group of frame.groupOrbits ?? []) {
+      const crew = frame.crew.filter((c) => c.computerId === group.id);
+      expect(crew.length).toBeGreaterThan(0);
+      for (const c of crew) {
+        const onOrbit = group.orbits.map((o) => {
+          const [dx, dy] = [c.x - o.x, c.y - o.y];
+          const along = dx * Math.cos(o.angle) + dy * Math.sin(o.angle);
+          const across = -dx * Math.sin(o.angle) + dy * Math.cos(o.angle);
+          return Math.hypot(along / o.major, across / o.minor);
+        });
+        expect(Math.min(...onOrbit.map((r) => Math.abs(r - 1))), c.id).toBeLessThan(0.01);
+      }
+    }
+  });
+
+  // The captain's ask for "less movement" among the groups.
+  it("slows every group's travel round its orbit to a quarter while grouped by project, and gives the pace back by computer", () => {
+    const seat = (model: ComputerOrbits, c: CrewmateFrame) => {
+      const center = model.clusters().find((cl) => cl.id === c.computerId) ?? { x: 0, y: 0 };
+      const p = CROWDED_PLANES[c.plane ?? 0];
+      if (!p) throw new Error("No plane");
+      const [x, y] = [c.x - center.x, c.y - center.y];
+      const u = x * Math.cos(p.node) + y * Math.sin(p.node);
+      const v = -x * Math.sin(p.node) + y * Math.cos(p.node);
+      return Math.atan2(v / Math.cos((p.inclination * Math.PI) / 180), u);
+    };
+    const wrapped = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
+    const sweep = (model: ComputerOrbits, from: number) => {
+      const before = model.update(from);
+      const seats = new Map(before.crew.map((c) => [c.id, seat(model, c)]));
+      let after = before;
+      for (let now = from + 8; now <= from + 1000; now += 8) after = model.update(now);
+      return after.crew.map((c) => ({
+        group: c.computerId,
+        plane: c.plane ?? 0,
+        swept: wrapped(seat(model, c) - (seats.get(c.id) ?? 0)),
+      }));
+    };
+    const run = (model: ComputerOrbits, from: number, until: number) => {
+      for (let now = from; now <= until; now += 8) model.update(now);
+    };
+    const model = stage(["web-home", "web-studio", "shop-home", "shop-studio", "scratch-studio"]);
+    run(model, 8, 4000);
+    const slowed = sweep(model, 4008);
+    expect(new Set(slowed.map((c) => c.group))).toEqual(
+      new Set([HOME_COMPUTER, "project:website", "project:shop"]),
+    );
+    for (const c of slowed)
+      expect(c.swept, c.group).toBeCloseTo(planePhase(c.plane, 250) - planePhase(c.plane, 0), 4);
+    model.setGrouping(null);
+    run(model, 5016, 9000);
+    for (const c of sweep(model, 9008))
+      expect(c.swept, c.group).toBeCloseTo(planePhase(c.plane, 1000) - planePhase(c.plane, 0), 4);
+  });
 
   it("draws one project's crew on the first mate's own ring alone, as a stage of one computer", () => {
     const model = stage(["web-home", "web-studio"]);

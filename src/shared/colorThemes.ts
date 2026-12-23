@@ -350,6 +350,34 @@ function lift(color: string, ground: string, floor: number, dark: boolean) {
   return { color: out, moved: Math.abs(toLch(out).L - c.L) };
 }
 
+/** OKLCH; hues keep these degrees from the hot color, which says working, and from the accent, which says a task of its own. */
+export const OVERARCHING_COLORS = {
+  /** The first places sit far from the accent and each other on Dark and on Light, so a few tasks read apart. */
+  order: [0, 5, 7, 2, 1, 3, 4, 6],
+  chroma: 0.15,
+  lightness: { dark: 0.76, light: 0.55 },
+  fromHot: 50,
+  fromAccent: 22,
+} as const;
+
+const hueGap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
+
+export function overarchingColors(accent: string, hot: string, ground: string): string[] {
+  const { order, chroma, lightness, fromHot, fromAccent } = OVERARCHING_COLORS;
+  const [a, h] = [toLch(accent), toLch(hot)];
+  const base = themeBase(ground);
+  const free: number[] = [];
+  for (let d = fromHot; d <= 360 - fromHot; d++) {
+    const hue = (h.H + d) % 360;
+    if (hueGap(hue, a.H) >= fromAccent) free.push(hue);
+  }
+  return order.map((place) => {
+    const H = free[Math.floor(((place + 0.5) * free.length) / order.length)] as number;
+    const color = fromLch({ L: lightness[base], C: chroma, H });
+    return lift(color, ground, FLOORS.state, base === "dark").color;
+  });
+}
+
 export type WorkedOutTheme = {
   /** Dark or Light: whatever knows only those two follows this. */
   base: Theme;

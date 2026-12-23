@@ -472,6 +472,28 @@ describe("the black hole's rush", () => {
     });
   });
 
+  // The captain's ask for "less movement" among project groups (docs/crew-orbits.md, "Group orbits").
+  it("travels each orbit at the share of its pace the stage sets, from the very frame it is set, while every solid spins as before", () => {
+    const [paced, steady] = [adaptive(), adaptive()];
+    seed(paced, 48);
+    seed(steady, 48);
+    const before = advance(paced, 0, 20_000);
+    advance(steady, 0, 20_000);
+    paced.pace = 0.25;
+    // 4,000 ms of stage time since the frame before, a quarter of it travelled.
+    const after = advance(paced, 20_016, 24_000);
+    const unpaced = advance(steady, 20_016, 24_000);
+    expect(after.travel).toBe(1);
+    for (const c of before.crew) {
+      const p = c.plane ?? 0;
+      expect(wrapped(angle(member(after, c.id)) - angle(c))).toBeCloseTo(
+        wrapped(planePhase(p, 1000) - planePhase(p, 0)),
+        6,
+      );
+      expect(member(after, c.id).spin).toBe(member(unpaced, c.id).spin);
+    }
+  });
+
   it("returns to the normal pace once it is over", () => {
     const m = adaptive();
     seed(m, 20);

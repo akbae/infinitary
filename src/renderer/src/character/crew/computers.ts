@@ -27,6 +27,7 @@ import {
   type PacketDirection,
 } from "./orbit";
 import { formationRadius } from "./orbitalPlanes";
+import type { GroupOrbits } from "./orbitFrame";
 
 export const HOME_COMPUTER = HOME_GROUP;
 export const COMPUTERS_PER_PAGE = 6;
@@ -56,6 +57,7 @@ export const CLUSTER_LAYOUT = {
   labelPx: 20,
   /** Room for that name between stacked clusters, on top of the gap, px. */
   stackPx: 22,
+  projectPace: 0.25,
   /** Clear air the scene keeps from the room's sides, px... */
   sideMarginPx: 24,
   /** ...and from the top bar and the input, px. */
@@ -144,11 +146,10 @@ export class ComputerOrbits extends CrewOrbit {
    */
   setGrouping(grouping: CrewGroupingInput | null): void {
     this.boardProjectOf = grouping?.projectOf ?? (() => undefined);
-    // A task's change is committed before the board that names its project is
-    // pushed, so its word on the project is the newer one.
+    // Only the board knows a task's overarching task, whose group seats it; the change's word serves until the board arrives.
     this.grouping = grouping && {
       ...grouping,
-      projectOf: (id) => this.projectIds.get(id) ?? grouping.projectOf(id),
+      projectOf: (id) => grouping.projectOf(id) ?? this.projectIds.get(id),
     };
     this.regroup();
   }
@@ -726,6 +727,7 @@ export class ComputerOrbits extends CrewOrbit {
     // A crewmate arriving or gone can change the middle project, and with it others' groups.
     if (this.grouping?.grouping === "project" && this.present().join() !== this.rosterKey)
       this.regroup();
+    this.pace = this.byProject ? CLUSTER_LAYOUT.projectPace : 1;
     const legacy = super.update(now, settled, rush, warp, supernova, meteors);
     this.settleSeats(dt, settled);
     const clusters = this.clusters();
@@ -733,6 +735,7 @@ export class ComputerOrbits extends CrewOrbit {
     const frames: OrbitFrame[] = [
       { ...legacy, crew: legacy.crew.map((c) => ({ ...c, computerId: HOME_COMPUTER })) },
     ];
+    const groupOrbits: GroupOrbits[] = [];
     // Read before the orbits step: a project group's last fall home landing
     // in this step takes the group off the stage, and its cue must still go.
     const cueing = this.multiple;
@@ -747,6 +750,7 @@ export class ComputerOrbits extends CrewOrbit {
           : CLUSTER_LAYOUT.crewGlyphPx;
       // The galaxy's arms read their room against the cluster's own glyph on screen.
       local.model.fleet.glyph = { px: glyph, share: CLUSTER_LAYOUT.sizeShare };
+      local.model.pace = this.pace;
       const delta = Math.max(0, now - local.last);
       local.last = now;
       if (computer.reachable) {
@@ -836,6 +840,8 @@ export class ComputerOrbits extends CrewOrbit {
         packets: computer.reachable ? frame.packets : [],
       };
       frames.push(frame);
+      if (computer.id.startsWith(PROJECT_GROUP))
+        groupOrbits.push({ id: computer.id, orbits: frame.orbits });
     }
     if (!this.multiple) {
       if (!cueing) this.clusterCues = [];
@@ -845,6 +851,7 @@ export class ComputerOrbits extends CrewOrbit {
       ...legacy,
       clustered: true,
       scene: this.sceneNeed(clusters),
+      groupOrbits,
       crew: frames.flatMap((f) => f.crew).sort((a, b) => a.depth - b.depth),
       orbits: frames.flatMap((f) => f.orbits),
       packets: frames.flatMap((f) => f.packets),

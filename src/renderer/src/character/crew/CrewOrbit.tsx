@@ -37,6 +37,7 @@ import {
   drawCrewmate,
   drawDependencyLink,
   drawGalaxyDust,
+  drawGroupOrbits,
   drawPacket,
   drawStarJoin,
   type Rgb,
@@ -55,6 +56,7 @@ import { crewMeteors } from "./meteors";
 import { CREW_MODEL_LABEL, crewModelLabelPlacement, crewModelLabelsVisible } from "./modelLabels";
 import type { CrewOrbit as CrewOrbitModel, OrbitFrame } from "./orbit";
 import { CROWDED_PLANES } from "./orbitalPlanes";
+import { type OverarchingColorState, type OverarchingOf, tintFrame } from "./overarching";
 import { crewRush } from "./rush";
 import {
   boundCamera,
@@ -154,6 +156,7 @@ export type CrewOrbitProps = {
    * of other projects dim, their names with them. Absent lights everyone.
    */
   focus?: FocusLightInput;
+  overarchingOf?: OverarchingOf;
 };
 
 const NO_FOCUS: FocusLightInput = { project: null, projectOf: () => undefined };
@@ -247,6 +250,7 @@ function paintFrame(
   });
   if (supernova) drawSupernovaBlast(far.ctx, supernova, cx, cy, lightOf(supernova.heat));
   if (meteors) drawMeteorSky(far.ctx, meteors, cx, cy, lightOf(meteors.heat), false);
+  for (const group of frame.groupOrbits ?? []) drawGroupOrbits(far.ctx, group, cx, cy, colors, now);
   // The large fleet's star dust lies along the galaxy's arms, behind every crewmate.
   if (frame.galaxy) drawGalaxyDust(far.ctx, frame.galaxy.dust, cx, cy, colors);
   const byId = new Map(frame.crew.map((cm) => [cm.id, cm]));
@@ -396,6 +400,7 @@ export function CrewOrbit({
   theme,
   teach = null,
   focus,
+  overarchingOf,
 }: CrewOrbitProps) {
   // A command bumps the version: the loop restarts on it, so a reduced-motion
   // still repaints the new roster.
@@ -1036,6 +1041,9 @@ export function CrewOrbit({
   );
   const focusRef = useRef(lit);
   focusRef.current = lit;
+  const overarchingRef = useRef(overarchingOf);
+  overarchingRef.current = overarchingOf;
+  const toneRef = useRef<OverarchingColorState>({ held: new Map() });
   const lightRef = useRef<{ state: FocusLightState; at: number; duration: number | null }>({
     state: new Map(),
     at: 0,
@@ -1060,12 +1068,17 @@ export function CrewOrbit({
       const warp = reducedMotion ? null : crewWarp.frame(now);
       const supernova = reducedMotion ? null : crewSupernova.frame(now);
       const meteors = reducedMotion ? null : crewMeteors.frame(now);
-      const frame = lightFrame(
-        model.update(now, reducedMotion, crewRush.level(now), warp, supernova, meteors),
-        focusRef.current,
-        light.state,
-        light.at === 0 ? 0 : real - light.at,
-        reducedMotion ? 0 : light.duration,
+      const frame = tintFrame(
+        lightFrame(
+          model.update(now, reducedMotion, crewRush.level(now), warp, supernova, meteors),
+          focusRef.current,
+          light.state,
+          light.at === 0 ? 0 : real - light.at,
+          reducedMotion ? 0 : light.duration,
+        ),
+        overarchingRef.current,
+        colorsRef.current,
+        toneRef.current,
       );
       light.at = real;
       // Stopped while nothing can be seen, a step keeps the model, its cues

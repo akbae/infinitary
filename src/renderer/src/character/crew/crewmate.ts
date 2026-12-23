@@ -44,6 +44,7 @@ import { CONSTELLATION } from "./constellation";
 import { FIXED_STARS } from "./fixedStars";
 import type { DustMote } from "./largeFleet";
 import type { CrewmateFrame, DependencyLink, PacketFrame, ProgramFrame } from "./orbit";
+import type { GroupOrbits } from "./orbitFrame";
 
 export type Rgb = [number, number, number];
 export type CrewColors = {
@@ -215,6 +216,7 @@ export function solidFor(tier: Slot | undefined): Solid {
 }
 
 const WHITE_HOT: Rgb = [255, 244, 224];
+const TONED_HALO = 0.32;
 /** The filament tick's cycle: one edge lights per period, for the first 30% of it. */
 const TICK_PERIOD_MS = 900;
 const TICK_ON = 0.3;
@@ -428,6 +430,44 @@ function drawGlint(
   }
 }
 
+export const GROUP_ORBIT = {
+  base: 0.06,
+  line: 0.34,
+  span: 0.3,
+  segments: 12,
+  periodMs: 4000,
+} as const;
+
+export function drawGroupOrbits(
+  ctx: CanvasRenderingContext2D,
+  group: GroupOrbits,
+  cx: number,
+  cy: number,
+  colors: CrewColors,
+  now: number,
+): void {
+  const color = group.tone ?? colors.quiet ?? colors.accent;
+  const head = ((now / GROUP_ORBIT.periodMs) % 1) * TAU;
+  const step = (GROUP_ORBIT.span * TAU) / GROUP_ORBIT.segments;
+  ctx.lineWidth = 1;
+  for (const orbit of group.orbits) {
+    const ellipse = (start: number, end: number, alpha: number) => {
+      ctx.strokeStyle = rgba(color, alpha);
+      ctx.beginPath();
+      ctx.ellipse(cx + orbit.x, cy + orbit.y, orbit.major, orbit.minor, orbit.angle, start, end);
+      ctx.stroke();
+    };
+    ellipse(0, TAU, GROUP_ORBIT.base);
+    for (let i = 0; i < GROUP_ORBIT.segments; i++) {
+      ellipse(
+        head - step * (i + 1),
+        head - step * i,
+        GROUP_ORBIT.line * (1 - i / GROUP_ORBIT.segments),
+      );
+    }
+  }
+}
+
 /**
  * The large fleet's star dust (./largeFleet.ts): faint motes along the
  * galaxy's arms, each its own mix of the accent and the quiet foreground,
@@ -565,12 +605,22 @@ export function drawCrewmate(
   drawWaitRing(ctx, f, px, py, colors);
   const work = f.work;
   const flick = f.flicker;
-  const light = crewmateLight(colors, work, f.wait, f.captain, f.job);
+  const light = crewmateLight(
+    f.tone ? { ...colors, accent: f.tone } : colors,
+    work,
+    f.wait,
+    f.captain,
+    f.job,
+  );
   // A working crewmate carries a little light of its own, in its own heat;
   // a completed request's flicker is a filament on the wires, so only a
   // whisper of it spills here (../flicker `glowSpill`).
   const spill = flick * FLICKER_TUNING.glowSpill;
-  const haloA = (0.14 * work + 0.5 * spill) * f.alpha * f.unfold;
+  // Toned wires cannot turn ember, so their heat glows here instead.
+  const heat = f.tone
+    ? TONED_HALO * Math.max(work, (f.wait ?? 0) * (f.job ?? 0) * WAIT_LIGHT.strength)
+    : 0.14 * work;
+  const haloA = (heat + 0.5 * spill) * f.alpha * f.unfold;
   const haloR = s * (0.95 + 0.2 * spill);
   if (haloA > 0.005) {
     const g = ctx.createRadialGradient(px, py, 0, px, py, haloR);
@@ -582,7 +632,9 @@ export function drawCrewmate(
     ctx.fill();
   }
 
-  const col = mix(light.color, WHITE_HOT, Math.min(1, f.flash * 0.5 + spill * 0.4));
+  const whitened = Math.min(1, f.flash * 0.5 + spill * 0.4);
+  const col = mix(light.color, WHITE_HOT, whitened);
+  const wire = f.tone ? mix(f.tone, WHITE_HOT, whitened) : col;
   // Double rotation; the spin rate already carries the
   // working/idle difference (./orbit.ts).
   const ca = Math.cos(f.spin);
@@ -605,7 +657,7 @@ export function drawCrewmate(
   const lw = Math.max(1, Math.min(1.6, 1.4 * (s / 30))) * inkLine;
   ctx.lineWidth = lw;
   ctx.lineCap = "round";
-  ctx.strokeStyle = rgba(col, 1);
+  ctx.strokeStyle = rgba(wire, 1);
   const seedOff = Math.floor(f.seed * 8);
   for (let ei = 0; ei < solid.e.length; ei++) {
     const [p, q] = solid.e[ei] as Edge;
@@ -618,7 +670,7 @@ export function drawCrewmate(
       // The flicker is the filament: each edge wavers on its own phase, and
       // only the edge that's actually hot runs white - never the whole glyph.
       const fw = flick * filamentWaver(ei + seedOff, now);
-      ctx.strokeStyle = rgba(mix(col, WHITE_HOT, Math.min(1, fw * 0.7)), 1);
+      ctx.strokeStyle = rgba(mix(wire, WHITE_HOT, Math.min(1, fw * 0.7)), 1);
       alpha *= 1 + 0.9 * fw;
     }
     ctx.globalAlpha = Math.min(1, alpha);
