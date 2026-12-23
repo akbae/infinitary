@@ -641,7 +641,9 @@ export class FirstmateAgent {
       ...(captainPlace ? { place: captainPlace } : {}),
     };
     this.witnessAcceptance();
-    const skillRequest = skillRequestOf(trimmed, await this.skillCommands());
+    const skillRequest = trimmed.startsWith("/")
+      ? skillRequestOf(trimmed, await this.skillCommands())
+      : undefined;
     if (skillRequest) accepted.skillRequest = skillRequest;
     const unavailable = this.options.knowledge?.availability();
     if (unavailable?.state === "unavailable") {
