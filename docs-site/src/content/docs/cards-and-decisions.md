@@ -91,6 +91,7 @@ To send your answers without choosing, press ⌘Enter (Ctrl+Enter on Linux and W
   When the buttons would not fit on one row, the count and **Decline** sit beside the reply field.
 - Each question with options ends with **Something else**.
   Pick it and write your own answer in the field that opens.
+  Once it holds words, the **Chat** button reads **Submit feedback**: it sends your answer to the card's author, who revises the card, and your choice stays unsent.
 
 ## Old and new wording
 
