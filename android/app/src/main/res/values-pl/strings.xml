@@ -7104,6 +7104,8 @@
     <string name="settingsKeyboardFree">Nie używa go żadne inne polecenie.</string>
     <string name="settingsKeyboardHeading">Klawiatura</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">przełącza przestrzenie robocze</string>
+    <string name="settingsKeyboardKeysNone">%1$s: usunięto wszystkie klawisze</string>
+    <string name="settingsKeyboardKeysSet">%1$s: klawisze to teraz %2$s</string>
     <string name="settingsKeyboardNoKey">Brak skrótu</string>
     <string name="settingsKeyboardNoMatch">Żadne polecenie nie pasuje</string>
     <string name="settingsKeyboardNotTyping">Poza pisaniem</string>

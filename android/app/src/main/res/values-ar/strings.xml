@@ -7556,6 +7556,8 @@
     <string name="settingsKeyboardFree">لا يستخدمه أي أمر آخر.</string>
     <string name="settingsKeyboardHeading">لوحة المفاتيح</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">يبدّل مساحات العمل</string>
+    <string name="settingsKeyboardKeysNone">%1$s: أُزيلت كل المفاتيح</string>
+    <string name="settingsKeyboardKeysSet">%1$s: المفاتيح الآن %2$s</string>
     <string name="settingsKeyboardNoKey">بلا مفتاح</string>
     <string name="settingsKeyboardNoMatch">لا يطابق أي أمر</string>
     <string name="settingsKeyboardNotTyping">في غير أثناء الكتابة</string>

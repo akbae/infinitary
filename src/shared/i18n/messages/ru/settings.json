@@ -1380,6 +1380,8 @@
   "settingsKeyboardFree": "Другие команды это сочетание не используют.",
   "settingsKeyboardHeading": "Клавиатура",
   "settingsKeyboardJobSwitchesWorkspaces": "переключает рабочие столы",
+  "settingsKeyboardKeysNone": "{command}: все клавиши удалены",
+  "settingsKeyboardKeysSet": "{command}: теперь клавиши {keys}",
   "settingsKeyboardNoKey": "Нет клавиши",
   "settingsKeyboardNoMatch": "Нет подходящих команд",
   "settingsKeyboardNotTyping": "Не во время набора",

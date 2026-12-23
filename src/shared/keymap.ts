@@ -45,7 +45,7 @@ import type { KeySystem } from "./platform";
  * process, Keyboard settings and the tests read one set of rules.
  */
 
-const chordSchema = z.strictObject({
+export const chordSchema = z.strictObject({
   key: z.string().min(1).max(32),
   meta: z.boolean().optional(),
   ctrl: z.boolean().optional(),
@@ -53,7 +53,7 @@ const chordSchema = z.strictObject({
   shift: z.boolean().optional(),
 });
 
-const bindingSchema = chordSchema.extend({
+export const bindingSchema = chordSchema.extend({
   second: chordSchema.optional(),
   when: z.literal("not-typing").optional(),
 });

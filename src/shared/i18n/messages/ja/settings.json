@@ -1290,6 +1290,8 @@
   "settingsKeyboardFree": "ほかのコマンドでは使われていません。",
   "settingsKeyboardHeading": "キーボード",
   "settingsKeyboardJobSwitchesWorkspaces": "ワークスペースを切り替えます",
+  "settingsKeyboardKeysNone": "{command}：すべてのキーを削除しました",
+  "settingsKeyboardKeysSet": "{command}：キーは {keys} になりました",
   "settingsKeyboardNoKey": "キーなし",
   "settingsKeyboardNoMatch": "一致するコマンドはありません",
   "settingsKeyboardNotTyping": "入力中以外",

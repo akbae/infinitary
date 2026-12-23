@@ -1350,6 +1350,8 @@
   "settingsKeyboardFree": "Ningún otro comando la usa.",
   "settingsKeyboardHeading": "Teclado",
   "settingsKeyboardJobSwitchesWorkspaces": "cambia de espacio de trabajo",
+  "settingsKeyboardKeysNone": "{command}: se quitaron todas las teclas",
+  "settingsKeyboardKeysSet": "{command}: las teclas ahora son {keys}",
   "settingsKeyboardNoKey": "Sin tecla",
   "settingsKeyboardNoMatch": "Ningún comando coincide",
   "settingsKeyboardNotTyping": "Cuando no escribes",

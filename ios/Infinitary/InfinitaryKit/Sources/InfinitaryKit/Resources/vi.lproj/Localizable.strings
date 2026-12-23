@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
 "settingsKeyboardHeading" = "Bàn phím";
 "settingsKeyboardJobSwitchesWorkspaces" = "chuyển không gian làm việc";
+"settingsKeyboardKeysNone" = "%1$@: đã xóa mọi phím";
+"settingsKeyboardKeysSet" = "%1$@: phím hiện là %2$@";
 "settingsKeyboardNoKey" = "Không có phím";
 "settingsKeyboardNoMatch" = "Không có lệnh nào khớp";
 "settingsKeyboardNotTyping" = "Khi không gõ";

@@ -6556,6 +6556,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "window",
       "The key reminder is kept by each window's own program, which a panel's change does not reach"
     ],
+    "command-keys": [
+      "window",
+      "A command's keys are kept by each window's own program, which a panel's change does not reach"
+    ],
     "panel-collapse": true,
     "automation-edit": true,
     "automation-state": true,
@@ -173507,6 +173511,75 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `switches workspaces`;
   }
+  function settingsKeyboardKeysNone(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${command}: أُزيلت كل المفاتيح`;
+      case "de":
+        return `${command}: alle Tasten entfernt`;
+      case "es":
+        return `${command}: se quitaron todas las teclas`;
+      case "fr":
+        return `${command} : toutes les touches retirées`;
+      case "ja":
+        return `${command}：すべてのキーを削除しました`;
+      case "ko":
+        return `${command}: 모든 키를 제거했습니다`;
+      case "pl":
+        return `${command}: usunięto wszystkie klawisze`;
+      case "pt-BR":
+        return `${command}: todas as teclas removidas`;
+      case "ru":
+        return `${command}: все клавиши удалены`;
+      case "vi":
+        return `${command}: đã xóa mọi phím`;
+      case "zh-Hans":
+        return `${command}：已移除所有按键`;
+      case "zh-Hant":
+        return `${command}：已移除所有按鍵`;
+      case "en-XA":
+        return `[${command}: éṽéŕý ķéý ŕéɱöṽéð ~~~~~~~]`;
+      case "ar-XB":
+        return `${command}‮: every key removed‬`;
+    }
+    return `${command}: every key removed`;
+  }
+  function settingsKeyboardKeysSet(input2) {
+    const command = input2.command;
+    const keys = input2.keys;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${command}: المفاتيح الآن ${keys}`;
+      case "de":
+        return `${command}: Tasten jetzt ${keys}`;
+      case "es":
+        return `${command}: las teclas ahora son ${keys}`;
+      case "fr":
+        return `${command} : les touches sont maintenant ${keys}`;
+      case "ja":
+        return `${command}：キーは ${keys} になりました`;
+      case "ko":
+        return `${command}: 이제 키는 ${keys}입니다`;
+      case "pl":
+        return `${command}: klawisze to teraz ${keys}`;
+      case "pt-BR":
+        return `${command}: as teclas agora são ${keys}`;
+      case "ru":
+        return `${command}: теперь клавиши ${keys}`;
+      case "vi":
+        return `${command}: phím hiện là ${keys}`;
+      case "zh-Hans":
+        return `${command}：按键现为 ${keys}`;
+      case "zh-Hant":
+        return `${command}：按鍵現為 ${keys}`;
+      case "en-XA":
+        return `[${command}: ķéýš áŕé ñöŵ ${keys} ~~~~~]`;
+      case "ar-XB":
+        return `${command}‮: keys are now ‬${keys}`;
+    }
+    return `${command}: keys are now ${keys}`;
+  }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
       case "ar":
@@ -256607,6 +256680,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobSwitchesWorkspaces,
+    settingsKeyboardKeysNone,
+    settingsKeyboardKeysSet,
     settingsKeyboardNoKey,
     settingsKeyboardNoMatch,
     settingsKeyboardNotTyping,
@@ -263421,6 +263496,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobSwitchesWorkspaces": [],
+    "settingsKeyboardKeysNone": ["command"],
+    "settingsKeyboardKeysSet": ["command", "keys"],
     "settingsKeyboardNoKey": [],
     "settingsKeyboardNoMatch": [],
     "settingsKeyboardNotTyping": [],

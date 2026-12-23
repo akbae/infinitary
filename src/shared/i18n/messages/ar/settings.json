@@ -1440,6 +1440,8 @@
   "settingsKeyboardFree": "لا يستخدمه أي أمر آخر.",
   "settingsKeyboardHeading": "لوحة المفاتيح",
   "settingsKeyboardJobSwitchesWorkspaces": "يبدّل مساحات العمل",
+  "settingsKeyboardKeysNone": "{command}: أُزيلت كل المفاتيح",
+  "settingsKeyboardKeysSet": "{command}: المفاتيح الآن {keys}",
   "settingsKeyboardNoKey": "بلا مفتاح",
   "settingsKeyboardNoMatch": "لا يطابق أي أمر",
   "settingsKeyboardNotTyping": "في غير أثناء الكتابة",

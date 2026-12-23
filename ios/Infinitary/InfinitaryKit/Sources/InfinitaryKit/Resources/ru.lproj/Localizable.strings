@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
 "settingsKeyboardHeading" = "Клавиатура";
 "settingsKeyboardJobSwitchesWorkspaces" = "переключает рабочие столы";
+"settingsKeyboardKeysNone" = "%1$@: все клавиши удалены";
+"settingsKeyboardKeysSet" = "%1$@: теперь клавиши %2$@";
 "settingsKeyboardNoKey" = "Нет клавиши";
 "settingsKeyboardNoMatch" = "Нет подходящих команд";
 "settingsKeyboardNotTyping" = "Не во время набора";

@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "Nenhum outro comando a usa.";
 "settingsKeyboardHeading" = "Teclado";
 "settingsKeyboardJobSwitchesWorkspaces" = "alterna entre áreas de trabalho";
+"settingsKeyboardKeysNone" = "%1$@: todas as teclas removidas";
+"settingsKeyboardKeysSet" = "%1$@: as teclas agora são %2$@";
 "settingsKeyboardNoKey" = "Sem tecla";
 "settingsKeyboardNoMatch" = "Nenhum comando corresponde";
 "settingsKeyboardNotTyping" = "Quando não estiver digitando";

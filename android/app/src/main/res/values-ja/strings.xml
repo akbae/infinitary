@@ -6426,6 +6426,8 @@
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
     <string name="settingsKeyboardHeading">キーボード</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">ワークスペースを切り替えます</string>
+    <string name="settingsKeyboardKeysNone">%1$s：すべてのキーを削除しました</string>
+    <string name="settingsKeyboardKeysSet">%1$s：キーは %2$s になりました</string>
     <string name="settingsKeyboardNoKey">キーなし</string>
     <string name="settingsKeyboardNoMatch">一致するコマンドはありません</string>
     <string name="settingsKeyboardNotTyping">入力中以外</string>

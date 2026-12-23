@@ -5976,6 +5976,8 @@ object PhoneMessages {
     fun `settingsKeyboardFree`(): String = PhoneWords.format("settingsKeyboardFree", listOf())
     fun `settingsKeyboardHeading`(): String = PhoneWords.format("settingsKeyboardHeading", listOf())
     fun `settingsKeyboardJobSwitchesWorkspaces`(): String = PhoneWords.format("settingsKeyboardJobSwitchesWorkspaces", listOf())
+    fun `settingsKeyboardKeysNone`(`command`: String): String = PhoneWords.format("settingsKeyboardKeysNone", listOf(`command`))
+    fun `settingsKeyboardKeysSet`(`command`: String, `keys`: String): String = PhoneWords.format("settingsKeyboardKeysSet", listOf(`command`, `keys`))
     fun `settingsKeyboardNoKey`(): String = PhoneWords.format("settingsKeyboardNoKey", listOf())
     fun `settingsKeyboardNoMatch`(): String = PhoneWords.format("settingsKeyboardNoMatch", listOf())
     fun `settingsKeyboardNotTyping`(): String = PhoneWords.format("settingsKeyboardNotTyping", listOf())

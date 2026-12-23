@@ -19,6 +19,7 @@ import {
   signInPageSchema,
 } from "@shared/ipc";
 import type { JoinAtOptions, LinkAtAnswer } from "@shared/joinByAddress";
+import type { WindowKeymap } from "@shared/keyChange";
 import type { SavedKeymap, SavedKeymapRead } from "@shared/keymap";
 import { removeFromOwnList } from "@shared/ownList";
 import {
@@ -157,6 +158,7 @@ export type BesideWindowOptions = {
   updates: UpdateChecker;
   /** This computer's key reminder, which the first mate asks of this window (`src/shared/windowAnswer.ts`). */
   keyReminders?: () => WindowKeyReminders | null;
+  keymap?: () => WindowKeymap | null;
   openPage?: (url: string) => Promise<void>;
   /** Starts the app again; `startHere` as this computer's own first mate, whatever start entry is in place. */
   relaunch: (how?: { startHere?: boolean; letGoJob?: boolean }) => void;
@@ -329,6 +331,7 @@ export class BesideWindow {
     this.window = new LocalWindow({
       door: beside.door,
       ...(options.keyReminders ? { keyReminders: options.keyReminders } : {}),
+      ...(options.keymap ? { keymap: options.keymap } : {}),
       broadcast: (channel, payload, replayed) => this.heard(channel, payload, replayed),
       onReload: () => {
         this.notices.startOver();

@@ -87,7 +87,7 @@ export class InstalledKeymap {
   constructor(
     private readonly source: KeymapSource,
     /** Whose keys this keyboard presses: ⌘ on a Mac, Ctrl elsewhere (docs/keyboard.md, "Keys on each system"). */
-    private readonly system: KeySystem = "mac",
+    readonly system: KeySystem = "mac",
   ) {
     this.snapshot = keymapSnapshot(source.keymap(), 1, [], system);
     source.subscribe(() => this.reload());

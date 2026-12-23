@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
+import { type KeysNow, keyChangeSchema } from "./keyChange";
 import type { KeyReminders } from "./keyReminders";
 import {
   type Appearance,
@@ -259,5 +260,27 @@ export const appearanceLines = {
           ? m.settingsKeyboardTypingMarkEnabled()
           : m.settingsKeyboardTypingMarkDisabled()
         : `key reminders ${v.on ? "on" : "off"}`,
+  },
+  "command-keys": {
+    area: "appearance",
+    tier: "asked",
+    change: "inf:keyboard:change",
+    current: "inf:keyboard:keys",
+    value: keyChangeSchema,
+    // i18n-exempt: served to the first mate, never shown as UI copy
+    line: "Set, add, remove or reset one keyboard command's keys, as that command's row in Settings → Keyboard does, when asked. command is its id from the keyboard.keys read. {command, key, mode: add or replace, move?} puts key (a saved binding: {key, meta?, ctrl?, alt?, shift?, second?: {key, ...}, when?: \"not-typing\"}; a tmux prefix then b is {key: \"b\", ctrl: true, second: {key: \"b\"}}) on it, add by default so no other key of the command is lost; {command, remove: true} leaves it no key; {command, reset: true} returns it to its preset's keys. A key another command holds is refused naming that command; pass move: true only when the captain says to take it from there. A key a command may not take is refused with the reason. The window of the computer whose keyboard it is saves it; computer names which, this one's when omitted. The preset, tmux's prefix and Reset all keys stay the captain's.",
+    toRequest: (v) => [v],
+    readValue: (current) => ({
+      preset: (current as KeysNow | null)?.preset ?? null,
+      prefix: (current as KeysNow | null)?.prefix ?? null,
+    }),
+    trailOf: (_args, result) => {
+      const changed = (result as KeysNow).changed;
+      return changed ? { command: changed.label, keys: changed.keys.join(" or ") || null } : null;
+    },
+    done: (v) =>
+      v.keys
+        ? m.settingsKeyboardKeysSet({ command: String(v.command), keys: String(v.keys) })
+        : m.settingsKeyboardKeysNone({ command: String(v.command) }),
   },
 } as const satisfies Record<string, ActionLine>;

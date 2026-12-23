@@ -7104,6 +7104,8 @@
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
     <string name="settingsKeyboardHeading">Клавиатура</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">переключает рабочие столы</string>
+    <string name="settingsKeyboardKeysNone">%1$s: все клавиши удалены</string>
+    <string name="settingsKeyboardKeysSet">%1$s: теперь клавиши %2$s</string>
     <string name="settingsKeyboardNoKey">Нет клавиши</string>
     <string name="settingsKeyboardNoMatch">Нет подходящих команд</string>
     <string name="settingsKeyboardNotTyping">Не во время набора</string>

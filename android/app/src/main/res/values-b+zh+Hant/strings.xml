@@ -6426,6 +6426,8 @@
     <string name="settingsKeyboardFree">沒有其他指令使用它。</string>
     <string name="settingsKeyboardHeading">鍵盤</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">切換工作區</string>
+    <string name="settingsKeyboardKeysNone">%1$s：已移除所有按鍵</string>
+    <string name="settingsKeyboardKeysSet">%1$s：按鍵現為 %2$s</string>
     <string name="settingsKeyboardNoKey">沒有按鍵</string>
     <string name="settingsKeyboardNoMatch">沒有符合的指令</string>
     <string name="settingsKeyboardNotTyping">沒在打字時</string>

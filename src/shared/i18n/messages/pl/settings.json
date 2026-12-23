@@ -1380,6 +1380,8 @@
   "settingsKeyboardFree": "Nie używa go żadne inne polecenie.",
   "settingsKeyboardHeading": "Klawiatura",
   "settingsKeyboardJobSwitchesWorkspaces": "przełącza przestrzenie robocze",
+  "settingsKeyboardKeysNone": "{command}: usunięto wszystkie klawisze",
+  "settingsKeyboardKeysSet": "{command}: klawisze to teraz {keys}",
   "settingsKeyboardNoKey": "Brak skrótu",
   "settingsKeyboardNoMatch": "Żadne polecenie nie pasuje",
   "settingsKeyboardNotTyping": "Poza pisaniem",

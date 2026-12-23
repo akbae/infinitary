@@ -1320,6 +1320,8 @@
   "settingsKeyboardFree": "No other command uses it.",
   "settingsKeyboardHeading": "Keyboard",
   "settingsKeyboardJobSwitchesWorkspaces": "switches workspaces",
+  "settingsKeyboardKeysNone": "{command}: every key removed",
+  "settingsKeyboardKeysSet": "{command}: keys are now {keys}",
   "settingsKeyboardNoKey": "No key",
   "settingsKeyboardNoMatch": "No command matches",
   "settingsKeyboardNotTyping": "When not typing",

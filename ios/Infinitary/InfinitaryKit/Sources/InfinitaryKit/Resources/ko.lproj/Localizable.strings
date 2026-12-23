@@ -5745,6 +5745,8 @@
 "settingsKeyboardFree" = "다른 명령이 쓰지 않는 키예요.";
 "settingsKeyboardHeading" = "키보드";
 "settingsKeyboardJobSwitchesWorkspaces" = "작업 공간을 전환합니다";
+"settingsKeyboardKeysNone" = "%1$@: 모든 키를 제거했습니다";
+"settingsKeyboardKeysSet" = "%1$@: 이제 키는 %2$@입니다";
 "settingsKeyboardNoKey" = "키 없음";
 "settingsKeyboardNoMatch" = "일치하는 명령이 없어요";
 "settingsKeyboardNotTyping" = "입력 중이 아닐 때";

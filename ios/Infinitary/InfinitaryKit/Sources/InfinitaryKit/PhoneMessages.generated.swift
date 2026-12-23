@@ -5976,6 +5976,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
     public static func `settingsKeyboardHeading`() -> String { PhoneWords.format("settingsKeyboardHeading", []) }
     public static func `settingsKeyboardJobSwitchesWorkspaces`() -> String { PhoneWords.format("settingsKeyboardJobSwitchesWorkspaces", []) }
+    public static func `settingsKeyboardKeysNone`(`command`: String) -> String { PhoneWords.format("settingsKeyboardKeysNone", [`command`]) }
+    public static func `settingsKeyboardKeysSet`(`command`: String, `keys`: String) -> String { PhoneWords.format("settingsKeyboardKeysSet", [`command`, `keys`]) }
     public static func `settingsKeyboardNoKey`() -> String { PhoneWords.format("settingsKeyboardNoKey", []) }
     public static func `settingsKeyboardNoMatch`() -> String { PhoneWords.format("settingsKeyboardNoMatch", []) }
     public static func `settingsKeyboardNotTyping`() -> String { PhoneWords.format("settingsKeyboardNotTyping", []) }
@@ -14174,6 +14176,8 @@ extension PhoneWords {
         "settingsKeyboardFree": [],
         "settingsKeyboardHeading": [],
         "settingsKeyboardJobSwitchesWorkspaces": [],
+        "settingsKeyboardKeysNone": ["command"],
+        "settingsKeyboardKeysSet": ["command", "keys"],
         "settingsKeyboardNoKey": [],
         "settingsKeyboardNoMatch": [],
         "settingsKeyboardNotTyping": [],

@@ -165,6 +165,7 @@ export class Shell {
         return shell.attendance;
       },
       preferences: this.preferences,
+      keymap: this.keymap,
       now: this.now,
       firstMates: this.firstMates,
       ownPush: (channel, payload) => this.ownPush(channel, payload),
@@ -978,6 +979,7 @@ export class Shell {
       notifications: this.ownNotifications,
       updates: this.options.updates,
       ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
+      keymap: () => this.keymap,
       ...(this.options.openPage ? { openPage: this.options.openPage } : {}),
       relaunch: (how) => {
         if (this.mode?.kind === "beside") this.options.relaunch(how);
@@ -1120,6 +1122,7 @@ export class Shell {
         if (primary) void this.checkWork();
       },
       ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
+      keymap: () => this.keymap,
       nobodyHere: () => !this.inFront && this.unsent.size === 0,
       wordsLeft: () => this.unsent.size > 0,
       phoneActed: () => this.attendance?.phoneActed(),

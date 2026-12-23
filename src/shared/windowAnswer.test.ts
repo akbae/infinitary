@@ -1,7 +1,8 @@
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, type WindowAnswer } from "@shared/windowAsks";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { keymapSnapshot, presetKeymap } from "./keymap";
 import type { KeyReminderChange } from "./keyReminders";
-import { answerKeyReminders, answerWindowAsk } from "./windowAnswer";
+import { answerKeyChange, answerKeyReminders, answerWindowAsk } from "./windowAnswer";
 
 /**
  * The captain's pick (add-window-target): a window answers the first mate's
@@ -114,5 +115,48 @@ describe("a window's answer to the first mate", () => {
       "malformed request",
     );
     expect(on).toBe(false);
+  });
+});
+
+/** The captain asked the first mate to bind Open the conversation to ⌃B B (INF-29). */
+describe("a window's answer to a command's keys", () => {
+  const keymap = () => {
+    let snapshot = keymapSnapshot({ saved: presetKeymap("tmux"), unreadable: false }, 1);
+    return {
+      system: "mac" as const,
+      current: () => snapshot,
+      save: vi.fn((saved: ReturnType<typeof presetKeymap>) => {
+        snapshot = keymapSnapshot({ saved, unreadable: false }, snapshot.version + 1);
+        return snapshot;
+      }),
+    };
+  };
+
+  it("reads the preset and prefix, saves a change whole and says the command's keys after", () => {
+    const own = keymap();
+    expect(answerKeyChange(own, "inf:keyboard:keys", [])).toEqual({
+      preset: "tmux",
+      prefix: { key: "b", ctrl: true },
+    });
+    const said = answerKeyChange(own, "inf:keyboard:change", [
+      {
+        command: "firstmate.reply",
+        key: { key: "b", ctrl: true, second: { key: "b" } },
+        mode: "add",
+      },
+    ]);
+    expect(said.changed?.keys).toContain("⌃B B");
+    expect(own.save).toHaveBeenCalledTimes(1);
+  });
+
+  it("saves nothing when the change is refused, and says when the window has no keys yet", () => {
+    const own = keymap();
+    expect(() =>
+      answerKeyChange(own, "inf:keyboard:change", [
+        { command: "firstmate.reply", key: { key: "q", meta: true }, mode: "add" },
+      ]),
+    ).toThrow(/Quit/i);
+    expect(own.save).not.toHaveBeenCalled();
+    expect(() => answerKeyChange(null, "inf:keyboard:change", [])).toThrow(/not installed/);
   });
 });
