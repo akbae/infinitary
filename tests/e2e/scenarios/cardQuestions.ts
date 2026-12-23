@@ -46,6 +46,8 @@ export const WRITE_IN_PROMPT_MARKER = "ask the launch questions with a way out";
 export const WRITE_IN_TITLE = "Two calls before the launch check";
 
 export const WRITE_IN_DEFAULT_LABEL = "Send answers";
+/** What a Submit feedback reply carries: the words written under Something else. */
+export const WRITE_IN_FEEDBACK_HEARD = 'written in: "Try once after a minute, then tell me"';
 
 export const WRITE_IN_REFUSAL = WRITE_IN_GAP_WORDS;
 
@@ -114,6 +116,9 @@ export const cardQuestions: Scenario =
     if (!isFirstmate && body.includes(WRITE_IN_PROMPT_MARKER) && wantsStream) {
       if (latestUserTail.includes("the user chose")) {
         return { text: "Following your own answer, as written." };
+      }
+      if (latestUserTail.includes(WRITE_IN_FEEDBACK_HEARD)) {
+        return { text: "I will revise the card to follow your own answer." };
       }
       const emits = toolCallCount(latestUserTail, "emit_card");
       const refused = hasToolResults && latestUserTail.includes(WRITE_IN_REFUSAL);

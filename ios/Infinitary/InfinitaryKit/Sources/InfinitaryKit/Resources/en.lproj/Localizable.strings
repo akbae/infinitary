@@ -1132,6 +1132,7 @@
 "cardStandingStripLead" = "%1$@ also asks your brain to keep this as a standing direction for this project";
 "cardStandingStripNote" = "Later writes it covers go without asking you. Ask your brain to take it back.";
 "cardStandingYes" = "Yes, and make it standing";
+"cardSubmitFeedback" = "Submit feedback";
 "cardTabStripLabel" = "Task card";
 "cardThreadAddFiles" = "Add files to this reply";
 "cardThreadCard" = "card";

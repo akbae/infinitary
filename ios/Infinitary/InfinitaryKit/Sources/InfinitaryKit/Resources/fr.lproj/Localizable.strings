@@ -1132,6 +1132,7 @@
 "cardStandingStripLead" = "%1$@ demande aussi à votre second de garder ceci comme consigne permanente pour ce projet";
 "cardStandingStripNote" = "Les écritures suivantes qu’elle couvre partent sans vous demander. Demandez à votre second de la retirer.";
 "cardStandingYes" = "Oui, et de façon permanente";
+"cardSubmitFeedback" = "Envoyer l’avis";
 "cardTabStripLabel" = "Carte de la tâche";
 "cardThreadAddFiles" = "Ajouter des fichiers à cette réponse";
 "cardThreadCard" = "carte";

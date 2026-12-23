@@ -914,6 +914,9 @@ internal fun CardPage(
     fun bodyAnswers(): List<JsonElement> = reading?.get("answers").list.filter { it["name"].text != PhoneCardWords.anythingElse }
         .map { if (session.homeReadsSkips || it !is JsonObject) it else JsonObject(it - "skipped") }
 
+    /** Words under a Something else row: the send then submits them as feedback, with no choice, as the Mac's Submit feedback does. */
+    fun feedback(): Boolean = bodyAnswers().any { it["written"].text != null }
+
     /** What a choice carries: the body's answers, and the field's words as the `anything_else` answer the Mac's footer sends. */
     fun answers(): List<JsonElement> {
         val read = bodyAnswers()
@@ -1056,7 +1059,7 @@ internal fun CardPage(
         val text = replyNow().trim()
         // A reply takes photos and notes on every computer that takes replies, so it is the way out of a held choice.
         val held = fieldNow()
-        if (!PhoneCard.canSendReply(text, !held.isEmpty) || addingPhotos || unread()) return
+        if (!PhoneCard.canSendReply(text, !held.isEmpty || feedback()) || addingPhotos || unread()) return
         deck?.flush?.invoke()
         val before = PhoneIntentLedger.captainMessages(threads[card.id])
         // The field's words are the reply itself, never an answer beside it, as the Mac and the iPhone send a reply: the
@@ -1203,7 +1206,8 @@ internal fun CardPage(
     @Composable
     fun Field(face: Boolean, focus: FocusRequester, onFocus: (Boolean) -> Unit, onPlaced: (LayoutCoordinates) -> Unit, room: Dp, modifier: Modifier = Modifier) = CardField(
         reply, refusal, photos,
-        canSend = PhoneCard.canSendReply(reply.trim(), !field.isEmpty) && !addingPhotos,
+        canSend = PhoneCard.canSendReply(reply.trim(), !field.isEmpty || feedback()) && !addingPhotos,
+        sendWords = if (feedback()) PhoneMessages.`cardSubmitFeedback`() else PhoneMessages.`phoneCardsSendReply`(),
         onType = { drafts.type(card.id, it) }, onSend = ::send,
         onAddPhotos = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
         addsPhotos = !addingPhotos && PhonePictureBudget.hasRoom(photos.map { it.data.size }, sets),

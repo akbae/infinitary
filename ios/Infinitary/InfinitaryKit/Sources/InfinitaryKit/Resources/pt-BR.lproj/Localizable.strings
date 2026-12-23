@@ -1132,6 +1132,7 @@
 "cardStandingStripLead" = "%1$@ também pede ao seu imediato que guarde isto como uma diretriz permanente para este projeto";
 "cardStandingStripNote" = "Escritas futuras que ela cobre seguem sem perguntar a você. Peça ao seu imediato para desfazer.";
 "cardStandingYes" = "Sim, e tornar permanente";
+"cardSubmitFeedback" = "Enviar feedback";
 "cardTabStripLabel" = "Cartão da tarefa";
 "cardThreadAddFiles" = "Adicionar arquivos a esta resposta";
 "cardThreadCard" = "cartão";

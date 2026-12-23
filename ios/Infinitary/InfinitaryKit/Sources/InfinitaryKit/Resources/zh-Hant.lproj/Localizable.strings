@@ -1132,6 +1132,7 @@
 "cardStandingStripLead" = "%1$@還會請你的大副把這句話保存為此專案的長期指引";
 "cardStandingStripNote" = "之後它涵蓋的寫入會直接送出，不再問你。要收回，請告訴你的大副。";
 "cardStandingYes" = "同意，並長期有效";
+"cardSubmitFeedback" = "送出意見回饋";
 "cardTabStripLabel" = "任務卡片";
 "cardThreadAddFiles" = "在這則回覆加入檔案";
 "cardThreadCard" = "卡片";

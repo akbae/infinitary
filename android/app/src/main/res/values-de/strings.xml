@@ -1399,6 +1399,7 @@
     <string name="cardStandingStripLead">%1$s bittet deinen ersten Offizier außerdem, dies als dauerhafte Vorgabe für dieses Projekt zu behalten</string>
     <string name="cardStandingStripNote">Spätere Schreibvorgänge, die es abdeckt, gehen ohne Rückfrage raus. Bitte deinen ersten Offizier, es zurückzunehmen.</string>
     <string name="cardStandingYes">Ja, und dauerhaft erlauben</string>
+    <string name="cardSubmitFeedback">Feedback absenden</string>
     <string name="cardTabStripLabel">Aufgabenkarte</string>
     <string name="cardThreadAddFiles">Dateien zu dieser Antwort hinzufügen</string>
     <string name="cardThreadCard">Karte</string>

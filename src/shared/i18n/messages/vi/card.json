@@ -679,6 +679,7 @@
   "cardStandingStripLead": "{button} cũng yêu cầu thuyền phó của bạn giữ điều này làm chỉ dẫn cố định cho dự án này",
   "cardStandingStripNote": "Những thao tác ghi sau này thuộc phạm vi đó sẽ chạy mà không cần hỏi bạn. Hãy bảo thuyền phó nếu bạn muốn rút lại.",
   "cardStandingYes": "Có, và đặt làm chỉ dẫn cố định",
+  "cardSubmitFeedback": "Gửi phản hồi",
   "cardTabStripLabel": "Thẻ tác vụ",
   "cardThreadAddFiles": "Thêm tệp vào phản hồi này",
   "cardThreadCard": "thẻ",

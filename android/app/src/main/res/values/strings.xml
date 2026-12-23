@@ -1399,6 +1399,7 @@
     <string name="cardStandingStripLead">%1$s also asks your brain to keep this as a standing direction for this project</string>
     <string name="cardStandingStripNote">Later writes it covers go without asking you. Ask your brain to take it back.</string>
     <string name="cardStandingYes">Yes, and make it standing</string>
+    <string name="cardSubmitFeedback">Submit feedback</string>
     <string name="cardTabStripLabel">Task card</string>
     <string name="cardThreadAddFiles">Add files to this reply</string>
     <string name="cardThreadCard">card</string>

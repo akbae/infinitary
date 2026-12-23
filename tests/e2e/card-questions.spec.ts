@@ -33,6 +33,7 @@ import {
   UNPICKED_REFUSAL,
   UNPICKED_TITLE,
   WRITE_IN_DEFAULT_LABEL,
+  WRITE_IN_FEEDBACK_HEARD,
   WRITE_IN_PROMPT_MARKER,
   WRITE_IN_REFUSAL,
   WRITE_IN_TITLE,
@@ -505,6 +506,29 @@ test("a question's Something else row takes the captain's own words to the autho
     await expect(everyField).toBeVisible();
     await expect(everyField).toHaveValue("Every minute for the first ten");
     await expect(answersLine(page)).toHaveText(pickedLine(2, 3, 2, { defaults: 1 }));
+
+    // Submit feedback (the captain's ask: "a button for "Submit feedback" for when I
+    // specify something else and want the card to address it without submitting"):
+    // Chat's place names it once words wait under Something else, and its press
+    // sends them to the author as a reply, choosing nothing.
+    const feedback = shownEntry(page).locator("[data-card-actions] button").last();
+    await expect(feedback).toHaveAccessibleName(new RegExp(`^${m.cardSubmitFeedback()}`));
+    const steeredTexts = async () =>
+      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events
+        .filter((event) => event.kind === "steered")
+        .map((event) => event.text ?? "");
+    await feedback.click();
+    await expect
+      .poll(async () => (await steeredTexts()).some((text) => text.includes(WRITE_IN_FEEDBACK_HEARD)), {
+        timeout: 30_000,
+      })
+      .toBe(true);
+    await expect(shownCard(page, WRITE_IN_TITLE)).toBeVisible();
+    expect(
+      (await page.evaluate((id) => window.infinitary.tasks.detail(id), taskId)).events.some(
+        (event) => event.kind === "card_resolved",
+      ),
+    ).toBe(false);
 
     await send.click();
     await expectNoCard(page, WRITE_IN_TITLE);
