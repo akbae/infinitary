@@ -2201,6 +2201,7 @@ feedTagCheckFinishedMissed	count,missed,project	count
 feedUndelivered	why	
 feedUnsafeDataReaderReported		
 feedUpdated	text	
+feedUpdatedItself	from,to	
 feedWriteNotSentOnWords	call,place,why,words	
 feedWriteSentOnWords	call,place,status,words	
 feedWriteUnknownOnWords	call,place,words	
@@ -7051,6 +7052,8 @@ settingsTakeOverTaking
 settingsTwoHomes		
 settingsTwoHomesNamed	other	
 settingsTwoHomesStay	name	
+settingsUpdateBySelf		
+settingsUpdateBySelfAbout		
 settingsUpdateChannelAbout		
 settingsUpdateChannelCask	cask	
 settingsUpdateChannelCommand		

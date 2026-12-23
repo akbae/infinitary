@@ -877,6 +877,10 @@ export class Shell {
    * "Following the home's version"): an app catching up with the computer it
    * controls starts again only while none does.
    */
+  holdsUnsent(): boolean {
+    return this.unsent.size > 0;
+  }
+
   windowUnsent(windowId: number, holds: boolean): void {
     if (holds) this.unsent.add(windowId);
     else this.unsent.delete(windowId);

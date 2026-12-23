@@ -966,6 +966,7 @@ export async function startApp(
         get notifications() {
           return shell.ownNotifications;
         },
+        windowsHoldUnsent: () => shell.holdsUnsent(),
         voice: {
           modelReady: () => voiceModel.modelReady(),
           ensureModel: (progress: Parameters<VoiceModelService["ensureModel"]>[0]) =>

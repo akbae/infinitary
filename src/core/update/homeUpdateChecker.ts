@@ -3,6 +3,7 @@ import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { channelPolicyOf } from "./channelLock";
 import { createInstalledUpdateChecker } from "./updateChecker";
+import type { SelfUpdate } from "./sourceUpdates";
 import { crewWorkFor } from "./updateWork";
 
 /**
@@ -14,6 +15,7 @@ export function startHomeUpdateChecker({
   host,
   supervisor,
   policy,
+  self,
 }: {
   host: Pick<
     HostCapabilities,
@@ -21,6 +23,8 @@ export function startHomeUpdateChecker({
   >;
   supervisor: Pick<CrewSupervisor, "updates">;
   policy: ManagedPolicyOwner;
+  /** Update by itself on a copy run from source (docs/alpha.md, "Updates from source"). */
+  self?: SelfUpdate;
 }) {
   return createInstalledUpdateChecker({
     app: host.app,
@@ -33,5 +37,6 @@ export function startHomeUpdateChecker({
     work: crewWorkFor(supervisor.updates),
     // An update channel the organization locks is the one read (docs/managed-policy.md).
     policy: channelPolicyOf(policy),
+    ...(self ? { self } : {}),
   });
 }

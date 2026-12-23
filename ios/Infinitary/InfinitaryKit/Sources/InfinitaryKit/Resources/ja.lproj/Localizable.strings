@@ -2116,6 +2116,7 @@
 "feedUndelivered" = "メッセージ未送達：%1$@";
 "feedUnsafeDataReaderReported" = "安全でないデータの読み手が報告しました。その内容は記録にあります。";
 "feedUpdated" = "更新：%1$@";
+"feedUpdatedItself" = "Infinitary が %1$@ から %2$@ へ自動で更新しました。";
 "feedWriteNotSentOnWords" = "あなたの言葉「%4$@」に基づく %1$@ は %2$@ に送信しませんでした：%3$@";
 "feedWriteSentOnWords" = "あなたの言葉「%4$@」に基づき、カードなしで %1$@ を %2$@ に1回送信しました。応答は %3$@ です。";
 "feedWriteUnknownOnWords" = "あなたの言葉「%3$@」に基づき、カードなしで %1$@ を %2$@ に1回送信しました。結果は不明で、再送信されることはありません。";
@@ -6802,6 +6803,8 @@
 "settingsTwoHomes" = "別のコンピューターも、自分で引き継いだあと一等航海士を実行していると言っています。";
 "settingsTwoHomesNamed" = "%1$@ も、自分で引き継いだあと一等航海士を実行していると言っています。";
 "settingsTwoHomesStay" = "このコンピューターは %1$@ のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。";
+"settingsUpdateBySelf" = "作業が動いていないときは自動で更新する";
+"settingsUpdateBySelfAbout" = "ソースから実行しているコピーでは、変更の準備ができ、1分間作業・バックグラウンドジョブ・未送信の文章がなければ、Infinitary が自動で更新して再起動します。";
 "settingsUpdateChannelAbout" = "Stable は公開済みのリリースに従います。Alpha には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。";
 "settingsUpdateChannelCask" = "このコピーは Homebrew の cask %1$@ に従います。";
 "settingsUpdateChannelCommand" = "このコピーをアップデートするには、次を実行します:";

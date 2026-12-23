@@ -40,7 +40,7 @@ import {
 } from "./releaseBuilds";
 import { PUBLIC_RELEASE_NAMES, publicBuildsUrl, releaseSource } from "./releaseSource";
 import { createRootUpdater, type RootUpdater } from "./rootUpdater";
-import { createSourceUpdateChecker } from "./sourceUpdates";
+import { createSourceUpdateChecker, type SelfUpdate } from "./sourceUpdates";
 import {
   caskSwitchCommand,
   parseUpdateTargets,
@@ -123,6 +123,11 @@ export type UpdateChecker = {
    * the work carries on; nothing happens once the copy is being replaced.
    */
   later?: () => Promise<UpdateStatus>;
+  /**
+   * Update by itself when no work is running (docs/alpha.md, "Updates from
+   * source"): only a copy run from source has it.
+   */
+  setBySelf?: (on: boolean) => Promise<UpdateStatus>;
   /**
    * Turns off updates with no password (docs/linux-packages.md, "Updates
    * with no password"): only a deb or rpm whose package ships the updater.
@@ -934,6 +939,8 @@ function keptAndSettled(follow: {
 }
 
 export type InstalledUpdateCheckerOptions = {
+  /** Update by itself on a copy run from source; the home's copy alone has it. */
+  self?: SelfUpdate;
   macDriver?: MacUpdateDriver;
   app: Pick<HostAppInfo, "version" | "packaged" | "userDataDir"> &
     Partial<Pick<HostAppInfo, "platform" | "resourcesDir">>;
@@ -1047,6 +1054,7 @@ export function createInstalledUpdateChecker(
       // The app ends and its starter starts it again.
       ...(options.endForInstaller ? { end: options.endForInstaller } : {}),
       openExternal: options.openExternal,
+      ...(options.self ? { self: options.self } : {}),
     });
   const installation = options.macDriver?.installation;
   const cannotUpdate =

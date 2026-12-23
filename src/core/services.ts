@@ -2,6 +2,7 @@ import { join, resolve } from "node:path";
 import { deviceLabel } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
+import { said, saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
@@ -140,6 +141,7 @@ import { TaskService } from "./tasks/taskService";
 import { startTerminalSteps } from "./terminalStep/startTerminalSteps";
 import { DEV_STARTER_SETTING, readStarterSession } from "./update/devStarter";
 import { startHomeUpdateChecker } from "./update/homeUpdateChecker";
+import { noWorkRuns } from "./update/sourceUpdates";
 import { homeOrgTelemetry } from "./usageReport/homeUsageReport";
 import { adoptBundledGit } from "./workspace/bundledGit";
 import { sshHostName } from "./workspace/sshHostName";
@@ -1605,6 +1607,26 @@ export async function createServices(
     host,
     supervisor,
     policy,
+    // An update this copy starts by itself waits for no work to run and no words to be left unsent.
+    self: {
+      on: () => settings.getFlag("update-by-itself"),
+      setOn: (on) => settings.setFlag("update-by-itself", on),
+      idle: noWorkRuns({
+        turns: () => supervisor.updates.wouldStopHere(),
+        jobs: () => jobs.runningCount(),
+        firstmateBusy: () => firstmate.isBusy(),
+        unsentWords: () => host.windowsHoldUnsent?.() === true,
+      }),
+      pending: {
+        get: () => settings.getSelfUpdate(),
+        set: (update) => settings.setSelfUpdate(update),
+      },
+      tell: (from, to) =>
+        eventSeam.broadcastEvent({
+          type: "firstmate_note",
+          ...saidLine(said("feedUpdatedItself", { from: from.slice(0, 7), to: to.slice(0, 7) })),
+        }),
+    },
   });
   startTimings.mark("firstmate-wiring");
   startTimings.finish();

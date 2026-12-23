@@ -2463,6 +2463,7 @@
     <string name="feedUndelivered">Message undelivered: %1$s</string>
     <string name="feedUnsafeDataReaderReported">The unsafe data reader reported; its words are on its record.</string>
     <string name="feedUpdated">Updated: %1$s</string>
+    <string name="feedUpdatedItself">Infinitary updated itself from %1$s to %2$s.</string>
     <string name="feedWriteNotSentOnWords">Did not send %1$s to %2$s on your words “%4$s”: %3$s</string>
     <string name="feedWriteSentOnWords">Sent %1$s to %2$s once without a card, on your words “%4$s”: it answered %3$s.</string>
     <string name="feedWriteUnknownOnWords">Sent %1$s to %2$s once without a card, on your words “%3$s”; what came of it is unknown, and it is never sent again.</string>
@@ -7805,6 +7806,8 @@
     <string name="settingsTwoHomes">Another computer also says it runs your brain, after a takeover of its own.</string>
     <string name="settingsTwoHomesNamed">%1$s also says it runs your brain, after a takeover of its own.</string>
     <string name="settingsTwoHomesStay">This computer stays with %1$s. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.</string>
+    <string name="settingsUpdateBySelf">Update by itself when no work is running</string>
+    <string name="settingsUpdateBySelfAbout">On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.</string>
     <string name="settingsUpdateChannelAbout">Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.</string>
     <string name="settingsUpdateChannelCask">This copy follows the Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">To update this copy, run</string>

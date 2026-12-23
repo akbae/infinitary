@@ -2207,6 +2207,7 @@ public enum PhoneMessages {
     public static func `feedUndelivered`(`why`: String) -> String { PhoneWords.format("feedUndelivered", [`why`]) }
     public static func `feedUnsafeDataReaderReported`() -> String { PhoneWords.format("feedUnsafeDataReaderReported", []) }
     public static func `feedUpdated`(`text`: String) -> String { PhoneWords.format("feedUpdated", [`text`]) }
+    public static func `feedUpdatedItself`(`from`: String, `to`: String) -> String { PhoneWords.format("feedUpdatedItself", [`from`, `to`]) }
     public static func `feedWriteNotSentOnWords`(`call`: String, `place`: String, `why`: String, `words`: String) -> String { PhoneWords.format("feedWriteNotSentOnWords", [`call`, `place`, `why`, `words`]) }
     public static func `feedWriteSentOnWords`(`call`: String, `place`: String, `status`: String, `words`: String) -> String { PhoneWords.format("feedWriteSentOnWords", [`call`, `place`, `status`, `words`]) }
     public static func `feedWriteUnknownOnWords`(`call`: String, `place`: String, `words`: String) -> String { PhoneWords.format("feedWriteUnknownOnWords", [`call`, `place`, `words`]) }
@@ -7057,6 +7058,8 @@ public enum PhoneMessages {
     public static func `settingsTwoHomes`() -> String { PhoneWords.format("settingsTwoHomes", []) }
     public static func `settingsTwoHomesNamed`(`other`: String) -> String { PhoneWords.format("settingsTwoHomesNamed", [`other`]) }
     public static func `settingsTwoHomesStay`(`name`: String) -> String { PhoneWords.format("settingsTwoHomesStay", [`name`]) }
+    public static func `settingsUpdateBySelf`() -> String { PhoneWords.format("settingsUpdateBySelf", []) }
+    public static func `settingsUpdateBySelfAbout`() -> String { PhoneWords.format("settingsUpdateBySelfAbout", []) }
     public static func `settingsUpdateChannelAbout`() -> String { PhoneWords.format("settingsUpdateChannelAbout", []) }
     public static func `settingsUpdateChannelCask`(`cask`: String) -> String { PhoneWords.format("settingsUpdateChannelCask", [`cask`]) }
     public static func `settingsUpdateChannelCommand`() -> String { PhoneWords.format("settingsUpdateChannelCommand", []) }
@@ -10405,6 +10408,7 @@ extension PhoneWords {
         "feedUndelivered": ["why"],
         "feedUnsafeDataReaderReported": [],
         "feedUpdated": ["text"],
+        "feedUpdatedItself": ["from", "to"],
         "feedWriteNotSentOnWords": ["call", "place", "why", "words"],
         "feedWriteSentOnWords": ["call", "place", "status", "words"],
         "feedWriteUnknownOnWords": ["call", "place", "words"],
@@ -15255,6 +15259,8 @@ extension PhoneWords {
         "settingsTwoHomes": [],
         "settingsTwoHomesNamed": ["other"],
         "settingsTwoHomesStay": ["name"],
+        "settingsUpdateBySelf": [],
+        "settingsUpdateBySelfAbout": [],
         "settingsUpdateChannelAbout": [],
         "settingsUpdateChannelCask": ["cask"],
         "settingsUpdateChannelCommand": [],

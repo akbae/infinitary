@@ -2497,6 +2497,8 @@
   "settingsTwoHomes": "Another computer also says it runs your first mate, after a takeover of its own.",
   "settingsTwoHomesNamed": "{other} also says it runs your first mate, after a takeover of its own.",
   "settingsTwoHomesStay": "This computer stays with {name}. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.",
+  "settingsUpdateBySelf": "Update by itself when no work is running",
+  "settingsUpdateBySelfAbout": "On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.",
   "settingsUpdateChannelAbout": "Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.",
   "settingsUpdateChannelCask": "This copy follows the Homebrew cask {cask}.",
   "settingsUpdateChannelCommand": "To update this copy, run",

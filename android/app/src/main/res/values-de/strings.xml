@@ -2463,6 +2463,7 @@
     <string name="feedUndelivered">Nachricht nicht zugestellt: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.</string>
     <string name="feedUpdated">Aktualisiert: %1$s</string>
+    <string name="feedUpdatedItself">Infinitary hat sich selbst von %1$s auf %2$s aktualisiert.</string>
     <string name="feedWriteNotSentOnWords">%1$s wurde auf deine Worte „%4$s“ hin nicht an %2$s gesendet: %3$s</string>
     <string name="feedWriteSentOnWords">%1$s einmal ohne Karte an %2$s gesendet, auf deine Worte „%4$s“ hin: Die Antwort war %3$s.</string>
     <string name="feedWriteUnknownOnWords">%1$s einmal ohne Karte an %2$s gesendet, auf deine Worte „%3$s“ hin – was daraus wurde, ist unbekannt, und es wird nie erneut gesendet.</string>
@@ -7805,6 +7806,8 @@
     <string name="settingsTwoHomes">Ein anderer Computer sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.</string>
     <string name="settingsTwoHomesNamed">%1$s sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.</string>
     <string name="settingsTwoHomesStay">Dieser Computer bleibt bei %1$s. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.</string>
+    <string name="settingsUpdateBySelf">Von selbst aktualisieren, wenn keine Arbeit läuft</string>
+    <string name="settingsUpdateBySelfAbout">Bei einer aus dem Quellcode gestarteten Kopie aktualisiert und startet Infinitary von selbst neu, sobald eine Änderung bereitsteht und eine Minute lang keine Arbeit, kein Job und keine ungesendeten Worte vorhanden waren.</string>
     <string name="settingsUpdateChannelAbout">Stable folgt veröffentlichten Versionen. Alpha bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.</string>
     <string name="settingsUpdateChannelCask">Diese Kopie folgt dem Homebrew-Cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Um diese Kopie zu aktualisieren, führe aus:</string>

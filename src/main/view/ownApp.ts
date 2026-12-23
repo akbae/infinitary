@@ -13,6 +13,7 @@ export const OWN_APP = new Set<CoreInvokeChannel>([
   "inf:update:open-release",
   "inf:update:install",
   "inf:update:later",
+  "inf:update:by-itself",
   "inf:update:password-free-off",
 ]);
 
@@ -71,6 +72,10 @@ export async function answerOwnApp(
     }
     case "inf:update:later":
       return underHome(await (updates.later?.() ?? updates.getStatus()));
+    case "inf:update:by-itself": {
+      const [on] = parseInvokeRequest("inf:update:by-itself", rawArgs);
+      return underHome(await (updates.setBySelf?.(on) ?? updates.getStatus()));
+    }
     case "inf:update:password-free-off":
       return underHome(await (updates.passwordFreeOff?.() ?? updates.getStatus()));
     default:

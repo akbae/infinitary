@@ -207,6 +207,7 @@
   "feedUndelivered": "Wiadomość niedostarczona: {why}",
   "feedUnsafeDataReaderReported": "Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.",
   "feedUpdated": "Zaktualizowano: {text}",
+  "feedUpdatedItself": "Infinitary samo zaktualizowało się z {from} do {to}.",
   "feedWriteNotSentOnWords": "Nie wysłano wywołania {call} do {place} na podstawie twoich słów „{words}”: {why}",
   "feedWriteSentOnWords": "Wysłano wywołanie {call} do {place} raz, bez karty, na podstawie twoich słów „{words}”: odpowiedź to {status}.",
   "feedWriteUnknownOnWords": "Wysłano wywołanie {call} do {place} raz, bez karty, na podstawie twoich słów „{words}”; jego wynik jest nieznany i nigdy nie zostanie ono wysłane ponownie.",

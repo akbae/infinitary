@@ -21,6 +21,40 @@ import { type UpdateSaving, withUpdateWork } from "./updateWork";
 
 // A check at most every 4 hours, as an installed copy's.
 const DEFAULT_INTERVAL_MS = 4 * 60 * 60 * 1000;
+// While Update by itself is on, the followed branch is read this often instead.
+const SELF_INTERVAL_MS = 5 * 60 * 1000;
+// How long no work must run before an update starts by itself, checked every tick.
+const IDLE_HOLD_MS = 60 * 1000;
+const SELF_TICK_MS = 2000;
+
+/**
+ * Update by itself when no work is running (docs/alpha.md, "Updates from
+ * source"): the person's own switch, which counts as the click.
+ */
+export type SelfUpdate = {
+  on: () => boolean;
+  setOn: (on: boolean) => void;
+  /** No worker turn, background job or first mate turn runs here and no window holds unsent words. */
+  idle: () => boolean;
+  /** The update this copy started by itself, kept until the copy that starts next tells the feed. */
+  pending: {
+    get: () => { from: string; to: string } | null;
+    set: (update: { from: string; to: string } | null) => void;
+  };
+  /** Says once in the feed that the copy updated itself. */
+  tell: (from: string, to: string) => void;
+};
+
+/** Whether no work runs here, from the four typed facts an update by itself waits on. */
+export function noWorkRuns(here: {
+  turns: () => string[];
+  jobs: () => number;
+  firstmateBusy: () => boolean;
+  unsentWords: () => boolean;
+}): () => boolean {
+  return () =>
+    here.turns().length === 0 && here.jobs() === 0 && !here.firstmateBusy() && !here.unsentWords();
+}
 
 export type SourceGit = (args: string[], options?: { remote?: boolean }) => Promise<string>;
 
@@ -38,6 +72,8 @@ export type SourceUpdateOptions = {
   openExternal: (url: string) => void | Promise<void>;
   /** Git in the copy; the work substrate's runner by default. */
   git?: SourceGit;
+  /** Present on the home's copy, whose person may switch on updating by itself. */
+  self?: SelfUpdate;
   intervalMs?: number;
   now?: () => number;
 };
@@ -93,6 +129,10 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
   const now = options.now ?? (() => Date.now());
   const saving = options.saving;
+  const self = options.end ? options.self : undefined;
+  // A commit the starter went back from is never tried again by itself.
+  const wentBackTo =
+    options.session.last?.outcome === "went-back" ? options.session.last.to : undefined;
   // Said until the person starts another update.
   let lastProblem = wentBackWords(options.session.last);
   let fetchedAt: number | undefined;
@@ -186,6 +226,7 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
       upgradeCommand: "",
       ...(checkedAt !== undefined ? { checkedAt } : {}),
       ...(installing ? { phase: "installing" as const } : {}),
+      ...(self ? { selfUpdate: self.on() } : {}),
     };
     if (copy.kind === "detached")
       return { ...base, problem: lastProblem ?? m.updateSourceDetached() };
@@ -221,7 +262,8 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
 
   /** A read that fetches once the last fetch went stale, and reads the copy alone when it cannot. */
   async function current(fetch: "stale" | "now"): Promise<UpdateStatus> {
-    const due = fetch === "now" || fetchedAt === undefined || now() - fetchedAt >= intervalMs;
+    const every = self?.on() ? Math.min(intervalMs, SELF_INTERVAL_MS) : intervalMs;
+    const due = fetch === "now" || fetchedAt === undefined || now() - fetchedAt >= every;
     if (due) {
       try {
         const copy = await read(true);
@@ -280,7 +322,66 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
     return { ok: true };
   }
 
+  let idleSince: number | undefined;
+  let ticking = false;
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  async function tick(): Promise<void> {
+    if (!self?.on() || installing || ticking) return;
+    ticking = true;
+    try {
+      await current("stale");
+      if (!self.idle()) {
+        idleSince = undefined;
+        return;
+      }
+      idleSince ??= now();
+      if (now() - idleSince < IDLE_HOLD_MS) return;
+      const copy = await read(false);
+      if (copy.kind !== "following" || !offers(copy) || copy.target === wentBackTo) return;
+      self.pending.set({ from: copy.head, to: copy.target });
+      const result = await install();
+      if (!result.ok) {
+        self.pending.set(null);
+        idleSince = undefined;
+      }
+    } finally {
+      ticking = false;
+    }
+  }
+
+  function follow(): void {
+    if (self?.on() && !timer) {
+      timer = setInterval(() => void tick(), SELF_TICK_MS);
+      timer.unref?.();
+    } else if (!self?.on() && timer) {
+      clearInterval(timer);
+      timer = undefined;
+      idleSince = undefined;
+    }
+  }
+
+  if (self) {
+    const started = self.pending.get();
+    if (started) {
+      self.pending.set(null);
+      const last = options.session.last;
+      if (last?.outcome === "updated" && last.from === started.from && last.to === started.to)
+        self.tell(started.from, started.to);
+    }
+    follow();
+  }
+
   return {
+    ...(self
+      ? {
+          setBySelf: async (on: boolean) => {
+            self.setOn(on);
+            follow();
+            return withUpdateWork(await current("stale"), saving);
+          },
+        }
+      : {}),
     getStatus: async () => withUpdateWork(await current("stale"), saving),
     checkNow: async () => withUpdateWork(await current("now"), saving),
     openReleasePage: async () => {

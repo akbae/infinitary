@@ -2116,6 +2116,7 @@
 "feedUndelivered" = "Wiadomość niedostarczona: %1$@";
 "feedUnsafeDataReaderReported" = "Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.";
 "feedUpdated" = "Zaktualizowano: %1$@";
+"feedUpdatedItself" = "Infinitary samo zaktualizowało się z %1$@ do %2$@.";
 "feedWriteNotSentOnWords" = "Nie wysłano wywołania %1$@ do %2$@ na podstawie twoich słów „%4$@”: %3$@";
 "feedWriteSentOnWords" = "Wysłano wywołanie %1$@ do %2$@ raz, bez karty, na podstawie twoich słów „%4$@”: odpowiedź to %3$@.";
 "feedWriteUnknownOnWords" = "Wysłano wywołanie %1$@ do %2$@ raz, bez karty, na podstawie twoich słów „%3$@”; jego wynik jest nieznany i nigdy nie zostanie ono wysłane ponownie.";
@@ -6802,6 +6803,8 @@
 "settingsTwoHomes" = "Inny komputer też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.";
 "settingsTwoHomesNamed" = "Komputer %1$@ też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.";
 "settingsTwoHomesStay" = "Ten komputer pozostaje przy komputerze %1$@. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.";
+"settingsUpdateBySelf" = "Aktualizuj samodzielnie, gdy nic nie jest uruchomione";
+"settingsUpdateBySelfAbout" = "W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, zadania w tle ani niewysłanego tekstu.";
 "settingsUpdateChannelAbout" = "Stable podąża za opublikowanymi wydaniami. Alpha obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.";
 "settingsUpdateChannelCask" = "Ta kopia jest aktualizowana przez Homebrew cask %1$@.";
 "settingsUpdateChannelCommand" = "Aby zaktualizować tę kopię, uruchom";

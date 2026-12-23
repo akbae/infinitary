@@ -2635,6 +2635,7 @@
     <string name="feedUndelivered">Wiadomość niedostarczona: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Czytnik niebezpiecznych danych złożył raport; jego słowa są w jego dzienniku.</string>
     <string name="feedUpdated">Zaktualizowano: %1$s</string>
+    <string name="feedUpdatedItself">Infinitary samo zaktualizowało się z %1$s do %2$s.</string>
     <string name="feedWriteNotSentOnWords">Nie wysłano wywołania %1$s do %2$s na podstawie twoich słów „%4$s”: %3$s</string>
     <string name="feedWriteSentOnWords">Wysłano wywołanie %1$s do %2$s raz, bez karty, na podstawie twoich słów „%4$s”: odpowiedź to %3$s.</string>
     <string name="feedWriteUnknownOnWords">Wysłano wywołanie %1$s do %2$s raz, bez karty, na podstawie twoich słów „%3$s”; jego wynik jest nieznany i nigdy nie zostanie ono wysłane ponownie.</string>
@@ -8305,6 +8306,8 @@
     <string name="settingsTwoHomes">Inny komputer też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.</string>
     <string name="settingsTwoHomesNamed">Komputer %1$s też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.</string>
     <string name="settingsTwoHomesStay">Ten komputer pozostaje przy komputerze %1$s. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.</string>
+    <string name="settingsUpdateBySelf">Aktualizuj samodzielnie, gdy nic nie jest uruchomione</string>
+    <string name="settingsUpdateBySelfAbout">W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, zadania w tle ani niewysłanego tekstu.</string>
     <string name="settingsUpdateChannelAbout">Stable podąża za opublikowanymi wydaniami. Alpha obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.</string>
     <string name="settingsUpdateChannelCask">Ta kopia jest aktualizowana przez Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Aby zaktualizować tę kopię, uruchom</string>

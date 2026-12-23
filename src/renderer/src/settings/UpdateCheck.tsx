@@ -1,7 +1,12 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { UpdateStepButtons, UpdateStepText, useUpdateStep } from "../app/UpdateStepView";
-import { refreshUpdateStatus, turnOffPasswordFree, useUpdateState } from "../app/updateState";
+import {
+  refreshUpdateStatus,
+  setUpdateBySelf,
+  turnOffPasswordFree,
+  useUpdateState,
+} from "../app/updateState";
 import { Button } from "../design";
 import { PasswordFreeLine } from "./PasswordFreeLine";
 import { SettingError } from "./settingRows";
@@ -20,7 +25,7 @@ export function UpdateRowLine() {
   useEffect(() => {
     void refreshUpdateStatus();
   }, []);
-  if (!step) return null;
+  if (!step) return <BySelf />;
   return (
     <div
       style={{
@@ -32,7 +37,54 @@ export function UpdateRowLine() {
     >
       <UpdateStepText step={step} />
       <PasswordFree />
+      <BySelf />
     </div>
+  );
+}
+
+/**
+ * Update by itself when no work is running (docs/alpha.md, "Updates from
+ * source"): shown only by a copy run from source, off until the person's own
+ * click, which stands in for the click on Update and restart.
+ */
+function BySelf() {
+  const on = useUpdateState((state) => state.status?.selfUpdate);
+  return <BySelfView on={on} onChange={(next) => void setUpdateBySelf(next)} />;
+}
+
+export function BySelfView({
+  on,
+  onChange,
+}: {
+  on: boolean | undefined;
+  onChange: (on: boolean) => void;
+}) {
+  if (on === undefined) return null;
+  return (
+    <label
+      data-update-by-itself=""
+      style={{
+        display: "flex",
+        alignItems: "flex-start",
+        gap: "var(--space-2)",
+        fontSize: "var(--text-sm)",
+        color: "var(--fg-1)",
+        cursor: "pointer",
+      }}
+    >
+      <input
+        type="checkbox"
+        checked={on}
+        onChange={(event) => onChange(event.target.checked)}
+        style={{ marginTop: 2, accentColor: "var(--accent)" }}
+      />
+      <span>
+        {m.settingsUpdateBySelf()}
+        <span style={{ display: "block", color: "var(--fg-3)" }}>
+          {m.settingsUpdateBySelfAbout()}
+        </span>
+      </span>
+    </label>
   );
 }
 

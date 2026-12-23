@@ -189,6 +189,7 @@
   "feedUndelivered": "Không gửi được tin nhắn: {why}",
   "feedUnsafeDataReaderReported": "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.",
   "feedUpdated": "Đã cập nhật: {text}",
+  "feedUpdatedItself": "Infinitary đã tự cập nhật từ {from} lên {to}.",
   "feedWriteNotSentOnWords": "Không gửi {call} tới {place} theo lời bạn “{words}”: {why}",
   "feedWriteSentOnWords": "Đã gửi {call} tới {place} một lần không cần thẻ, theo lời bạn “{words}”: phản hồi là {status}.",
   "feedWriteUnknownOnWords": "Đã gửi {call} tới {place} một lần không cần thẻ, theo lời bạn “{words}”; không rõ kết quả ra sao và lệnh này sẽ không bao giờ được gửi lại.",

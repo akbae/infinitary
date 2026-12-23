@@ -2549,6 +2549,7 @@
     <string name="feedUndelivered">Mensagem não entregue: %1$s</string>
     <string name="feedUnsafeDataReaderReported">O leitor de dados não seguros relatou; as palavras dele estão no registro.</string>
     <string name="feedUpdated">Atualizada: %1$s</string>
+    <string name="feedUpdatedItself">O Infinitary se atualizou sozinho de %1$s para %2$s.</string>
     <string name="feedWriteNotSentOnWords">%1$s não foi enviado para %2$s com base nas suas palavras “%4$s”: %3$s</string>
     <string name="feedWriteSentOnWords">%1$s enviado uma vez para %2$s sem cartão, com base nas suas palavras “%4$s”: a resposta foi %3$s.</string>
     <string name="feedWriteUnknownOnWords">%1$s enviado uma vez para %2$s sem cartão, com base nas suas palavras “%3$s”; não se sabe o resultado, e ele nunca é enviado de novo.</string>
@@ -8055,6 +8056,8 @@
     <string name="settingsTwoHomes">Outro computador também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesNamed">%1$s também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesStay">Este computador fica com %1$s. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.</string>
+    <string name="settingsUpdateBySelf">Atualizar sozinho quando não houver trabalho em andamento</string>
+    <string name="settingsUpdateBySelfAbout">Em uma cópia executada a partir do código-fonte, o Infinitary atualiza e reinicia sozinho quando há uma mudança pronta e, por um minuto, não houve trabalho, tarefa em segundo plano nem texto sem enviar.</string>
     <string name="settingsUpdateChannelAbout">Stable acompanha as versões publicadas. Alpha inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.</string>
     <string name="settingsUpdateChannelCask">Esta cópia segue o cask do Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Para atualizar esta cópia, execute</string>

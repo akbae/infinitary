@@ -2807,6 +2807,7 @@
     <string name="feedUndelivered">لم تُسلَّم الرسالة: %1$s</string>
     <string name="feedUnsafeDataReaderReported">أرسل قارئ البيانات غير الآمنة تقريره؛ كلامه في سجله.</string>
     <string name="feedUpdated">تحديث: %1$s</string>
+    <string name="feedUpdatedItself">حدّث Infinitary نفسه تلقائيًا من %1$s إلى %2$s.</string>
     <string name="feedWriteNotSentOnWords">لم يُرسل %1$s إلى %2$s بناءً على كلماتك «%4$s»: %3$s</string>
     <string name="feedWriteSentOnWords">أُرسل %1$s إلى %2$s مرة واحدة دون بطاقة، بناءً على كلماتك «%4$s»: جاء الرد %3$s.</string>
     <string name="feedWriteUnknownOnWords">أُرسل %1$s إلى %2$s مرة واحدة دون بطاقة، بناءً على كلماتك «%3$s»؛ نتيجته غير معروفة، ولن يُرسل مرة أخرى.</string>
@@ -8805,6 +8806,8 @@
     <string name="settingsTwoHomes">يقول حاسوب آخر أيضًا إنه يشغّل نائب القبطان، بعد أن تولى بنفسه.</string>
     <string name="settingsTwoHomesNamed">يقول %1$s أيضًا إنه يشغّل نائب القبطان، بعد أن تولى بنفسه.</string>
     <string name="settingsTwoHomesStay">يبقى هذا الحاسوب مع %1$s. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل نائب القبطان ويحتفظ بنسخة.</string>
+    <string name="settingsUpdateBySelf">التحديث تلقائيًا عند عدم وجود عمل قيد التشغيل</string>
+    <string name="settingsUpdateBySelfAbout">في نسخة تعمل من المصدر، يحدّث Infinitary نفسه ويعيد التشغيل تلقائيًا عندما يكون التغيير جاهزًا ولا يوجد لمدة دقيقة أي عمل أو مهمة في الخلفية أو نص غير مرسل.</string>
     <string name="settingsUpdateChannelAbout">يتبع Stable الإصدارات المنشورة. ويشمل Alpha الإصدارات المبكرة أيضًا. ولا يثبّت تغيير القناة نسخة أقدم أبدًا.</string>
     <string name="settingsUpdateChannelCask">تتبع هذه النسخة حزمة Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">لتحديث هذه النسخة، شغّل</string>

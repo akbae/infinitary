@@ -6,7 +6,12 @@ import { UPDATE_LATER, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { StarterSession } from "./devStarter";
-import { compareUrlOf, createSourceUpdateChecker } from "./sourceUpdates";
+import {
+  compareUrlOf,
+  createSourceUpdateChecker,
+  noWorkRuns,
+  type SelfUpdate,
+} from "./sourceUpdates";
 import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
 
 // The product's git runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -56,7 +61,13 @@ function project() {
 
 function checker(
   copy: string,
-  options: { work?: CrewWorkForUpdate; last?: StarterSession["last"] } = {},
+  options: {
+    work?: CrewWorkForUpdate;
+    last?: StarterSession["last"];
+    self?: SelfUpdate;
+    now?: () => number;
+    fetches?: { count: number };
+  } = {},
 ) {
   const starterDir = scratchDir("infinitary-starter-");
   const session: StarterSession = {
@@ -67,6 +78,7 @@ function checker(
     ...(options.last ? { last: options.last } : {}),
   };
   const end = vi.fn();
+  const fetches = options.fetches;
   const updates = createSourceUpdateChecker({
     starterDir,
     session,
@@ -74,6 +86,16 @@ function checker(
     saving: createUpdateSaving(options.work),
     end,
     openExternal: () => undefined,
+    ...(options.self ? { self: options.self } : {}),
+    ...(options.now ? { now: options.now } : {}),
+    ...(fetches
+      ? {
+          git: (args: string[]) => {
+            if (args[0] === "fetch") fetches.count++;
+            return Promise.resolve(run(copy, ...args));
+          },
+        }
+      : {}),
   });
   const request = () => {
     const path = join(starterDir, "update.json");
@@ -269,5 +291,209 @@ describe("the page comparing two commits", () => {
         "https://github.com/owner/project/compare/aaa...bbb",
       );
     expect(compareUrlOf("https://gitlab.com/owner/project.git", "aaa", "bbb")).toBeNull();
+  });
+});
+
+// INFI-26's approved plan, part self-update-when-idle: with the switch on, an
+// offered install starts by itself once no work has run for 60 seconds.
+describe("Update by itself when no work is running", () => {
+  const real = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  function selfUpdate(initial: {
+    on: boolean;
+    idle?: boolean;
+    pending?: { from: string; to: string };
+  }) {
+    const state = { ...initial, idle: initial.idle ?? true, pending: initial.pending ?? null };
+    const told: string[] = [];
+    const self: SelfUpdate = {
+      on: () => state.on,
+      setOn: (on) => {
+        state.on = on;
+      },
+      idle: () => state.idle,
+      pending: { get: () => state.pending, set: (update) => void (state.pending = update) },
+      tell: (from, to) => void told.push(`${from} ${to}`),
+    };
+    return { state, self, told };
+  }
+
+  /** Moves the clock and lets the check that fires and its git reads finish. */
+  async function pass(clock: { at: number }, to: number) {
+    clock.at = to;
+    await vi.advanceTimersByTimeAsync(2000);
+    await real(250);
+  }
+
+  async function setUp(options: {
+    on: boolean;
+    idle?: boolean;
+    last?: StarterSession["last"];
+    pending?: { from: string; to: string };
+  }) {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    const made = project();
+    const clock = { at: 0 };
+    const fakes = selfUpdate(options);
+    const built = checker(made.copy, {
+      self: fakes.self,
+      now: () => clock.at,
+      ...(options.last ? { last: options.last } : {}),
+    });
+    return { ...made, ...built, ...fakes, clock };
+  }
+
+  it("starts the update with no click once idle for 60 seconds, switch on and an install offered", async () => {
+    const f = await setUp({ on: true });
+    const from = run(f.copy, "rev-parse", "HEAD");
+    const to = f.advance("two\n");
+    try {
+      await pass(f.clock, 0);
+      await pass(f.clock, 59_000);
+      expect(f.request(), "59 seconds is not yet 60").toBeNull();
+      await pass(f.clock, 60_000);
+      await vi.waitFor(() => expect(f.end).toHaveBeenCalledTimes(1));
+      expect(f.request()).toEqual({ from, to });
+      expect(f.state.pending).toEqual({ from, to });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("counts the 60 seconds again after work ran in between", async () => {
+    const f = await setUp({ on: true });
+    f.advance("two\n");
+    try {
+      await pass(f.clock, 0);
+      f.state.idle = false;
+      await pass(f.clock, 50_000);
+      f.state.idle = true;
+      await pass(f.clock, 55_000);
+      await pass(f.clock, 114_000);
+      expect(f.request()).toBeNull();
+      await pass(f.clock, 115_000);
+      await vi.waitFor(() => expect(f.end).toHaveBeenCalledTimes(1));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("leaves the offer and the click while work runs, however long", async () => {
+    const f = await setUp({ on: true, idle: false });
+    f.advance("two\n");
+    try {
+      await pass(f.clock, 0);
+      await pass(f.clock, 600_000);
+      expect(f.request()).toBeNull();
+      expect(f.end).not.toHaveBeenCalled();
+      expect((await f.updates.getStatus()).install).toEqual({
+        asksPassword: false,
+        restarts: true,
+      });
+      expect(await f.updates.install()).toEqual({ ok: true });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("leaves the offer and the click with the switch off, and starts once it is turned on", async () => {
+    const f = await setUp({ on: false });
+    f.advance("two\n");
+    try {
+      await pass(f.clock, 0);
+      await pass(f.clock, 600_000);
+      expect(f.request()).toBeNull();
+      expect((await f.updates.getStatus()).selfUpdate).toBe(false);
+      expect((await f.updates.getStatus()).install).toBeDefined();
+      expect((await f.updates.setBySelf?.(true))?.selfUpdate).toBe(true);
+      await pass(f.clock, 601_000);
+      await pass(f.clock, 661_000);
+      await vi.waitFor(() => expect(f.end).toHaveBeenCalledTimes(1));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not try a commit that went back again by itself, but tries a newer one", async () => {
+    const made = project();
+    const from = run(made.copy, "rev-parse", "HEAD");
+    const to = made.advance("two\n");
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    try {
+      const clock = { at: 0 };
+      const fakes = selfUpdate({ on: true });
+      const built = checker(made.copy, {
+        self: fakes.self,
+        now: () => clock.at,
+        last: { outcome: "went-back", from, to, step: "build" },
+      });
+      await pass(clock, 0);
+      await pass(clock, 600_000);
+      expect(built.request()).toBeNull();
+      expect((await built.updates.getStatus()).install).toBeDefined();
+      const newer = made.advance("three\n");
+      await pass(clock, 700_000);
+      await pass(clock, 1_000_000);
+      await vi.waitFor(() => expect(built.request()).toEqual({ from, to: newer }));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("reads the branch every 5 minutes while on, and every 4 hours while off", async () => {
+    for (const [on, expected] of [
+      [true, 3],
+      [false, 1],
+    ] as const) {
+      const made = project();
+      const clock = { at: 0 };
+      const fetches = { count: 0 };
+      const fakes = selfUpdate({ on });
+      const { updates } = checker(made.copy, { self: fakes.self, now: () => clock.at, fetches });
+      await updates.getStatus();
+      for (const at of [4 * 60_000, 5 * 60_000, 10 * 60_000]) {
+        clock.at = at;
+        await updates.getStatus();
+      }
+      expect(fetches.count, `switch ${on}`).toBe(expected);
+    }
+  });
+
+  it("says once in the feed that it updated itself, with both commits, and only after its own update", () => {
+    const from = "a".repeat(40);
+    const to = "b".repeat(40);
+    const { copy } = project();
+    const updated = { outcome: "updated", from, to, installed: false } as const;
+    const own = selfUpdate({ on: true, pending: { from, to } });
+    checker(copy, { self: own.self, last: updated });
+    expect(own.told).toEqual([`${from} ${to}`]);
+    expect(own.state.pending).toBeNull();
+    // A click's update, or one that went back, leaves the feed alone.
+    const clicked = selfUpdate({ on: true });
+    checker(copy, { self: clicked.self, last: updated });
+    const back = selfUpdate({ on: true, pending: { from, to } });
+    checker(copy, {
+      self: back.self,
+      last: { outcome: "went-back", from, to, step: "install" },
+    });
+    expect([...clicked.told, ...back.told]).toEqual([]);
+    expect(back.state.pending).toBeNull();
+  });
+});
+
+describe("the work an update by itself waits on", () => {
+  const quiet = {
+    turns: () => [] as string[],
+    jobs: () => 0,
+    firstmateBusy: () => false,
+    unsentWords: () => false,
+  };
+
+  it("is idle only with no worker turn, background job, first mate turn or unsent words", () => {
+    expect(noWorkRuns(quiet)()).toBe(true);
+    expect(noWorkRuns({ ...quiet, turns: () => ["Fix login"] })()).toBe(false);
+    expect(noWorkRuns({ ...quiet, jobs: () => 1 })()).toBe(false);
+    expect(noWorkRuns({ ...quiet, firstmateBusy: () => true })()).toBe(false);
+    expect(noWorkRuns({ ...quiet, unsentWords: () => true })()).toBe(false);
   });
 });

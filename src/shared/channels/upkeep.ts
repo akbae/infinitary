@@ -124,6 +124,17 @@ export const upkeepChannels = {
     request: z.tuple([]),
     response: updateStatusSchema,
   },
+  // Update by itself when no work is running (docs/alpha.md, "Updates from
+  // source"): only the person's own click on the Version row switch sets it,
+  // on a copy run from source; answers the status. An app controlling another
+  // computer sets its own, never the other's.
+  "inf:update:by-itself": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: updateStatusSchema,
+  },
   // A window says whether it holds words not yet sent (docs/view.md,
   // "Following the home's version"): an app catching up with the computer it
   // controls starts again only while none of its windows holds any.

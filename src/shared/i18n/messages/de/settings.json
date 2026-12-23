@@ -2497,6 +2497,8 @@
   "settingsTwoHomes": "Ein anderer Computer sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.",
   "settingsTwoHomesNamed": "{other} sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.",
   "settingsTwoHomesStay": "Dieser Computer bleibt bei {name}. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.",
+  "settingsUpdateBySelf": "Von selbst aktualisieren, wenn keine Arbeit läuft",
+  "settingsUpdateBySelfAbout": "Bei einer aus dem Quellcode gestarteten Kopie aktualisiert und startet Infinitary von selbst neu, sobald eine Änderung bereitsteht und eine Minute lang keine Arbeit, kein Job und keine ungesendeten Worte vorhanden waren.",
   "settingsUpdateChannelAbout": "Stable folgt veröffentlichten Versionen. Alpha bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.",
   "settingsUpdateChannelCask": "Diese Kopie folgt dem Homebrew-Cask {cask}.",
   "settingsUpdateChannelCommand": "Um diese Kopie zu aktualisieren, führe aus:",

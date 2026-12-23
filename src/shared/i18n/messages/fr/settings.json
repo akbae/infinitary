@@ -2551,6 +2551,8 @@
   "settingsTwoHomes": "Un autre ordinateur dit aussi faire tourner votre second, après avoir pris le relais lui-même.",
   "settingsTwoHomesNamed": "{other} dit aussi faire tourner votre second, après avoir pris le relais lui-même.",
   "settingsTwoHomesStay": "Cet ordinateur reste avec {name}. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.",
+  "settingsUpdateBySelf": "Se mettre à jour seule quand aucun travail n'est en cours",
+  "settingsUpdateBySelfAbout": "Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seule dès qu'un changement est prêt et qu'aucun travail, aucune tâche de fond ni aucun texte non envoyé n'existe depuis une minute.",
   "settingsUpdateChannelAbout": "Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.",
   "settingsUpdateChannelCask": "Cette copie suit le cask Homebrew {cask}.",
   "settingsUpdateChannelCommand": "Pour mettre à jour cette copie, exécute",

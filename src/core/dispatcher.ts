@@ -991,6 +991,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...dispatcherHomeUpdates(options),
     "inf:update:later": () =>
       services.updateChecker.later?.() ?? services.updateChecker.getStatus(),
+    "inf:update:by-itself": (on) =>
+      services.updateChecker.setBySelf?.(on) ?? services.updateChecker.getStatus(),
 
     "inf:retention:purge": async () => {
       // D-13 + Q4: the purge clears every task, the Firstmate agent's rolling

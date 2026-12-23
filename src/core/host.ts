@@ -732,6 +732,11 @@ export type HostCapabilities = {
    */
   endForInstaller?: () => void;
   /**
+   * Whether a window of this app holds words not yet sent (`inf:update:unsent`);
+   * absent where no window runs, which holds none.
+   */
+  windowsHoldUnsent?: () => boolean;
+  /**
    * Opens this computer's window beside a first mate a command started, as a
    * click on the app does (docs/run.md, "Opened while it runs"), so a paired
    * view's update has a window to install it. Absent where none can open.

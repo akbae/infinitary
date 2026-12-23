@@ -2116,6 +2116,7 @@
 "feedUndelivered" = "Message undelivered: %1$@";
 "feedUnsafeDataReaderReported" = "The unsafe data reader reported; its words are on its record.";
 "feedUpdated" = "Updated: %1$@";
+"feedUpdatedItself" = "Infinitary updated itself from %1$@ to %2$@.";
 "feedWriteNotSentOnWords" = "Did not send %1$@ to %2$@ on your words “%4$@”: %3$@";
 "feedWriteSentOnWords" = "Sent %1$@ to %2$@ once without a card, on your words “%4$@”: it answered %3$@.";
 "feedWriteUnknownOnWords" = "Sent %1$@ to %2$@ once without a card, on your words “%3$@”; what came of it is unknown, and it is never sent again.";
@@ -6802,6 +6803,8 @@
 "settingsTwoHomes" = "Another computer also says it runs your brain, after a takeover of its own.";
 "settingsTwoHomesNamed" = "%1$@ also says it runs your brain, after a takeover of its own.";
 "settingsTwoHomesStay" = "This computer stays with %1$@. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.";
+"settingsUpdateBySelf" = "Update by itself when no work is running";
+"settingsUpdateBySelfAbout" = "On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.";
 "settingsUpdateChannelAbout" = "Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.";
 "settingsUpdateChannelCask" = "This copy follows the Homebrew cask %1$@.";
 "settingsUpdateChannelCommand" = "To update this copy, run";

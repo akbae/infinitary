@@ -116,6 +116,8 @@ const personalSeenSchema = z.object({ version: z.string(), since: z.number() });
 
 const dockSchema = z.object({ showInDock: z.boolean() });
 
+const selfUpdateSchema = z.object({ from: z.string(), to: z.string() });
+
 const projectsFolderSchema = z.object({ path: z.string().min(1) });
 
 const firstmateMovedFromSchema = z.object({
@@ -1375,6 +1377,16 @@ export class SettingsStore {
 
   setShowInDock(showInDock: boolean): void {
     this.set("dock", { showInDock });
+  }
+
+  /** The update this copy started by itself, until the copy that starts next has told the feed. */
+  getSelfUpdate(): { from: string; to: string } | null {
+    const parsed = selfUpdateSchema.safeParse(this.get("self-update"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setSelfUpdate(update: { from: string; to: string } | null): void {
+    this.set("self-update", update);
   }
 
   getFlag(key: string): boolean {
