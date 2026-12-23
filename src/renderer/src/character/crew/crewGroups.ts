@@ -15,6 +15,9 @@ import type { CrewGrouping } from "@shared/preferences";
  * - So does the middle project: the only project of the person's own with
  *   crew, else the focused one, else none.
  * - Every other crewmate sits in its project's group.
+ * - By parent task, a crewmate sits in the group of the top task above it,
+ *   and one with no parent task on the first mate's ring; no group takes the
+ *   middle, and none is named for a project (the captain's answer on INFI-33).
  * - A crewmate whose project nothing names yet keeps its computer's group.
  *   The stage names a starting crewmate's project from its start's change,
  *   ahead of its board row; an older core's change names none.
@@ -39,6 +42,8 @@ export type CrewGroupingInput = {
   projectOf: (taskId: string) => string | undefined;
   /** The project the window or phone is focused on; null is All projects. */
   focus: string | null;
+  /** By parent task, whether the board has arrived: false groups by computer. */
+  ready?: boolean;
 };
 
 /** A crewmate on the stage: the computer it runs on, and whether that computer is away. */
@@ -48,6 +53,8 @@ export type GroupCrew = { id: string; computer: string; away: boolean };
 export type GroupPlan = {
   /** Every crewmate in reach on the first mate's ring (`none`), or each by its project. */
   none: boolean;
+  /** By parent task: the groups are tasks, and a crewmate with no parent task sits on the first mate's ring. */
+  byTask?: boolean;
   /** The project that orbits the first mate at full size, or none. */
   middle: string | null;
   /** The project groups that hold crew, in the board's order. */
@@ -69,6 +76,19 @@ export function groupPlanOf(
   crew: readonly GroupCrew[],
 ): GroupPlan | null {
   if (input?.grouping === "none") return { none: true, middle: null, groups: [] };
+  if (input?.grouping === "task") {
+    if (input.ready === false) return null;
+    const named = new Set(input.projects.map((project) => project.id));
+    const seated = new Set(crew.filter((cm) => !cm.away).map((cm) => input.projectOf(cm.id) ?? ""));
+    return {
+      none: false,
+      byTask: true,
+      middle: null,
+      groups: input.projects
+        .filter((project) => named.has(project.id) && seated.has(project.id))
+        .map((project) => ({ id: PROJECT_GROUP + project.id, name: project.name })),
+    };
+  }
   if (input?.grouping !== "project" || input.projects.length === 0) return null;
   const byId = new Map(input.projects.map((project) => [project.id, project]));
   const placed = crew.filter((cm) => !cm.away);
@@ -95,6 +115,6 @@ export function groupOf(plan: GroupPlan, input: CrewGroupingInput, cm: GroupCrew
   if (plan.none) return HOME_GROUP;
   const projectId = input.projectOf(cm.id);
   const project = input.projects.find((p) => p.id === projectId);
-  if (!project) return cm.computer;
+  if (!project) return plan.byTask ? HOME_GROUP : cm.computer;
   return project.builtIn || project.id === plan.middle ? HOME_GROUP : PROJECT_GROUP + project.id;
 }

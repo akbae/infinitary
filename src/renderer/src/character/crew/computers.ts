@@ -139,6 +139,10 @@ export class ComputerOrbits extends CrewOrbit {
   get byProject(): boolean {
     return this.plan !== null && !this.plan.none;
   }
+  /** Whether the crew sit by parent task now. */
+  get byTask(): boolean {
+    return this.plan?.byTask === true;
+  }
   /**
    * Group the crew by project or not at all, or by computer with null. Each
    * crewmate whose group changes moves at once, as a late placement does

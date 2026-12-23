@@ -1697,6 +1697,8 @@
     <string name="commandCrewGroupingNoneWords">экипаж, анимация, орбита, без групп, вместе, старпом</string>
     <string name="commandCrewGroupingProject">Группировать анимацию экипажа по проектам</string>
     <string name="commandCrewGroupingProjectWords">экипаж, анимация, орбита, проект, группа</string>
+    <string name="commandCrewGroupingTask">Группировать анимацию экипажа по родительским задачам</string>
+    <string name="commandCrewGroupingTaskWords">экипаж, анимация, орбита, задача, родительская, группа</string>
     <string name="commandDevicesTryAgain">Снова попробовать связаться с вашими компьютерами</string>
     <string name="commandDevicesTryAgainWords">устройства, ssh, переподключиться, подключиться, mac</string>
     <string name="commandFeedbackStart">Отправить отзыв</string>
@@ -1908,11 +1910,13 @@
     <string name="crewLabels">Подписи экипажа</string>
     <string name="crewNextComputers">Следующие компьютеры</string>
     <string name="crewNextProjects">Следующие проекты</string>
+    <string name="crewNextTasks">Следующие задачи</string>
     <string name="crewOrbitLabel">Экипаж — работают: %2$s, свободны: %1$s</string>
     <string name="crewOutOfReach">Вне досягаемости</string>
     <string name="crewPartsCount">Завершено: %1$s, выполняется: %2$s, ждёт: %3$s</string>
     <string name="crewPreviousComputers">Предыдущие компьютеры</string>
     <string name="crewPreviousProjects">Предыдущие проекты</string>
+    <string name="crewPreviousTasks">Предыдущие задачи</string>
     <string name="crewProgramsAndParts">Программы и их части</string>
     <string name="crewProjectGroups">Группы проектов</string>
     <string name="crewStateIdle">Свободен</string>
@@ -1924,6 +1928,7 @@
     <string name="crewSummaryParts">Части</string>
     <string name="crewSummaryReviewing">Делает ревью</string>
     <string name="crewSummaryRunning">Выполняются</string>
+    <string name="crewTaskGroups">Группы задач</string>
     <string name="crewUnavailableComputer">Недоступный компьютер</string>
     <string name="crewWorkComputers">Рабочие компьютеры</string>
     <string name="crewmateAccountSwitchFailed">Задаче %2$s не удалось сменить аккаунт: %1$s</string>
@@ -5815,11 +5820,13 @@
     <string name="settingsAppearanceCardWide">Широкий</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Анимация экипажа сгруппирована по компьютерам</string>
     <string name="settingsAppearanceCrewGroupedByProject">Анимация экипажа сгруппирована по проектам</string>
+    <string name="settingsAppearanceCrewGroupedByTask">Анимация экипажа сгруппирована по родительским задачам</string>
     <string name="settingsAppearanceCrewGrouping">Группировать анимацию экипажа</string>
     <string name="settingsAppearanceCrewGroupingComputer">По компьютерам</string>
     <string name="settingsAppearanceCrewGroupingDescription">Какой экипаж движется по общей орбите в анимации. Действует только на этом компьютере.</string>
     <string name="settingsAppearanceCrewGroupingNone">Без групп</string>
     <string name="settingsAppearanceCrewGroupingProject">По проектам</string>
+    <string name="settingsAppearanceCrewGroupingTask">По родительским задачам</string>
     <string name="settingsAppearanceCrewLabels">Подписи экипажа</string>
     <string name="settingsAppearanceCrewLabelsDescription">Что показывает подпись каждого члена экипажа, пока на одной орбите не больше %1$s членов экипажа.</string>
     <string name="settingsAppearanceCrewLabelsKey">Номер задачи</string>

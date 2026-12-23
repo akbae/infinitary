@@ -50982,6 +50982,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `crew, animation, orbit, project, group`;
   }
+  function commandCrewGroupingTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجميع رسوم الطاقم المتحركة حسب المهمة الأم`;
+      case "de":
+        return `Crew-Animation nach übergeordneter Aufgabe gruppieren`;
+      case "es":
+        return `Agrupar la animación de la tripulación por tarea principal`;
+      case "fr":
+        return `Grouper l’animation de l’équipage par tâche parente`;
+      case "ja":
+        return `乗組員のアニメーションを親タスクごとにまとめる`;
+      case "ko":
+        return `선원 애니메이션을 상위 작업별로 묶기`;
+      case "pl":
+        return `Grupuj animację załogi według zadań nadrzędnych`;
+      case "pt-BR":
+        return `Agrupar a animação da tripulação por tarefa principal`;
+      case "ru":
+        return `Группировать анимацию экипажа по родительским задачам`;
+      case "vi":
+        return `Nhóm hình động thủy thủ đoàn theo nhiệm vụ cha`;
+      case "zh-Hans":
+        return `按父任务分组船员动画`;
+      case "zh-Hant":
+        return `按父任務分組船員動畫`;
+      case "en-XA":
+        return `[Ĝŕöûþ çŕéŵ áñîɱáţîöñ ƀý þáŕéñţ ţášķ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Group crew animation by parent task‬`;
+    }
+    return `Group crew animation by parent task`;
+  }
+  function commandCrewGroupingTaskWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طاقم, رسوم متحركة, مدار, مهمة, أم, تجميع`;
+      case "de":
+        return `Crew, Animation, Umlaufbahn, Aufgabe, übergeordnet, Gruppe`;
+      case "es":
+        return `tripulación, animación, órbita, tarea, principal, agrupar`;
+      case "fr":
+        return `équipage, animation, orbite, tâche, parente, grouper`;
+      case "ja":
+        return `乗組員, アニメーション, 軌道, タスク, 親, グループ`;
+      case "ko":
+        return `선원, 애니메이션, 궤도, 작업, 상위, 그룹`;
+      case "pl":
+        return `załoga, animacja, orbita, zadanie, nadrzędne, grupuj`;
+      case "pt-BR":
+        return `tripulação, animação, órbita, tarefa, principal, agrupar`;
+      case "ru":
+        return `экипаж, анимация, орбита, задача, родительская, группа`;
+      case "vi":
+        return `thủy thủ đoàn, hình động, quỹ đạo, nhiệm vụ, cha, nhóm`;
+      case "zh-Hans":
+        return `船员, 动画, 轨道, 任务, 父任务, 分组`;
+      case "zh-Hant":
+        return `船員, 動畫, 軌道, 任務, 父任務, 分組`;
+      case "en-XA":
+        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, ţášķ, þáŕéñţ, ĝŕöûþ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮crew, animation, orbit, task, parent, group‬`;
+    }
+    return `crew, animation, orbit, task, parent, group`;
+  }
   function commandDevicesTryAgain() {
     switch (currentLanguage()) {
       case "ar":
@@ -57889,6 +57955,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Next projects`;
   }
+  function crewNextTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام التالية`;
+      case "de":
+        return `Nächste Aufgaben`;
+      case "es":
+        return `Tareas siguientes`;
+      case "fr":
+        return `Tâches suivantes`;
+      case "ja":
+        return `次のタスク`;
+      case "ko":
+        return `다음 작업`;
+      case "pl":
+        return `Następne zadania`;
+      case "pt-BR":
+        return `Próximas tarefas`;
+      case "ru":
+        return `Следующие задачи`;
+      case "vi":
+        return `Các nhiệm vụ tiếp theo`;
+      case "zh-Hans":
+        return `下一组任务`;
+      case "zh-Hant":
+        return `下一組任務`;
+      case "en-XA":
+        return `[Ñéẋţ ţášķš ~~~~]`;
+      case "ar-XB":
+        return `‮Next tasks‬`;
+    }
+    return `Next tasks`;
+  }
   function crewOrbitLabel(input2) {
     const idle = input2.idle;
     const working = input2.working;
@@ -58058,6 +58157,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Previous projects‬`;
     }
     return `Previous projects`;
+  }
+  function crewPreviousTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام السابقة`;
+      case "de":
+        return `Vorherige Aufgaben`;
+      case "es":
+        return `Tareas anteriores`;
+      case "fr":
+        return `Tâches précédentes`;
+      case "ja":
+        return `前のタスク`;
+      case "ko":
+        return `이전 작업`;
+      case "pl":
+        return `Poprzednie zadania`;
+      case "pt-BR":
+        return `Tarefas anteriores`;
+      case "ru":
+        return `Предыдущие задачи`;
+      case "vi":
+        return `Các nhiệm vụ trước`;
+      case "zh-Hans":
+        return `上一组任务`;
+      case "zh-Hant":
+        return `上一組任務`;
+      case "en-XA":
+        return `[Þŕéṽîöûš ţášķš ~~~~~]`;
+      case "ar-XB":
+        return `‮Previous tasks‬`;
+    }
+    return `Previous tasks`;
   }
   function crewProgramsAndParts() {
     switch (currentLanguage()) {
@@ -58421,6 +58553,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Running‬`;
     }
     return `Running`;
+  }
+  function crewTaskGroups() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجموعات المهام`;
+      case "de":
+        return `Aufgabengruppen`;
+      case "es":
+        return `Grupos de tareas`;
+      case "fr":
+        return `Groupes de tâches`;
+      case "ja":
+        return `タスクのグループ`;
+      case "ko":
+        return `작업 그룹`;
+      case "pl":
+        return `Grupy zadań`;
+      case "pt-BR":
+        return `Grupos de tarefas`;
+      case "ru":
+        return `Группы задач`;
+      case "vi":
+        return `Nhóm nhiệm vụ`;
+      case "zh-Hans":
+        return `任务分组`;
+      case "zh-Hant":
+        return `任務分組`;
+      case "en-XA":
+        return `[Ţášķ ĝŕöûþš ~~~~]`;
+      case "ar-XB":
+        return `‮Task groups‬`;
+    }
+    return `Task groups`;
   }
   function crewUnavailableComputer() {
     switch (currentLanguage()) {
@@ -132697,6 +132862,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Crew animation grouped by project`;
   }
+  function settingsAppearanceCrewGroupedByTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جُمّعت رسوم الطاقم المتحركة حسب المهمة الأم`;
+      case "de":
+        return `Crew-Animation nach übergeordneter Aufgabe gruppiert`;
+      case "es":
+        return `Animación de la tripulación agrupada por tarea principal`;
+      case "fr":
+        return `Animation de l’équipage groupée par tâche parente`;
+      case "ja":
+        return `乗組員のアニメーションを親タスクごとにまとめました`;
+      case "ko":
+        return `선원 애니메이션을 상위 작업별로 묶었어요`;
+      case "pl":
+        return `Animacja załogi pogrupowana według zadań nadrzędnych`;
+      case "pt-BR":
+        return `Animação da tripulação agrupada por tarefa principal`;
+      case "ru":
+        return `Анимация экипажа сгруппирована по родительским задачам`;
+      case "vi":
+        return `Hình động thủy thủ đoàn nhóm theo nhiệm vụ cha`;
+      case "zh-Hans":
+        return `船员动画已按父任务分组`;
+      case "zh-Hant":
+        return `船員動畫已按父任務分組`;
+      case "en-XA":
+        return `[Çŕéŵ áñîɱáţîöñ ĝŕöûþéð ƀý þáŕéñţ ţášķ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew animation grouped by parent task‬`;
+    }
+    return `Crew animation grouped by parent task`;
+  }
   function settingsAppearanceCrewGrouping() {
     switch (currentLanguage()) {
       case "ar":
@@ -132861,6 +133059,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮By project‬`;
     }
     return `By project`;
+  }
+  function settingsAppearanceCrewGroupingTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب المهمة الأم`;
+      case "de":
+        return `Nach übergeordneter Aufgabe`;
+      case "es":
+        return `Por tarea principal`;
+      case "fr":
+        return `Par tâche parente`;
+      case "ja":
+        return `親タスクごと`;
+      case "ko":
+        return `상위 작업별`;
+      case "pl":
+        return `Według zadań nadrzędnych`;
+      case "pt-BR":
+        return `Por tarefa principal`;
+      case "ru":
+        return `По родительским задачам`;
+      case "vi":
+        return `Theo nhiệm vụ cha`;
+      case "zh-Hans":
+        return `按父任务`;
+      case "zh-Hant":
+        return `按父任務`;
+      case "en-XA":
+        return `[Ɓý þáŕéñţ ţášķ ~~~~~]`;
+      case "ar-XB":
+        return `‮By parent task‬`;
+    }
+    return `By parent task`;
   }
   function settingsAppearanceCrewLabels() {
     switch (currentLanguage()) {
@@ -253383,6 +253614,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCrewGroupingNoneWords,
     commandCrewGroupingProject,
     commandCrewGroupingProjectWords,
+    commandCrewGroupingTask,
+    commandCrewGroupingTaskWords,
     commandDevicesTryAgain,
     commandDevicesTryAgainWords,
     commandFeedbackStart,
@@ -253589,11 +253822,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewLabels,
     crewNextComputers,
     crewNextProjects,
+    crewNextTasks,
     crewOrbitLabel,
     crewOutOfReach,
     crewPartsCount,
     crewPreviousComputers,
     crewPreviousProjects,
+    crewPreviousTasks,
     crewProgramsAndParts,
     crewProjectGroups,
     crewStateIdle,
@@ -253605,6 +253840,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewSummaryParts,
     crewSummaryReviewing,
     crewSummaryRunning,
+    crewTaskGroups,
     crewUnavailableComputer,
     crewWorkComputers,
     crewmateAccountSwitchFailed,
@@ -255632,11 +255868,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardWide,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
+    settingsAppearanceCrewGroupedByTask,
     settingsAppearanceCrewGrouping,
     settingsAppearanceCrewGroupingComputer,
     settingsAppearanceCrewGroupingDescription,
     settingsAppearanceCrewGroupingNone,
     settingsAppearanceCrewGroupingProject,
+    settingsAppearanceCrewGroupingTask,
     settingsAppearanceCrewLabels,
     settingsAppearanceCrewLabelsDescription,
     settingsAppearanceCrewLabelsKey,
@@ -260202,6 +260440,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCrewGroupingNoneWords": [],
     "commandCrewGroupingProject": [],
     "commandCrewGroupingProjectWords": [],
+    "commandCrewGroupingTask": [],
+    "commandCrewGroupingTaskWords": [],
     "commandDevicesTryAgain": [],
     "commandDevicesTryAgainWords": [],
     "commandFeedbackStart": [],
@@ -260408,11 +260648,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewLabels": [],
     "crewNextComputers": [],
     "crewNextProjects": [],
+    "crewNextTasks": [],
     "crewOrbitLabel": ["idle", "working"],
     "crewOutOfReach": [],
     "crewPartsCount": ["finished", "running", "waiting"],
     "crewPreviousComputers": [],
     "crewPreviousProjects": [],
+    "crewPreviousTasks": [],
     "crewProgramsAndParts": [],
     "crewProjectGroups": [],
     "crewStateIdle": [],
@@ -260424,6 +260666,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewSummaryParts": [],
     "crewSummaryReviewing": [],
     "crewSummaryRunning": [],
+    "crewTaskGroups": [],
     "crewUnavailableComputer": [],
     "crewWorkComputers": [],
     "crewmateAccountSwitchFailed": ["detail", "task"],
@@ -262451,11 +262694,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardWide": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
+    "settingsAppearanceCrewGroupedByTask": [],
     "settingsAppearanceCrewGrouping": [],
     "settingsAppearanceCrewGroupingComputer": [],
     "settingsAppearanceCrewGroupingDescription": [],
     "settingsAppearanceCrewGroupingNone": [],
     "settingsAppearanceCrewGroupingProject": [],
+    "settingsAppearanceCrewGroupingTask": [],
     "settingsAppearanceCrewLabels": [],
     "settingsAppearanceCrewLabelsDescription": ["count"],
     "settingsAppearanceCrewLabelsKey": [],
@@ -267223,6 +267468,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [],
       get searchWords() {
         return searchWords(commandCrewGroupingProjectWords());
+      }
+    },
+    "crew-grouping.task": {
+      get label() {
+        return commandCrewGroupingTask();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCrewGroupingTaskWords());
       }
     },
     "crew-grouping.none": {

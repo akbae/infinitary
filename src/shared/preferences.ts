@@ -126,11 +126,12 @@ export function ambientStyleIn(
 
 /**
  * How the crew animation groups the crew: by computer, the default, by
- * project, or not at all, every crewmate in reach on the first mate's ring
+ * project, by parent task (`task`, which a computer or phone without
+ * `crew-grouping-task` reads as by project), or not at all, every crewmate in reach on the first mate's ring
  * (`none`, which a computer or phone without `crew-grouping-none` reads as
  * by computer).
  */
-export const crewGroupingSchema = z.enum(["computer", "project", "none"]);
+export const crewGroupingSchema = z.enum(["computer", "project", "task", "none"]);
 export type CrewGrouping = z.infer<typeof crewGroupingSchema>;
 
 /**

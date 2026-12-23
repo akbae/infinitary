@@ -5,11 +5,13 @@
   "crewLabels": "Podpisy załogi",
   "crewNextComputers": "Następne komputery",
   "crewNextProjects": "Następne projekty",
+  "crewNextTasks": "Następne zadania",
   "crewOrbitLabel": "Załoga – pracujący: {working}, bezczynni: {idle}",
   "crewOutOfReach": "Poza zasięgiem",
   "crewPartsCount": "ukończone: {finished}, działające: {running}, oczekujące: {waiting}",
   "crewPreviousComputers": "Poprzednie komputery",
   "crewPreviousProjects": "Poprzednie projekty",
+  "crewPreviousTasks": "Poprzednie zadania",
   "crewProgramsAndParts": "Programy i ich części",
   "crewProjectGroups": "Grupy projektów",
   "crewStateIdle": "Bezczynny",
@@ -21,6 +23,7 @@
   "crewSummaryParts": "Części",
   "crewSummaryReviewing": "Recenzuje",
   "crewSummaryRunning": "Działają",
+  "crewTaskGroups": "Grupy zadań",
   "crewUnavailableComputer": "Niedostępny komputer",
   "crewWorkComputers": "Komputery do pracy"
 }

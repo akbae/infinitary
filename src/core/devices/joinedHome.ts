@@ -129,7 +129,7 @@ const crewLabelsFileSchema = z.strictObject({
  */
 const CREW_LABELS_MOVED_FILE = "crew-labels-short.json";
 /**
- * No grouping in the crew animation, beside the look for the same reason:
+ * No grouping or grouping by parent task in the crew animation, beside the look for the same reason:
  * `appearance.json` keeps by computer meanwhile, which an older version
  * reads. It holds only while the look reads by computer, so an older
  * version's pick of by project since wins.
@@ -137,7 +137,7 @@ const CREW_LABELS_MOVED_FILE = "crew-labels-short.json";
 const CREW_GROUPING_FILE = "crew-grouping.json";
 const crewGroupingFileSchema = z.strictObject({
   version: z.literal(1),
-  grouping: z.literal("none"),
+  grouping: z.enum(["none", "task"]),
 });
 /** The person's own color themes, beside the look for the same reason (docs/themes.md, "Your own themes"). */
 const OWN_THEMES_FILE = "own-color-themes.json";
@@ -649,12 +649,13 @@ export class JoinedHome {
       const ownColorThemes = this.ownThemes();
       const size = joinSize(saved.size, this.smallerSize());
       const crewLabels = this.labelsMoved(saved, this.crewLabels());
-      const notGrouped = (saved.crewGrouping ?? "computer") === "computer" && this.notGrouped();
+      const notGrouped =
+        (saved.crewGrouping ?? "computer") === "computer" ? this.notGrouped() : null;
       const appearance = {
         ...saved,
         ...(size === undefined ? {} : { size }),
         ...(crewLabels === null ? {} : { crewLabels }),
-        ...(notGrouped ? { crewGrouping: "none" as const } : {}),
+        ...(notGrouped ? { crewGrouping: notGrouped } : {}),
         ...(colorTheme === null ? {} : { colorTheme }),
         ...(ownColorThemes.length === 0 ? {} : { ownColorThemes }),
       };
@@ -685,7 +686,8 @@ export class JoinedHome {
     // a Model saved unmarked would read as an older version's and move.
     if (labels === "model" && !existsSync(join(this.dir, CREW_LABELS_MOVED_FILE)))
       this.write(CREW_LABELS_MOVED_FILE, { version: 1 });
-    if (crewGrouping === "none") this.write(CREW_GROUPING_FILE, { version: 1, grouping: "none" });
+    if (crewGrouping === "none" || crewGrouping === "task")
+      this.write(CREW_GROUPING_FILE, { version: 1, grouping: crewGrouping });
     else rmSync(join(this.dir, CREW_GROUPING_FILE), { force: true });
     if (labels === "key" || labels === "short")
       this.write(CREW_LABELS_FILE, { version: 1, labels });
@@ -815,13 +817,14 @@ export class JoinedHome {
   }
 
   /** Whether no grouping is saved beside the look; a file that cannot be read is not. */
-  private notGrouped(): boolean {
+  private notGrouped(): "none" | "task" | null {
     const path = join(this.dir, CREW_GROUPING_FILE);
-    if (!existsSync(path)) return false;
+    if (!existsSync(path)) return null;
     try {
-      return crewGroupingFileSchema.safeParse(JSON.parse(readFileSync(path, "utf8"))).success;
+      const read = crewGroupingFileSchema.safeParse(JSON.parse(readFileSync(path, "utf8")));
+      return read.success ? read.data.grouping : null;
     } catch {
-      return false;
+      return null;
     }
   }
 

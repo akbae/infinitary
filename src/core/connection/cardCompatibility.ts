@@ -40,6 +40,10 @@ export const CREW_GROUPING_NONE = contractChange("crew-grouping-none");
  * which its strict look and the crew grouping pair cannot read.
  */
 export const CREW_GROUPING_NONE_UNREAD = "crewGroupingNone";
+/** By parent task in the look's crew grouping (`crew-grouping-task.md`). */
+export const CREW_GROUPING_TASK = contractChange("crew-grouping-task");
+/** What `unreadLook` names for a view without `crew-grouping-task`: it is sent project for task. */
+export const CREW_GROUPING_TASK_UNREAD = "crewGroupingTask";
 /** What crew labels show in the look, and a panel's read of it (`crew-labels.md`). */
 export const CREW_LABELS = contractChange("crew-labels");
 /** The list view of the main stage in the look (`card-view.md`). */
@@ -386,6 +390,13 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     };
   if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
   if (
+    unread.includes(CREW_GROUPING_TASK_UNREAD) &&
+    (channel === "inf:settings:crew-grouping:get" ||
+      channel === "inf:settings:crew-grouping:set") &&
+    (value as { grouping?: unknown }).grouping === "task"
+  )
+    return { grouping: "project" };
+  if (
     unread.includes(CREW_GROUPING_NONE_UNREAD) &&
     (channel === "inf:settings:crew-grouping:get" || channel === "inf:settings:crew-grouping:set")
   )
@@ -541,6 +552,11 @@ function appearanceFor(appearance: unknown, unread: readonly string[]): unknown 
     unread.includes(SIZES_BELOW_100) && typeof size === "number" && size < 100
       ? { ...kept, size: 100 }
       : kept;
+  if (unread.includes(CREW_GROUPING_TASK_UNREAD) && crewGrouping === "task")
+    return appearanceFor(
+      { ...(sized as Record<string, unknown>), crewGrouping: "project" },
+      unread,
+    );
   if (!unread.includes(CREW_GROUPING_NONE_UNREAD) || crewGrouping !== "none") return sized;
   const { crewGrouping: _none, ...grouped } = sized as Record<string, unknown>;
   return grouped;

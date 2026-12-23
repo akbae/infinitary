@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "طاقم, رسوم متحركة, مدار, بلا تجميع, معًا, نائب القبطان",
   "commandCrewGroupingProject": "تجميع رسوم الطاقم المتحركة حسب المشروع",
   "commandCrewGroupingProjectWords": "طاقم, رسوم متحركة, مدار, مشروع, تجميع",
+  "commandCrewGroupingTask": "تجميع رسوم الطاقم المتحركة حسب المهمة الأم",
+  "commandCrewGroupingTaskWords": "طاقم, رسوم متحركة, مدار, مهمة, أم, تجميع",
   "commandDevicesTryAgain": "محاولة الوصول إلى حواسيبك مجددًا",
   "commandDevicesTryAgainWords": "أجهزة, إعادة الاتصال, اتصال, حواسيب",
   "commandFeedbackStart": "إرسال ملاحظات",

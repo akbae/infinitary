@@ -1490,6 +1490,8 @@
     <string name="commandCrewGroupingNoneWords">thủy thủ đoàn, hình động, quỹ đạo, không nhóm, cùng nhau, thuyền phó</string>
     <string name="commandCrewGroupingProject">Nhóm hình động thủy thủ đoàn theo dự án</string>
     <string name="commandCrewGroupingProjectWords">thủy thủ đoàn, hình động, quỹ đạo, dự án, nhóm</string>
+    <string name="commandCrewGroupingTask">Nhóm hình động thủy thủ đoàn theo nhiệm vụ cha</string>
+    <string name="commandCrewGroupingTaskWords">thủy thủ đoàn, hình động, quỹ đạo, nhiệm vụ, cha, nhóm</string>
     <string name="commandDevicesTryAgain">Thử liên lạc lại với các máy tính của bạn</string>
     <string name="commandDevicesTryAgainWords">thiết bị, ssh, kết nối lại, kết nối, máy mac</string>
     <string name="commandFeedbackStart">Gửi phản hồi</string>
@@ -1698,11 +1700,13 @@
     <string name="crewLabels">Nhãn thủy thủ đoàn</string>
     <string name="crewNextComputers">Các máy tính tiếp theo</string>
     <string name="crewNextProjects">Các dự án tiếp theo</string>
+    <string name="crewNextTasks">Các nhiệm vụ tiếp theo</string>
     <string name="crewOrbitLabel">Thủy thủ đoàn - %2$s đang làm, %1$s đang nghỉ</string>
     <string name="crewOutOfReach">Ngoài tầm với</string>
     <string name="crewPartsCount">%1$s đã xong, %2$s đang chạy, %3$s đang chờ</string>
     <string name="crewPreviousComputers">Các máy tính trước</string>
     <string name="crewPreviousProjects">Các dự án trước</string>
+    <string name="crewPreviousTasks">Các nhiệm vụ trước</string>
     <string name="crewProgramsAndParts">Các chương trình và các phần của chúng</string>
     <string name="crewProjectGroups">Các nhóm dự án</string>
     <string name="crewStateIdle">Đang nghỉ</string>
@@ -1714,6 +1718,7 @@
     <string name="crewSummaryParts">Các phần</string>
     <string name="crewSummaryReviewing">Đang rà soát</string>
     <string name="crewSummaryRunning">Đang chạy</string>
+    <string name="crewTaskGroups">Nhóm nhiệm vụ</string>
     <string name="crewUnavailableComputer">Máy tính không khả dụng</string>
     <string name="crewWorkComputers">Máy tính làm việc</string>
     <string name="crewmateAccountSwitchFailed">%2$s không thể chuyển tài khoản: %1$s</string>
@@ -5221,11 +5226,13 @@
     <string name="settingsAppearanceCardWide">Rộng</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Hình động thủy thủ đoàn nhóm theo máy tính</string>
     <string name="settingsAppearanceCrewGroupedByProject">Hình động thủy thủ đoàn nhóm theo dự án</string>
+    <string name="settingsAppearanceCrewGroupedByTask">Hình động thủy thủ đoàn nhóm theo nhiệm vụ cha</string>
     <string name="settingsAppearanceCrewGrouping">Nhóm hình động thủy thủ đoàn</string>
     <string name="settingsAppearanceCrewGroupingComputer">Theo máy tính</string>
     <string name="settingsAppearanceCrewGroupingDescription">Những thủy thủ nào xoay quanh cùng nhau trong hình động thủy thủ đoàn. Chỉ áp dụng trên máy tính này.</string>
     <string name="settingsAppearanceCrewGroupingNone">Không nhóm</string>
     <string name="settingsAppearanceCrewGroupingProject">Theo dự án</string>
+    <string name="settingsAppearanceCrewGroupingTask">Theo nhiệm vụ cha</string>
     <string name="settingsAppearanceCrewLabels">Nhãn thủy thủ đoàn</string>
     <string name="settingsAppearanceCrewLabelsDescription">Nội dung nhãn của mỗi thủy thủ khi một quỹ đạo có từ %1$s thủy thủ trở xuống.</string>
     <string name="settingsAppearanceCrewLabelsKey">Mã tác vụ</string>

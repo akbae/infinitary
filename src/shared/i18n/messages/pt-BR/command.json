@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "tripulação, animação, órbita, desagrupar, juntos, imediato",
   "commandCrewGroupingProject": "Agrupar a animação da tripulação por projeto",
   "commandCrewGroupingProjectWords": "tripulação, animação, órbita, projeto, agrupar",
+  "commandCrewGroupingTask": "Agrupar a animação da tripulação por tarefa principal",
+  "commandCrewGroupingTaskWords": "tripulação, animação, órbita, tarefa, principal, agrupar",
   "commandDevicesTryAgain": "Tentar alcançar seus computadores de novo",
   "commandDevicesTryAgainWords": "dispositivos, ssh, reconectar, conectar, computadores",
   "commandFeedbackStart": "Enviar feedback",

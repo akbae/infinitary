@@ -1697,6 +1697,8 @@
     <string name="commandCrewGroupingNoneWords">załoga, animacja, orbita, rozgrupuj, razem, pierwszy oficer</string>
     <string name="commandCrewGroupingProject">Grupuj animację załogi według projektów</string>
     <string name="commandCrewGroupingProjectWords">załoga, animacja, orbita, projekt, grupuj</string>
+    <string name="commandCrewGroupingTask">Grupuj animację załogi według zadań nadrzędnych</string>
+    <string name="commandCrewGroupingTaskWords">załoga, animacja, orbita, zadanie, nadrzędne, grupuj</string>
     <string name="commandDevicesTryAgain">Spróbuj ponownie połączyć się ze swoimi komputerami</string>
     <string name="commandDevicesTryAgainWords">urządzenia, ssh, połącz ponownie, połącz, komputery, mac</string>
     <string name="commandFeedbackStart">Wyślij opinię</string>
@@ -1908,11 +1910,13 @@
     <string name="crewLabels">Podpisy załogi</string>
     <string name="crewNextComputers">Następne komputery</string>
     <string name="crewNextProjects">Następne projekty</string>
+    <string name="crewNextTasks">Następne zadania</string>
     <string name="crewOrbitLabel">Załoga – pracujący: %2$s, bezczynni: %1$s</string>
     <string name="crewOutOfReach">Poza zasięgiem</string>
     <string name="crewPartsCount">ukończone: %1$s, działające: %2$s, oczekujące: %3$s</string>
     <string name="crewPreviousComputers">Poprzednie komputery</string>
     <string name="crewPreviousProjects">Poprzednie projekty</string>
+    <string name="crewPreviousTasks">Poprzednie zadania</string>
     <string name="crewProgramsAndParts">Programy i ich części</string>
     <string name="crewProjectGroups">Grupy projektów</string>
     <string name="crewStateIdle">Bezczynny</string>
@@ -1924,6 +1928,7 @@
     <string name="crewSummaryParts">Części</string>
     <string name="crewSummaryReviewing">Recenzuje</string>
     <string name="crewSummaryRunning">Działają</string>
+    <string name="crewTaskGroups">Grupy zadań</string>
     <string name="crewUnavailableComputer">Niedostępny komputer</string>
     <string name="crewWorkComputers">Komputery do pracy</string>
     <string name="crewmateAccountSwitchFailed">Zadanie %2$s nie mogło zmienić konta: %1$s</string>
@@ -5815,11 +5820,13 @@
     <string name="settingsAppearanceCardWide">Szeroka</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animacja załogi pogrupowana według komputerów</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animacja załogi pogrupowana według projektów</string>
+    <string name="settingsAppearanceCrewGroupedByTask">Animacja załogi pogrupowana według zadań nadrzędnych</string>
     <string name="settingsAppearanceCrewGrouping">Grupuj animację załogi</string>
     <string name="settingsAppearanceCrewGroupingComputer">Według komputerów</string>
     <string name="settingsAppearanceCrewGroupingDescription">Którzy członkowie załogi krążą razem w animacji załogi. Ustawione tylko na tym komputerze.</string>
     <string name="settingsAppearanceCrewGroupingNone">Bez grupowania</string>
     <string name="settingsAppearanceCrewGroupingProject">Według projektów</string>
+    <string name="settingsAppearanceCrewGroupingTask">Według zadań nadrzędnych</string>
     <string name="settingsAppearanceCrewLabels">Podpisy załogi</string>
     <string name="settingsAppearanceCrewLabelsDescription">Co pokazuje podpis każdego członka załogi, dopóki liczba członków załogi na jednej orbicie nie przekracza %1$s.</string>
     <string name="settingsAppearanceCrewLabelsKey">Numer zadania</string>

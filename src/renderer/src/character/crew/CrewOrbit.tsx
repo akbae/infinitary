@@ -1030,6 +1030,7 @@ export function CrewOrbit({
   // crewmate's project in place of the window's light; it follows the
   // summary, not the pointer, so a sweep across the crew waits its beat.
   const byProject = computers?.byProject === true;
+  const byTask = computers?.byTask === true;
   const lit = useMemo(
     () =>
       restedLight(
@@ -1691,7 +1692,9 @@ export function CrewOrbit({
       {computers && computers.pages > 1 && (
         <nav
           className="fm-computer-pages"
-          aria-label={byProject ? m.crewProjectGroups() : m.crewWorkComputers()}
+          aria-label={
+            byTask ? m.crewTaskGroups() : byProject ? m.crewProjectGroups() : m.crewWorkComputers()
+          }
           style={{ top: extent / 2 + Math.min(248, (viewportHeight - CREW_FIT.reservePx) / 2) }}
         >
           <ComputerPageButton
@@ -1699,7 +1702,11 @@ export function CrewOrbit({
             disabled={computers.page === 0 || !interactive}
             onClick={() => computers.setPage(computers.page - 1)}
           >
-            {byProject ? m.crewPreviousProjects() : m.crewPreviousComputers()}
+            {byTask
+              ? m.crewPreviousTasks()
+              : byProject
+                ? m.crewPreviousProjects()
+                : m.crewPreviousComputers()}
           </ComputerPageButton>
           <span dir="ltr">
             {computers.page + 1} / {computers.pages}
@@ -1709,7 +1716,7 @@ export function CrewOrbit({
             disabled={computers.page + 1 === computers.pages || !interactive}
             onClick={() => computers.setPage(computers.page + 1)}
           >
-            {byProject ? m.crewNextProjects() : m.crewNextComputers()}
+            {byTask ? m.crewNextTasks() : byProject ? m.crewNextProjects() : m.crewNextComputers()}
           </ComputerPageButton>
         </nav>
       )}

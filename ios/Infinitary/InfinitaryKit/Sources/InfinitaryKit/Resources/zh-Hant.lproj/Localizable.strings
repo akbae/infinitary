@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "船員, 動畫, 軌道, 不分組, 一起, 大副";
 "commandCrewGroupingProject" = "按專案分組船員動畫";
 "commandCrewGroupingProjectWords" = "船員, 動畫, 軌道, 專案, 分組";
+"commandCrewGroupingTask" = "按父任務分組船員動畫";
+"commandCrewGroupingTaskWords" = "船員, 動畫, 軌道, 任務, 父任務, 分組";
 "commandDevicesTryAgain" = "再次嘗試連絡你的電腦";
 "commandDevicesTryAgainWords" = "裝置, 重新連線, 連線, 電腦";
 "commandFeedbackStart" = "傳送意見回饋";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "船員標籤";
 "crewNextComputers" = "下一組電腦";
 "crewNextProjects" = "下一組專案";
+"crewNextTasks" = "下一組任務";
 "crewOrbitLabel" = "船員 - %2$@ 位工作中，%1$@ 位閒置";
 "crewOutOfReach" = "連絡不上";
 "crewPartsCount" = "%1$@ 個已完成，%2$@ 個執行中，%3$@ 個等待中";
 "crewPreviousComputers" = "上一組電腦";
 "crewPreviousProjects" = "上一組專案";
+"crewPreviousTasks" = "上一組任務";
 "crewProgramsAndParts" = "程序及其部分";
 "crewProjectGroups" = "專案分組";
 "crewStateIdle" = "閒置";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "部分";
 "crewSummaryReviewing" = "審查中";
 "crewSummaryRunning" = "執行中";
+"crewTaskGroups" = "任務分組";
 "crewUnavailableComputer" = "無法使用的電腦";
 "crewWorkComputers" = "工作電腦";
 "crewmateAccountSwitchFailed" = "無法切換 %2$@ 的帳戶：%1$@";
@@ -4624,11 +4629,13 @@
 "settingsAppearanceCardWide" = "寬";
 "settingsAppearanceCrewGroupedByComputer" = "船員動畫已按電腦分組";
 "settingsAppearanceCrewGroupedByProject" = "船員動畫已按專案分組";
+"settingsAppearanceCrewGroupedByTask" = "船員動畫已按父任務分組";
 "settingsAppearanceCrewGrouping" = "分組船員動畫";
 "settingsAppearanceCrewGroupingComputer" = "按電腦";
 "settingsAppearanceCrewGroupingDescription" = "船員動畫中哪些船員一起環繞。只套用在這台電腦上。";
 "settingsAppearanceCrewGroupingNone" = "不分組";
 "settingsAppearanceCrewGroupingProject" = "按專案";
+"settingsAppearanceCrewGroupingTask" = "按父任務";
 "settingsAppearanceCrewLabels" = "船員標籤";
 "settingsAppearanceCrewLabelsDescription" = "一個軌道上的船員不超過 %1$@ 位時，每位船員的標籤顯示的內容。";
 "settingsAppearanceCrewLabelsKey" = "任務編號";

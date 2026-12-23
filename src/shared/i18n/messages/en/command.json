@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "crew, animation, orbit, ungroup, together, first mate",
   "commandCrewGroupingProject": "Group crew animation by project",
   "commandCrewGroupingProjectWords": "crew, animation, orbit, project, group",
+  "commandCrewGroupingTask": "Group crew animation by parent task",
+  "commandCrewGroupingTaskWords": "crew, animation, orbit, task, parent, group",
   "commandDevicesTryAgain": "Try again to reach your computers",
   "commandDevicesTryAgainWords": "devices, ssh, reconnect, connect, macs",
   "commandFeedbackStart": "Send feedback",

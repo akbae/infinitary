@@ -1559,6 +1559,8 @@
     <string name="commandCrewGroupingNoneWords">crew, animation, orbit, ungroup, together, brain</string>
     <string name="commandCrewGroupingProject">Group crew animation by project</string>
     <string name="commandCrewGroupingProjectWords">crew, animation, orbit, project, group</string>
+    <string name="commandCrewGroupingTask">Group crew animation by parent task</string>
+    <string name="commandCrewGroupingTaskWords">crew, animation, orbit, task, parent, group</string>
     <string name="commandDevicesTryAgain">Try again to reach your computers</string>
     <string name="commandDevicesTryAgainWords">devices, ssh, reconnect, connect, macs</string>
     <string name="commandFeedbackStart">Send feedback</string>
@@ -1768,11 +1770,13 @@
     <string name="crewLabels">Crew labels</string>
     <string name="crewNextComputers">Next computers</string>
     <string name="crewNextProjects">Next projects</string>
+    <string name="crewNextTasks">Next tasks</string>
     <string name="crewOrbitLabel">Crew - %2$s working, %1$s idle</string>
     <string name="crewOutOfReach">Out of reach</string>
     <string name="crewPartsCount">%1$s finished, %2$s running, %3$s waiting</string>
     <string name="crewPreviousComputers">Previous computers</string>
     <string name="crewPreviousProjects">Previous projects</string>
+    <string name="crewPreviousTasks">Previous tasks</string>
     <string name="crewProgramsAndParts">Programs and their parts</string>
     <string name="crewProjectGroups">Project groups</string>
     <string name="crewStateIdle">Idle</string>
@@ -1784,6 +1788,7 @@
     <string name="crewSummaryParts">Parts</string>
     <string name="crewSummaryReviewing">Reviewing</string>
     <string name="crewSummaryRunning">Running</string>
+    <string name="crewTaskGroups">Task groups</string>
     <string name="crewUnavailableComputer">Unavailable computer</string>
     <string name="crewWorkComputers">Work computers</string>
     <string name="crewmateAccountSwitchFailed">%2$s could not switch accounts: %1$s</string>
@@ -5419,11 +5424,13 @@
     <string name="settingsAppearanceCardWide">Wide</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew animation grouped by computer</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew animation grouped by project</string>
+    <string name="settingsAppearanceCrewGroupedByTask">Crew animation grouped by parent task</string>
     <string name="settingsAppearanceCrewGrouping">Group crew animation</string>
     <string name="settingsAppearanceCrewGroupingComputer">By computer</string>
     <string name="settingsAppearanceCrewGroupingDescription">Which crew orbit together in the crew animation. Set on this computer only.</string>
     <string name="settingsAppearanceCrewGroupingNone">No grouping</string>
     <string name="settingsAppearanceCrewGroupingProject">By project</string>
+    <string name="settingsAppearanceCrewGroupingTask">By parent task</string>
     <string name="settingsAppearanceCrewLabels">Crew labels</string>
     <string name="settingsAppearanceCrewLabelsDescription">What each crewmate\'s label shows while one orbit holds %1$s crew or fewer.</string>
     <string name="settingsAppearanceCrewLabelsKey">Task key</string>

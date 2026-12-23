@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "tripulación, animación, órbita, desagrupar, juntos, primer oficial";
 "commandCrewGroupingProject" = "Agrupar la animación de la tripulación por proyecto";
 "commandCrewGroupingProjectWords" = "tripulación, animación, órbita, proyecto, agrupar";
+"commandCrewGroupingTask" = "Agrupar la animación de la tripulación por tarea principal";
+"commandCrewGroupingTaskWords" = "tripulación, animación, órbita, tarea, principal, agrupar";
 "commandDevicesTryAgain" = "Volver a intentar llegar a tus computadoras";
 "commandDevicesTryAgainWords" = "dispositivos, reconectar, conectar, computadoras";
 "commandFeedbackStart" = "Enviar comentarios";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Etiquetas de la tripulación";
 "crewNextComputers" = "Computadoras siguientes";
 "crewNextProjects" = "Proyectos siguientes";
+"crewNextTasks" = "Tareas siguientes";
 "crewOrbitLabel" = "Tripulación - %2$@ trabajando, %1$@ en reposo";
 "crewOutOfReach" = "Fuera de alcance";
 "crewPartsCount" = "terminadas: %1$@, en ejecución: %2$@, en espera: %3$@";
 "crewPreviousComputers" = "Computadoras anteriores";
 "crewPreviousProjects" = "Proyectos anteriores";
+"crewPreviousTasks" = "Tareas anteriores";
 "crewProgramsAndParts" = "Programas y sus partes";
 "crewProjectGroups" = "Grupos de proyectos";
 "crewStateIdle" = "En reposo";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Partes";
 "crewSummaryReviewing" = "Revisando";
 "crewSummaryRunning" = "En ejecución";
+"crewTaskGroups" = "Grupos de tareas";
 "crewUnavailableComputer" = "Computadora no disponible";
 "crewWorkComputers" = "Computadoras de trabajo";
 "crewmateAccountSwitchFailed" = "No se pudo cambiar la cuenta de %2$@: %1$@";
@@ -4624,11 +4629,13 @@
 "settingsAppearanceCardWide" = "Ancha";
 "settingsAppearanceCrewGroupedByComputer" = "Animación de la tripulación agrupada por computadora";
 "settingsAppearanceCrewGroupedByProject" = "Animación de la tripulación agrupada por proyecto";
+"settingsAppearanceCrewGroupedByTask" = "Animación de la tripulación agrupada por tarea principal";
 "settingsAppearanceCrewGrouping" = "Agrupar la animación de la tripulación";
 "settingsAppearanceCrewGroupingComputer" = "Por computadora";
 "settingsAppearanceCrewGroupingDescription" = "Qué tripulantes orbitan juntos en la animación de la tripulación. Solo se aplica en esta computadora.";
 "settingsAppearanceCrewGroupingNone" = "Sin agrupar";
 "settingsAppearanceCrewGroupingProject" = "Por proyecto";
+"settingsAppearanceCrewGroupingTask" = "Por tarea principal";
 "settingsAppearanceCrewLabels" = "Etiquetas de la tripulación";
 "settingsAppearanceCrewLabelsDescription" = "Lo que muestra la etiqueta de cada tripulante mientras una órbita tiene %1$@ tripulantes o menos.";
 "settingsAppearanceCrewLabelsKey" = "Clave de tarea";

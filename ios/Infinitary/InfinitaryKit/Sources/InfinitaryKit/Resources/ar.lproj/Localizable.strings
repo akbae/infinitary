@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "طاقم, رسوم متحركة, مدار, بلا تجميع, معًا, نائب القبطان";
 "commandCrewGroupingProject" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
 "commandCrewGroupingProjectWords" = "طاقم, رسوم متحركة, مدار, مشروع, تجميع";
+"commandCrewGroupingTask" = "تجميع رسوم الطاقم المتحركة حسب المهمة الأم";
+"commandCrewGroupingTaskWords" = "طاقم, رسوم متحركة, مدار, مهمة, أم, تجميع";
 "commandDevicesTryAgain" = "محاولة الوصول إلى حواسيبك مجددًا";
 "commandDevicesTryAgainWords" = "أجهزة, إعادة الاتصال, اتصال, حواسيب";
 "commandFeedbackStart" = "إرسال ملاحظات";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "تسميات الطاقم";
 "crewNextComputers" = "الحواسيب التالية";
 "crewNextProjects" = "المشاريع التالية";
+"crewNextTasks" = "المهام التالية";
 "crewOrbitLabel" = "الطاقم - %2$@ قيد العمل، %1$@ خامل";
 "crewOutOfReach" = "خارج المتناول";
 "crewPartsCount" = "%1$@ منتهٍ، %2$@ قيد التشغيل، %3$@ بالانتظار";
 "crewPreviousComputers" = "الحواسيب السابقة";
 "crewPreviousProjects" = "المشاريع السابقة";
+"crewPreviousTasks" = "المهام السابقة";
 "crewProgramsAndParts" = "البرامج وأجزاؤها";
 "crewProjectGroups" = "مجموعات المشاريع";
 "crewStateIdle" = "خامل";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "الأجزاء";
 "crewSummaryReviewing" = "يراجع";
 "crewSummaryRunning" = "قيد التشغيل";
+"crewTaskGroups" = "مجموعات المهام";
 "crewUnavailableComputer" = "حاسوب غير متاح";
 "crewWorkComputers" = "حواسيب العمل";
 "crewmateAccountSwitchFailed" = "تعذّر تبديل الحساب للمهمة %2$@: %1$@";
@@ -4624,11 +4629,13 @@
 "settingsAppearanceCardWide" = "عريض";
 "settingsAppearanceCrewGroupedByComputer" = "جُمّعت رسوم الطاقم المتحركة حسب الحاسوب";
 "settingsAppearanceCrewGroupedByProject" = "جُمّعت رسوم الطاقم المتحركة حسب المشروع";
+"settingsAppearanceCrewGroupedByTask" = "جُمّعت رسوم الطاقم المتحركة حسب المهمة الأم";
 "settingsAppearanceCrewGrouping" = "تجميع رسوم الطاقم المتحركة";
 "settingsAppearanceCrewGroupingComputer" = "حسب الحاسوب";
 "settingsAppearanceCrewGroupingDescription" = "أي أفراد الطاقم يدورون معًا في رسوم الطاقم المتحركة. مضبوط على هذا الحاسوب فقط.";
 "settingsAppearanceCrewGroupingNone" = "بلا تجميع";
 "settingsAppearanceCrewGroupingProject" = "حسب المشروع";
+"settingsAppearanceCrewGroupingTask" = "حسب المهمة الأم";
 "settingsAppearanceCrewLabels" = "تسميات الطاقم";
 "settingsAppearanceCrewLabelsDescription" = "ما تعرضه تسمية كل فرد من الطاقم ما دام في المدار الواحد %1$@ من أفراد الطاقم أو أقل.";
 "settingsAppearanceCrewLabelsKey" = "رمز المهمة";

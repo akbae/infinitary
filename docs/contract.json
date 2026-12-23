@@ -104150,6 +104150,7 @@
             "enum": [
               "computer",
               "project",
+              "task",
               "none"
             ]
           },
@@ -117010,6 +117011,7 @@
                 "enum": [
                   "computer",
                   "project",
+                  "task",
                   "none"
                 ]
               },
@@ -119008,6 +119010,7 @@
             "enum": [
               "computer",
               "project",
+              "task",
               "none"
             ]
           },
@@ -120843,6 +120846,7 @@
             "enum": [
               "computer",
               "project",
+              "task",
               "none"
             ]
           }
@@ -120866,6 +120870,7 @@
                 "enum": [
                   "computer",
                   "project",
+                  "task",
                   "none"
                 ]
               }
@@ -120888,6 +120893,7 @@
             "enum": [
               "computer",
               "project",
+              "task",
               "none"
             ]
           }
@@ -121661,6 +121667,7 @@
                 "enum": [
                   "computer",
                   "project",
+                  "task",
                   "none"
                 ]
               },
@@ -179423,6 +179430,7 @@
                 "enum": [
                   "computer",
                   "project",
+                  "task",
                   "none"
                 ]
               },

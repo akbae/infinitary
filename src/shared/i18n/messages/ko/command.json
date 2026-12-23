@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "선원, 애니메이션, 궤도, 묶지 않기, 함께, 일등항해사",
   "commandCrewGroupingProject": "선원 애니메이션을 프로젝트별로 묶기",
   "commandCrewGroupingProjectWords": "선원, 애니메이션, 궤도, 프로젝트, 그룹",
+  "commandCrewGroupingTask": "선원 애니메이션을 상위 작업별로 묶기",
+  "commandCrewGroupingTaskWords": "선원, 애니메이션, 궤도, 작업, 상위, 그룹",
   "commandDevicesTryAgain": "컴퓨터에 다시 연락하기",
   "commandDevicesTryAgainWords": "기기, 다시 연결, 연결, 맥",
   "commandFeedbackStart": "피드백 보내기",

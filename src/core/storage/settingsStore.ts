@@ -258,8 +258,8 @@ function crewLabelsRow(saved: unknown): { crewLabels?: "key" | "short" } {
 }
 
 /** The `crew-grouping` row's choice, by project or none; anything else reads as by computer. */
-function crewGroupingRow(saved: unknown): { crewGrouping?: "project" | "none" } {
-  return saved === "project" || saved === "none" ? { crewGrouping: saved } : {};
+function crewGroupingRow(saved: unknown): { crewGrouping?: "project" | "task" | "none" } {
+  return saved === "project" || saved === "task" || saved === "none" ? { crewGrouping: saved } : {};
 }
 
 /** Says the look's crew labels had their one move to Short title (`SettingsStore.getAppearance`). */
@@ -787,7 +787,7 @@ export class SettingsStore {
     this.remove("ambient-paused");
     if (ambientPlaysWhenAway) this.set("ambient-away-plays", true);
     else this.remove("ambient-away-plays");
-    if (crewGrouping === "project" || crewGrouping === "none")
+    if (crewGrouping === "project" || crewGrouping === "task" || crewGrouping === "none")
       this.set("crew-grouping", crewGrouping);
     else this.remove("crew-grouping");
     if (labels === "key" || labels === "short") this.set("crew-labels", labels);

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "crew-grouping-by-parent-task",
+      "kind": "feature",
+      "title": "Group the crew animation by parent task",
+      "body": "Settings, Appearance, Group crew animation has a new choice, By parent task. Each crewmate sits in the orbit of the top task above it, named for that task, so no orbit carries a project's name, and a crewmate with no parent task sits on the first mate's ring. The page controls read Previous tasks and Next tasks. By project works as before.",
+      "area": "crewmates",
+      "picture": {
+        "dark": "crew-grouping-by-parent-task-dark.webp",
+        "light": "crew-grouping-by-parent-task-light.webp",
+        "alt": "Two orbits named for their parent tasks, launch and audit, each holding its crewmates, with tasks of their own spread on the first mate's ring"
+      },
+      "noDocsSite": "The docs site describes the upstream app, which has no crew grouping.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

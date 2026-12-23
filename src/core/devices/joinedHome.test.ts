@@ -157,6 +157,20 @@ it("keeps a window's No grouping beside its look, where an older version still r
   expect(existsSync(join(dir, "crew-grouping.json"))).toBe(false);
 });
 
+// The captain's ask on INFI-33: By parent task is kept the way No grouping is.
+it("keeps a window's By parent task beside its look, where an older version still reads the look", () => {
+  const dir = scratchDir("joined-crew-grouping-task-");
+  const joined = new JoinedHome(dir);
+  joined.setLook({
+    appearance: { ...DEFAULT_APPEARANCE, crewGrouping: "task" },
+    layout: DEFAULT_LAYOUT,
+  });
+  expect(joined.look()?.appearance.crewGrouping).toBe("task");
+  const saved = JSON.parse(readFileSync(join(dir, "appearance.json"), "utf8"));
+  expect(olderGroupingLook.safeParse(saved.appearance).success).toBe(true);
+  expect(saved.appearance).not.toHaveProperty("crewGrouping");
+});
+
 // INF-12223: a window that controls another computer keeps each panel's
 // projects in a file of its own beside its look, so an older version's strict
 // read of appearance.json still parses, and a layout sent without them, as an

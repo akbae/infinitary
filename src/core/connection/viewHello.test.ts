@@ -122,6 +122,29 @@ describe("a crew grouping sent to a view or phone that may not know No grouping"
   });
 });
 
+// The captain's ask on INFI-33 (docs/crew-orbits.md, "Grouping the crew"): a
+// view or phone whose hello does not list `crew-grouping-task` is sent project
+// in place of task, in the look and in the pair; one that lists it reads task.
+describe("a crew grouping sent to a view or phone that may not know By parent task", () => {
+  const known = ["crew-grouping", "crew-grouping-none"];
+  const older = { protocolVersion: "16.0.0", system: "ios", changes: known };
+  const newer = { ...older, changes: [...known, "crew-grouping-task"] };
+
+  it("sends project for task to a reader without the change, and task to one with it", () => {
+    for (const [hello, heard] of [
+      [older, "project"],
+      [newer, "task"],
+    ] as const) {
+      const unread = unreadLook(hello);
+      expect(
+        lookFor("inf:settings:appearance:get", { theme: "dark", crewGrouping: "task" }, unread),
+      ).toEqual({ theme: "dark", crewGrouping: heard });
+      for (const channel of ["inf:settings:crew-grouping:get", "inf:settings:crew-grouping:set"])
+        expect(lookFor(channel, { grouping: "task" }, unread)).toEqual({ grouping: heard });
+    }
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "crew, animation, orbit, ungroup, together, brain";
 "commandCrewGroupingProject" = "Group crew animation by project";
 "commandCrewGroupingProjectWords" = "crew, animation, orbit, project, group";
+"commandCrewGroupingTask" = "Group crew animation by parent task";
+"commandCrewGroupingTaskWords" = "crew, animation, orbit, task, parent, group";
 "commandDevicesTryAgain" = "Try again to reach your computers";
 "commandDevicesTryAgainWords" = "devices, ssh, reconnect, connect, macs";
 "commandFeedbackStart" = "Send feedback";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Crew labels";
 "crewNextComputers" = "Next computers";
 "crewNextProjects" = "Next projects";
+"crewNextTasks" = "Next tasks";
 "crewOrbitLabel" = "Crew - %2$@ working, %1$@ idle";
 "crewOutOfReach" = "Out of reach";
 "crewPartsCount" = "%1$@ finished, %2$@ running, %3$@ waiting";
 "crewPreviousComputers" = "Previous computers";
 "crewPreviousProjects" = "Previous projects";
+"crewPreviousTasks" = "Previous tasks";
 "crewProgramsAndParts" = "Programs and their parts";
 "crewProjectGroups" = "Project groups";
 "crewStateIdle" = "Idle";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Parts";
 "crewSummaryReviewing" = "Reviewing";
 "crewSummaryRunning" = "Running";
+"crewTaskGroups" = "Task groups";
 "crewUnavailableComputer" = "Unavailable computer";
 "crewWorkComputers" = "Work computers";
 "crewmateAccountSwitchFailed" = "%2$@ could not switch accounts: %1$@";
@@ -4624,11 +4629,13 @@
 "settingsAppearanceCardWide" = "Wide";
 "settingsAppearanceCrewGroupedByComputer" = "Crew animation grouped by computer";
 "settingsAppearanceCrewGroupedByProject" = "Crew animation grouped by project";
+"settingsAppearanceCrewGroupedByTask" = "Crew animation grouped by parent task";
 "settingsAppearanceCrewGrouping" = "Group crew animation";
 "settingsAppearanceCrewGroupingComputer" = "By computer";
 "settingsAppearanceCrewGroupingDescription" = "Which crew orbit together in the crew animation. Set on this computer only.";
 "settingsAppearanceCrewGroupingNone" = "No grouping";
 "settingsAppearanceCrewGroupingProject" = "By project";
+"settingsAppearanceCrewGroupingTask" = "By parent task";
 "settingsAppearanceCrewLabels" = "Crew labels";
 "settingsAppearanceCrewLabelsDescription" = "What each crewmate's label shows while one orbit holds %1$@ crew or fewer.";
 "settingsAppearanceCrewLabelsKey" = "Task key";

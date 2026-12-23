@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "Crew, Animation, Umlaufbahn, nicht gruppieren, zusammen, erster Offizier";
 "commandCrewGroupingProject" = "Crew-Animation nach Projekt gruppieren";
 "commandCrewGroupingProjectWords" = "Crew, Animation, Umlaufbahn, Projekt, Gruppe";
+"commandCrewGroupingTask" = "Crew-Animation nach übergeordneter Aufgabe gruppieren";
+"commandCrewGroupingTaskWords" = "Crew, Animation, Umlaufbahn, Aufgabe, übergeordnet, Gruppe";
 "commandDevicesTryAgain" = "Erneut versuchen, deine Computer zu erreichen";
 "commandDevicesTryAgainWords" = "Geräte, SSH, erneut verbinden, verbinden, Computer";
 "commandFeedbackStart" = "Feedback senden";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Crew-Beschriftungen";
 "crewNextComputers" = "Nächste Computer";
 "crewNextProjects" = "Nächste Projekte";
+"crewNextTasks" = "Nächste Aufgaben";
 "crewOrbitLabel" = "Crew – %2$@ arbeiten, %1$@ frei";
 "crewOutOfReach" = "Außer Reichweite";
 "crewPartsCount" = "%1$@ abgeschlossen, %2$@ laufen, %3$@ warten";
 "crewPreviousComputers" = "Vorherige Computer";
 "crewPreviousProjects" = "Vorherige Projekte";
+"crewPreviousTasks" = "Vorherige Aufgaben";
 "crewProgramsAndParts" = "Programme und ihre Teile";
 "crewProjectGroups" = "Projektgruppen";
 "crewStateIdle" = "Frei";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Teile";
 "crewSummaryReviewing" = "Prüft";
 "crewSummaryRunning" = "Läuft";
+"crewTaskGroups" = "Aufgabengruppen";
 "crewUnavailableComputer" = "Nicht verfügbarer Computer";
 "crewWorkComputers" = "Arbeitscomputer";
 "crewmateAccountSwitchFailed" = "Das Konto für %2$@ konnte nicht gewechselt werden: %1$@";
@@ -4624,11 +4629,13 @@
 "settingsAppearanceCardWide" = "Breit";
 "settingsAppearanceCrewGroupedByComputer" = "Crew-Animation nach Computer gruppiert";
 "settingsAppearanceCrewGroupedByProject" = "Crew-Animation nach Projekt gruppiert";
+"settingsAppearanceCrewGroupedByTask" = "Crew-Animation nach übergeordneter Aufgabe gruppiert";
 "settingsAppearanceCrewGrouping" = "Crew-Animation gruppieren";
 "settingsAppearanceCrewGroupingComputer" = "Nach Computer";
 "settingsAppearanceCrewGroupingDescription" = "Welche Crew in der Crew-Animation gemeinsam kreist. Nur auf diesem Computer eingestellt.";
 "settingsAppearanceCrewGroupingNone" = "Keine Gruppen";
 "settingsAppearanceCrewGroupingProject" = "Nach Projekt";
+"settingsAppearanceCrewGroupingTask" = "Nach übergeordneter Aufgabe";
 "settingsAppearanceCrewLabels" = "Crew-Beschriftungen";
 "settingsAppearanceCrewLabelsDescription" = "Was die Beschriftung jedes Crewmitglieds zeigt, solange eine Umlaufbahn %1$@ Crewmitglieder oder weniger hat.";
 "settingsAppearanceCrewLabelsKey" = "Aufgabenkürzel";
