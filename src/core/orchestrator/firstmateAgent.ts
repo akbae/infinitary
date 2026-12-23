@@ -588,7 +588,6 @@ export class FirstmateAgent {
           ? keepImages(randomUUID(), images)
           : undefined;
     const tagSuggestion = typeof turn === "string" ? undefined : turn.tagSuggestion;
-    const skillRequest = skillRequestOf(trimmed, await this.skillCommands());
     const captainPlace = typeof turn === "string" ? undefined : turn.captainPlace;
     // The ask row exists before anything runs (capture, P1): the open card
     // or the record card is the hint the fallback prefers.
@@ -631,6 +630,7 @@ export class FirstmateAgent {
       this.witnessAcceptance();
       return;
     }
+    const skillRequest = skillRequestOf(trimmed, await this.skillCommands());
     this.takeBacks.handing(ask.id);
     if (correctionOf) this.takeBacks.replaced(correctionOf, trimmed);
     const accepted: AcceptedSteer = {
