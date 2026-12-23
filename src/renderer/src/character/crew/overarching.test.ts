@@ -1,8 +1,8 @@
 import type { TaskView } from "@shared/tasks";
 import { describe, expect, it } from "vitest";
+import type { CrewGroupingInput } from "./crewGroups";
 import type { CrewColors } from "./crewmate";
 import type { CrewmateFrame, OrbitFrame } from "./orbit";
-import type { CrewGroupingInput } from "./crewGroups";
 import {
   groupingByOverarching,
   holdColors,

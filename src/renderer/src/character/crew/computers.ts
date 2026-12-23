@@ -26,8 +26,8 @@ import {
   type OrbitFrame,
   type PacketDirection,
 } from "./orbit";
-import type { GroupOrbits } from "./orbitFrame";
 import { formationRadius } from "./orbitalPlanes";
+import type { GroupOrbits } from "./orbitFrame";
 
 export const HOME_COMPUTER = HOME_GROUP;
 export const COMPUTERS_PER_PAGE = 6;
