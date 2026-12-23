@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "乗組員, アニメーション, 軌道, まとめない, 一緒, 一等航海士";
 "commandCrewGroupingProject" = "乗組員のアニメーションをプロジェクトごとにまとめる";
 "commandCrewGroupingProjectWords" = "乗組員, アニメーション, 軌道, プロジェクト, グループ";
+"commandCrewGroupingTask" = "乗組員のアニメーションを親タスクごとにまとめる";
+"commandCrewGroupingTaskWords" = "乗組員, アニメーション, 軌道, タスク, 親, グループ";
 "commandDevicesTryAgain" = "コンピューターへの接続を再試行";
 "commandDevicesTryAgainWords" = "デバイス, 再接続, 接続, マック";
 "commandFeedbackStart" = "フィードバックを送信";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "乗組員のラベル";
 "crewNextComputers" = "次のコンピューター";
 "crewNextProjects" = "次のプロジェクト";
+"crewNextTasks" = "次のタスク";
 "crewOrbitLabel" = "乗組員 - %2$@人が作業中、%1$@人が待機中";
 "crewOutOfReach" = "連絡がつきません";
 "crewPartsCount" = "%1$@件完了、%2$@件実行中、%3$@件待機中";
 "crewPreviousComputers" = "前のコンピューター";
 "crewPreviousProjects" = "前のプロジェクト";
+"crewPreviousTasks" = "前のタスク";
 "crewProgramsAndParts" = "プログラムとそのパート";
 "crewProjectGroups" = "プロジェクトのグループ";
 "crewStateIdle" = "待機中";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "パート";
 "crewSummaryReviewing" = "レビュー中";
 "crewSummaryRunning" = "実行中";
+"crewTaskGroups" = "タスクのグループ";
 "crewUnavailableComputer" = "利用できないコンピューター";
 "crewWorkComputers" = "作業コンピューター";
 "crewmateAccountSwitchFailed" = "%2$@ のアカウントを切り替えられませんでした: %1$@";
@@ -4623,11 +4628,13 @@
 "settingsAppearanceCardWide" = "ワイド";
 "settingsAppearanceCrewGroupedByComputer" = "乗組員のアニメーションをコンピューターごとにまとめました";
 "settingsAppearanceCrewGroupedByProject" = "乗組員のアニメーションをプロジェクトごとにまとめました";
+"settingsAppearanceCrewGroupedByTask" = "乗組員のアニメーションを親タスクごとにまとめました";
 "settingsAppearanceCrewGrouping" = "乗組員のアニメーションのまとめ方";
 "settingsAppearanceCrewGroupingComputer" = "コンピューターごと";
 "settingsAppearanceCrewGroupingDescription" = "乗組員のアニメーションで一緒に周回する乗組員の決め方です。このコンピューターでのみ設定されます。";
 "settingsAppearanceCrewGroupingNone" = "まとめない";
 "settingsAppearanceCrewGroupingProject" = "プロジェクトごと";
+"settingsAppearanceCrewGroupingTask" = "親タスクごと";
 "settingsAppearanceCrewLabels" = "乗組員のラベル";
 "settingsAppearanceCrewLabelsDescription" = "1つの軌道の乗組員が%1$@人以下のとき、各乗組員のラベルに表示する内容です。";
 "settingsAppearanceCrewLabelsKey" = "タスクキー";

@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "экипаж, анимация, орбита, без групп, вместе, старпом";
 "commandCrewGroupingProject" = "Группировать анимацию экипажа по проектам";
 "commandCrewGroupingProjectWords" = "экипаж, анимация, орбита, проект, группа";
+"commandCrewGroupingTask" = "Группировать анимацию экипажа по родительским задачам";
+"commandCrewGroupingTaskWords" = "экипаж, анимация, орбита, задача, родительская, группа";
 "commandDevicesTryAgain" = "Снова попробовать связаться с вашими компьютерами";
 "commandDevicesTryAgainWords" = "устройства, ssh, переподключиться, подключиться, mac";
 "commandFeedbackStart" = "Отправить отзыв";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Подписи экипажа";
 "crewNextComputers" = "Следующие компьютеры";
 "crewNextProjects" = "Следующие проекты";
+"crewNextTasks" = "Следующие задачи";
 "crewOrbitLabel" = "Экипаж — работают: %2$@, свободны: %1$@";
 "crewOutOfReach" = "Вне досягаемости";
 "crewPartsCount" = "Завершено: %1$@, выполняется: %2$@, ждёт: %3$@";
 "crewPreviousComputers" = "Предыдущие компьютеры";
 "crewPreviousProjects" = "Предыдущие проекты";
+"crewPreviousTasks" = "Предыдущие задачи";
 "crewProgramsAndParts" = "Программы и их части";
 "crewProjectGroups" = "Группы проектов";
 "crewStateIdle" = "Свободен";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Части";
 "crewSummaryReviewing" = "Делает ревью";
 "crewSummaryRunning" = "Выполняются";
+"crewTaskGroups" = "Группы задач";
 "crewUnavailableComputer" = "Недоступный компьютер";
 "crewWorkComputers" = "Рабочие компьютеры";
 "crewmateAccountSwitchFailed" = "Задаче %2$@ не удалось сменить аккаунт: %1$@";
@@ -4623,11 +4628,13 @@
 "settingsAppearanceCardWide" = "Широкий";
 "settingsAppearanceCrewGroupedByComputer" = "Анимация экипажа сгруппирована по компьютерам";
 "settingsAppearanceCrewGroupedByProject" = "Анимация экипажа сгруппирована по проектам";
+"settingsAppearanceCrewGroupedByTask" = "Анимация экипажа сгруппирована по родительским задачам";
 "settingsAppearanceCrewGrouping" = "Группировать анимацию экипажа";
 "settingsAppearanceCrewGroupingComputer" = "По компьютерам";
 "settingsAppearanceCrewGroupingDescription" = "Какой экипаж движется по общей орбите в анимации. Действует только на этом компьютере.";
 "settingsAppearanceCrewGroupingNone" = "Без групп";
 "settingsAppearanceCrewGroupingProject" = "По проектам";
+"settingsAppearanceCrewGroupingTask" = "По родительским задачам";
 "settingsAppearanceCrewLabels" = "Подписи экипажа";
 "settingsAppearanceCrewLabelsDescription" = "Что показывает подпись каждого члена экипажа, пока на одной орбите не больше %1$@ членов экипажа.";
 "settingsAppearanceCrewLabelsKey" = "Номер задачи";

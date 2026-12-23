@@ -698,6 +698,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "ambient.style": () => openStyleList(),
   "crew-grouping.computer": () => useShellStore.getState().setCrewGrouping("computer"),
   "crew-grouping.project": () => useShellStore.getState().setCrewGrouping("project"),
+  "crew-grouping.task": () => useShellStore.getState().setCrewGrouping("task"),
   "crew-grouping.none": () => useShellStore.getState().setCrewGrouping("none"),
   // The other unit, saved by the core, seen in Usage.
   "usage.unit": () => {

@@ -1835,6 +1835,8 @@
     <string name="commandCrewGroupingNoneWords">طاقم, رسوم متحركة, مدار, بلا تجميع, معًا, نائب القبطان</string>
     <string name="commandCrewGroupingProject">تجميع رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="commandCrewGroupingProjectWords">طاقم, رسوم متحركة, مدار, مشروع, تجميع</string>
+    <string name="commandCrewGroupingTask">تجميع رسوم الطاقم المتحركة حسب المهمة الأم</string>
+    <string name="commandCrewGroupingTaskWords">طاقم, رسوم متحركة, مدار, مهمة, أم, تجميع</string>
     <string name="commandDevicesTryAgain">محاولة الوصول إلى حواسيبك مجددًا</string>
     <string name="commandDevicesTryAgainWords">أجهزة, إعادة الاتصال, اتصال, حواسيب</string>
     <string name="commandFeedbackStart">إرسال ملاحظات</string>
@@ -2048,11 +2050,13 @@
     <string name="crewLabels">تسميات الطاقم</string>
     <string name="crewNextComputers">الحواسيب التالية</string>
     <string name="crewNextProjects">المشاريع التالية</string>
+    <string name="crewNextTasks">المهام التالية</string>
     <string name="crewOrbitLabel">الطاقم - %2$s قيد العمل، %1$s خامل</string>
     <string name="crewOutOfReach">خارج المتناول</string>
     <string name="crewPartsCount">%1$s منتهٍ، %2$s قيد التشغيل، %3$s بالانتظار</string>
     <string name="crewPreviousComputers">الحواسيب السابقة</string>
     <string name="crewPreviousProjects">المشاريع السابقة</string>
+    <string name="crewPreviousTasks">المهام السابقة</string>
     <string name="crewProgramsAndParts">البرامج وأجزاؤها</string>
     <string name="crewProjectGroups">مجموعات المشاريع</string>
     <string name="crewStateIdle">خامل</string>
@@ -2064,6 +2068,7 @@
     <string name="crewSummaryParts">الأجزاء</string>
     <string name="crewSummaryReviewing">يراجع</string>
     <string name="crewSummaryRunning">قيد التشغيل</string>
+    <string name="crewTaskGroups">مجموعات المهام</string>
     <string name="crewUnavailableComputer">حاسوب غير متاح</string>
     <string name="crewWorkComputers">حواسيب العمل</string>
     <string name="crewmateAccountSwitchFailed">تعذّر تبديل الحساب للمهمة %2$s: %1$s</string>
@@ -6210,11 +6215,13 @@
     <string name="settingsAppearanceCardWide">عريض</string>
     <string name="settingsAppearanceCrewGroupedByComputer">جُمّعت رسوم الطاقم المتحركة حسب الحاسوب</string>
     <string name="settingsAppearanceCrewGroupedByProject">جُمّعت رسوم الطاقم المتحركة حسب المشروع</string>
+    <string name="settingsAppearanceCrewGroupedByTask">جُمّعت رسوم الطاقم المتحركة حسب المهمة الأم</string>
     <string name="settingsAppearanceCrewGrouping">تجميع رسوم الطاقم المتحركة</string>
     <string name="settingsAppearanceCrewGroupingComputer">حسب الحاسوب</string>
     <string name="settingsAppearanceCrewGroupingDescription">أي أفراد الطاقم يدورون معًا في رسوم الطاقم المتحركة. مضبوط على هذا الحاسوب فقط.</string>
     <string name="settingsAppearanceCrewGroupingNone">بلا تجميع</string>
     <string name="settingsAppearanceCrewGroupingProject">حسب المشروع</string>
+    <string name="settingsAppearanceCrewGroupingTask">حسب المهمة الأم</string>
     <string name="settingsAppearanceCrewLabels">تسميات الطاقم</string>
     <string name="settingsAppearanceCrewLabelsDescription">ما تعرضه تسمية كل فرد من الطاقم ما دام في المدار الواحد %1$s من أفراد الطاقم أو أقل.</string>
     <string name="settingsAppearanceCrewLabelsKey">رمز المهمة</string>

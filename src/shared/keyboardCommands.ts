@@ -1506,6 +1506,19 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCrewGroupingProjectWords());
     },
   },
+  "crew-grouping.task": {
+    get label() {
+      return m.commandCrewGroupingTask();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandCrewGroupingTaskWords());
+    },
+  },
   "crew-grouping.none": {
     get label() {
       return m.commandCrewGroupingNone();

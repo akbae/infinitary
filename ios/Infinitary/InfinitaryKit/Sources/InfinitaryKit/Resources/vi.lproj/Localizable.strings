@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "thủy thủ đoàn, hình động, quỹ đạo, không nhóm, cùng nhau, thuyền phó";
 "commandCrewGroupingProject" = "Nhóm hình động thủy thủ đoàn theo dự án";
 "commandCrewGroupingProjectWords" = "thủy thủ đoàn, hình động, quỹ đạo, dự án, nhóm";
+"commandCrewGroupingTask" = "Nhóm hình động thủy thủ đoàn theo nhiệm vụ cha";
+"commandCrewGroupingTaskWords" = "thủy thủ đoàn, hình động, quỹ đạo, nhiệm vụ, cha, nhóm";
 "commandDevicesTryAgain" = "Thử liên lạc lại với các máy tính của bạn";
 "commandDevicesTryAgainWords" = "thiết bị, ssh, kết nối lại, kết nối, máy mac";
 "commandFeedbackStart" = "Gửi phản hồi";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Nhãn thủy thủ đoàn";
 "crewNextComputers" = "Các máy tính tiếp theo";
 "crewNextProjects" = "Các dự án tiếp theo";
+"crewNextTasks" = "Các nhiệm vụ tiếp theo";
 "crewOrbitLabel" = "Thủy thủ đoàn - %2$@ đang làm, %1$@ đang nghỉ";
 "crewOutOfReach" = "Ngoài tầm với";
 "crewPartsCount" = "%1$@ đã xong, %2$@ đang chạy, %3$@ đang chờ";
 "crewPreviousComputers" = "Các máy tính trước";
 "crewPreviousProjects" = "Các dự án trước";
+"crewPreviousTasks" = "Các nhiệm vụ trước";
 "crewProgramsAndParts" = "Các chương trình và các phần của chúng";
 "crewProjectGroups" = "Các nhóm dự án";
 "crewStateIdle" = "Đang nghỉ";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Các phần";
 "crewSummaryReviewing" = "Đang rà soát";
 "crewSummaryRunning" = "Đang chạy";
+"crewTaskGroups" = "Nhóm nhiệm vụ";
 "crewUnavailableComputer" = "Máy tính không khả dụng";
 "crewWorkComputers" = "Máy tính làm việc";
 "crewmateAccountSwitchFailed" = "%2$@ không thể chuyển tài khoản: %1$@";
@@ -4623,11 +4628,13 @@
 "settingsAppearanceCardWide" = "Rộng";
 "settingsAppearanceCrewGroupedByComputer" = "Hình động thủy thủ đoàn nhóm theo máy tính";
 "settingsAppearanceCrewGroupedByProject" = "Hình động thủy thủ đoàn nhóm theo dự án";
+"settingsAppearanceCrewGroupedByTask" = "Hình động thủy thủ đoàn nhóm theo nhiệm vụ cha";
 "settingsAppearanceCrewGrouping" = "Nhóm hình động thủy thủ đoàn";
 "settingsAppearanceCrewGroupingComputer" = "Theo máy tính";
 "settingsAppearanceCrewGroupingDescription" = "Những thủy thủ nào xoay quanh cùng nhau trong hình động thủy thủ đoàn. Chỉ áp dụng trên máy tính này.";
 "settingsAppearanceCrewGroupingNone" = "Không nhóm";
 "settingsAppearanceCrewGroupingProject" = "Theo dự án";
+"settingsAppearanceCrewGroupingTask" = "Theo nhiệm vụ cha";
 "settingsAppearanceCrewLabels" = "Nhãn thủy thủ đoàn";
 "settingsAppearanceCrewLabelsDescription" = "Nội dung nhãn của mỗi thủy thủ khi một quỹ đạo có từ %1$@ thủy thủ trở xuống.";
 "settingsAppearanceCrewLabelsKey" = "Mã tác vụ";

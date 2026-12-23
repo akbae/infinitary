@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "船員, 動畫, 軌道, 不分組, 一起, 大副",
   "commandCrewGroupingProject": "按專案分組船員動畫",
   "commandCrewGroupingProjectWords": "船員, 動畫, 軌道, 專案, 分組",
+  "commandCrewGroupingTask": "按父任務分組船員動畫",
+  "commandCrewGroupingTaskWords": "船員, 動畫, 軌道, 任務, 父任務, 分組",
   "commandDevicesTryAgain": "再次嘗試連絡你的電腦",
   "commandDevicesTryAgainWords": "裝置, 重新連線, 連線, 電腦",
   "commandFeedbackStart": "傳送意見回饋",

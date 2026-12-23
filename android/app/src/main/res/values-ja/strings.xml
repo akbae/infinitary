@@ -1490,6 +1490,8 @@
     <string name="commandCrewGroupingNoneWords">乗組員, アニメーション, 軌道, まとめない, 一緒, 一等航海士</string>
     <string name="commandCrewGroupingProject">乗組員のアニメーションをプロジェクトごとにまとめる</string>
     <string name="commandCrewGroupingProjectWords">乗組員, アニメーション, 軌道, プロジェクト, グループ</string>
+    <string name="commandCrewGroupingTask">乗組員のアニメーションを親タスクごとにまとめる</string>
+    <string name="commandCrewGroupingTaskWords">乗組員, アニメーション, 軌道, タスク, 親, グループ</string>
     <string name="commandDevicesTryAgain">コンピューターへの接続を再試行</string>
     <string name="commandDevicesTryAgainWords">デバイス, 再接続, 接続, マック</string>
     <string name="commandFeedbackStart">フィードバックを送信</string>
@@ -1698,11 +1700,13 @@
     <string name="crewLabels">乗組員のラベル</string>
     <string name="crewNextComputers">次のコンピューター</string>
     <string name="crewNextProjects">次のプロジェクト</string>
+    <string name="crewNextTasks">次のタスク</string>
     <string name="crewOrbitLabel">乗組員 - %2$s人が作業中、%1$s人が待機中</string>
     <string name="crewOutOfReach">連絡がつきません</string>
     <string name="crewPartsCount">%1$s件完了、%2$s件実行中、%3$s件待機中</string>
     <string name="crewPreviousComputers">前のコンピューター</string>
     <string name="crewPreviousProjects">前のプロジェクト</string>
+    <string name="crewPreviousTasks">前のタスク</string>
     <string name="crewProgramsAndParts">プログラムとそのパート</string>
     <string name="crewProjectGroups">プロジェクトのグループ</string>
     <string name="crewStateIdle">待機中</string>
@@ -1714,6 +1718,7 @@
     <string name="crewSummaryParts">パート</string>
     <string name="crewSummaryReviewing">レビュー中</string>
     <string name="crewSummaryRunning">実行中</string>
+    <string name="crewTaskGroups">タスクのグループ</string>
     <string name="crewUnavailableComputer">利用できないコンピューター</string>
     <string name="crewWorkComputers">作業コンピューター</string>
     <string name="crewmateAccountSwitchFailed">%2$s のアカウントを切り替えられませんでした: %1$s</string>
@@ -5220,11 +5225,13 @@
     <string name="settingsAppearanceCardWide">ワイド</string>
     <string name="settingsAppearanceCrewGroupedByComputer">乗組員のアニメーションをコンピューターごとにまとめました</string>
     <string name="settingsAppearanceCrewGroupedByProject">乗組員のアニメーションをプロジェクトごとにまとめました</string>
+    <string name="settingsAppearanceCrewGroupedByTask">乗組員のアニメーションを親タスクごとにまとめました</string>
     <string name="settingsAppearanceCrewGrouping">乗組員のアニメーションのまとめ方</string>
     <string name="settingsAppearanceCrewGroupingComputer">コンピューターごと</string>
     <string name="settingsAppearanceCrewGroupingDescription">乗組員のアニメーションで一緒に周回する乗組員の決め方です。このコンピューターでのみ設定されます。</string>
     <string name="settingsAppearanceCrewGroupingNone">まとめない</string>
     <string name="settingsAppearanceCrewGroupingProject">プロジェクトごと</string>
+    <string name="settingsAppearanceCrewGroupingTask">親タスクごと</string>
     <string name="settingsAppearanceCrewLabels">乗組員のラベル</string>
     <string name="settingsAppearanceCrewLabelsDescription">1つの軌道の乗組員が%1$s人以下のとき、各乗組員のラベルに表示する内容です。</string>
     <string name="settingsAppearanceCrewLabelsKey">タスクキー</string>

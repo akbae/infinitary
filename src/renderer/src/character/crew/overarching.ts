@@ -42,7 +42,7 @@ export function overarchingTasks(
   return new Map([...tops].filter(([, top]) => withParts.has(top)));
 }
 
-/** By project, an overarching task and the crew under it sit in a group of their own, named for that task. */
+/** By project, and by parent task with no project at all, an overarching task and the crew under it sit in a group of their own, named for that task. */
 export function groupingByOverarching(
   input: CrewGroupingInput,
   tasks: readonly Pick<TaskView, "id" | "title" | "shortTitle">[],
@@ -53,6 +53,15 @@ export function groupingByOverarching(
     .filter((task) => tops.has(task.id))
     .map((task) => ({ id: `task:${task.id}`, name: taskShortTitle(task), builtIn: false }));
   const named = new Set(groups.map((group) => group.id));
+  if (input.grouping === "task")
+    return {
+      ...input,
+      projects: groups,
+      projectOf: (taskId) => {
+        const group = `task:${overarching.get(taskId)}`;
+        return named.has(group) ? group : undefined;
+      },
+    };
   return {
     ...input,
     projects: [...input.projects, ...groups],

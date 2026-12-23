@@ -533,6 +533,58 @@ describe("the stage grouped by project", () => {
   });
 });
 
+// The captain's ask on INFI-33: "I told you NOT to group by project and to instead group by parent task."
+describe("the stage grouped by parent task", () => {
+  const TASKS: GroupProject[] = [
+    { id: "task:launch", name: "Launch", builtIn: false },
+    { id: "task:audit", name: "Audit", builtIn: false },
+  ];
+  const TASK_OF: Record<string, string> = {
+    "web-home": "task:launch",
+    "web-studio": "task:launch",
+    "shop-home": "task:audit",
+    "web-away": "task:launch",
+  };
+  const byTask = (more: Partial<CrewGroupingInput> = {}): CrewGroupingInput => ({
+    grouping: "task",
+    projects: TASKS,
+    projectOf: (id) => TASK_OF[id],
+    focus: "shop",
+    ...more,
+  });
+
+  it("names each group for its parent task, seats a worker with no parent on the unnamed ring and never takes a project's name", () => {
+    const model = stage(["web-home", "web-studio", "shop-home", "scratch-studio"], null, byTask());
+    expect(clusterOf(model, "web-home")).toBe("project:task:launch");
+    expect(clusterOf(model, "web-studio")).toBe("project:task:launch");
+    expect(clusterOf(model, "shop-home")).toBe("project:task:audit");
+    expect(clusterOf(model, "scratch-studio")).toBe(HOME_COMPUTER);
+    expect(model.clusters().map((c) => [c.id, c.name])).toEqual([
+      [HOME_COMPUTER, ""],
+      ["project:task:launch", "Launch"],
+      ["project:task:audit", "Audit"],
+    ]);
+  });
+
+  it("keeps one lone parent group on its own named orbit, whatever project the window is focused on", () => {
+    const model = stage(["web-home", "scratch-studio"], null, byTask({ focus: "website" }));
+    model.update(0, true);
+    expect(model.clusters().map((c) => [c.id, c.name])).toEqual([
+      [HOME_COMPUTER, ""],
+      ["project:task:launch", "Launch"],
+    ]);
+  });
+
+  it("keeps an away computer's crew in its frozen group", () => {
+    const model = stage(["web-home", "web-away"], null, byTask());
+    expect(clusterOf(model, "web-away")).toBe("away-mac");
+  });
+
+  it("groups by computer until the board arrives", () => {
+    expect(groupPlanOf(byTask({ ready: false }), [crewAt("web-home")])).toBeNull();
+  });
+});
+
 describe("the stage with No grouping", () => {
   const none = (focus: string | null = null) => ({ ...input(focus), grouping: "none" as const });
 

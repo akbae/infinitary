@@ -133,6 +133,7 @@ describe("the command catalog", () => {
       // INF-14053's plan: one command search entry for each choice, with no default key.
       "crew-grouping.computer",
       "crew-grouping.project",
+      "crew-grouping.task",
       "crew-grouping.none",
       "usage.unit",
       "usage.wrapped",
@@ -276,6 +277,7 @@ describe("the command catalog", () => {
       "ambient.style",
       "crew-grouping.computer",
       "crew-grouping.project",
+      "crew-grouping.task",
       "crew-grouping.none",
       "usage.unit",
       "usage.wrapped",

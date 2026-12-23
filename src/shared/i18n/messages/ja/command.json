@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "乗組員, アニメーション, 軌道, まとめない, 一緒, 一等航海士",
   "commandCrewGroupingProject": "乗組員のアニメーションをプロジェクトごとにまとめる",
   "commandCrewGroupingProjectWords": "乗組員, アニメーション, 軌道, プロジェクト, グループ",
+  "commandCrewGroupingTask": "乗組員のアニメーションを親タスクごとにまとめる",
+  "commandCrewGroupingTaskWords": "乗組員, アニメーション, 軌道, タスク, 親, グループ",
   "commandDevicesTryAgain": "コンピューターへの接続を再試行",
   "commandDevicesTryAgainWords": "デバイス, 再接続, 接続, マック",
   "commandFeedbackStart": "フィードバックを送信",

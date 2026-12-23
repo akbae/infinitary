@@ -134,12 +134,17 @@ function SearchPanel({
         panels,
         thisDesktop().keys,
         // The crew's pages are project groups while the crew animation is grouped by project.
-        crewOrbit().byProject
+        crewOrbit().byTask
           ? {
-              "computers.previous": m.crewPreviousProjects(),
-              "computers.next": m.crewNextProjects(),
+              "computers.previous": m.crewPreviousTasks(),
+              "computers.next": m.crewNextTasks(),
             }
-          : {},
+          : crewOrbit().byProject
+            ? {
+                "computers.previous": m.crewPreviousProjects(),
+                "computers.next": m.crewNextProjects(),
+              }
+            : {},
       );
   const cards = includeCards
     ? cardSearchRows(shell, query, (card) => {

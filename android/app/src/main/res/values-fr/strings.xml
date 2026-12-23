@@ -1628,6 +1628,8 @@
     <string name="commandCrewGroupingNoneWords">équipage, animation, orbite, dégrouper, ensemble, second</string>
     <string name="commandCrewGroupingProject">Grouper l’animation de l’équipage par projet</string>
     <string name="commandCrewGroupingProjectWords">équipage, animation, orbite, projet, grouper</string>
+    <string name="commandCrewGroupingTask">Grouper l’animation de l’équipage par tâche parente</string>
+    <string name="commandCrewGroupingTaskWords">équipage, animation, orbite, tâche, parente, grouper</string>
     <string name="commandDevicesTryAgain">Réessayer de joindre vos ordinateurs</string>
     <string name="commandDevicesTryAgainWords">appareils, ssh, reconnecter, connecter, ordinateurs</string>
     <string name="commandFeedbackStart">Envoyer un avis</string>
@@ -1838,11 +1840,13 @@
     <string name="crewLabels">Étiquettes de l’équipage</string>
     <string name="crewNextComputers">Ordinateurs suivants</string>
     <string name="crewNextProjects">Projets suivants</string>
+    <string name="crewNextTasks">Tâches suivantes</string>
     <string name="crewOrbitLabel">Équipage – %2$s au travail, %1$s au repos</string>
     <string name="crewOutOfReach">Hors de portée</string>
     <string name="crewPartsCount">%1$s terminées, %2$s en cours, %3$s en attente</string>
     <string name="crewPreviousComputers">Ordinateurs précédents</string>
     <string name="crewPreviousProjects">Projets précédents</string>
+    <string name="crewPreviousTasks">Tâches précédentes</string>
     <string name="crewProgramsAndParts">Programmes et leurs parties</string>
     <string name="crewProjectGroups">Groupes de projets</string>
     <string name="crewStateIdle">Au repos</string>
@@ -1854,6 +1858,7 @@
     <string name="crewSummaryParts">Parties</string>
     <string name="crewSummaryReviewing">En revue</string>
     <string name="crewSummaryRunning">En cours</string>
+    <string name="crewTaskGroups">Groupes de tâches</string>
     <string name="crewUnavailableComputer">Ordinateur indisponible</string>
     <string name="crewWorkComputers">Ordinateurs de travail</string>
     <string name="crewmateAccountSwitchFailed">Impossible de changer le compte de %2$s : %1$s</string>
@@ -5616,11 +5621,13 @@
     <string name="settingsAppearanceCardWide">Large</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animation de l’équipage groupée par ordinateur</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animation de l’équipage groupée par projet</string>
+    <string name="settingsAppearanceCrewGroupedByTask">Animation de l’équipage groupée par tâche parente</string>
     <string name="settingsAppearanceCrewGrouping">Grouper l’animation de l’équipage</string>
     <string name="settingsAppearanceCrewGroupingComputer">Par ordinateur</string>
     <string name="settingsAppearanceCrewGroupingDescription">Quels équipiers gravitent ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.</string>
     <string name="settingsAppearanceCrewGroupingNone">Sans groupes</string>
     <string name="settingsAppearanceCrewGroupingProject">Par projet</string>
+    <string name="settingsAppearanceCrewGroupingTask">Par tâche parente</string>
     <string name="settingsAppearanceCrewLabels">Étiquettes de l’équipage</string>
     <string name="settingsAppearanceCrewLabelsDescription">Ce qu’affiche l’étiquette de chaque équipier tant qu’une orbite compte %1$s équipiers ou moins.</string>
     <string name="settingsAppearanceCrewLabelsKey">Clé de tâche</string>

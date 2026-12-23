@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "załoga, animacja, orbita, rozgrupuj, razem, pierwszy oficer",
   "commandCrewGroupingProject": "Grupuj animację załogi według projektów",
   "commandCrewGroupingProjectWords": "załoga, animacja, orbita, projekt, grupuj",
+  "commandCrewGroupingTask": "Grupuj animację załogi według zadań nadrzędnych",
+  "commandCrewGroupingTaskWords": "załoga, animacja, orbita, zadanie, nadrzędne, grupuj",
   "commandDevicesTryAgain": "Spróbuj ponownie połączyć się ze swoimi komputerami",
   "commandDevicesTryAgainWords": "urządzenia, ssh, połącz ponownie, połącz, komputery, mac",
   "commandFeedbackStart": "Wyślij opinię",

@@ -1559,6 +1559,8 @@
     <string name="commandCrewGroupingNoneWords">Crew, Animation, Umlaufbahn, nicht gruppieren, zusammen, erster Offizier</string>
     <string name="commandCrewGroupingProject">Crew-Animation nach Projekt gruppieren</string>
     <string name="commandCrewGroupingProjectWords">Crew, Animation, Umlaufbahn, Projekt, Gruppe</string>
+    <string name="commandCrewGroupingTask">Crew-Animation nach übergeordneter Aufgabe gruppieren</string>
+    <string name="commandCrewGroupingTaskWords">Crew, Animation, Umlaufbahn, Aufgabe, übergeordnet, Gruppe</string>
     <string name="commandDevicesTryAgain">Erneut versuchen, deine Computer zu erreichen</string>
     <string name="commandDevicesTryAgainWords">Geräte, SSH, erneut verbinden, verbinden, Computer</string>
     <string name="commandFeedbackStart">Feedback senden</string>
@@ -1768,11 +1770,13 @@
     <string name="crewLabels">Crew-Beschriftungen</string>
     <string name="crewNextComputers">Nächste Computer</string>
     <string name="crewNextProjects">Nächste Projekte</string>
+    <string name="crewNextTasks">Nächste Aufgaben</string>
     <string name="crewOrbitLabel">Crew – %2$s arbeiten, %1$s frei</string>
     <string name="crewOutOfReach">Außer Reichweite</string>
     <string name="crewPartsCount">%1$s abgeschlossen, %2$s laufen, %3$s warten</string>
     <string name="crewPreviousComputers">Vorherige Computer</string>
     <string name="crewPreviousProjects">Vorherige Projekte</string>
+    <string name="crewPreviousTasks">Vorherige Aufgaben</string>
     <string name="crewProgramsAndParts">Programme und ihre Teile</string>
     <string name="crewProjectGroups">Projektgruppen</string>
     <string name="crewStateIdle">Frei</string>
@@ -1784,6 +1788,7 @@
     <string name="crewSummaryParts">Teile</string>
     <string name="crewSummaryReviewing">Prüft</string>
     <string name="crewSummaryRunning">Läuft</string>
+    <string name="crewTaskGroups">Aufgabengruppen</string>
     <string name="crewUnavailableComputer">Nicht verfügbarer Computer</string>
     <string name="crewWorkComputers">Arbeitscomputer</string>
     <string name="crewmateAccountSwitchFailed">Das Konto für %2$s konnte nicht gewechselt werden: %1$s</string>
@@ -5418,11 +5423,13 @@
     <string name="settingsAppearanceCardWide">Breit</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew-Animation nach Computer gruppiert</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew-Animation nach Projekt gruppiert</string>
+    <string name="settingsAppearanceCrewGroupedByTask">Crew-Animation nach übergeordneter Aufgabe gruppiert</string>
     <string name="settingsAppearanceCrewGrouping">Crew-Animation gruppieren</string>
     <string name="settingsAppearanceCrewGroupingComputer">Nach Computer</string>
     <string name="settingsAppearanceCrewGroupingDescription">Welche Crew in der Crew-Animation gemeinsam kreist. Nur auf diesem Computer eingestellt.</string>
     <string name="settingsAppearanceCrewGroupingNone">Keine Gruppen</string>
     <string name="settingsAppearanceCrewGroupingProject">Nach Projekt</string>
+    <string name="settingsAppearanceCrewGroupingTask">Nach übergeordneter Aufgabe</string>
     <string name="settingsAppearanceCrewLabels">Crew-Beschriftungen</string>
     <string name="settingsAppearanceCrewLabelsDescription">Was die Beschriftung jedes Crewmitglieds zeigt, solange eine Umlaufbahn %1$s Crewmitglieder oder weniger hat.</string>
     <string name="settingsAppearanceCrewLabelsKey">Aufgabenkürzel</string>

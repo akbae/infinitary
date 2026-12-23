@@ -1490,6 +1490,8 @@
     <string name="commandCrewGroupingNoneWords">선원, 애니메이션, 궤도, 묶지 않기, 함께, 일등항해사</string>
     <string name="commandCrewGroupingProject">선원 애니메이션을 프로젝트별로 묶기</string>
     <string name="commandCrewGroupingProjectWords">선원, 애니메이션, 궤도, 프로젝트, 그룹</string>
+    <string name="commandCrewGroupingTask">선원 애니메이션을 상위 작업별로 묶기</string>
+    <string name="commandCrewGroupingTaskWords">선원, 애니메이션, 궤도, 작업, 상위, 그룹</string>
     <string name="commandDevicesTryAgain">컴퓨터에 다시 연락하기</string>
     <string name="commandDevicesTryAgainWords">기기, 다시 연결, 연결, 맥</string>
     <string name="commandFeedbackStart">피드백 보내기</string>
@@ -1698,11 +1700,13 @@
     <string name="crewLabels">선원 라벨</string>
     <string name="crewNextComputers">다음 컴퓨터</string>
     <string name="crewNextProjects">다음 프로젝트</string>
+    <string name="crewNextTasks">다음 작업</string>
     <string name="crewOrbitLabel">선원들 - 작업 중 %2$s, 대기 %1$s</string>
     <string name="crewOutOfReach">연락 닿지 않음</string>
     <string name="crewPartsCount">끝남 %1$s, 실행 중 %2$s, 대기 %3$s</string>
     <string name="crewPreviousComputers">이전 컴퓨터</string>
     <string name="crewPreviousProjects">이전 프로젝트</string>
+    <string name="crewPreviousTasks">이전 작업</string>
     <string name="crewProgramsAndParts">프로그램과 그 부분</string>
     <string name="crewProjectGroups">프로젝트 그룹</string>
     <string name="crewStateIdle">대기</string>
@@ -1714,6 +1718,7 @@
     <string name="crewSummaryParts">부분</string>
     <string name="crewSummaryReviewing">검토 중</string>
     <string name="crewSummaryRunning">실행 중</string>
+    <string name="crewTaskGroups">작업 그룹</string>
     <string name="crewUnavailableComputer">쓸 수 없는 컴퓨터</string>
     <string name="crewWorkComputers">작업 컴퓨터</string>
     <string name="crewmateAccountSwitchFailed">%2$s의 계정을 전환하지 못했습니다: %1$s</string>
@@ -5220,11 +5225,13 @@
     <string name="settingsAppearanceCardWide">넓게</string>
     <string name="settingsAppearanceCrewGroupedByComputer">선원 애니메이션을 컴퓨터별로 묶었어요</string>
     <string name="settingsAppearanceCrewGroupedByProject">선원 애니메이션을 프로젝트별로 묶었어요</string>
+    <string name="settingsAppearanceCrewGroupedByTask">선원 애니메이션을 상위 작업별로 묶었어요</string>
     <string name="settingsAppearanceCrewGrouping">선원 애니메이션 묶기</string>
     <string name="settingsAppearanceCrewGroupingComputer">컴퓨터별</string>
     <string name="settingsAppearanceCrewGroupingDescription">선원 애니메이션에서 함께 궤도를 도는 선원을 정해요. 이 컴퓨터에서만 설정돼요.</string>
     <string name="settingsAppearanceCrewGroupingNone">묶지 않기</string>
     <string name="settingsAppearanceCrewGroupingProject">프로젝트별</string>
+    <string name="settingsAppearanceCrewGroupingTask">상위 작업별</string>
     <string name="settingsAppearanceCrewLabels">선원 라벨</string>
     <string name="settingsAppearanceCrewLabelsDescription">궤도 하나에 선원이 %1$s명 이하일 때 각 선원의 라벨에 보여 줄 내용이에요.</string>
     <string name="settingsAppearanceCrewLabelsKey">작업 키</string>

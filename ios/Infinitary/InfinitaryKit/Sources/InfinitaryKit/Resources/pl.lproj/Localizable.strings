@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "załoga, animacja, orbita, rozgrupuj, razem, pierwszy oficer";
 "commandCrewGroupingProject" = "Grupuj animację załogi według projektów";
 "commandCrewGroupingProjectWords" = "załoga, animacja, orbita, projekt, grupuj";
+"commandCrewGroupingTask" = "Grupuj animację załogi według zadań nadrzędnych";
+"commandCrewGroupingTaskWords" = "załoga, animacja, orbita, zadanie, nadrzędne, grupuj";
 "commandDevicesTryAgain" = "Spróbuj ponownie połączyć się ze swoimi komputerami";
 "commandDevicesTryAgainWords" = "urządzenia, ssh, połącz ponownie, połącz, komputery, mac";
 "commandFeedbackStart" = "Wyślij opinię";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Podpisy załogi";
 "crewNextComputers" = "Następne komputery";
 "crewNextProjects" = "Następne projekty";
+"crewNextTasks" = "Następne zadania";
 "crewOrbitLabel" = "Załoga – pracujący: %2$@, bezczynni: %1$@";
 "crewOutOfReach" = "Poza zasięgiem";
 "crewPartsCount" = "ukończone: %1$@, działające: %2$@, oczekujące: %3$@";
 "crewPreviousComputers" = "Poprzednie komputery";
 "crewPreviousProjects" = "Poprzednie projekty";
+"crewPreviousTasks" = "Poprzednie zadania";
 "crewProgramsAndParts" = "Programy i ich części";
 "crewProjectGroups" = "Grupy projektów";
 "crewStateIdle" = "Bezczynny";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Części";
 "crewSummaryReviewing" = "Recenzuje";
 "crewSummaryRunning" = "Działają";
+"crewTaskGroups" = "Grupy zadań";
 "crewUnavailableComputer" = "Niedostępny komputer";
 "crewWorkComputers" = "Komputery do pracy";
 "crewmateAccountSwitchFailed" = "Zadanie %2$@ nie mogło zmienić konta: %1$@";
@@ -4623,11 +4628,13 @@
 "settingsAppearanceCardWide" = "Szeroka";
 "settingsAppearanceCrewGroupedByComputer" = "Animacja załogi pogrupowana według komputerów";
 "settingsAppearanceCrewGroupedByProject" = "Animacja załogi pogrupowana według projektów";
+"settingsAppearanceCrewGroupedByTask" = "Animacja załogi pogrupowana według zadań nadrzędnych";
 "settingsAppearanceCrewGrouping" = "Grupuj animację załogi";
 "settingsAppearanceCrewGroupingComputer" = "Według komputerów";
 "settingsAppearanceCrewGroupingDescription" = "Którzy członkowie załogi krążą razem w animacji załogi. Ustawione tylko na tym komputerze.";
 "settingsAppearanceCrewGroupingNone" = "Bez grupowania";
 "settingsAppearanceCrewGroupingProject" = "Według projektów";
+"settingsAppearanceCrewGroupingTask" = "Według zadań nadrzędnych";
 "settingsAppearanceCrewLabels" = "Podpisy załogi";
 "settingsAppearanceCrewLabelsDescription" = "Co pokazuje podpis każdego członka załogi, dopóki liczba członków załogi na jednej orbicie nie przekracza %1$@.";
 "settingsAppearanceCrewLabelsKey" = "Numer zadania";

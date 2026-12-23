@@ -1354,6 +1354,8 @@ public enum PhoneMessages {
     public static func `commandCrewGroupingNoneWords`() -> String { PhoneWords.format("commandCrewGroupingNoneWords", []) }
     public static func `commandCrewGroupingProject`() -> String { PhoneWords.format("commandCrewGroupingProject", []) }
     public static func `commandCrewGroupingProjectWords`() -> String { PhoneWords.format("commandCrewGroupingProjectWords", []) }
+    public static func `commandCrewGroupingTask`() -> String { PhoneWords.format("commandCrewGroupingTask", []) }
+    public static func `commandCrewGroupingTaskWords`() -> String { PhoneWords.format("commandCrewGroupingTaskWords", []) }
     public static func `commandDevicesTryAgain`() -> String { PhoneWords.format("commandDevicesTryAgain", []) }
     public static func `commandDevicesTryAgainWords`() -> String { PhoneWords.format("commandDevicesTryAgainWords", []) }
     public static func `commandFeedbackStart`() -> String { PhoneWords.format("commandFeedbackStart", []) }
@@ -1560,11 +1562,13 @@ public enum PhoneMessages {
     public static func `crewLabels`() -> String { PhoneWords.format("crewLabels", []) }
     public static func `crewNextComputers`() -> String { PhoneWords.format("crewNextComputers", []) }
     public static func `crewNextProjects`() -> String { PhoneWords.format("crewNextProjects", []) }
+    public static func `crewNextTasks`() -> String { PhoneWords.format("crewNextTasks", []) }
     public static func `crewOrbitLabel`(`idle`: String, `working`: String) -> String { PhoneWords.format("crewOrbitLabel", [`idle`, `working`]) }
     public static func `crewOutOfReach`() -> String { PhoneWords.format("crewOutOfReach", []) }
     public static func `crewPartsCount`(`finished`: String, `running`: String, `waiting`: String) -> String { PhoneWords.format("crewPartsCount", [`finished`, `running`, `waiting`]) }
     public static func `crewPreviousComputers`() -> String { PhoneWords.format("crewPreviousComputers", []) }
     public static func `crewPreviousProjects`() -> String { PhoneWords.format("crewPreviousProjects", []) }
+    public static func `crewPreviousTasks`() -> String { PhoneWords.format("crewPreviousTasks", []) }
     public static func `crewProgramsAndParts`() -> String { PhoneWords.format("crewProgramsAndParts", []) }
     public static func `crewProjectGroups`() -> String { PhoneWords.format("crewProjectGroups", []) }
     public static func `crewStateIdle`() -> String { PhoneWords.format("crewStateIdle", []) }
@@ -1576,6 +1580,7 @@ public enum PhoneMessages {
     public static func `crewSummaryParts`() -> String { PhoneWords.format("crewSummaryParts", []) }
     public static func `crewSummaryReviewing`() -> String { PhoneWords.format("crewSummaryReviewing", []) }
     public static func `crewSummaryRunning`() -> String { PhoneWords.format("crewSummaryRunning", []) }
+    public static func `crewTaskGroups`() -> String { PhoneWords.format("crewTaskGroups", []) }
     public static func `crewUnavailableComputer`() -> String { PhoneWords.format("crewUnavailableComputer", []) }
     public static func `crewWorkComputers`() -> String { PhoneWords.format("crewWorkComputers", []) }
     public static func `crewmateAccountSwitchFailed`(`detail`: String, `task`: String) -> String { PhoneWords.format("crewmateAccountSwitchFailed", [`detail`, `task`]) }
@@ -4826,11 +4831,13 @@ public enum PhoneMessages {
     public static func `settingsAppearanceCardWide`() -> String { PhoneWords.format("settingsAppearanceCardWide", []) }
     public static func `settingsAppearanceCrewGroupedByComputer`() -> String { PhoneWords.format("settingsAppearanceCrewGroupedByComputer", []) }
     public static func `settingsAppearanceCrewGroupedByProject`() -> String { PhoneWords.format("settingsAppearanceCrewGroupedByProject", []) }
+    public static func `settingsAppearanceCrewGroupedByTask`() -> String { PhoneWords.format("settingsAppearanceCrewGroupedByTask", []) }
     public static func `settingsAppearanceCrewGrouping`() -> String { PhoneWords.format("settingsAppearanceCrewGrouping", []) }
     public static func `settingsAppearanceCrewGroupingComputer`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingComputer", []) }
     public static func `settingsAppearanceCrewGroupingDescription`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingDescription", []) }
     public static func `settingsAppearanceCrewGroupingNone`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingNone", []) }
     public static func `settingsAppearanceCrewGroupingProject`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingProject", []) }
+    public static func `settingsAppearanceCrewGroupingTask`() -> String { PhoneWords.format("settingsAppearanceCrewGroupingTask", []) }
     public static func `settingsAppearanceCrewLabels`() -> String { PhoneWords.format("settingsAppearanceCrewLabels", []) }
     public static func `settingsAppearanceCrewLabelsDescription`(`count`: String) -> String { PhoneWords.format("settingsAppearanceCrewLabelsDescription", [`count`]) }
     public static func `settingsAppearanceCrewLabelsKey`() -> String { PhoneWords.format("settingsAppearanceCrewLabelsKey", []) }
@@ -9552,6 +9559,8 @@ extension PhoneWords {
         "commandCrewGroupingNoneWords": [],
         "commandCrewGroupingProject": [],
         "commandCrewGroupingProjectWords": [],
+        "commandCrewGroupingTask": [],
+        "commandCrewGroupingTaskWords": [],
         "commandDevicesTryAgain": [],
         "commandDevicesTryAgainWords": [],
         "commandFeedbackStart": [],
@@ -9758,11 +9767,13 @@ extension PhoneWords {
         "crewLabels": [],
         "crewNextComputers": [],
         "crewNextProjects": [],
+        "crewNextTasks": [],
         "crewOrbitLabel": ["idle", "working"],
         "crewOutOfReach": [],
         "crewPartsCount": ["finished", "running", "waiting"],
         "crewPreviousComputers": [],
         "crewPreviousProjects": [],
+        "crewPreviousTasks": [],
         "crewProgramsAndParts": [],
         "crewProjectGroups": [],
         "crewStateIdle": [],
@@ -9774,6 +9785,7 @@ extension PhoneWords {
         "crewSummaryParts": [],
         "crewSummaryReviewing": [],
         "crewSummaryRunning": [],
+        "crewTaskGroups": [],
         "crewUnavailableComputer": [],
         "crewWorkComputers": [],
         "crewmateAccountSwitchFailed": ["detail", "task"],
@@ -13024,11 +13036,13 @@ extension PhoneWords {
         "settingsAppearanceCardWide": [],
         "settingsAppearanceCrewGroupedByComputer": [],
         "settingsAppearanceCrewGroupedByProject": [],
+        "settingsAppearanceCrewGroupedByTask": [],
         "settingsAppearanceCrewGrouping": [],
         "settingsAppearanceCrewGroupingComputer": [],
         "settingsAppearanceCrewGroupingDescription": [],
         "settingsAppearanceCrewGroupingNone": [],
         "settingsAppearanceCrewGroupingProject": [],
+        "settingsAppearanceCrewGroupingTask": [],
         "settingsAppearanceCrewLabels": [],
         "settingsAppearanceCrewLabelsDescription": ["count"],
         "settingsAppearanceCrewLabelsKey": [],

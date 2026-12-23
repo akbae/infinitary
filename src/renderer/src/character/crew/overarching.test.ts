@@ -104,6 +104,40 @@ describe("grouping by project with overarching tasks", () => {
   });
 });
 
+// The captain's ask on INFI-33: "I told you NOT to group by project and to instead group by parent task."
+describe("grouping by parent task", () => {
+  const input: CrewGroupingInput = {
+    grouping: "task",
+    projects: [
+      { id: "scratch", name: "Scratch", builtIn: true },
+      { id: "tpe", name: "tpe", builtIn: false },
+    ],
+    projectOf: () => "tpe",
+    focus: null,
+  };
+  const titled = [
+    { id: "images", title: "Run every image on scratch", shortTitle: "Scratch images" },
+    { id: "ticket", title: "Plan the lead notes ticket", shortTitle: "Lead notes" },
+    { id: "alone", title: "Recount the tags" },
+  ];
+
+  it("names each group for a top task's short title and no group for a project", () => {
+    const grouped = groupingByOverarching(input, titled, overarchingTasks(BOARD));
+    expect(grouped.projects).toEqual([
+      { id: "task:images", name: "Scratch images", builtIn: false },
+      { id: "task:ticket", name: "Lead notes", builtIn: false },
+    ]);
+  });
+
+  it("seats a worker under a parent, a part three levels down included, in the top task's group, and one with no parent in none", () => {
+    const board = [...BOARD, work("images-tpe-fix-retry", "images-tpe-fix")];
+    const { projectOf } = groupingByOverarching(input, titled, overarchingTasks(board));
+    expect(
+      ["images", "images-tpe-fix-retry", "ticket-connector", "alone", "release"].map(projectOf),
+    ).toEqual(["task:images", "task:images", "task:ticket", undefined, undefined]);
+  });
+});
+
 describe("holding a color for each overarching task on the stage", () => {
   it("gives arriving tasks the first free places", () => {
     const held = new Map<string, number>();

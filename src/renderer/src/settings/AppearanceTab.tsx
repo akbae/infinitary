@@ -291,6 +291,7 @@ export function AppearanceTab() {
                 options={[
                   { value: "computer", label: m.settingsAppearanceCrewGroupingComputer() },
                   { value: "project", label: m.settingsAppearanceCrewGroupingProject() },
+                  { value: "task", label: m.settingsAppearanceCrewGroupingTask() },
                   { value: "none", label: m.settingsAppearanceCrewGroupingNone() },
                 ]}
                 onChange={setCrewGrouping}

@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "Crew, Animation, Umlaufbahn, nicht gruppieren, zusammen, erster Offizier",
   "commandCrewGroupingProject": "Crew-Animation nach Projekt gruppieren",
   "commandCrewGroupingProjectWords": "Crew, Animation, Umlaufbahn, Projekt, Gruppe",
+  "commandCrewGroupingTask": "Crew-Animation nach übergeordneter Aufgabe gruppieren",
+  "commandCrewGroupingTaskWords": "Crew, Animation, Umlaufbahn, Aufgabe, übergeordnet, Gruppe",
   "commandDevicesTryAgain": "Erneut versuchen, deine Computer zu erreichen",
   "commandDevicesTryAgainWords": "Geräte, SSH, erneut verbinden, verbinden, Computer",
   "commandFeedbackStart": "Feedback senden",

@@ -174,6 +174,7 @@ export const HomeMate = memo(function HomeMate() {
               })),
               projectOf: (taskId: string) => facts[taskId]?.task.projectId,
               focus,
+              ready: projects.length > 0,
             },
             boardTasks,
             overarching,

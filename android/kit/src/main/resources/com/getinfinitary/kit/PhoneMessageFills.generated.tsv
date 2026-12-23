@@ -1348,6 +1348,8 @@ commandCrewGroupingNone
 commandCrewGroupingNoneWords		
 commandCrewGroupingProject		
 commandCrewGroupingProjectWords		
+commandCrewGroupingTask		
+commandCrewGroupingTaskWords		
 commandDevicesTryAgain		
 commandDevicesTryAgainWords		
 commandFeedbackStart		
@@ -1554,11 +1556,13 @@ crewLabelReview	name
 crewLabels		
 crewNextComputers		
 crewNextProjects		
+crewNextTasks		
 crewOrbitLabel	idle,working	
 crewOutOfReach		
 crewPartsCount	finished,running,waiting	
 crewPreviousComputers		
 crewPreviousProjects		
+crewPreviousTasks		
 crewProgramsAndParts		
 crewProjectGroups		
 crewStateIdle		
@@ -1570,6 +1574,7 @@ crewSummaryPartOf
 crewSummaryParts		
 crewSummaryReviewing		
 crewSummaryRunning		
+crewTaskGroups		
 crewUnavailableComputer		
 crewWorkComputers		
 crewmateAccountSwitchFailed	detail,task	
@@ -4820,11 +4825,13 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
+settingsAppearanceCrewGroupedByTask		
 settingsAppearanceCrewGrouping		
 settingsAppearanceCrewGroupingComputer		
 settingsAppearanceCrewGroupingDescription		
 settingsAppearanceCrewGroupingNone		
 settingsAppearanceCrewGroupingProject		
+settingsAppearanceCrewGroupingTask		
 settingsAppearanceCrewLabels		
 settingsAppearanceCrewLabelsDescription	count	
 settingsAppearanceCrewLabelsKey		

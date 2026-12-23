@@ -103,6 +103,8 @@
   "commandCrewGroupingNoneWords": "экипаж, анимация, орбита, без групп, вместе, старпом",
   "commandCrewGroupingProject": "Группировать анимацию экипажа по проектам",
   "commandCrewGroupingProjectWords": "экипаж, анимация, орбита, проект, группа",
+  "commandCrewGroupingTask": "Группировать анимацию экипажа по родительским задачам",
+  "commandCrewGroupingTaskWords": "экипаж, анимация, орбита, задача, родительская, группа",
   "commandDevicesTryAgain": "Снова попробовать связаться с вашими компьютерами",
   "commandDevicesTryAgainWords": "устройства, ssh, переподключиться, подключиться, mac",
   "commandFeedbackStart": "Отправить отзыв",

@@ -202,11 +202,19 @@ All clusters and their controls hide with the character frame under cards.
 
 ## Grouping the crew
 
-Settings → Appearance's **Group crew animation** (the captain's INF-6955 and INF-14053 plans) seats the crew By computer (the default), By project, whichever computer runs each crewmate, or with No grouping, every crewmate on the first mate's ring.
+Settings → Appearance's **Group crew animation** (the captain's INF-6955 and INF-14053 plans) seats the crew By computer (the default), By project, By parent task (the captain's answer on INFI-33), whichever computer runs each crewmate, or with No grouping, every crewmate on the first mate's ring.
 Each device keeps its own choice, so different devices draw different groupings: the computer where the first mate lives keeps its choice in its own settings row (`crew-grouping`, kept only while it is other than By computer) for its windows; a computer that controls the first mate from elsewhere keeps its own in its look (`docs/view.md`); each phone keeps its own beside its Theme and never sends it (`docs/ios.md`, `docs/android.md`, "Grouping the crew").
 The row's line reads "Which crew orbit together in the crew animation" and then "Set on this computer only", and the row shows with two projects of the person's own (the project pill, `docs/project-focus.md`), a second computer that runs work, or a choice other than By computer (`useCrewGroupingShown`); it is one Tab stop of three pills whose left and right arrows move the choice.
-Command search's Group crew animation by computer, by project and No grouping in crew animation (`crew-grouping.computer`, `crew-grouping.project`, `crew-grouping.none`, no default key) and the first mate's `crew-grouping` appearance action set it on this computer too; a key saved under the retired `crew-grouping.toggle` runs By project.
+Command search's Group crew animation by computer, by project, by parent task and No grouping in crew animation (`crew-grouping.computer`, `crew-grouping.project`, `crew-grouping.task`, `crew-grouping.none`, no default key) and the first mate's `crew-grouping` appearance action set it on this computer too; a key saved under the retired `crew-grouping.toggle` runs By project.
 A computer or phone without `crew-grouping-none` is never sent No grouping and reads By computer (`src/shared/contract-changes/crew-grouping-none.md`).
+A computer or phone without `crew-grouping-task` is never sent By parent task and is sent By project in its place, in its look and in the `inf:settings:crew-grouping:get` and `set` pair (`src/shared/contract-changes/crew-grouping-task.md`); the phone apps list no new change and are not edited, since they keep their own choice and are sent By project.
+
+By parent task seats each crewmate in the group of the top task above it, the task `overarchingTasks` reads (`character/crew/overarching.ts`), named for that task's short title and drawn in the board's order.
+A crewmate with no parent task sits on the first mate's ring, which has no name, whichever computer runs it (the captain's answer on INFI-33); a starting crewmate sits there until the board names its parent, and one whose parent has closed and left the board sits there too.
+No group takes the middle, so one lone parent group keeps its own named orbit, and the window's project focus moves no one.
+No orbit, ring or page control is named for a project: the page controls read Previous tasks and Next tasks.
+An away computer keeps its frozen group, and until the first board arrives the stage groups by computer.
+Each group's lit orbit and color, the quarter pace, reviewers and waiting crewmates beside their crewmate, and five groups to a page stay as By project has them.
 
 The rule is `groupPlanOf` and `groupOf` in `character/crew/crewGroups.ts`, pure so the phone replays its own readings; `ComputerOrbits.setGrouping` hands it to the stage:
 

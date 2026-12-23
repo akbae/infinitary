@@ -1280,6 +1280,8 @@
 "commandCrewGroupingNoneWords" = "équipage, animation, orbite, dégrouper, ensemble, second";
 "commandCrewGroupingProject" = "Grouper l’animation de l’équipage par projet";
 "commandCrewGroupingProjectWords" = "équipage, animation, orbite, projet, grouper";
+"commandCrewGroupingTask" = "Grouper l’animation de l’équipage par tâche parente";
+"commandCrewGroupingTaskWords" = "équipage, animation, orbite, tâche, parente, grouper";
 "commandDevicesTryAgain" = "Réessayer de joindre vos ordinateurs";
 "commandDevicesTryAgainWords" = "appareils, ssh, reconnecter, connecter, ordinateurs";
 "commandFeedbackStart" = "Envoyer un avis";
@@ -1485,11 +1487,13 @@
 "crewLabels" = "Étiquettes de l’équipage";
 "crewNextComputers" = "Ordinateurs suivants";
 "crewNextProjects" = "Projets suivants";
+"crewNextTasks" = "Tâches suivantes";
 "crewOrbitLabel" = "Équipage – %2$@ au travail, %1$@ au repos";
 "crewOutOfReach" = "Hors de portée";
 "crewPartsCount" = "%1$@ terminées, %2$@ en cours, %3$@ en attente";
 "crewPreviousComputers" = "Ordinateurs précédents";
 "crewPreviousProjects" = "Projets précédents";
+"crewPreviousTasks" = "Tâches précédentes";
 "crewProgramsAndParts" = "Programmes et leurs parties";
 "crewProjectGroups" = "Groupes de projets";
 "crewStateIdle" = "Au repos";
@@ -1501,6 +1505,7 @@
 "crewSummaryParts" = "Parties";
 "crewSummaryReviewing" = "En revue";
 "crewSummaryRunning" = "En cours";
+"crewTaskGroups" = "Groupes de tâches";
 "crewUnavailableComputer" = "Ordinateur indisponible";
 "crewWorkComputers" = "Ordinateurs de travail";
 "crewmateAccountSwitchFailed" = "Impossible de changer le compte de %2$@ : %1$@";
@@ -4623,11 +4628,13 @@
 "settingsAppearanceCardWide" = "Large";
 "settingsAppearanceCrewGroupedByComputer" = "Animation de l’équipage groupée par ordinateur";
 "settingsAppearanceCrewGroupedByProject" = "Animation de l’équipage groupée par projet";
+"settingsAppearanceCrewGroupedByTask" = "Animation de l’équipage groupée par tâche parente";
 "settingsAppearanceCrewGrouping" = "Grouper l’animation de l’équipage";
 "settingsAppearanceCrewGroupingComputer" = "Par ordinateur";
 "settingsAppearanceCrewGroupingDescription" = "Quels équipiers gravitent ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.";
 "settingsAppearanceCrewGroupingNone" = "Sans groupes";
 "settingsAppearanceCrewGroupingProject" = "Par projet";
+"settingsAppearanceCrewGroupingTask" = "Par tâche parente";
 "settingsAppearanceCrewLabels" = "Étiquettes de l’équipage";
 "settingsAppearanceCrewLabelsDescription" = "Ce qu’affiche l’étiquette de chaque équipier tant qu’une orbite compte %1$@ équipiers ou moins.";
 "settingsAppearanceCrewLabelsKey" = "Clé de tâche";

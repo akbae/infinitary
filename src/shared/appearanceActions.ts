@@ -131,15 +131,17 @@ export const appearanceLines = {
     channels: ["inf:settings:crew-grouping:set"],
     value: z.strictObject({ grouping: crewGroupingSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "How the crew animation groups the crew, when asked: computer (the default) seats each computer's crew together; project seats each project's crew together, whichever computer runs them; none seats every crewmate on the first mate's ring. It changes only where crew sit in this computer's animation, never the choice another computer or a phone keeps for itself, tasks, focus or where work runs.",
+    line: "How the crew animation groups the crew, when asked: computer (the default) seats each computer's crew together; project seats each project's crew together, whichever computer runs them; task seats each worker in the orbit of the top task above it, named for that task, and a worker with no parent task on the first mate's ring; none seats every crewmate on the first mate's ring. It changes only where crew sit in this computer's animation, never the choice another computer or a phone keeps for itself, tasks, focus or where work runs.",
     toRequest: (v, current) => [{ ...(current as Appearance), crewGrouping: v.grouping }],
     readValue: crewGroupingValue,
     done: (v) =>
       v.grouping === "project"
         ? m.settingsAppearanceCrewGroupedByProject()
-        : v.grouping === "none"
-          ? m.settingsAppearanceCrewNotGrouped()
-          : m.settingsAppearanceCrewGroupedByComputer(),
+        : v.grouping === "task"
+          ? m.settingsAppearanceCrewGroupedByTask()
+          : v.grouping === "none"
+            ? m.settingsAppearanceCrewNotGrouped()
+            : m.settingsAppearanceCrewGroupedByComputer(),
   },
   "ambient-away": {
     fields: ["ambientPlaysWhenAway"],

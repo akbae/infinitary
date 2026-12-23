@@ -5,11 +5,13 @@
   "crewLabels": "선원 라벨",
   "crewNextComputers": "다음 컴퓨터",
   "crewNextProjects": "다음 프로젝트",
+  "crewNextTasks": "다음 작업",
   "crewOrbitLabel": "선원들 - 작업 중 {working}, 대기 {idle}",
   "crewOutOfReach": "연락 닿지 않음",
   "crewPartsCount": "끝남 {finished}, 실행 중 {running}, 대기 {waiting}",
   "crewPreviousComputers": "이전 컴퓨터",
   "crewPreviousProjects": "이전 프로젝트",
+  "crewPreviousTasks": "이전 작업",
   "crewProgramsAndParts": "프로그램과 그 부분",
   "crewProjectGroups": "프로젝트 그룹",
   "crewStateIdle": "대기",
@@ -21,6 +23,7 @@
   "crewSummaryParts": "부분",
   "crewSummaryReviewing": "검토 중",
   "crewSummaryRunning": "실행 중",
+  "crewTaskGroups": "작업 그룹",
   "crewUnavailableComputer": "쓸 수 없는 컴퓨터",
   "crewWorkComputers": "작업 컴퓨터"
 }

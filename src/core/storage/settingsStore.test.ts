@@ -159,6 +159,23 @@ describe("SettingsStore preferences", () => {
     expect(readRow("crew-grouping")).toBeUndefined();
   });
 
+  // The captain's ask on INFI-33: By parent task is kept in the same row.
+  it("keeps By parent task in the crew grouping row, out of the look an older build reads", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ theme: "dark", crewGrouping: "task" });
+    expect(new SettingsStore(db).getAppearance().crewGrouping).toBe("task");
+    expect(
+      String(
+        (
+          db.prepare("SELECT value FROM settings WHERE key = ?").get("appearance") as {
+            value: string;
+          }
+        ).value,
+      ),
+    ).not.toContain("task");
+  });
+
   // INF-10197's approved plan: "Show views side by side on wide windows" is
   // on by default and its off is kept in its own row, which an older build's
   // stricter look never meets; a later write of the look keeps the choice.

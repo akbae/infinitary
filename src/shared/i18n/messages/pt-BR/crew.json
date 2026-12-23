@@ -5,11 +5,13 @@
   "crewLabels": "Rótulos da tripulação",
   "crewNextComputers": "Próximos computadores",
   "crewNextProjects": "Próximos projetos",
+  "crewNextTasks": "Próximas tarefas",
   "crewOrbitLabel": "Tripulação - {working} trabalhando, {idle} ociosos",
   "crewOutOfReach": "Fora de alcance",
   "crewPartsCount": "{finished} concluídas, {running} em execução, {waiting} aguardando",
   "crewPreviousComputers": "Computadores anteriores",
   "crewPreviousProjects": "Projetos anteriores",
+  "crewPreviousTasks": "Tarefas anteriores",
   "crewProgramsAndParts": "Programas e suas partes",
   "crewProjectGroups": "Grupos de projetos",
   "crewStateIdle": "Ocioso",
@@ -21,6 +23,7 @@
   "crewSummaryParts": "Partes",
   "crewSummaryReviewing": "Revisando",
   "crewSummaryRunning": "Em execução",
+  "crewTaskGroups": "Grupos de tarefas",
   "crewUnavailableComputer": "Computador indisponível",
   "crewWorkComputers": "Computadores de trabalho"
 }

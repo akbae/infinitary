@@ -5,11 +5,13 @@
   "crewLabels": "Подписи экипажа",
   "crewNextComputers": "Следующие компьютеры",
   "crewNextProjects": "Следующие проекты",
+  "crewNextTasks": "Следующие задачи",
   "crewOrbitLabel": "Экипаж — работают: {working}, свободны: {idle}",
   "crewOutOfReach": "Вне досягаемости",
   "crewPartsCount": "Завершено: {finished}, выполняется: {running}, ждёт: {waiting}",
   "crewPreviousComputers": "Предыдущие компьютеры",
   "crewPreviousProjects": "Предыдущие проекты",
+  "crewPreviousTasks": "Предыдущие задачи",
   "crewProgramsAndParts": "Программы и их части",
   "crewProjectGroups": "Группы проектов",
   "crewStateIdle": "Свободен",
@@ -21,6 +23,7 @@
   "crewSummaryParts": "Части",
   "crewSummaryReviewing": "Делает ревью",
   "crewSummaryRunning": "Выполняются",
+  "crewTaskGroups": "Группы задач",
   "crewUnavailableComputer": "Недоступный компьютер",
   "crewWorkComputers": "Рабочие компьютеры"
 }
