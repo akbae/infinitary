@@ -1,4 +1,4 @@
-import type { WriteAsk } from "@shared/writeAsk";
+import type { IntegrationAsk, WriteAsk } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
@@ -20,6 +20,10 @@ describe("an edited Slack ask across a restart", () => {
     scope: { key: "channel C0SUMMARY", words: "messages in C0SUMMARY" },
     at: 1,
   } as WriteAsk;
+  const slackAsk = (service: TaskService) =>
+    service.get("t1")?.delivery?.writeAsks?.find((one) => one.id === "slack-1") as
+      | IntegrationAsk
+      | undefined;
 
   it("keeps the edited words and the taken mark, and refuses a second take", () => {
     const db = openInMemoryDatabase();
@@ -31,7 +35,7 @@ describe("an edited Slack ask across a restart", () => {
     expect(taken).toHaveProperty("ask.sentAt");
 
     const after = open();
-    const saved = after.get("t1")?.delivery?.writeAsks?.find((one) => one.id === "slack-1");
+    const saved = slackAsk(after);
     expect(JSON.parse(saved?.input ?? "{}")).toEqual({
       channel_id: "C0SUMMARY",
       message: "Can you review this?",
@@ -39,8 +43,6 @@ describe("an edited Slack ask across a restart", () => {
     expect(saved?.reworded).toEqual({ was: "Original" });
     expect(saved?.sentAt).toBeDefined();
     expect(after.delivery.takeWriteAsk("t1", "slack-1", "Another edit")).toHaveProperty("refused");
-    expect(JSON.parse(after.get("t1")?.delivery?.writeAsks?.[0]?.input ?? "{}").message).toBe(
-      "Can you review this?",
-    );
+    expect(JSON.parse(slackAsk(after)?.input ?? "{}").message).toBe("Can you review this?");
   });
 });
