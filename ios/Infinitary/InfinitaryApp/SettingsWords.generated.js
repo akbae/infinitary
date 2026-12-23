@@ -24085,6 +24085,12 @@ ${events}` : prompt;
       held: _enum(["edited", "ahead"]).optional()
     }).optional(),
     /**
+     * Whether this copy run from source updates itself when no work runs
+     * (docs/alpha.md, "Updates from source"). Absent for any other copy, and
+     * from an older core.
+     */
+    selfUpdate: boolean().optional(),
+    /**
      * The paired phone or Mac, by its name, that started the update under way
      * (`home-update.md`): the notice says so, beside Update later.
      */
