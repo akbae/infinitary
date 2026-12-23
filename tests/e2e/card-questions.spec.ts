@@ -519,9 +519,12 @@ test("a question's Something else row takes the captain's own words to the autho
         .map((event) => event.text ?? "");
     await feedback.click();
     await expect
-      .poll(async () => (await steeredTexts()).some((text) => text.includes(WRITE_IN_FEEDBACK_HEARD)), {
-        timeout: 30_000,
-      })
+      .poll(
+        async () => (await steeredTexts()).some((text) => text.includes(WRITE_IN_FEEDBACK_HEARD)),
+        {
+          timeout: 30_000,
+        },
+      )
       .toBe(true);
     await expect(shownCard(page, WRITE_IN_TITLE)).toBeVisible();
     expect(

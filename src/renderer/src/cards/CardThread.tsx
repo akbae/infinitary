@@ -1,4 +1,5 @@
 import type { AttachedFile } from "@shared/attachments";
+import { ANYTHING_ELSE_ANSWER } from "@shared/cardAnswers";
 import { markNumbers, placeKey, queuedNotesWords, sendNotesLabel } from "@shared/cardNotes";
 import {
   CARD_REPLY_MAX_CHARS,
@@ -13,7 +14,6 @@ import {
   limitBand,
   type PastedText,
 } from "@shared/composer";
-import { ANYTHING_ELSE_ANSWER } from "@shared/cardAnswers";
 import { ENDED_CLOSE_CARD_LABEL } from "@shared/endedCard";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
