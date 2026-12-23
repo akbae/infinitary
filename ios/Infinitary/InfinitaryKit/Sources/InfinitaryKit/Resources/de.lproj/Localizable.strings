@@ -2116,6 +2116,7 @@
 "feedUndelivered" = "Nachricht nicht zugestellt: %1$@";
 "feedUnsafeDataReaderReported" = "Der Leser unsicherer Daten hat berichtet; seine Worte stehen in seinem Protokoll.";
 "feedUpdated" = "Aktualisiert: %1$@";
+"feedUpdatedItself" = "Infinitary hat sich selbst von %1$@ auf %2$@ aktualisiert.";
 "feedWriteNotSentOnWords" = "%1$@ wurde auf deine Worte „%4$@“ hin nicht an %2$@ gesendet: %3$@";
 "feedWriteSentOnWords" = "%1$@ einmal ohne Karte an %2$@ gesendet, auf deine Worte „%4$@“ hin: Die Antwort war %3$@.";
 "feedWriteUnknownOnWords" = "%1$@ einmal ohne Karte an %2$@ gesendet, auf deine Worte „%3$@“ hin – was daraus wurde, ist unbekannt, und es wird nie erneut gesendet.";
@@ -6804,6 +6805,8 @@
 "settingsTwoHomes" = "Ein anderer Computer sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.";
 "settingsTwoHomesNamed" = "%1$@ sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.";
 "settingsTwoHomesStay" = "Dieser Computer bleibt bei %1$@. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.";
+"settingsUpdateBySelf" = "Von selbst aktualisieren, wenn keine Arbeit läuft";
+"settingsUpdateBySelfAbout" = "Bei einer aus dem Quellcode gestarteten Kopie aktualisiert und startet Infinitary von selbst neu, sobald eine Änderung bereitsteht und eine Minute lang keine Arbeit, kein Job und keine ungesendeten Worte vorhanden waren.";
 "settingsUpdateChannelAbout" = "Stable folgt veröffentlichten Versionen. Alpha bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.";
 "settingsUpdateChannelCask" = "Diese Kopie folgt dem Homebrew-Cask %1$@.";
 "settingsUpdateChannelCommand" = "Um diese Kopie zu aktualisieren, führe aus:";

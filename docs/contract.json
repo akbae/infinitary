@@ -74291,6 +74291,9 @@
               "behind"
             ]
           },
+          "selfUpdate": {
+            "type": "boolean"
+          },
           "askedFrom": {
             "type": "string"
           },
@@ -74504,6 +74507,9 @@
               "branch",
               "behind"
             ]
+          },
+          "selfUpdate": {
+            "type": "boolean"
           },
           "askedFrom": {
             "type": "string"
@@ -74728,6 +74734,9 @@
               "branch",
               "behind"
             ]
+          },
+          "selfUpdate": {
+            "type": "boolean"
           },
           "askedFrom": {
             "type": "string"
@@ -75025,6 +75034,9 @@
               "behind"
             ]
           },
+          "selfUpdate": {
+            "type": "boolean"
+          },
           "askedFrom": {
             "type": "string"
           },
@@ -75238,6 +75250,232 @@
               "branch",
               "behind"
             ]
+          },
+          "selfUpdate": {
+            "type": "boolean"
+          },
+          "askedFrom": {
+            "type": "string"
+          },
+          "channelLock": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "maxItems": 144,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "location": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "location"
+                  ]
+                }
+              },
+              "cask": {
+                "type": "string",
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "sources"
+            ]
+          }
+        },
+        "required": [
+          "currentVersion",
+          "channel",
+          "latestVersion",
+          "updateAvailable",
+          "releaseUrl",
+          "upgradeCommand"
+        ]
+      }
+    },
+    "inf:update:by-itself": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "currentVersion": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "alpha"
+            ]
+          },
+          "latestVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updateAvailable": {
+            "type": "boolean"
+          },
+          "releaseUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "upgradeCommand": {
+            "type": "string"
+          },
+          "install": {
+            "type": "object",
+            "properties": {
+              "asksPassword": {
+                "type": "boolean"
+              },
+              "restarts": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "asksPassword"
+            ]
+          },
+          "passwordFree": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "line": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "on",
+              "line"
+            ]
+          },
+          "channelChoice": {
+            "type": "boolean"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "checking",
+              "downloading",
+              "installing",
+              "ready",
+              "error"
+            ]
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "problem": {
+            "type": "string"
+          },
+          "notice": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "number"
+          },
+          "work": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "saving",
+                  "resuming"
+                ]
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "until": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "state",
+              "tasks"
+            ]
+          },
+          "letGo": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tasks"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "branch": {
+                "type": "string"
+              },
+              "behind": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "held": {
+                "type": "string",
+                "enum": [
+                  "edited",
+                  "ahead"
+                ]
+              }
+            },
+            "required": [
+              "branch",
+              "behind"
+            ]
+          },
+          "selfUpdate": {
+            "type": "boolean"
           },
           "askedFrom": {
             "type": "string"
@@ -145752,6 +145990,9 @@
                           "branch",
                           "behind"
                         ]
+                      },
+                      "selfUpdate": {
+                        "type": "boolean"
                       },
                       "askedFrom": {
                         "type": "string"

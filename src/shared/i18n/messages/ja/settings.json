@@ -2445,6 +2445,8 @@
   "settingsTwoHomes": "別のコンピューターも、自分で引き継いだあと一等航海士を実行していると言っています。",
   "settingsTwoHomesNamed": "{other} も、自分で引き継いだあと一等航海士を実行していると言っています。",
   "settingsTwoHomesStay": "このコンピューターは {name} のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。",
+  "settingsUpdateBySelf": "作業が動いていないときは自動で更新する",
+  "settingsUpdateBySelfAbout": "ソースから実行しているコピーでは、変更の準備ができ、1分間作業・バックグラウンドジョブ・未送信の文章がなければ、Infinitary が自動で更新して再起動します。",
   "settingsUpdateChannelAbout": "Stable は公開済みのリリースに従います。Alpha には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。",
   "settingsUpdateChannelCask": "このコピーは Homebrew の cask {cask} に従います。",
   "settingsUpdateChannelCommand": "このコピーをアップデートするには、次を実行します:",

@@ -873,6 +873,10 @@ export class Shell {
     for (const link of this.links.values()) link.here(here);
   }
 
+  holdsUnsent(): boolean {
+    return this.unsent.size > 0;
+  }
+
   /**
    * A window said whether it holds words not yet sent, or closed (docs/view.md,
    * "Following the home's version"): an app catching up with the computer it

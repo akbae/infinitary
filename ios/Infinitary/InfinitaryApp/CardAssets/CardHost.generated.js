@@ -80947,6 +80947,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Updated: ${text}`;
   }
+  function feedUpdatedItself(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary نفسه تلقائيًا من ${from} إلى ${to}.`;
+      case "de":
+        return `Infinitary hat sich selbst von ${from} auf ${to} aktualisiert.`;
+      case "es":
+        return `Infinitary se actualizó solo de ${from} a ${to}.`;
+      case "fr":
+        return `Infinitary s'est mis à jour seul de ${from} à ${to}.`;
+      case "ja":
+        return `Infinitary が ${from} から ${to} へ自動で更新しました。`;
+      case "ko":
+        return `Infinitary가 ${from}에서 ${to}(으)로 스스로 업데이트했습니다.`;
+      case "pl":
+        return `Infinitary samo zaktualizowało się z ${from} do ${to}.`;
+      case "pt-BR":
+        return `O Infinitary se atualizou sozinho de ${from} para ${to}.`;
+      case "ru":
+        return `Infinitary обновился сам с ${from} до ${to}.`;
+      case "vi":
+        return `Infinitary đã tự cập nhật từ ${from} lên ${to}.`;
+      case "zh-Hans":
+        return `Infinitary 已自动从 ${from} 更新到 ${to}。`;
+      case "zh-Hant":
+        return `Infinitary 已自動從 ${from} 更新到 ${to}。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ûþðáţéð îţšéļƒ ƒŕöɱ ${from} ţö ${to}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary updated itself from ‬${from}‮ to ‬${to}‮.‬`;
+    }
+    return `Infinitary updated itself from ${from} to ${to}.`;
+  }
   function feedWriteNotSentOnWords(input2) {
     const call = input2.call;
     const place = input2.place;
@@ -211451,6 +211486,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.`;
   }
+  function settingsUpdateBySelf() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحديث تلقائيًا عند عدم وجود عمل قيد التشغيل`;
+      case "de":
+        return `Von selbst aktualisieren, wenn keine Arbeit läuft`;
+      case "es":
+        return `Actualizar por sí solo cuando no haya trabajo en curso`;
+      case "fr":
+        return `Se mettre à jour seul quand aucun travail n'est en cours`;
+      case "ja":
+        return `作業が動いていないときは自動で更新する`;
+      case "ko":
+        return `실행 중인 작업이 없을 때 스스로 업데이트`;
+      case "pl":
+        return `Aktualizuj samodzielnie, gdy nic nie jest uruchomione`;
+      case "pt-BR":
+        return `Atualizar sozinho quando não houver trabalho em andamento`;
+      case "ru":
+        return `Обновляться самостоятельно, когда нет работы`;
+      case "vi":
+        return `Tự cập nhật khi không có việc nào đang chạy`;
+      case "zh-Hans":
+        return `没有工作运行时自动更新`;
+      case "zh-Hant":
+        return `沒有工作執行時自動更新`;
+      case "en-XA":
+        return `[Ûþðáţé ƀý îţšéļƒ ŵĥéñ ñö ŵöŕķ îš ŕûññîñĝ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update by itself when no work is running‬`;
+    }
+    return `Update by itself when no work is running`;
+  }
+  function settingsUpdateBySelfAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في نسخة تعمل من المصدر، يحدّث Infinitary نفسه ويعيد التشغيل تلقائيًا عندما يكون التغيير جاهزًا ولا يوجد لمدة دقيقة أي عمل أو مهمة في الخلفية أو نص غير مرسل.`;
+      case "de":
+        return `Bei einer aus dem Quellcode gestarteten Kopie aktualisiert und startet Infinitary von selbst neu, sobald eine Änderung bereitsteht und eine Minute lang keine Arbeit, kein Job und keine ungesendeten Worte vorhanden waren.`;
+      case "es":
+        return `En una copia ejecutada desde el código fuente, Infinitary se actualiza y se reinicia solo cuando hay un cambio listo y durante un minuto no ha habido trabajo, trabajos en segundo plano ni palabras sin enviar.`;
+      case "fr":
+        return `Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seul dès qu'un changement est prêt et qu'aucun travail, aucune tâche en arrière-plan ni aucun texte non envoyé n'existe depuis une minute.`;
+      case "ja":
+        return `ソースから実行しているコピーでは、変更の準備ができ、1分間作業・バックグラウンドジョブ・未送信の文章がなければ、Infinitary が自動で更新して再起動します。`;
+      case "ko":
+        return `소스에서 실행한 사본에서는 변경이 준비되고 1분 동안 작업, 백그라운드 작업, 보내지 않은 글이 없으면 Infinitary가 스스로 업데이트하고 다시 시작합니다.`;
+      case "pl":
+        return `W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, procesu w tle ani niewysłanego tekstu.`;
+      case "pt-BR":
+        return `Em uma cópia executada a partir do código-fonte, o Infinitary atualiza e reinicia sozinho quando há uma mudança pronta e, por um minuto, não houve trabalho, processo em segundo plano nem texto sem enviar.`;
+      case "ru":
+        return `В копии, запущенной из исходного кода, Infinitary обновляется и перезапускается сам, когда изменение готово, а минуту подряд не было ни работы, ни фоновых заданий, ни неотправленного текста.`;
+      case "vi":
+        return `Với bản sao chạy từ mã nguồn, Infinitary tự cập nhật và khởi động lại khi có thay đổi sẵn sàng và suốt một phút không có công việc, tác vụ nền hay nội dung chưa gửi.`;
+      case "zh-Hans":
+        return `在从源代码运行的副本上，一旦有更改就绪，且连续一分钟没有工作、后台任务或未发送的文字，Infinitary 会自动更新并重新启动。`;
+      case "zh-Hant":
+        return `在從原始碼執行的副本上，一旦有變更就緒，且連續一分鐘沒有工作、背景工作或未傳送的文字，Infinitary 會自動更新並重新啟動。`;
+      case "en-XA":
+        return `[Öñ á çöþý ŕûñ ƒŕöɱ šöûŕçé, Îñƒîñîţáŕý ûþðáţéš áñð ŕéšţáŕţš ƀý îţšéļƒ öñçé á çĥáñĝé îš ŕéáðý áñð ñö ŵöŕķ, ĵöƀ öŕ ûñšéñţ ŵöŕðš ĥáṽé ƀééñ ţĥéŕé ƒöŕ á ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.‬`;
+    }
+    return `On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.`;
+  }
   function settingsUpdateChannelAbout() {
     switch (currentLanguage()) {
       case "ar":
@@ -253894,6 +253995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedUndelivered,
     feedUnsafeDataReaderReported,
     feedUpdated,
+    feedUpdatedItself,
     feedWriteNotSentOnWords,
     feedWriteSentOnWords,
     feedWriteUnknownOnWords,
@@ -257522,6 +257624,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsTwoHomes,
     settingsTwoHomesNamed,
     settingsTwoHomesStay,
+    settingsUpdateBySelf,
+    settingsUpdateBySelfAbout,
     settingsUpdateChannelAbout,
     settingsUpdateChannelCask,
     settingsUpdateChannelCommand,
@@ -260710,6 +260814,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedUndelivered": ["why"],
     "feedUnsafeDataReaderReported": [],
     "feedUpdated": ["text"],
+    "feedUpdatedItself": ["from", "to"],
     "feedWriteNotSentOnWords": ["call", "place", "why", "words"],
     "feedWriteSentOnWords": ["call", "place", "status", "words"],
     "feedWriteUnknownOnWords": ["call", "place", "words"],
@@ -264338,6 +264443,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsTwoHomes": [],
     "settingsTwoHomesNamed": ["other"],
     "settingsTwoHomesStay": ["name"],
+    "settingsUpdateBySelf": [],
+    "settingsUpdateBySelfAbout": [],
     "settingsUpdateChannelAbout": [],
     "settingsUpdateChannelCask": ["cask"],
     "settingsUpdateChannelCommand": [],
@@ -280265,6 +280372,7 @@ ${startersHtml()}`;
       behind: number().int().min(0),
       held: _enum(["edited", "ahead"]).optional()
     }).optional(),
+    selfUpdate: boolean().optional(),
     /**
      * The paired phone or Mac, by its name, that started the update under way
      * (`home-update.md`): the notice says so, beside Update later.

@@ -1,8 +1,13 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { UpdateStepButtons, UpdateStepText, useUpdateStep } from "../app/UpdateStepView";
-import { refreshUpdateStatus, turnOffPasswordFree, useUpdateState } from "../app/updateState";
-import { Button } from "../design";
+import {
+  refreshUpdateStatus,
+  setUpdateBySelf,
+  turnOffPasswordFree,
+  useUpdateState,
+} from "../app/updateState";
+import { Button, Switch } from "../design";
 import { PasswordFreeLine } from "./PasswordFreeLine";
 import { SettingError } from "./settingRows";
 
@@ -11,8 +16,8 @@ import { SettingError } from "./settingRows";
  * (docs/alpha.md "Update channels"): the ladder's line under the version,
  * and the step's buttons in the row's control, drawn from the same step as
  * the top-right update notice (../app/UpdateStepView.tsx). Every state names its
- * next step beside a button that takes it; installing still waits for its
- * own click.
+ * next step beside a button that takes it; a manual install still waits for
+ * its own click.
  */
 
 export function UpdateRowLine() {
@@ -20,7 +25,7 @@ export function UpdateRowLine() {
   useEffect(() => {
     void refreshUpdateStatus();
   }, []);
-  if (!step) return null;
+  if (!step) return <BySelf />;
   return (
     <div
       style={{
@@ -32,6 +37,33 @@ export function UpdateRowLine() {
     >
       <UpdateStepText step={step} />
       <PasswordFree />
+      <BySelf />
+    </div>
+  );
+}
+
+function BySelf() {
+  const on = useUpdateState((state) => state.status?.selfUpdate);
+  return <BySelfView on={on} onChange={(next) => void setUpdateBySelf(next)} />;
+}
+
+export function BySelfView({
+  on,
+  onChange,
+}: {
+  on: boolean | undefined;
+  onChange: (on: boolean) => void;
+}) {
+  if (on === undefined) return null;
+  return (
+    <div
+      data-update-by-itself=""
+      style={{ display: "flex", flexDirection: "column", gap: "var(--space-1)" }}
+    >
+      <Switch checked={on} onChange={onChange} label={m.settingsUpdateBySelf()} />
+      <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
+        {m.settingsUpdateBySelfAbout()}
+      </span>
     </div>
   );
 }

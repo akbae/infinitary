@@ -2553,6 +2553,8 @@
   "settingsTwoHomes": "Otra computadora también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.",
   "settingsTwoHomesNamed": "{other} también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.",
   "settingsTwoHomesStay": "Esta computadora se queda con {name}. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.",
+  "settingsUpdateBySelf": "Actualizar por sí solo cuando no haya trabajo en curso",
+  "settingsUpdateBySelfAbout": "En una copia ejecutada desde el código fuente, Infinitary se actualiza y se reinicia solo cuando hay un cambio listo y durante un minuto no ha habido trabajo, trabajos en segundo plano ni palabras sin enviar.",
   "settingsUpdateChannelAbout": "Stable sigue las versiones publicadas. Alpha incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.",
   "settingsUpdateChannelCask": "Esta copia sigue el cask de Homebrew {cask}.",
   "settingsUpdateChannelCommand": "Para actualizar esta copia, ejecuta",

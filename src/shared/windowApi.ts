@@ -1179,6 +1179,7 @@ export type FirstmateApi = {
     install: (options?: UpdateInstallOptions) => Promise<UpdateInstallResult>;
     /** Update later: lets an update go while it saves the crew's work. */
     later: () => Promise<UpdateStatus>;
+    bySelf: (on: boolean) => Promise<UpdateStatus>;
     /** Turn off updates with no password (`inf:update:password-free-off`). */
     passwordFreeOff: () => Promise<UpdateStatus>;
     /** A paired view started this computer's update (`inf:update:asked`): its name. */

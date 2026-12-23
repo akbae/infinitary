@@ -2377,6 +2377,7 @@
     <string name="feedUndelivered">訊息未送達：%1$s</string>
     <string name="feedUnsafeDataReaderReported">不安全資料讀取者已回報；內容在它的紀錄裡。</string>
     <string name="feedUpdated">已更新：%1$s</string>
+    <string name="feedUpdatedItself">Infinitary 已自動從 %1$s 更新到 %2$s。</string>
     <string name="feedWriteNotSentOnWords">依照你的話「%4$s」，未將 %1$s 傳送到 %2$s：%3$s</string>
     <string name="feedWriteSentOnWords">依照你的話「%4$s」，已不經卡片將 %1$s 傳送到 %2$s 一次：回應 %3$s。</string>
     <string name="feedWriteUnknownOnWords">依照你的話「%3$s」，已不經卡片將 %1$s 傳送到 %2$s 一次；結果不明，且不會再次傳送。</string>
@@ -7557,6 +7558,8 @@
     <string name="settingsTwoHomes">另一台電腦在自己接手後，也說它在執行你的大副。</string>
     <string name="settingsTwoHomesNamed">%1$s 在自己接手後，也說它在執行你的大副。</string>
     <string name="settingsTwoHomesStay">這台電腦繼續跟隨 %1$s。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。</string>
+    <string name="settingsUpdateBySelf">沒有工作執行時自動更新</string>
+    <string name="settingsUpdateBySelfAbout">在從原始碼執行的副本上，一旦有變更就緒，且連續一分鐘沒有工作、背景工作或未傳送的文字，Infinitary 會自動更新並重新啟動。</string>
     <string name="settingsUpdateChannelAbout">Stable 跟隨已發布的版本。Alpha 還包括早期版本。切換管道絕不會安裝更舊的版本。</string>
     <string name="settingsUpdateChannelCask">這份副本跟隨 Homebrew cask %1$s。</string>
     <string name="settingsUpdateChannelCommand">要更新這份副本，請執行</string>

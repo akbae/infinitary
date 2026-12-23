@@ -24084,6 +24084,7 @@ ${events}` : prompt;
       behind: number().int().min(0),
       held: _enum(["edited", "ahead"]).optional()
     }).optional(),
+    selfUpdate: boolean().optional(),
     /**
      * The paired phone or Mac, by its name, that started the update under way
      * (`home-update.md`): the notice says so, beside Update later.

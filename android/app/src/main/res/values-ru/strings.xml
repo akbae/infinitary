@@ -2635,6 +2635,7 @@
     <string name="feedUndelivered">Сообщение не доставлено: %1$s</string>
     <string name="feedUnsafeDataReaderReported">Читатель небезопасных данных отчитался; его слова — в его журнале.</string>
     <string name="feedUpdated">Обновлено: %1$s</string>
+    <string name="feedUpdatedItself">Infinitary обновился сам с %1$s до %2$s.</string>
     <string name="feedWriteNotSentOnWords">Вызов %1$s не отправлен в %2$s по вашим словам «%4$s»: %3$s</string>
     <string name="feedWriteSentOnWords">Вызов %1$s отправлен в %2$s один раз без карточки по вашим словам «%4$s»: ответ %3$s.</string>
     <string name="feedWriteUnknownOnWords">Вызов %1$s отправлен в %2$s один раз без карточки по вашим словам «%3$s»; чем это закончилось, неизвестно, и повторно он не отправляется никогда.</string>
@@ -8307,6 +8308,8 @@
     <string name="settingsTwoHomes">Другой компьютер тоже сообщает, что запускает вашего старпома: он сам принял роль.</string>
     <string name="settingsTwoHomesNamed">Компьютер %1$s тоже сообщает, что запускает вашего старпома: он сам принял роль.</string>
     <string name="settingsTwoHomesStay">Этот компьютер остаётся с компьютером %1$s. Выберите, какой из двух оставить, в разделе Настройки → Устройства на любом из них — другой перестанет запускать вашего старпома и сохранит копию.</string>
+    <string name="settingsUpdateBySelf">Обновляться самостоятельно, когда нет работы</string>
+    <string name="settingsUpdateBySelfAbout">В копии, запущенной из исходного кода, Infinitary обновляется и перезапускается сам, когда изменение готово, а минуту подряд не было ни работы, ни фоновых заданий, ни неотправленного текста.</string>
     <string name="settingsUpdateChannelAbout">Stable следует опубликованным версиям. Alpha включает и ранние версии. Смена канала никогда не устанавливает более старую версию.</string>
     <string name="settingsUpdateChannelCask">Эта копия следует cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Чтобы обновить эту копию, выполните</string>

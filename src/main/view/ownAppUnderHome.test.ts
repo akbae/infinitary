@@ -33,6 +33,7 @@ const STATUS_ANSWERS = [
   ["inf:update:check", []],
   ["inf:update:channel", ["alpha"]],
   ["inf:update:later", []],
+  ["inf:update:by-itself", [true]],
   ["inf:update:password-free-off", []],
 ] as const satisfies readonly (readonly [CoreInvokeChannel, readonly unknown[]])[];
 

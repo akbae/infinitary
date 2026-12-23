@@ -12,6 +12,7 @@ import { shownEntry, stackOf } from "../app/stack";
 import { CardLayer, HOLD_LIMIT_MS } from "../app/stage/CardLayer";
 import { cardMaximized, followCardMaximized } from "../app/stage/cardMaximized";
 import { useShellStore } from "../app/store";
+import { followUnsentWords } from "../app/unsentWords";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { thisDesktop } from "../design/core/desktop";
 import { focusWithRing } from "../design/focus";
@@ -102,12 +103,18 @@ export function CardOverlay() {
     };
   }, []);
 
+  // The overlay's own box holds words too; it lets go as the overlay does.
+  const stopUnsent = useRef<() => void>(() => {});
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
     void settleOverlayDrafts()
       .catch(() => {})
-      .finally(() => void window.infinitary.cardOverlay.hide());
+      .finally(() => {
+        stopUnsent.current();
+        void window.infinitary.update.unsent(false).catch(() => undefined);
+        void window.infinitary.cardOverlay.hide();
+      });
   }, []);
 
   useEffect(() => window.infinitary.cardOverlay.onLeave(leave), [leave]);
@@ -117,6 +124,7 @@ export function CardOverlay() {
     void Promise.all([startOverlayStore(), window.infinitary.cardOverlay.start()])
       .then(([, { cardId, lent }]) => {
         takeLentDraft(lent);
+        stopUnsent.current = followUnsentWords();
         const state = useShellStore.getState();
         const target = overlayTarget(stackOf(state), shownEntry(state)?.id, cardId);
         if (target !== null) state.focusCard(target);

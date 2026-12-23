@@ -2549,6 +2549,7 @@
     <string name="feedUndelivered">Message non remis : %1$s</string>
     <string name="feedUnsafeDataReaderReported">Le lecteur de données non sûres a fait son rapport ; ses mots sont sur sa fiche.</string>
     <string name="feedUpdated">Mise à jour : %1$s</string>
+    <string name="feedUpdatedItself">Infinitary s\'est mis à jour seul de %1$s à %2$s.</string>
     <string name="feedWriteNotSentOnWords">Requête %1$s non envoyée à %2$s sur vos mots « %4$s » : %3$s</string>
     <string name="feedWriteSentOnWords">Requête %1$s envoyée une fois à %2$s sans carte, sur vos mots « %4$s » : réponse %3$s.</string>
     <string name="feedWriteUnknownOnWords">Requête %1$s envoyée une fois à %2$s sans carte, sur vos mots « %3$s » ; on ne sait pas ce qu’il en est, et elle ne sera jamais renvoyée.</string>
@@ -8057,6 +8058,8 @@
     <string name="settingsTwoHomes">Un autre ordinateur dit aussi faire tourner votre second, après avoir pris le relais lui-même.</string>
     <string name="settingsTwoHomesNamed">%1$s dit aussi faire tourner votre second, après avoir pris le relais lui-même.</string>
     <string name="settingsTwoHomesStay">Cet ordinateur reste avec %1$s. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.</string>
+    <string name="settingsUpdateBySelf">Se mettre à jour seul quand aucun travail n\'est en cours</string>
+    <string name="settingsUpdateBySelfAbout">Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seul dès qu\'un changement est prêt et qu\'aucun travail, aucune tâche en arrière-plan ni aucun texte non envoyé n\'existe depuis une minute.</string>
     <string name="settingsUpdateChannelAbout">Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.</string>
     <string name="settingsUpdateChannelCask">Cette copie suit le cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Pour mettre à jour cette copie, exécute</string>

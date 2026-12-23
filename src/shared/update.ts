@@ -117,6 +117,7 @@ export const updateStatusSchema = z.object({
       held: z.enum(["edited", "ahead"]).optional(),
     })
     .optional(),
+  selfUpdate: z.boolean().optional(),
   /**
    * The paired phone or Mac, by its name, that started the update under way
    * (`home-update.md`): the notice says so, beside Update later.

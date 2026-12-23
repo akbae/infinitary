@@ -2549,6 +2549,7 @@
     <string name="feedUndelivered">Mensaje no entregado: %1$s</string>
     <string name="feedUnsafeDataReaderReported">El lector de datos no seguros informó; sus palabras están en su registro.</string>
     <string name="feedUpdated">Actualización: %1$s</string>
+    <string name="feedUpdatedItself">Infinitary se actualizó solo de %1$s a %2$s.</string>
     <string name="feedWriteNotSentOnWords">No se envió %1$s a %2$s según tus palabras «%4$s»: %3$s</string>
     <string name="feedWriteSentOnWords">Se envió %1$s a %2$s una vez, sin tarjeta, según tus palabras «%4$s»: respondió %3$s.</string>
     <string name="feedWriteUnknownOnWords">Se envió %1$s a %2$s una vez, sin tarjeta, según tus palabras «%3$s»; no se sabe qué pasó, y nunca se vuelve a enviar.</string>
@@ -8057,6 +8058,8 @@
     <string name="settingsTwoHomes">Otra computadora también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.</string>
     <string name="settingsTwoHomesNamed">%1$s también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.</string>
     <string name="settingsTwoHomesStay">Esta computadora se queda con %1$s. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.</string>
+    <string name="settingsUpdateBySelf">Actualizar por sí solo cuando no haya trabajo en curso</string>
+    <string name="settingsUpdateBySelfAbout">En una copia ejecutada desde el código fuente, Infinitary se actualiza y se reinicia solo cuando hay un cambio listo y durante un minuto no ha habido trabajo, trabajos en segundo plano ni palabras sin enviar.</string>
     <string name="settingsUpdateChannelAbout">Stable sigue las versiones publicadas. Alpha incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.</string>
     <string name="settingsUpdateChannelCask">Esta copia sigue el cask de Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Para actualizar esta copia, ejecuta</string>

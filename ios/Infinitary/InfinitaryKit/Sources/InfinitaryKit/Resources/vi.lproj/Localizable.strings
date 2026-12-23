@@ -2116,6 +2116,7 @@
 "feedUndelivered" = "Không gửi được tin nhắn: %1$@";
 "feedUnsafeDataReaderReported" = "Trình đọc dữ liệu không tin cậy đã báo cáo; nội dung nằm trong hồ sơ của nó.";
 "feedUpdated" = "Đã cập nhật: %1$@";
+"feedUpdatedItself" = "Infinitary đã tự cập nhật từ %1$@ lên %2$@.";
 "feedWriteNotSentOnWords" = "Không gửi %1$@ tới %2$@ theo lời bạn “%4$@”: %3$@";
 "feedWriteSentOnWords" = "Đã gửi %1$@ tới %2$@ một lần không cần thẻ, theo lời bạn “%4$@”: phản hồi là %3$@.";
 "feedWriteUnknownOnWords" = "Đã gửi %1$@ tới %2$@ một lần không cần thẻ, theo lời bạn “%3$@”; không rõ kết quả ra sao và lệnh này sẽ không bao giờ được gửi lại.";
@@ -6804,6 +6805,8 @@
 "settingsTwoHomes" = "Một máy tính khác cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesNamed" = "%1$@ cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesStay" = "Máy tính này vẫn đi theo %1$@. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.";
+"settingsUpdateBySelf" = "Tự cập nhật khi không có việc nào đang chạy";
+"settingsUpdateBySelfAbout" = "Với bản sao chạy từ mã nguồn, Infinitary tự cập nhật và khởi động lại khi có thay đổi sẵn sàng và suốt một phút không có công việc, tác vụ nền hay nội dung chưa gửi.";
 "settingsUpdateChannelAbout" = "Stable theo các bản phát hành chính thức. Alpha có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.";
 "settingsUpdateChannelCask" = "Bản này theo cask Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Để cập nhật bản này, hãy chạy";
