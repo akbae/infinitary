@@ -2116,7 +2116,7 @@
 "feedUndelivered" = "Message non remis : %1$@";
 "feedUnsafeDataReaderReported" = "Le lecteur de données non sûres a fait son rapport ; ses mots sont sur sa fiche.";
 "feedUpdated" = "Mise à jour : %1$@";
-"feedUpdatedItself" = "Infinitary s'est mise à jour seule de %1$@ à %2$@.";
+"feedUpdatedItself" = "Infinitary s'est mis à jour seul de %1$@ à %2$@.";
 "feedWriteNotSentOnWords" = "Requête %1$@ non envoyée à %2$@ sur vos mots « %4$@ » : %3$@";
 "feedWriteSentOnWords" = "Requête %1$@ envoyée une fois à %2$@ sans carte, sur vos mots « %4$@ » : réponse %3$@.";
 "feedWriteUnknownOnWords" = "Requête %1$@ envoyée une fois à %2$@ sans carte, sur vos mots « %3$@ » ; on ne sait pas ce qu’il en est, et elle ne sera jamais renvoyée.";
@@ -6803,8 +6803,8 @@
 "settingsTwoHomes" = "Un autre ordinateur dit aussi faire tourner votre second, après avoir pris le relais lui-même.";
 "settingsTwoHomesNamed" = "%1$@ dit aussi faire tourner votre second, après avoir pris le relais lui-même.";
 "settingsTwoHomesStay" = "Cet ordinateur reste avec %1$@. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.";
-"settingsUpdateBySelf" = "Se mettre à jour seule quand aucun travail n'est en cours";
-"settingsUpdateBySelfAbout" = "Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seule dès qu'un changement est prêt et qu'aucun travail, aucune tâche de fond ni aucun texte non envoyé n'existe depuis une minute.";
+"settingsUpdateBySelf" = "Se mettre à jour seul quand aucun travail n'est en cours";
+"settingsUpdateBySelfAbout" = "Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seul dès qu'un changement est prêt et qu'aucun travail, aucune tâche en arrière-plan ni aucun texte non envoyé n'existe depuis une minute.";
 "settingsUpdateChannelAbout" = "Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.";
 "settingsUpdateChannelCask" = "Cette copie suit le cask Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Pour mettre à jour cette copie, exécute";

@@ -2606,7 +2606,7 @@
   "settingsTwoHomesNamed": "Komputer {other} też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.",
   "settingsTwoHomesStay": "Ten komputer pozostaje przy komputerze {name}. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.",
   "settingsUpdateBySelf": "Aktualizuj samodzielnie, gdy nic nie jest uruchomione",
-  "settingsUpdateBySelfAbout": "W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, zadania w tle ani niewysłanego tekstu.",
+  "settingsUpdateBySelfAbout": "W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, procesu w tle ani niewysłanego tekstu.",
   "settingsUpdateChannelAbout": "Stable podąża za opublikowanymi wydaniami. Alpha obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.",
   "settingsUpdateChannelCask": "Ta kopia jest aktualizowana przez Homebrew cask {cask}.",
   "settingsUpdateChannelCommand": "Aby zaktualizować tę kopię, uruchom",

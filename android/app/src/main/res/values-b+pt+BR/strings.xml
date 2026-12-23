@@ -8057,7 +8057,7 @@
     <string name="settingsTwoHomesNamed">%1$s também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesStay">Este computador fica com %1$s. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.</string>
     <string name="settingsUpdateBySelf">Atualizar sozinho quando não houver trabalho em andamento</string>
-    <string name="settingsUpdateBySelfAbout">Em uma cópia executada a partir do código-fonte, o Infinitary atualiza e reinicia sozinho quando há uma mudança pronta e, por um minuto, não houve trabalho, tarefa em segundo plano nem texto sem enviar.</string>
+    <string name="settingsUpdateBySelfAbout">Em uma cópia executada a partir do código-fonte, o Infinitary atualiza e reinicia sozinho quando há uma mudança pronta e, por um minuto, não houve trabalho, processo em segundo plano nem texto sem enviar.</string>
     <string name="settingsUpdateChannelAbout">Stable acompanha as versões publicadas. Alpha inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.</string>
     <string name="settingsUpdateChannelCask">Esta cópia segue o cask do Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Para atualizar esta cópia, execute</string>

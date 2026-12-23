@@ -8307,7 +8307,7 @@
     <string name="settingsTwoHomesNamed">Компьютер %1$s тоже сообщает, что запускает вашего старпома: он сам принял роль.</string>
     <string name="settingsTwoHomesStay">Этот компьютер остаётся с компьютером %1$s. Выберите, какой из двух оставить, в разделе Настройки → Устройства на любом из них — другой перестанет запускать вашего старпома и сохранит копию.</string>
     <string name="settingsUpdateBySelf">Обновляться самостоятельно, когда нет работы</string>
-    <string name="settingsUpdateBySelfAbout">В копии, запущенной из исходного кода, Infinitary обновляется и перезапускается сам, когда изменение готово, а минуту подряд не было ни работы, ни фоновых задач, ни неотправленного текста.</string>
+    <string name="settingsUpdateBySelfAbout">В копии, запущенной из исходного кода, Infinitary обновляется и перезапускается сам, когда изменение готово, а минуту подряд не было ни работы, ни фоновых заданий, ни неотправленного текста.</string>
     <string name="settingsUpdateChannelAbout">Stable следует опубликованным версиям. Alpha включает и ранние версии. Смена канала никогда не устанавливает более старую версию.</string>
     <string name="settingsUpdateChannelCask">Эта копия следует cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Чтобы обновить эту копию, выполните</string>

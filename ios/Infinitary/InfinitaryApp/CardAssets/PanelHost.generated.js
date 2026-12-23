@@ -81193,9 +81193,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Infinitary hat sich selbst von ${from} auf ${to} aktualisiert.`;
       case "es":
-        return `Infinitary se actualizó sola de ${from} a ${to}.`;
+        return `Infinitary se actualizó solo de ${from} a ${to}.`;
       case "fr":
-        return `Infinitary s'est mise à jour seule de ${from} à ${to}.`;
+        return `Infinitary s'est mis à jour seul de ${from} à ${to}.`;
       case "ja":
         return `Infinitary が ${from} から ${to} へ自動で更新しました。`;
       case "ko":
@@ -211661,9 +211661,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Von selbst aktualisieren, wenn keine Arbeit läuft`;
       case "es":
-        return `Actualizar por sí sola cuando no haya trabajo en curso`;
+        return `Actualizar por sí solo cuando no haya trabajo en curso`;
       case "fr":
-        return `Se mettre à jour seule quand aucun travail n'est en cours`;
+        return `Se mettre à jour seul quand aucun travail n'est en cours`;
       case "ja":
         return `作業が動いていないときは自動で更新する`;
       case "ko":
@@ -211694,19 +211694,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Bei einer aus dem Quellcode gestarteten Kopie aktualisiert und startet Infinitary von selbst neu, sobald eine Änderung bereitsteht und eine Minute lang keine Arbeit, kein Job und keine ungesendeten Worte vorhanden waren.`;
       case "es":
-        return `En una copia ejecutada desde el código fuente, Infinitary se actualiza y se reinicia sola cuando hay un cambio listo y durante un minuto no ha habido trabajo, tareas en segundo plano ni palabras sin enviar.`;
+        return `En una copia ejecutada desde el código fuente, Infinitary se actualiza y se reinicia solo cuando hay un cambio listo y durante un minuto no ha habido trabajo, trabajos en segundo plano ni palabras sin enviar.`;
       case "fr":
-        return `Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seule dès qu'un changement est prêt et qu'aucun travail, aucune tâche de fond ni aucun texte non envoyé n'existe depuis une minute.`;
+        return `Sur une copie lancée depuis le code source, Infinitary se met à jour et redémarre seul dès qu'un changement est prêt et qu'aucun travail, aucune tâche en arrière-plan ni aucun texte non envoyé n'existe depuis une minute.`;
       case "ja":
         return `ソースから実行しているコピーでは、変更の準備ができ、1分間作業・バックグラウンドジョブ・未送信の文章がなければ、Infinitary が自動で更新して再起動します。`;
       case "ko":
         return `소스에서 실행한 사본에서는 변경이 준비되고 1분 동안 작업, 백그라운드 작업, 보내지 않은 글이 없으면 Infinitary가 스스로 업데이트하고 다시 시작합니다.`;
       case "pl":
-        return `W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, zadania w tle ani niewysłanego tekstu.`;
+        return `W kopii uruchomionej ze źródeł Infinitary aktualizuje się i uruchamia ponownie samo, gdy zmiana jest gotowa, a przez minutę nie było żadnej pracy, procesu w tle ani niewysłanego tekstu.`;
       case "pt-BR":
-        return `Em uma cópia executada a partir do código-fonte, o Infinitary atualiza e reinicia sozinho quando há uma mudança pronta e, por um minuto, não houve trabalho, tarefa em segundo plano nem texto sem enviar.`;
+        return `Em uma cópia executada a partir do código-fonte, o Infinitary atualiza e reinicia sozinho quando há uma mudança pronta e, por um minuto, não houve trabalho, processo em segundo plano nem texto sem enviar.`;
       case "ru":
-        return `В копии, запущенной из исходного кода, Infinitary обновляется и перезапускается сам, когда изменение готово, а минуту подряд не было ни работы, ни фоновых задач, ни неотправленного текста.`;
+        return `В копии, запущенной из исходного кода, Infinitary обновляется и перезапускается сам, когда изменение готово, а минуту подряд не было ни работы, ни фоновых заданий, ни неотправленного текста.`;
       case "vi":
         return `Với bản sao chạy từ mã nguồn, Infinitary tự cập nhật và khởi động lại khi có thay đổi sẵn sàng và suốt một phút không có công việc, tác vụ nền hay nội dung chưa gửi.`;
       case "zh-Hans":
