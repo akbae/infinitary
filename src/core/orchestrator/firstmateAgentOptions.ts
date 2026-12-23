@@ -5,6 +5,7 @@ import type { FmEvent, FmUsage } from "@shared/events";
 import type { ForgeSignInState } from "@shared/forges";
 import type { ModelSlotsView } from "@shared/modelSlots";
 import type { ModelsCatalogView, QuotaSnapshotView, Slot } from "@shared/quota";
+import type { SkillCommand } from "@shared/skillCommand";
 import type { CorrectionCaseRequest } from "../decisions/correctionCases";
 import type { StepRunner } from "../freeze/passSteps";
 import type { IntegrationsService } from "../integrations";
@@ -64,6 +65,8 @@ export type FirstmateAgentOptions = {
    */
   now?: () => number;
   settings: SettingsStore;
+  /** The captain's skills a message can run by `/name` (docs/composer.md, "Skill commands"); absent lists none. */
+  skillCommands?: () => Promise<SkillCommand[]>;
   /**
    * The level a captain turn runs at, from the home's settings file
    * (`readFirstmateEffort`); absent, `FIRSTMATE_CAPTAIN_THINKING_LEVEL`.

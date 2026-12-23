@@ -1788,11 +1788,15 @@
     <string name="commandViewsRightWords">liste, pile, conversation, vue, droite</string>
     <string name="commandWhatsNewShow">Afficher les nouveautés</string>
     <string name="commandWhatsNewShowWords">version, notes, nouveautés, modifications</string>
+    <string name="composerCommandsLabel">Commandes de compétences</string>
     <string name="composerContinueWriting">Continuer à écrire</string>
     <string name="composerFileOver1gb">Ce fichier dépasse 1 Go, le maximum qu’un équipier peut copier.</string>
     <string name="composerFilesBudget">Un message porte jusqu’à %1$s Mo de fichiers au total.</string>
     <string name="composerFolderNotProject">Impossible d’ajouter ce dossier comme projet.</string>
     <string name="composerFolderProject">Ce dossier fait déjà partie de vos projets.</string>
+    <string name="composerHintCommandsClose">ferme</string>
+    <string name="composerHintCommandsComplete">complète ·</string>
+    <string name="composerHintCommandsPick">choisit ·</string>
     <string name="composerHintFeedback">%1$s : signalez un problème ou une idée au créateur d’Infinitary</string>
     <string name="composerHintReplaces">remplace ·</string>
     <string name="composerHintSendsAsNew">envoie comme nouveau</string>

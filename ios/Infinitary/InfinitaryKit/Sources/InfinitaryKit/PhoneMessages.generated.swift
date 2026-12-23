@@ -1514,11 +1514,15 @@ public enum PhoneMessages {
     public static func `commandViewsRightWords`() -> String { PhoneWords.format("commandViewsRightWords", []) }
     public static func `commandWhatsNewShow`() -> String { PhoneWords.format("commandWhatsNewShow", []) }
     public static func `commandWhatsNewShowWords`() -> String { PhoneWords.format("commandWhatsNewShowWords", []) }
+    public static func `composerCommandsLabel`() -> String { PhoneWords.format("composerCommandsLabel", []) }
     public static func `composerContinueWriting`() -> String { PhoneWords.format("composerContinueWriting", []) }
     public static func `composerFileOver1gb`() -> String { PhoneWords.format("composerFileOver1gb", []) }
     public static func `composerFilesBudget`(`max`: String) -> String { PhoneWords.format("composerFilesBudget", [`max`]) }
     public static func `composerFolderNotProject`() -> String { PhoneWords.format("composerFolderNotProject", []) }
     public static func `composerFolderProject`() -> String { PhoneWords.format("composerFolderProject", []) }
+    public static func `composerHintCommandsClose`() -> String { PhoneWords.format("composerHintCommandsClose", []) }
+    public static func `composerHintCommandsComplete`() -> String { PhoneWords.format("composerHintCommandsComplete", []) }
+    public static func `composerHintCommandsPick`() -> String { PhoneWords.format("composerHintCommandsPick", []) }
     public static func `composerHintFeedback`(`command`: String) -> String { PhoneWords.format("composerHintFeedback", [`command`]) }
     public static func `composerHintReplaces`() -> String { PhoneWords.format("composerHintReplaces", []) }
     public static func `composerHintSendsAsNew`() -> String { PhoneWords.format("composerHintSendsAsNew", []) }
@@ -9724,11 +9728,15 @@ extension PhoneWords {
         "commandViewsRightWords": [],
         "commandWhatsNewShow": [],
         "commandWhatsNewShowWords": [],
+        "composerCommandsLabel": [],
         "composerContinueWriting": [],
         "composerFileOver1gb": [],
         "composerFilesBudget": ["max"],
         "composerFolderNotProject": [],
         "composerFolderProject": [],
+        "composerHintCommandsClose": [],
+        "composerHintCommandsComplete": [],
+        "composerHintCommandsPick": [],
         "composerHintFeedback": ["command"],
         "composerHintReplaces": [],
         "composerHintSendsAsNew": [],

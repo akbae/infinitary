@@ -10,9 +10,11 @@ import {
   normalizeLineEndings,
   PASTED_TEXT_WORDS,
   type PastedText,
-  typingSlashCommand,
+  slashChoices,
 } from "@shared/composer";
+import { isFeedbackRequest } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
+import type { SkillCommand } from "@shared/skillCommand";
 import { cutText } from "@shared/textCut";
 import type React from "react";
 import { useCallback, useId, useRef, useState } from "react";
@@ -231,6 +233,13 @@ export type VoiceInputProps = {
   onCaretChange?: (caret: number) => void;
   /** Up in an empty field: bring back the last message sent. */
   onRecall?: () => void;
+  /**
+   * The captain's skills `/name` runs (docs/composer.md, "Slash commands"):
+   * typing a slash opens a list of the matching commands, and a pick hands
+   * `onPick` the name to put first in the draft. Absent, only `/feedback` lists.
+   */
+  commands?: SkillCommand[];
+  onPick?: (name: string) => void;
   onScrollCard?: ((dir: 1 | -1) => boolean) | undefined;
   /**
    * The draft replaces the newest message (docs/composer.md "Recall and a
@@ -598,6 +607,8 @@ export function VoiceInput({
   onRemoveAttachedFile,
   onCaretChange,
   onRecall,
+  commands = [],
+  onPick,
   onScrollCard,
   replacing = false,
   files,
@@ -630,8 +641,32 @@ export function VoiceInput({
   const drop = useFileDrop(files);
   const multiLine = text.includes("\n") || wrapped || hasChips;
   // A slash command being typed shows the foot row, whose hint names it.
-  const slash = typingSlashCommand(text);
-  const foot = multiLine || recording || slash || replacing;
+  const [dismissed, setDismissed] = useState<string | null>(null);
+  const [active, setActive] = useState(0);
+  const choices = slashChoices(text, commands);
+  const slash = choices.length > 0 && dismissed !== text && !recording && !disabled;
+  const current = choices[Math.min(active, choices.length - 1)];
+  const pick = (name: string) => {
+    setActive(0);
+    onPick?.(name);
+  };
+  const menuKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!slash || !current || e.nativeEvent.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((active + (e.key === "ArrowDown" ? 1 : choices.length - 1)) % choices.length);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      setDismissed(text);
+    } else if (e.key === "Tab" || (e.key === "Enter" && text.trim() !== `/${current.name}`)) {
+      if (e.shiftKey && e.key === "Tab") return;
+      e.preventDefault();
+      pick(current.name);
+    }
+  };
+  const feedbackTyped = !slash && isFeedbackRequest(text);
+  const foot = multiLine || recording || slash || feedbackTyped || replacing;
   const onCall = call?.face != null;
   // The Call button stands where Submit does, while there is nothing to send.
   const startCall = !onCall && !foot && !disabled && !sendable ? call?.onCall : null;
@@ -642,10 +677,12 @@ export function VoiceInput({
     : inFence
       ? "fence"
       : slash
-        ? "command"
-        : replacing
-          ? "replace"
-          : "keys";
+        ? "commands"
+        : feedbackTyped
+          ? "command"
+          : replacing
+            ? "replace"
+            : "keys";
 
   // Stable, so React never detaches them between commits: the field
   // measures the shell in its own layout effect, which runs before a
@@ -734,6 +771,61 @@ export function VoiceInput({
           {m.composerReplacesLast()}
         </div>
       )}
+      {slash && (
+        <div
+          role="listbox"
+          aria-label={m.composerCommandsLabel()}
+          data-voice-input-commands=""
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            paddingTop: "var(--space-2)",
+            maxHeight: "30vh",
+            overflowY: "auto",
+          }}
+        >
+          {choices.map((choice) => (
+            <div
+              key={choice.name}
+              role="option"
+              tabIndex={-1}
+              aria-selected={choice === current}
+              data-voice-input-command={choice.name}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                pick(choice.name);
+              }}
+              style={{
+                display: "flex",
+                gap: "var(--space-2)",
+                padding: `var(--space-1) ${FIELD_PAD}px`,
+                borderRadius: "var(--radius-s)",
+                fontSize: "var(--text-sm)",
+                cursor: "pointer",
+                background: choice === current ? "var(--bg-2)" : "transparent",
+              }}
+            >
+              <span
+                style={{ flex: "0 0 auto", fontFamily: "var(--font-mono)", color: "var(--fg-1)" }}
+              >
+                /{choice.name}
+              </span>
+              <span
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  color: "var(--fg-3)",
+                }}
+              >
+                {firstWords(choice.description)}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
       {hasChips && (
         <div
           data-voice-input-chips=""
@@ -805,6 +897,7 @@ export function VoiceInput({
           canSend={sendable && !over && !disabled}
           onSend={onSubmit}
           onKeystroke={onKeystroke}
+          onKeyDown={menuKey}
           onRecall={hasChips ? undefined : onRecall}
           onScrollCard={onScrollCard}
           onPaste={onPaste}

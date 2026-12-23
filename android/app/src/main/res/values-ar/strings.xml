@@ -1995,11 +1995,15 @@
     <string name="commandViewsRightWords">قائمة, كومة, محادثة, عرض, يمين</string>
     <string name="commandWhatsNewShow">عرض ما الجديد</string>
     <string name="commandWhatsNewShowWords">إصدار, ملاحظات, تغييرات, نسخة</string>
+    <string name="composerCommandsLabel">أوامر المهارات</string>
     <string name="composerContinueWriting">متابعة الكتابة</string>
     <string name="composerFileOver1gb">يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.</string>
     <string name="composerFilesBudget">تحمل الرسالة حتى %1$s ميغابايت من الملفات معًا.</string>
     <string name="composerFolderNotProject">تعذّرت إضافة هذا المجلد كمشروع.</string>
     <string name="composerFolderProject">هذا المجلد من مشاريعك بالفعل.</string>
+    <string name="composerHintCommandsClose">يغلق</string>
+    <string name="composerHintCommandsComplete">يكمل ·</string>
+    <string name="composerHintCommandsPick">يختار ·</string>
     <string name="composerHintFeedback">%1$s: أخبر صانع Infinitary بمشكلة أو فكرة</string>
     <string name="composerHintReplaces">يستبدل ·</string>
     <string name="composerHintSendsAsNew">يرسل كرسالة جديدة</string>

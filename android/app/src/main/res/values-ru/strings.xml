@@ -1857,11 +1857,15 @@
     <string name="commandViewsRightWords">список, стопка, разговор, вид, справа</string>
     <string name="commandWhatsNewShow">Показать, что нового</string>
     <string name="commandWhatsNewShowWords">выпуск, заметки, изменения, версия</string>
+    <string name="composerCommandsLabel">Команды навыков</string>
     <string name="composerContinueWriting">Продолжить писать</string>
     <string name="composerFileOver1gb">Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.</string>
     <string name="composerFilesBudget">Одно сообщение вмещает файлы общим объёмом до %1$s МБ.</string>
     <string name="composerFolderNotProject">Эту папку не удалось добавить как проект.</string>
     <string name="composerFolderProject">Эта папка уже есть среди ваших проектов.</string>
+    <string name="composerHintCommandsClose">закрыть</string>
+    <string name="composerHintCommandsComplete">дополнить ·</string>
+    <string name="composerHintCommandsPick">выбор ·</string>
     <string name="composerHintFeedback">%1$s: рассказать создателю Infinitary о проблеме или идее</string>
     <string name="composerHintReplaces">заменяет ·</string>
     <string name="composerHintSendsAsNew">отправляет как новое</string>

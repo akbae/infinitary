@@ -78,6 +78,7 @@ import { PanelOutsideData } from "./personal/panelOutsideData";
 import { PersonalStore } from "./personal/personalStore";
 import { appPiAccountBackend } from "./pi/appPiAccountBackend";
 import { standInCatalog } from "./pi/modelRuntime";
+import { personalCommands } from "./pi/personalCommands";
 import { PiAuthService } from "./pi/piAuth";
 import { standInProviders } from "./pi/providerAddress";
 import { attachComputerNotices } from "./placed/computerNotices";
@@ -1295,6 +1296,13 @@ export async function createServices(
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     step,
+    skillCommands: () =>
+      personalCommands({
+        enabled: () =>
+          settings.getPersonalResourcesEnabled() &&
+          !policy.current().effective.disablePersonalResources,
+        noPlugins: () => policy.current().effective.disableClaudePluginSkills === true,
+      }),
     corrections,
     decisions,
     workDevices,

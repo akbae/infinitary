@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { typingSlashCommand } from "./composer";
 import { feedbackMark, isFeedbackRequest } from "./feedback";
 
 /**
@@ -33,15 +32,5 @@ describe("a feedback request", () => {
     expect(feedbackMark("bug", "1.0.0 --><script>")).toBe(
       "<!-- infinitary-feedback v1 kind=bug version=1.0.0--script -->",
     );
-  });
-});
-
-describe("the slash hint", () => {
-  it.each(["/", "/fe", "/FEEDBACK", "/feedback the card is slow"])("shows for %j", (text) => {
-    expect(typingSlashCommand(text)).toBe(true);
-  });
-
-  it.each(["", "hello", "/review", "/feedbackx", "a /feedback"])("does not show for %j", (text) => {
-    expect(typingSlashCommand(text)).toBe(false);
   });
 });

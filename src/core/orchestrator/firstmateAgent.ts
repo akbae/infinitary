@@ -16,6 +16,7 @@ import {
   type ServedSegmentInput,
   type ServedWakeOrigin,
 } from "@shared/servedFrame";
+import { type SkillCommand, skillRequestOf } from "@shared/skillCommand";
 import type { TakeBackResult } from "@shared/takeBack";
 import { AttachmentUnavailableError, keepImages, loadImages } from "../attachments";
 import { withSeatWords } from "../axi/appToolWords";
@@ -640,6 +641,10 @@ export class FirstmateAgent {
       ...(captainPlace ? { place: captainPlace } : {}),
     };
     this.witnessAcceptance();
+    const skillRequest = trimmed.startsWith("/")
+      ? skillRequestOf(trimmed, await this.skillCommands())
+      : undefined;
+    if (skillRequest) accepted.skillRequest = skillRequest;
     const unavailable = this.options.knowledge?.availability();
     if (unavailable?.state === "unavailable") {
       const problem = `Your brain has paused new work because standing directions could not be read. ${unavailable.reason}`;
@@ -698,6 +703,7 @@ export class FirstmateAgent {
         tagSuggestion,
         undefined,
         ask.spoken,
+        skillRequest,
       ),
     );
     const userSegment: ServedSegmentInput = { kind: "user", body: userBody, origin: "captain" };
@@ -865,6 +871,7 @@ export class FirstmateAgent {
     aboutCardId,
     askId,
     tagSuggestion,
+    skillRequest,
     place,
   }: AcceptedSteer): number {
     const saved = askId ? this.options.tasks.capture.getAsk(askId) : undefined;
@@ -879,6 +886,7 @@ export class FirstmateAgent {
         tagSuggestion,
         place,
         saved?.spoken,
+        skillRequest,
       ),
       captainTurnRef(aboutCardId),
       "captain",
@@ -1041,6 +1049,11 @@ export class FirstmateAgent {
     this.seat.detach();
     await session?.closed().catch(() => {});
     return true;
+  }
+
+  /** The skills `/name` runs (docs/composer.md, "Skill commands"); none while the setting is off. */
+  skillCommands(): Promise<SkillCommand[]> {
+    return this.options.skillCommands?.() ?? Promise.resolve([]);
   }
 
   /** Peek for Observe: the orchestrator is mid-turn. */

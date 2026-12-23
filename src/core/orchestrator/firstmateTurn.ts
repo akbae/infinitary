@@ -2,6 +2,7 @@ import type { AttachmentRef } from "@shared/attachments";
 import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
 import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
+import type { SkillCommand } from "@shared/skillCommand";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { TurnOrigin } from "./askCapture";
 import type { ReplyFacts } from "./replyLine";
@@ -136,6 +137,8 @@ export type AcceptedSteer = {
   askId?: string;
   /** The Suggest tags press these words came from; its note rides every copy of them. */
   tagSuggestion?: TagSuggestionFacts;
+  /** The skill the first word named; its note rides every copy of the words. */
+  skillRequest?: SkillCommand;
   /** Where the captain wrote from, kept for parked turns and retries. */
   place?: CaptainInputPlace;
 };

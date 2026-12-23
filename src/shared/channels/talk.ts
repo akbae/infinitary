@@ -27,6 +27,7 @@ import {
   repoSetupSpecSchema,
   repoViewSchema,
 } from "../repos";
+import { skillCommandSchema } from "../skillCommand";
 import { takeBackRequestSchema, takeBackResultSchema } from "../takeBack";
 import { moveOptionsSchema } from "../tasks";
 import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
@@ -110,6 +111,14 @@ export const talkChannels = {
     reach: "views",
     request: z.tuple([]),
     response: z.object({ busy: z.boolean() }),
+  },
+  // The skills a message can run by typing /name first (docs/composer.md, "Skill commands").
+  "inf:composer:commands": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(skillCommandSchema),
   },
   // The last turn above the input (docs/composer.md "The last turn"): the
   // captain's newest message and the Firstmate's reply line kept beside it,

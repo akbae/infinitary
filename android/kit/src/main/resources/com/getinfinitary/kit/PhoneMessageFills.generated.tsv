@@ -1508,11 +1508,15 @@ commandViewsRight
 commandViewsRightWords		
 commandWhatsNewShow		
 commandWhatsNewShowWords		
+composerCommandsLabel		
 composerContinueWriting		
 composerFileOver1gb		
 composerFilesBudget	max	
 composerFolderNotProject		
 composerFolderProject		
+composerHintCommandsClose		
+composerHintCommandsComplete		
+composerHintCommandsPick		
 composerHintFeedback	command	
 composerHintReplaces		
 composerHintSendsAsNew		

@@ -5,6 +5,7 @@ import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { MESSAGE_FILES_MAX_BYTES, MESSAGE_PICTURES_MAX_BYTES } from "./pictureSets.ts";
 import type { KeySystem } from "./platform";
+import { matchingCommands, type SkillCommand } from "./skillCommand";
 
 /**
  * Why the composer held on to what the captain typed or pasted instead of
@@ -160,16 +161,20 @@ export const COMPOSER_HINTS = {
  * is being typed, or `replace` while the draft replaces the newest message
  * (docs/composer.md "Recall and a failed send").
  */
-export type ComposerHint = keyof typeof COMPOSER_HINTS | "command" | "replace";
+export type ComposerHint = keyof typeof COMPOSER_HINTS | "command" | "commands" | "replace";
 
 /**
- * Whether the field holds the start of a slash command (docs/composer.md,
- * "Growth and reflow"): a first word that begins with `/` and could still be
- * `/feedback`, or is it.
+ * The commands a draft's first word could still become (docs/composer.md,
+ * "Slash commands"): `/feedback` and the captain's skills whose names begin
+ * with what is typed. Empty once the first word ends or the draft has a
+ * second line.
  */
-export function typingSlashCommand(text: string): boolean {
-  const first = /^\s*(\/\S*)/.exec(text)?.[1]?.toLowerCase();
-  return first !== undefined && FEEDBACK_WORD.startsWith(first);
+export function slashChoices(text: string, commands: readonly SkillCommand[]): SkillCommand[] {
+  const feedback = {
+    name: FEEDBACK_WORD.slice(1),
+    description: m.composerHintFeedback({ command: FEEDBACK_WORD }),
+  };
+  return matchingCommands(text, [feedback, ...commands.filter((c) => c.name !== feedback.name)]);
 }
 
 /** The same hints with a key's words as Linux writes them (design skill readme, "Linux desktop conventions"). */
@@ -181,6 +186,16 @@ const CTRL_HINT_KEYS: Readonly<Record<string, string>> = {
 
 export function composerHint(hint: ComposerHint, system: KeySystem = "mac"): ComposerHintPart[] {
   if (hint === "command") return [{ words: m.composerHintFeedback({ command: FEEDBACK_WORD }) }];
+  if (hint === "commands")
+    return [
+      { key: "↑↓" },
+      { words: m.composerHintCommandsPick() },
+      { key: "⏎" },
+      { words: m.composerHintCommandsComplete() },
+      // i18n-exempt: key names stay as the keyboard writes them (docs/i18n.md, "What stays English")
+      { key: "Esc" },
+      { words: m.composerHintCommandsClose() },
+    ];
   const parts: ComposerHintPart[] =
     hint === "replace"
       ? [

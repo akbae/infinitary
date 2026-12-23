@@ -19,7 +19,7 @@ The first mate's turn carries the words as the captain typed them, with one adde
 
 Two more ways start it:
 
-- Typing `/` as the first word of the main message box shows the slash hint in its foot row: "/feedback: tell Infinitary's maker about a problem or an idea" (`typingSlashCommand`, `src/shared/composer.ts`; `docs/composer.md`, "Growth and reflow").
+- Typing `/` as the first word of the main message box opens the command list with `/feedback` in it, and a finished `/feedback ` shows its hint in the foot row: "/feedback: tell Infinitary's maker about a problem or an idea" (`slashChoices`, `src/shared/composer.ts`; `docs/composer.md`, "Skill commands").
   Tab is never taken.
 - Send Feedback… in the Help menu, and the window command `feedback.start` ("Send feedback"), go home and start `/feedback ` in the main message box with the caret after it (`docs/keyboard.md`).
 

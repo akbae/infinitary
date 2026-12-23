@@ -2,6 +2,7 @@ import { type DictationSettings, dictationKeyCap } from "@shared/dictation";
 import { type FirstRunView, isFirstRunHint } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
+import type { SkillCommand } from "@shared/skillCommand";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { mainDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
@@ -144,6 +145,19 @@ export const HomePrompt = memo(function HomePrompt() {
   const cardShift = useShellStore((s) => s.cardColumnShift);
   const inputText = useShellStore((s) => s.inputText);
   const setInputText = useShellStore((s) => s.setInputText);
+  const [commands, setCommands] = useState<SkillCommand[]>([]);
+  const slashFirst = inputText.trimStart().startsWith("/");
+  useEffect(() => {
+    if (!slashFirst) return;
+    let live = true;
+    window.infinitary.conversation
+      .commands()
+      .then((list) => live && setCommands(list))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [slashFirst]);
   const setInputCaret = useShellStore((s) => s.setInputCaret);
   const keystroke = useShellStore((s) => s.keystroke);
   const abandonRecording = useShellStore((s) => s.abandonRecording);
@@ -367,6 +381,8 @@ export const HomePrompt = memo(function HomePrompt() {
           onRecall={recallLastSent}
           onScrollCard={scrollShownCard}
           replacing={replacing}
+          commands={commands}
+          onPick={(name) => setInputText(`/${name} `)}
           onChange={(e) => setInputText(e.target.value)}
           onKeystroke={keystroke}
           onAbandon={abandonRecording}

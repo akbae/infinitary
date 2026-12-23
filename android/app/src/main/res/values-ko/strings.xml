@@ -1650,11 +1650,15 @@
     <string name="commandViewsRightWords">목록, 스택, 대화, 보기, 오른쪽</string>
     <string name="commandWhatsNewShow">새로운 기능 보기</string>
     <string name="commandWhatsNewShowWords">릴리스, 노트, 변경, 버전</string>
+    <string name="composerCommandsLabel">스킬 명령</string>
     <string name="composerContinueWriting">계속 쓰기</string>
     <string name="composerFileOver1gb">이 파일은 1 GB를 초과합니다. 크루메이트가 복사할 수 있는 최대 크기입니다.</string>
     <string name="composerFilesBudget">메시지 하나에는 파일을 합쳐서 %1$sMB까지 담을 수 있어요.</string>
     <string name="composerFolderNotProject">이 폴더를 프로젝트로 추가할 수 없어요.</string>
     <string name="composerFolderProject">이 폴더는 이미 내 프로젝트예요.</string>
+    <string name="composerHintCommandsClose">닫기</string>
+    <string name="composerHintCommandsComplete">완성 ·</string>
+    <string name="composerHintCommandsPick">선택 ·</string>
     <string name="composerHintFeedback">%1$s: Infinitary 제작자에게 문제나 아이디어를 알립니다</string>
     <string name="composerHintReplaces">대신 보내기 ·</string>
     <string name="composerHintSendsAsNew">새로 보내기</string>

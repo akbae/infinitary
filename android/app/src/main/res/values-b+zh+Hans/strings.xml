@@ -1650,11 +1650,15 @@
     <string name="commandViewsRightWords">列表, 卡片堆, 对话, 视图, 右</string>
     <string name="commandWhatsNewShow">显示新功能</string>
     <string name="commandWhatsNewShowWords">发布, 说明, 更新内容, 版本</string>
+    <string name="composerCommandsLabel">技能命令</string>
     <string name="composerContinueWriting">继续输入</string>
     <string name="composerFileOver1gb">该文件超过 1 GB，已超出船员可复制的上限。</string>
     <string name="composerFilesBudget">一条消息的文件合计最多 %1$s MB。</string>
     <string name="composerFolderNotProject">无法将该文件夹添加为项目。</string>
     <string name="composerFolderProject">该文件夹已经是你的项目了。</string>
+    <string name="composerHintCommandsClose">关闭</string>
+    <string name="composerHintCommandsComplete">补全 ·</string>
+    <string name="composerHintCommandsPick">选择 ·</string>
     <string name="composerHintFeedback">%1$s：向 Infinitary 的开发者报告问题或提出想法</string>
     <string name="composerHintReplaces">替换 ·</string>
     <string name="composerHintSendsAsNew">作为新消息发送</string>
