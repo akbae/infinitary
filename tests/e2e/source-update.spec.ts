@@ -8,16 +8,13 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { UPDATE_STEP_WORDS, UPDATE_WORDS } from "../../src/shared/updateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { type Scenario, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { feedLineOf } from "./rails";
 import { readSavedData } from "./savedData";
-import {
-  MOCK_UPDATE_RESUME_REPORT,
-  UPDATE_RESUME_MARKER,
-  updateResume,
-} from "./scenarios/updateResume";
+import { HELD_MOVE_TURN_MARKER, heldMoveTurn } from "./scenarios/heldMoveTurn";
+import { UPDATE_RESUME_MARKER, updateResume } from "./scenarios/updateResume";
 import { commandSearch, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 const GIT_ENV = {
@@ -310,26 +307,16 @@ test("typed words hold an update by itself until cleared, and the next start tel
 test("a worker's running turn holds an update by itself", async () => {
   test.setTimeout(300_000);
   const { from, to, starter } = sourceCopy(1);
-  const turn = { open: false };
-  const heldWorker: Scenario =
-    () =>
-    ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-      if (isFirstmate || !wantsStream || !body.includes(UPDATE_RESUME_MARKER)) return undefined;
-      if (hasToolResults) return { text: "Reported." };
-      return turn.open
-        ? { calls: [{ name: "report", args: { text: MOCK_UPDATE_RESUME_REPORT } }] }
-        : { held: true };
-    };
   const launched = await launchApp({
     withMockProvider: true,
-    scenarios: [heldWorker],
+    scenarios: [heldMoveTurn],
     env: { INFINITARY_DEV_STARTER: starter },
   });
   const { app, page } = launched;
   try {
     const input = promptInput(page);
     await expect(input).toBeEnabled({ timeout: 30_000 });
-    await input.fill(`${SPAWN_PROMPT_MARKER} ${UPDATE_RESUME_MARKER} on the release checklist`);
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${HELD_MOVE_TURN_MARKER} on the release checklist`);
     await input.press("Enter");
     await expect.poll(() => launched.mockProvider?.heldRequests(), { timeout: 60_000 }).toBe(1);
     await runFromSearch(app, page, "updates.check");
@@ -343,7 +330,6 @@ test("a worker's running turn holds an update by itself", async () => {
     });
 
     const exited = once(app.process(), "exit");
-    turn.open = true;
     launched.mockProvider?.releaseHeldCrew();
     await exited;
     expect(JSON.parse(readFileSync(join(starter, "update.json"), "utf8"))).toEqual({ from, to });
