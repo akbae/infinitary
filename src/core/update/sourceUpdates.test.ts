@@ -485,10 +485,10 @@ describe("Update by itself when no work is running", () => {
     for (const interrupt of ["work", "switch"] as const) {
       const holder: { f?: Awaited<ReturnType<typeof setUp>> } = {};
       const work: CrewWorkForUpdate = {
-        save: async () => {
+        save: vi.fn(async () => {
           if (interrupt === "switch" && holder.f) holder.f.state.on = false;
-          return "saved";
-        },
+          return "saved" as const;
+        }),
         release: vi.fn(),
         resuming: () => [],
       };
@@ -510,6 +510,7 @@ describe("Update by itself when no work is running", () => {
         expect(f.request(), interrupt).toBeNull();
         expect(f.end, interrupt).not.toHaveBeenCalled();
         if (interrupt === "switch") expect(work.release).toHaveBeenCalled();
+        else expect(work.save, interrupt).not.toHaveBeenCalled();
       } finally {
         f.updates.stop?.();
         vi.useRealTimers();
@@ -566,6 +567,34 @@ describe("Update by itself when no work is running", () => {
         f.updates.stop?.();
         vi.useRealTimers();
       }
+    }
+  });
+
+  it("still follows the branch when the switch is turned on during a fetch that fails", async () => {
+    const offline = { on: false };
+    const f = await setUp({
+      on: false,
+      idle: false,
+      onFetch: () => {
+        if (offline.on) throw new Error("offline");
+      },
+    });
+    try {
+      offline.on = true;
+      const asking = f.updates.checkNow();
+      const turning = f.updates.setBySelf?.(true);
+      await Promise.allSettled([asking, turning]);
+      offline.on = false;
+      await real(200);
+      const fetched = () => f.gits.filter((args) => args[0] === "fetch").length;
+      const before = fetched();
+      f.clock.at = 5 * 60_000;
+      await vi.advanceTimersByTimeAsync(5 * 60_000);
+      await real(200);
+      expect(fetched() - before).toBe(1);
+    } finally {
+      f.updates.stop?.();
+      vi.useRealTimers();
     }
   });
 

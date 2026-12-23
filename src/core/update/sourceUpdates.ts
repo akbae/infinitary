@@ -409,9 +409,11 @@ export function createSourceUpdateChecker(options: SourceUpdateOptions): UpdateC
       ? {
           setBySelf: async (on: boolean) => {
             self.setOn(on);
-            const status = statusOf(await read(false));
-            follow();
-            return withUpdateWork(status, saving);
+            try {
+              return withUpdateWork(statusOf(await read(false)), saving);
+            } finally {
+              follow();
+            }
           },
         }
       : {}),
