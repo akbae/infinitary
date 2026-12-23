@@ -78,6 +78,8 @@ export type SignInStandIn<Server extends SignedInServer = NotesHttpServer> = {
   clients: Map<string, Client>;
   /** The scope each sign-in page was asked for, in order, empty when it named none. */
   scopesAsked: string[];
+  /** The query name each sign-in page carried its scopes under. */
+  scopeParams: string[];
   /** Each renewal's lasting key, in order. */
   renewals: string[];
   /** Every lasting key a renewal was asked with, refused or not, in order. */
@@ -145,6 +147,7 @@ export async function serveSignIn<Server extends SignedInServer>(
       ...(options.ownApp.scopes ? { scopes: options.ownApp.scopes } : {}),
     });
   const scopesAsked: string[] = [];
+  const scopeParams: string[] = [];
   const codes = new Map<string, Code>();
   const access = new Set<string>();
   const lasting = new Set<string>();
@@ -238,7 +241,8 @@ export async function serveSignIn<Server extends SignedInServer>(
         const back = new URL(redirect);
         back.searchParams.set("state", url.searchParams.get("state") as string);
         back.searchParams.set("iss", issuer);
-        const asked = url.searchParams.get("scope") ?? "";
+        const asked = url.searchParams.get("scope") ?? url.searchParams.get("user_scope") ?? "";
+        scopeParams.push(url.searchParams.has("user_scope") ? "user_scope" : "scope");
         scopesAsked.push(asked);
         const allowed = client.scopes;
         if (allowed && asked.split(" ").some((one) => one && !allowed.includes(one)))
@@ -364,6 +368,7 @@ export async function serveSignIn<Server extends SignedInServer>(
     tokenHosts,
     clients,
     scopesAsked,
+    scopeParams,
     renewals,
     renewalsAsked,
     revoked,

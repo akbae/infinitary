@@ -850,6 +850,7 @@ export function mcpIntegration(
       restrictLoopback: restrict(),
       ...(app ? { app } : {}),
       appPort: ownAppPort,
+      ...(isSlackAddress(url) ? { userScope: true as const } : {}),
       ...(appScopes
         ? { declared: appScopes }
         : isSlackAddress(url)

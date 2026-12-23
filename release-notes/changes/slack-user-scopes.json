@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "slack-user-scopes",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Slack asks for your own scopes, not a bot's",
+      "body": "Connecting Slack now sends its scopes as your user scopes. Before, Slack read them as bot scopes and asked for approval of bot access, even for an app you had already approved.",
+      "noPicture": "This changes the address Slack's sign-in page opens, not how any Infinitary view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

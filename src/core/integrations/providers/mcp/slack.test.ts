@@ -225,6 +225,8 @@ describe("Slack through the team's own app", () => {
       "channels:history chat:write users:read",
       "channels:history chat:write users:read",
     ]);
+    // The ask: Slack's page read `scope` as bot scopes and asked for approval of bot access.
+    expect(world.slack.scopeParams).toEqual(["user_scope", "user_scope"]);
   });
 
   it("says how a Slack link names its conversation and message, on Slack's row alone", async () => {

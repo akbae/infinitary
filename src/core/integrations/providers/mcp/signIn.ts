@@ -119,6 +119,8 @@ export async function signInToServer(options: {
    * server's list grows without the app.
    */
   declared?: readonly string[];
+  /** Slack's user sign-in reads `scope` as a bot's scopes, so its scopes go as `user_scope`. */
+  userScope?: true;
 }): Promise<McpIssued> {
   const { name, server, network, signal, app } = options;
   const restrict = options.restrictLoopback === true;
@@ -222,6 +224,13 @@ export async function signInToServer(options: {
         ...(resource ? { resource } : {}),
       },
     );
+    if (options.userScope && authorizationUrl.searchParams.has("scope")) {
+      authorizationUrl.searchParams.set(
+        "user_scope",
+        authorizationUrl.searchParams.get("scope") as string,
+      );
+      authorizationUrl.searchParams.delete("scope");
+    }
     await options.open(
       authorizationUrl.href,
       { port: loopback.port, ended: ended.signal },
