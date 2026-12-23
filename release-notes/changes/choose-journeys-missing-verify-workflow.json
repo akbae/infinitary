@@ -1,0 +1,6 @@
+{
+  "entries": [],
+  "exclusions": [
+    { "id": "choose-journeys-missing-verify-workflow", "reason": "CI-only change: the journey chooser reads a missing verify workflow as no historical timings." }
+  ]
+}
