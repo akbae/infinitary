@@ -30,7 +30,8 @@ export const risk = Object.fromEntries(
     { level: "low", why: `The ${dimension} assessment for this fixture.` },
   ]),
 ) as RiskDeclaration;
-export async function arrange(options: { shape?: WorkShape } = {}) {
+export async function arrange(options: { shape?: WorkShape; host?: "github" | "gitlab" } = {}) {
+  const gitlab = options.host === "gitlab";
   const root = scratchDir("infinitary-presentation-");
   const media = join(root, "cards");
   const worktree = join(root, "work");
@@ -60,7 +61,7 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
   let head = HEAD;
   let change: ForgeChange | null = null;
   let destination = {
-    host: "github.com",
+    host: gitlab ? "gitlab.com" : "github.com",
     projectId: 1422452335,
     fullName: "example-studio/evidence-sample",
     visibility: "public" as "public" | "private",
@@ -68,8 +69,11 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
   const order: string[] = [];
   const upload = vi.fn(async () => {
     order.push("upload");
+    const n = String(upload.mock.calls.length).padStart(12, "0");
     return {
-      url: `https://github.com/user-attachments/assets/846dced7-16ad-44c0-b6f5-${String(upload.mock.calls.length).padStart(12, "0")}`,
+      url: gitlab
+        ? `/uploads/${n}${"a".repeat(20)}/picture.png`
+        : `https://github.com/user-attachments/assets/846dced7-16ad-44c0-b6f5-${n}`,
     };
   });
   const open = vi.fn(async (input: { branch: string; title: string; body: string }) => {
@@ -78,7 +82,9 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
       ...input,
       headSha: head,
       number: 1,
-      url: "https://github.com/example-studio/evidence-sample/pull/1",
+      url: gitlab
+        ? "https://gitlab.com/example-studio/evidence-sample/-/merge_requests/1"
+        : "https://github.com/example-studio/evidence-sample/pull/1",
     };
     return { ...change };
   });
@@ -88,9 +94,9 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
     change = { ...change, body, headSha: head, ...(title === undefined ? {} : { title }) };
   });
   const forge: Forge = {
-    kind: "github",
-    host: "github.com",
-    place: "GitHub",
+    kind: gitlab ? "gitlab" : "github",
+    host: gitlab ? "gitlab.com" : "github.com",
+    place: gitlab ? "GitLab" : "GitHub",
     hasChecks: true,
     attachments: { destination: async () => ({ ...destination }), upload },
     branchHead: async () => head,
@@ -138,7 +144,13 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
         ],
       },
     ],
-    checked: [{ check: "Publication", result: "The selected story and evidence agree." }],
+    checked: [
+      {
+        check: "Publication",
+        method: "Read the description back",
+        result: "The selected story and evidence agree.",
+      },
+    ],
     verification: ["Opened both pictures and read the description back."],
     risk,
     requiredActions: [],
@@ -149,14 +161,14 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
   const readHead = vi.fn(async () => head);
   // Read the same map part shipped to the app.
   const runbooks = bundledRunbooks();
-  let template: DescriptionTemplateDefinition | undefined;
+  let template: () => DescriptionTemplateDefinition | undefined = () => undefined;
   const create = () =>
     new ChangePresentations({
       tasks,
       mediaDir: () => media,
       head: readHead,
       mapPart: () => runbooks.mapPart(),
-      descriptionTemplate: () => template,
+      descriptionTemplate: () => template(),
     });
   let service = create();
   return {
@@ -186,9 +198,9 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
     set change(value: ForgeChange | null) {
       change = value;
     },
-    /** The description template the project's runbook supplies now; undefined switches it off. */
-    setTemplate(value: DescriptionTemplateDefinition | undefined) {
-      template = value;
+    /** Where the project's runbook supplies its description template from, read at each draw. */
+    setTemplate(read: () => DescriptionTemplateDefinition | undefined) {
+      template = read;
     },
     setHead(value: string) {
       head = value;

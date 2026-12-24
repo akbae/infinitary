@@ -1,5 +1,6 @@
 import { TIERED_STORY_HEADINGS } from "@shared/cardHeadings";
 import type { ChangePresentation, RetainedPresentationMedia } from "@shared/changePresentation";
+import { changeRequestHost } from "@shared/forgeKinds";
 import { fillMapPart } from "@shared/mapPart";
 import {
   hostedPresentation,
@@ -11,6 +12,7 @@ import { fillSectionTemplate } from "@shared/sectionFill";
 import { neutralizePipelineAttestation } from "./pipelineAttestation";
 import { placed } from "./presentationSections";
 import {
+  escapeQuickActionLines,
   presentationHtmlText as html,
   presentationMarkdownText as md,
   presentationCommandMarkdown,
@@ -189,7 +191,7 @@ export function tieredPresentationMarkdown(
       ).trim(),
     );
     // A line starting with a slash is a quick action on a host that runs them.
-    const region = host === "github" ? drawn : drawn.replace(/^([ \t]*)\//gm, "$1\\/");
+    const region = changeRequestHost(host)?.quickActions ? escapeQuickActionLines(drawn) : drawn;
     if (!region)
       throw new Error(
         "The description template drew nothing for this story. Make it always draw something, since the app finds its own description by what it wrote.",

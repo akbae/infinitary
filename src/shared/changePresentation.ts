@@ -427,6 +427,12 @@ export type PresentationCompletion = {
   head: string;
   contentHash: string;
   /**
+   * The layout a batch's confirmation drew its description from: the runbook's
+   * template, or null for the app's own. An accepted repair's confirmation
+   * keeps it, so the batch republishes the layout that was approved.
+   */
+  descriptionTemplate?: DescriptionTemplateSource | null;
+  /**
    * The revision its author confirmed, when this one is the host's
    * confirmation of it at an accepted repair's version, words unchanged.
    */

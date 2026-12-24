@@ -104,6 +104,44 @@ describe("toolCallbacks", () => {
     expect(asked.map((fields) => fields.input)).toEqual([story]);
   });
 
+  // checked-row-method.md: an older home's strict checked-fact schema refuses a method, so only a story with none goes to it.
+  it("sends a checked fact's method only to a home that lists the change", async () => {
+    const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));
+    const folders = tasks.ensure(TASK);
+    const asked: unknown[] = [];
+    const asks: TaskAsks = {
+      task: TASK,
+      call: async (_channel, fields) => {
+        asked.push((fields as Record<string, unknown>).input);
+        return { text: "prepared" };
+      },
+      withDeadline: (_channel, run, toolSignal) => run(toolSignal ?? new AbortController().signal),
+      log: () => {},
+    };
+    const story = (method?: string) =>
+      ({
+        title: "fix: name the sign in button",
+        views: [],
+        pictures: [],
+        assets: [],
+        checked: [{ check: "Sign in", result: "Named", ...(method ? { method } : {}) }],
+      }) as unknown as Parameters<
+        NonNullable<ReturnType<typeof toolCallbacks>["onPrepareChange"]>
+      >[0];
+    const older = toolCallbacks(asks, folders, { tasks, homeChanges: () => ["story-sections"] });
+    expect(await older.onPrepareChange?.(story("Ran it twice"))).toContain(
+      "cannot carry a checked fact's method. Nothing was sent",
+    );
+    expect(asked).toEqual([]);
+    expect(await older.onPrepareChange?.(story())).toBe("prepared");
+    const newer = toolCallbacks(asks, folders, {
+      tasks,
+      homeChanges: () => ["checked-row-method"],
+    });
+    expect(await newer.onPrepareChange?.(story("Ran it twice"))).toBe("prepared");
+    expect(asked).toEqual([story(), story("Ran it twice")]);
+  });
+
   // Issue #755: an older home must not silently publish a story or accept a reconciliation without its commit words.
   it("forwards the author's squash text and reconciliation only to a home that can keep them", async () => {
     const tasks = new PlacedTasks(scratchDir("infinitary-tool-callbacks-"));

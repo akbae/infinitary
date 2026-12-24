@@ -9,6 +9,7 @@ import { hostedPresentation, presentationFormat } from "@shared/presentationDest
 import { RISK_DIMENSIONS, RISK_WORDS } from "@shared/risk";
 import type { AttachmentMediaType } from "./attachments";
 import {
+  escapeQuickActionLines,
   presentationMarkdownText as markdown,
   presentationCommandMarkdown,
   presentationHtmlText,
@@ -491,7 +492,7 @@ export function replaceAroundPresentation(
   const story = body.slice(bounds.first, bounds.end);
   const from = presentationLines(around.from);
   const to = quickActions
-    ? presentationLines(around.to).replace(/^([ \t]*)\//gm, "$1\\/")
+    ? escapeQuickActionLines(presentationLines(around.to))
     : presentationLines(around.to);
   if (from === "") {
     if (`${parts.above}${parts.below}`.trim())

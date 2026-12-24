@@ -833,6 +833,16 @@ describe("a runbook's description template", () => {
     for (const body of [gitlab, github]) expect(body).not.toContain(NO_MISTAKES_ATTESTATION_PREFIX);
   });
 
+  it("leaves a slash line as written on a host that runs no quick actions", () => {
+    const bitbucket = {
+      ...selected("github.com"),
+      destination: { ...selected("github.com").destination, format: "bitbucket" as const },
+    };
+    expect(presentationMarkdown(bitbucket, urls, "pending", lookup("/merge {{title}}"))).toBe(
+      "/merge Keep recordings whole",
+    );
+  });
+
   it("refuses an empty generated region and a raw tag for anything but the pictures", () => {
     expect(() =>
       presentationMarkdown(
@@ -843,15 +853,6 @@ describe("a runbook's description template", () => {
       ),
     ).toThrow("The description template drew nothing");
     expect(() => lookup("{{{why}}}")).toThrow("is not a value this template may draw as written");
-  });
-
-  it("draws the app's own bytes when no template is supplied", () => {
-    const own = selected("github.com");
-    const bare: RecordSectionLookup = () => undefined;
-    expect(presentationMarkdown(own, urls, "pending", bare)).toBe(
-      presentationMarkdown(own, urls, "pending"),
-    );
-    expect(presentationMarkdown(own, urls, "pending")).toContain("## Why");
   });
 
   it("draws the views already escaped only where the template asks for them raw", () => {

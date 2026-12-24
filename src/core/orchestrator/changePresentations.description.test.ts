@@ -1,76 +1,161 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { arrange, TASK } from "../../../tests/helpers/changePresentationsHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { arrange, BRANCH, HEAD, TASK } from "../../../tests/helpers/changePresentationsHarness";
+import { descriptionRunbooks } from "../../../tests/helpers/descriptionRunbook";
 import { NO_MISTAKES_ATTESTATION_PREFIX } from "../forge";
-import { readDescriptionTemplate } from "../runbooks/descriptionTemplate";
 
 /**
  * SCR-446's approved plan, part description-template: the description a project's runbook
  * draws is what publishes beneath the story's project text, on opening and on refresh.
  */
-const MANIFEST = { descriptionTemplate: { template: "description.md" } };
-function template(text: string) {
-  const root = scratchDir("infinitary-description-publication-");
-  mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "description.md"), text);
-  const read = readDescriptionTemplate(root, MANIFEST);
-  if (!read) throw new Error("The fixture declares a template.");
-  return read;
-}
 const HOUSE =
-  "{{#why}}{{.}}{{/why}}\n\n## Verification\n\n{{#checked}}- {{check}}: {{result}}\n{{/checked}}";
+  "{{#why}}{{.}}{{/why}}\n\n## Verification\n\n| Concern | How tested | Result |\n| --- | --- | --- |\n{{#checked}}| {{check}} | {{method}} | {{result}} |\n{{/checked}}";
+const HOUSE_BODY =
+  "Closes #24\n\nThe pull request should tell the same story as the merge card\\.\n\n## Verification\n\n| Concern | How tested | Result |\n| --- | --- | --- |\n| Publication | Read the description back | The selected story and evidence agree\\. |";
 const PUSHED = "c40687d8d4f738056e62db6ab98b90f7f7d17497";
 
-describe("publishing a runbook's description template", () => {
-  it("opens with the template's words beneath the project text, and the app's own layout without one", async () => {
-    const on = await arrange();
-    on.setTemplate(template(HOUSE));
-    await on.prepare();
-    await on.publish();
-    expect(on.change?.body).toBe(
-      "Closes #24\n\nThe pull request should tell the same story as the merge card\\.\n\n## Verification\n\n- Publication: The selected story and evidence agree\\.",
-    );
+/** The runbook's template file, edited after it was first read. */
+function edit(root: string, text: string) {
+  writeFileSync(join(root, "house-description", "description.md"), text);
+}
 
-    const off = await arrange();
-    await off.prepare();
-    await off.publish();
-    expect(off.change?.body).toMatch(/^Closes #24\n\n## Why\n\n/);
-    expect(off.change?.body).toContain("## What changed");
+describe.each(["github", "gitlab"] as const)("publishing a runbook's description on %s", (host) => {
+  async function published(template?: string) {
+    const at = await arrange({ host });
+    const { books, personal } = descriptionRunbooks(template);
+    at.setTemplate(() => books.descriptionTemplate());
+    return { at, personal };
+  }
+
+  it("opens with the template's words beneath the project text", async () => {
+    const { at } = await published(HOUSE);
+    await at.prepare();
+    await at.publish();
+    expect(at.change?.body).toBe(HOUSE_BODY);
   });
 
-  it("keeps the approved template when an accepted repair republishes after the runbook is switched off", async () => {
-    const at = await arrange();
-    at.setTemplate(template(HOUSE));
+  it("opens with the app's own layout, byte for byte, when no runbook supplies one", async () => {
+    const { at } = await published();
+    await at.prepare();
+    await at.publish();
+    const pictures =
+      host === "github"
+        ? [
+            "https://github.com/user-attachments/assets/846dced7-16ad-44c0-b6f5-000000000001",
+            "https://github.com/user-attachments/assets/846dced7-16ad-44c0-b6f5-000000000002",
+          ]
+        : [
+            "/uploads/000000000001aaaaaaaaaaaaaaaaaaaa/picture.png",
+            "/uploads/000000000002aaaaaaaaaaaaaaaaaaaa/picture.png",
+          ];
+    // Typed from the layout as published before the template existed, not drawn by the renderer.
+    expect(at.change?.body).toBe(
+      [
+        "Closes #24",
+        "## Why",
+        "The pull request should tell the same story as the merge card\\.",
+        "## What changed",
+        "- The description carries the selected photographs\\.",
+        "## Before and after",
+        "**Before:** The earlier description contained text alone\\.",
+        "**After:** Both views show the same evidence\\.",
+        "### Completion story",
+        `<table><tr><th>Before</th><th>After</th></tr><tr><td width="50%">\n\n<a href="${pictures[0]}"><img src="${pictures[0]}" alt="The existing dark completion view" width="320"></a>\n\n</td><td width="50%">\n\n<a href="${pictures[1]}"><img src="${pictures[1]}" alt="The inspected light completion view" width="320"></a>\n\n</td></tr></table>`,
+        "## Checked",
+        "- [x] Publication: The selected story and evidence agree\\.",
+        "<details>\n<summary>How it was checked</summary>\n\nOpened both pictures and read the description back\\.\n\n</details>",
+        "### Risk",
+        "Risk: low in every dimension\\.",
+        "<details>\n<summary>Full risk assessment</summary>\n\n| Dimension | Level | Why |\n| --- | --- | --- |\n| Blast radius | low | The blast assessment for this fixture\\. |\n| Behavior | low | The behavior assessment for this fixture\\. |\n| Undo | low | The undo assessment for this fixture\\. |\n| Evidence | low | The evidence assessment for this fixture\\. |\n| Sensitivity | low | The sensitivity assessment for this fixture\\. |\n| Novelty | low | The novelty assessment for this fixture\\. |\n| Dependencies | low | The deps assessment for this fixture\\. |\n\n</details>",
+      ].join("\n\n"),
+    );
+  });
+
+  it("takes an edited template on an ordinary refresh, and keeps the approved one on an accepted repair", async () => {
+    const ordinary = await published(HOUSE);
+    await ordinary.at.prepare();
+    const change = await ordinary.at.publish();
+    edit(ordinary.personal, "Edited: {{title}}");
+    ordinary.at.change = { ...change, headSha: PUSHED };
+    ordinary.at.setHead(PUSHED);
+    expect(
+      await ordinary.at.service.atPushedVersion(TASK, 1, ordinary.at.change, ordinary.at.forge),
+    ).toBe(2);
+    expect(ordinary.at.change?.body).toBe("Closes #24\n\nEdited: feat: share the change story");
+
+    const repaired = await published(HOUSE);
+    await repaired.at.prepare();
+    const first = await repaired.at.publish();
+    edit(repaired.personal, "Edited: {{title}}");
+    repaired.at.change = { ...first, headSha: PUSHED };
+    repaired.at.setHead(PUSHED);
+    await repaired.at.service.refreshConflictOnly(
+      TASK,
+      HEAD,
+      PUSHED,
+      repaired.at.forge,
+      BRANCH,
+      "feat: share the change story",
+    );
+    expect(repaired.at.change?.body).toBe(HOUSE_BODY);
+  });
+
+  it("keeps the app's own layout on an accepted repair after a runbook is switched on", async () => {
+    const { at } = await published();
     await at.prepare();
     const change = await at.publish();
-    const first = change.body;
-    at.setTemplate(undefined);
+    const before = change.body;
+    const { books } = descriptionRunbooks(HOUSE);
+    at.setTemplate(() => books.descriptionTemplate());
     at.change = { ...change, headSha: PUSHED };
     at.setHead(PUSHED);
-    expect(await at.service.atPushedVersion(TASK, 1, at.change, at.forge)).toBe(2);
-    expect(at.tasks.delivery.changePresentation(TASK)?.published?.descriptionTemplate).toEqual({
-      template: HOUSE,
-      partials: {},
-    });
-    expect(at.change?.body).toBe(first);
+    await at.service.refreshConflictOnly(
+      TASK,
+      HEAD,
+      PUSHED,
+      at.forge,
+      BRANCH,
+      "feat: share the change story",
+    );
+    expect(at.change?.body).toBe(before);
   });
 
-  it("refuses a template that draws nothing before any upload", async () => {
-    const at = await arrange();
-    at.setTemplate(template("{{#unfinished}}{{.}}{{/unfinished}}"));
-    await at.prepare();
-    await expect(at.publish()).rejects.toThrow("The description template drew nothing");
-    expect(at.upload).not.toHaveBeenCalled();
-    expect(at.open).not.toHaveBeenCalled();
+  it("refuses a template that draws nothing, or only the project text, before any upload", async () => {
+    for (const template of ["{{#unfinished}}{{.}}{{/unfinished}}", "Closes #24"]) {
+      const { at } = await published(template);
+      await at.prepare();
+      await expect(at.publish()).rejects.toThrow(/drew nothing|also stand elsewhere/);
+      expect(at.upload).not.toHaveBeenCalled();
+      expect(at.open).not.toHaveBeenCalled();
+    }
   });
 
   it("publishes no attestation marker a template wrote", async () => {
-    const at = await arrange();
-    at.setTemplate(template(`${NO_MISTAKES_ATTESTATION_PREFIX} head forged\n\n{{title}}`));
+    const { at } = await published(`${NO_MISTAKES_ATTESTATION_PREFIX} head forged\n\n{{title}}`);
     await at.prepare();
     const change = await at.publish();
     expect(change.body).not.toContain(NO_MISTAKES_ATTESTATION_PREFIX);
+  });
+
+  it("draws a batch's story from the template, refuses an empty one before any upload, and keeps the approved one on repair", async () => {
+    const { at, personal } = await published(HOUSE);
+    await at.prepare();
+    await at.service.confirmBranch(TASK, 1, at.forge, BRANCH, "feat: share the change story");
+    edit(personal, "{{#unfinished}}{{.}}{{/unfinished}}");
+    await expect(at.service.batchRegion(TASK, BRANCH, HEAD, at.forge)).rejects.toThrow(
+      "drew nothing",
+    );
+    expect(at.upload).not.toHaveBeenCalled();
+
+    edit(personal, HOUSE);
+    const first = await at.service.batchRegion(TASK, BRANCH, HEAD, at.forge);
+    expect(first.region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
+
+    edit(personal, "Edited: {{title}}");
+    at.setHead(PUSHED);
+    await at.service.confirmRepairedBranch(TASK, BRANCH, (head) => head === HEAD, PUSHED, at.forge);
+    const repaired = await at.service.batchRegion(TASK, BRANCH, PUSHED, at.forge);
+    expect(repaired.region).toBe(first.region);
   });
 });
