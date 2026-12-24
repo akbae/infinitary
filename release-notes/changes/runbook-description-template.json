@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "runbook-description-template",
+      "reason": "A runbook author can now supply the pull request description's layout in the runbook's own files; no built-in runbook uses it, so nothing a person sees in the app changes."
+    }
+  ]
+}

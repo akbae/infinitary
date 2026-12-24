@@ -1,5 +1,6 @@
 import { TIERED_STORY_HEADINGS } from "@shared/cardHeadings";
 import type { ChangePresentation, RetainedPresentationMedia } from "@shared/changePresentation";
+import { LIVE_VALIDATION_RESULT_WORDS } from "@shared/liveValidationSummary";
 import { fillMapPart } from "@shared/mapPart";
 import {
   hostedPresentation,
@@ -7,6 +8,7 @@ import {
   presentationFormat,
 } from "@shared/presentationDestination";
 import { RISK_DIMENSIONS, RISK_WORDS } from "@shared/risk";
+import { fillSectionTemplate } from "@shared/sectionFill";
 import { placed } from "./presentationSections";
 import {
   presentationHtmlText as html,
@@ -40,6 +42,56 @@ function riskLine(story: ChangePresentation): string {
  */
 function withRecordSections(story: ChangePresentation, records?: RecordSectionLookup) {
   return [...recordSections(story, records), ...(story.cardSections ?? [])];
+}
+
+/**
+ * What a runbook's description template draws (docs/runbooks.md,
+ * "Description template"). `pictures` is the story's views as the app's own
+ * description draws them, already escaped, so a template draws it with
+ * `{{{pictures}}}`; every other value is escaped as it is drawn.
+ */
+function descriptionData(story: ChangePresentation, pictures: string) {
+  const live = story.liveValidation;
+  return {
+    title: story.title,
+    why: story.why,
+    whatChanged: story.whatChanged,
+    before: story.before,
+    after: story.after,
+    pictures,
+    checked: (story.checked ?? []).map(({ check, result }) => ({ check, result })),
+    verification: story.verification,
+    unfinished: story.unfinished,
+    risk: {
+      raised: RISK_DIMENSIONS.filter((key) => story.risk[key].level !== "low").map((key) => ({
+        label: RISK_WORDS[key].label,
+        level: story.risk[key].level,
+        why: story.risk[key].why,
+      })),
+      rows: RISK_DIMENSIONS.map((key) => ({
+        label: RISK_WORDS[key].label,
+        level: story.risk[key].level,
+        why: story.risk[key].why,
+      })),
+    },
+    ...(live
+      ? {
+          validation: {
+            label: live.label,
+            reason: live.reason,
+            ...(live.verdict === undefined ? {} : { verdict: live.verdict }),
+            ...(live.live === undefined ? {} : { live: live.live }),
+            ...(live.total === undefined ? {} : { total: live.total }),
+            gaps: live.rows
+              .filter(
+                (row) =>
+                  !row.supplementary && row.result !== LIVE_VALIDATION_RESULT_WORDS.passedLive,
+              )
+              .map(({ id, action, result }) => ({ id, action, result })),
+          },
+        }
+      : {}),
+  };
 }
 
 export const CARD_ONLY_MEDIA_WORDS =
@@ -128,6 +180,13 @@ export function tieredPresentationMarkdown(
         .join("\n\n"),
     )
     .join("\n\n");
+  if (records?.description)
+    return fillSectionTemplate(
+      records.description.template,
+      descriptionData(story, views),
+      md,
+      records.description.partials,
+    ).trim();
   const at = placed(withRecordSections(story, records), "markdown");
   return [
     `## ${TIERED_STORY_HEADINGS[0]}`,

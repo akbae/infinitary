@@ -3,6 +3,7 @@ import { extname, join, relative, resolve, sep } from "node:path";
 import { crewSectionsOf, type RunbookManifest, runbookManifestSchema } from "../../shared/runbooks";
 import { findUnknownAppToolPlaceholders } from "../axi/appToolWords";
 import { readCardSections } from "./cardSections";
+import { readDescriptionTemplate } from "./descriptionTemplate";
 import { readReaderOffers } from "./readerOffers";
 
 /** A declared path names a real child, never an absolute path or an escape. */
@@ -116,6 +117,7 @@ export function checkRunbookFiles(
     if (crewFiles.has(file) && typeof body === "string") checkPlaceholders(body, path);
   }
   readCardSections(root, manifest);
+  readDescriptionTemplate(root, manifest);
   readReaderOffers(root, manifest);
   return { ...manifest, author: manifest.author, version: manifest.version };
 }

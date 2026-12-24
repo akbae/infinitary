@@ -58,6 +58,7 @@ import {
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
 import type { StagedChangePresentation } from "../pi/changePresentation";
+import type { DescriptionTemplateDefinition } from "../runbooks/descriptionTemplate";
 import { type StoryRequest, storyLedgers, storyNumberOf } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
 import type { TaskService } from "../tasks/taskService";
@@ -146,6 +147,12 @@ export class ChangePresentations {
        * declared section can be given and the app's own draws each record.
        */
       cardSection?: (taskId: string, id: string) => RankedCardSection | undefined;
+      /**
+       * The description template a runbook that is on declares for the
+       * task's project (`Runbooks.descriptionTemplate`), read at each draw
+       * of the pull request description; absent, the app's own layout draws.
+       */
+      descriptionTemplate?: (taskId: string) => DescriptionTemplateDefinition | undefined;
       /**
        * A story's files read again at a pushed version (`retakeStoryFiles`);
        * absent, they stay as they were and their rows say so.
@@ -1094,7 +1101,9 @@ export class ChangePresentations {
 
   /** The runbooks' sections for the host's records, read at each draw (`RecordSectionLookup`). */
   private records(taskId: string): RecordSectionLookup {
-    return (id) => this.options.cardSection?.(taskId, id);
+    const lookup: RecordSectionLookup = (id) => this.options.cardSection?.(taskId, id);
+    lookup.description = this.options.descriptionTemplate?.(taskId);
+    return lookup;
   }
 
   /** Local completion validates the committed code and retained files without reaching a forge. */

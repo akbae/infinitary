@@ -156,6 +156,17 @@ The home looks a section up by id among the runbooks that are on for the task's 
 A section may say `from`, naming what the host draws it from in place of data the crewmate gives: `live-validation`, the validation record, or `checked` and `verification`, the story's own checked facts and How it was checked lines; its id must be the same name (`docs/forge.md`, "A section").
 The app's own Live validation, Checked facts and How it was checked sections are such files (`resources/card-sections/`), so a runbook redraws one by declaring its id with the same `from` and its own schema and templates, which the host fills each time it draws the card and the pull request; the crewmate keeps giving the story's `checked` and `verification` either way.
 
+## Description template
+
+A runbook may replace the app's fixed pull request description layout (Why, What changed, Before and after, Checked and Risk) with its own, so a project publishes a description in its house shape.
+Its manifest names one `descriptionTemplate`: a `template` file inside its folder and optional `partials`, shared files by name, read as a card section's files are (`readDescriptionTemplate`, `src/core/runbooks/descriptionTemplate.ts`).
+It uses the same tags as a card section's template, with `{{{name}}}` as well, which draws a value the host has already escaped; a card section's template never reads that tag.
+A template that cannot be read, or whose partials are missing or loop, makes the runbook invalid with the reason, as a card section does.
+The first runbook that is on for the task's project and names one draws the generated region of the description each time it is published, in place of the app's own; the merge card, the story schema, project text outside the region, republishing on each push and picture upload do not change.
+With none, the description is byte for byte the app's own.
+Each value is escaped as Markdown text as it is drawn; the data is `title`; the lists `why`, `whatChanged`, `before`, `after`, `verification` and `unfinished`; `pictures`, the story's views drawn as the app draws them and so drawn with `{{{pictures}}}`; `checked`, a list of `check` and `result`; `risk.raised` and `risk.rows`, lists of `label`, `level` and `why`; and, when the task keeps a validation record, `validation` with `label`, `reason`, `verdict`, `live`, `total` and `gaps`, a list of the required scenarios not passed live, each with `id`, `action` and `result`.
+The template draws nothing else: the app's sections and required actions appear only if it draws them.
+
 ## Reader offers
 
 A runbook declares the work an unsafe data reader may propose on an open issue of its project, so how a reader's row reads and what each of its choices does are the runbook's words, not the app's (`docs/agents-reach.md`, "A reader's offer rows").

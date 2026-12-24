@@ -112,6 +112,16 @@ export const runbookManifestSchema = z.strictObject({
   /** The merge card sections this runbook declares in its own files (docs/runbooks.md, "Card sections"). */
   cardSections: z.array(cardSectionDeclarationSchema).max(8).optional(),
   /**
+   * The template that draws a story's generated pull request description in
+   * place of the app's fixed layout (docs/runbooks.md, "Description template").
+   */
+  descriptionTemplate: z
+    .strictObject({
+      template: z.string().min(1),
+      partials: z.record(z.string().regex(/^[A-Za-z0-9_-]+$/), z.string().min(1)).optional(),
+    })
+    .optional(),
+  /**
    * The kinds of task an unsafe data reader may propose from an open issue,
    * with the choices its row gives the captain (docs/runbooks.md, "Reader offers").
    */

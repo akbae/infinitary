@@ -108,10 +108,15 @@ function keptFiles(files: Readonly<Record<string, string>>): SectionFiles {
   };
 }
 
-function template(files: SectionFiles, file: string, what: string): SectionTemplate {
+export function template(
+  files: SectionFiles,
+  file: string,
+  what: string,
+  raw = false,
+): SectionTemplate {
   try {
     // An editor's final newline is not part of the template: a partial draws inside a line.
-    return parseSectionTemplate(files.text(file, what).replace(/\r?\n$/, ""));
+    return parseSectionTemplate(files.text(file, what).replace(/\r?\n$/, ""), { raw });
   } catch (error) {
     throw new Error(`${what} ${file}: ${error instanceof Error ? error.message : String(error)}`);
   }

@@ -41,6 +41,7 @@ import { renderAppToolMentions } from "../axi/appToolWords";
 import { skillFolders } from "../session/projectResources";
 import type { SettingsStore } from "../storage/settingsStore";
 import { type CardSectionDefinition, readCardSections } from "./cardSections";
+import { type DescriptionTemplateDefinition, readDescriptionTemplate } from "./descriptionTemplate";
 import { type ReaderOfferDefinition, readReaderOffers } from "./readerOffers";
 import { checkRunbookFiles } from "./runbookFiles";
 
@@ -212,6 +213,7 @@ export class Runbooks {
         );
         // A built-in's sections are checked once here: a bad one fails every test that starts the app.
         readCardSections(dir, manifest);
+        readDescriptionTemplate(dir, manifest);
         readReaderOffers(dir, manifest);
         return { manifest, dir, source: "builtin" as const };
       });
@@ -858,6 +860,27 @@ export class Runbooks {
         return found && { ...found, rank };
       } catch (error) {
         console.warn(`Could not read the card sections of runbook ${entry.manifest.id}`, error);
+        return undefined;
+      }
+    }
+    return undefined;
+  }
+  /**
+   * The description template the first runbook that is on declares for the
+   * project (docs/runbooks.md, "Description template"), read now so an edited
+   * template draws the next publication; undefined when none does or its
+   * files cannot be read.
+   */
+  descriptionTemplate(project?: string): DescriptionTemplateDefinition | undefined {
+    for (const entry of this.active(project, true)) {
+      if (!entry.manifest.descriptionTemplate) continue;
+      try {
+        return readDescriptionTemplate(entry.dir, entry.manifest);
+      } catch (error) {
+        console.warn(
+          `Could not read the description template of runbook ${entry.manifest.id}`,
+          error,
+        );
         return undefined;
       }
     }
