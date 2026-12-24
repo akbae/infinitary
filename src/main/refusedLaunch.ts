@@ -20,6 +20,7 @@ import {
 } from "./runCommand";
 import { endRefusedLaunch } from "./runReopen";
 import { personTeller } from "./tellPerson";
+import { isWindowlessLaunch } from "./windowlessLaunch";
 import { personWindows } from "./windows";
 
 /**
@@ -205,7 +206,7 @@ export function watchRefusedLaunch(deps: {
   });
 }
 
-/** A second launch finding this window holding the folder: it brings the window forward and answers the launch that asked. */
+/** A second launch finding this window holding the folder: unless its words are a start with no window's, it brings the window forward and answers the launch that asked. */
 export function followSecondLaunches(deps: {
   windowless: boolean;
   isDev: boolean;
@@ -217,8 +218,9 @@ export function followSecondLaunches(deps: {
   reopen: () => void;
 }): void {
   const { windowless, isDev, hideWindow, asked, answers, keepsWorkingClosed } = deps;
-  app.on("second-instance", (_event, _argv, _cwd, additionalData) => {
+  app.on("second-instance", (_event, argv, _cwd, additionalData) => {
     if (windowless) return;
+    if (isWindowlessLaunch(argv)) return;
     const asker = windowAnswerAsker(additionalData);
     // A development window may stand in for one from before windows answered a launch: it brings
     // itself forward and answers nothing (tests/e2e/window-starts-run.spec.ts).
