@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import type { ChangePresentation } from "@shared/changePresentation";
 import type { HostedPresentationDestination } from "@shared/presentationDestination";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
@@ -11,7 +13,10 @@ import {
   writeChecksTableRunbook,
   writeShortValidationRunbook,
 } from "../../../tests/helpers/cardSectionRunbook";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { readCardSections } from "../runbooks/cardSections";
+import { readDescriptionTemplate } from "../runbooks/descriptionTemplate";
+import { NO_MISTAKES_ATTESTATION_PREFIX } from "./pipelineAttestation";
 import {
   messageWithoutPresentation,
   PresentationAroundError,
@@ -23,6 +28,7 @@ import {
   replaceAroundPresentation,
   replacePresentationRegion,
 } from "./presentation";
+import type { RecordSectionLookup } from "./recordSections";
 
 // INF-155's live reading disproved video widths in GitHub's two-column tables.
 // Exercise the renderer with the existing real recording/poster fixture, not source-text pins.
@@ -737,5 +743,143 @@ describe("finding the story by the text the app wrote", () => {
   it("does not take a story that appears twice for the app's own", () => {
     const twice = `${written}\n\n${written}`;
     expect(readPresentationRegion(twice, task, [written])).toBe(twice);
+  });
+});
+
+// SCR-446's approved plan, part description-template: a runbook that is on supplies
+// the generated region of the description, drawn from the story's fields.
+describe("a runbook's description template", () => {
+  const manifest = {
+    id: "house-description",
+    name: "House description",
+    description: "One sentence and a verification table.",
+    author: "You",
+    version: "1.0.0",
+    descriptionTemplate: { template: "description.md" },
+  };
+  function runbook(template: string): string {
+    const root = scratchDir("infinitary-description-template-");
+    mkdirSync(root, { recursive: true });
+    writeFileSync(join(root, "description.md"), template);
+    return root;
+  }
+  const HOUSE =
+    "{{#why}}{{.}}\n\n{{/why}}## Verification\n\n| Concern | How tested | Result |\n| --- | --- | --- |\n{{#checked}}| {{check}} | {{method}} | {{result}} |\n{{/checked}}{{#validation.gaps}}\nNot verified here: {{action}}\n{{/validation.gaps}}\n";
+  function lookup(template: string): RecordSectionLookup {
+    const found: RecordSectionLookup = () => undefined;
+    found.description = readDescriptionTemplate(runbook(template), manifest);
+    return found;
+  }
+  function selected(host: "github.com" | "gitlab.com"): HostedStory {
+    const base = story(["picture"], "private");
+    return {
+      ...base,
+      version: 2,
+      title: "Keep recordings whole",
+      destination:
+        host === "github.com"
+          ? base.destination
+          : {
+              host: "gitlab.com",
+              projectId: 81234567,
+              fullName: "infinitary-labs/infinitary-test/infinitary-evidence-test-private",
+              visibility: "private",
+            },
+      checked: [
+        {
+          check: "Recording width",
+          method: "Played both recordings",
+          result: "Both players stay whole",
+        },
+        { check: "Settings | page", method: "Opened it", result: "Opens" },
+      ],
+      liveValidation: {
+        label: "Awaiting proof",
+        reason: "Required proof is missing without the captain's exception for this specific gap.",
+        revision: 1,
+        rows: [],
+        gaps: [{ id: "sign-in", action: "Sign in on the device", result: "Not run" }],
+      },
+    };
+  }
+
+  const gitlabUrls = new Map([[image, "/uploads/66dbcd21ec5d24ed6ea225176098d52b/picture.png"]]);
+  for (const host of ["github.com", "gitlab.com"] as const) {
+    it(`draws only the template's words on ${host}, the gap in its own words`, () => {
+      const body = presentationMarkdown(
+        selected(host),
+        host === "github.com" ? urls : gitlabUrls,
+        "pending",
+        lookup(HOUSE),
+      );
+      expect(body).toBe(
+        "Show every recording without clipping it\\.\n\n## Verification\n\n| Concern | How tested | Result |\n| --- | --- | --- |\n| Recording width | Played both recordings | Both players stay whole |\n| Settings \\| page | Opened it | Opens |\n\nNot verified here: Sign in on the device",
+      );
+      expect(body).not.toContain("captain's exception");
+    });
+  }
+
+  it("keeps a slash line from running as a GitLab quick action, and a forged attestation inert", () => {
+    const text = `{{title}}\n/merge\n  /close\n${NO_MISTAKES_ATTESTATION_PREFIX}forged`;
+    const gitlab = presentationMarkdown(
+      selected("gitlab.com"),
+      gitlabUrls,
+      "pending",
+      lookup(text),
+    );
+    expect(gitlab).toContain("\n\\/merge\n  \\/close\n");
+    const github = presentationMarkdown(selected("github.com"), urls, "pending", lookup(text));
+    expect(github).toContain("\n/merge\n");
+    for (const body of [gitlab, github]) expect(body).not.toContain(NO_MISTAKES_ATTESTATION_PREFIX);
+  });
+
+  it("leaves a slash line as written on a host that runs no quick actions", () => {
+    const bitbucket = {
+      ...selected("github.com"),
+      destination: { ...selected("github.com").destination, format: "bitbucket" as const },
+    };
+    expect(presentationMarkdown(bitbucket, urls, "pending", lookup("/merge {{title}}"))).toBe(
+      "/merge Keep recordings whole",
+    );
+  });
+
+  it("refuses an empty generated region and a raw tag for anything but the pictures", () => {
+    expect(() =>
+      presentationMarkdown(
+        selected("github.com"),
+        urls,
+        "pending",
+        lookup("{{#unfinished}}x{{/unfinished}}"),
+      ),
+    ).toThrow("The description template drew nothing");
+    expect(() => lookup("{{{why}}}")).toThrow("is not a value this template may draw as written");
+  });
+
+  it("draws the views already escaped only where the template asks for them raw", () => {
+    const body = presentationMarkdown(
+      selected("github.com"),
+      urls,
+      "pending",
+      lookup("{{{pictures}}}"),
+    );
+    expect(body).toContain("<img src=");
+    expect(() => lookup("{{pictures}}{{{pictures}}}")).not.toThrow();
+  });
+
+  it("makes the runbook invalid, with the reason, when the template cannot be read", () => {
+    expect(() => readDescriptionTemplate(runbook("{{#why}}never closed"), manifest)).toThrow(
+      "The description template description.md: {{#why}} is never closed.",
+    );
+    expect(() => readDescriptionTemplate(runbook("{{>missing}}"), manifest)).toThrow(
+      "names no partial file",
+    );
+    expect(() =>
+      readDescriptionTemplate(runbook("x"), { descriptionTemplate: { template: "nope.md" } }),
+    ).toThrow("The description template nope.md is not a file in the runbook's folder.");
+  });
+
+  it("refuses a raw tag in a card section's template", async () => {
+    const { parseSectionTemplate } = await import("@shared/sectionFill");
+    expect(() => parseSectionTemplate("{{{pictures}}}")).toThrow("is not a tag this fill reads");
   });
 });

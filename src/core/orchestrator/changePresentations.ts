@@ -53,11 +53,16 @@ import {
   replaceAroundPresentation,
   replacePresentationRegion,
   sameAroundPresentation,
+  standsOnce,
   storyAlone,
   type WhichChange,
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
 import type { StagedChangePresentation } from "../pi/changePresentation";
+import {
+  type DescriptionTemplateDefinition,
+  descriptionTemplateFromSource,
+} from "../runbooks/descriptionTemplate";
 import { type StoryRequest, storyLedgers, storyNumberOf } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
 import type { TaskService } from "../tasks/taskService";
@@ -146,6 +151,12 @@ export class ChangePresentations {
        * declared section can be given and the app's own draws each record.
        */
       cardSection?: (taskId: string, id: string) => RankedCardSection | undefined;
+      /**
+       * The description template a runbook that is on declares for the
+       * task's project (`Runbooks.descriptionTemplate`), read at each draw
+       * of the pull request description; absent, the app's own layout draws.
+       */
+      descriptionTemplate?: (taskId: string) => DescriptionTemplateDefinition | undefined;
       /**
        * A story's files read again at a pushed version (`retakeStoryFiles`);
        * absent, they stay as they were and their rows say so.
@@ -428,7 +439,7 @@ export class ChangePresentations {
     checks: "pending" | "passed",
     recovery?: PresentationRecovery,
     remoteOnly = false,
-    inherited?: { contentHash: string; refreshOf: number },
+    inherited?: { contentHash: string; refreshOf: number; repair?: true },
     around?: StoryAround,
     opening?: PublicationOpening,
   ): Promise<ForgeChange> {
@@ -585,6 +596,15 @@ export class ChangePresentations {
     this.renameFor(story, ledger, existing, forge, title);
     const previousRegion =
       recovery?.replaceRegion ?? ledger.reconciled?.region ?? ledger.published?.region;
+    // An accepted repair, and a story whose region is kept, keep the layout approved, the app's own included.
+    const keptTemplate = ledger.published?.descriptionTemplate;
+    const description =
+      inherited?.repair || kept
+        ? keptTemplate
+          ? descriptionTemplateFromSource(keptTemplate)
+          : null
+        : this.options.descriptionTemplate?.(taskId);
+    const lookup = this.records(taskId, description);
     if (opening?.record && !ledger.pipelineRecord) {
       this.options.tasks.delivery.updateChangePresentation(
         taskId,
@@ -647,6 +667,11 @@ export class ChangePresentations {
       const body = outside
         ? `${neutralizePipelineAttestation(outside.above)}${region}${neutralizePipelineAttestation(outside.below)}`
         : changed;
+      if (description && !standsOnce(presentationLines(body), presentationLines(region)))
+        // i18n-exempt: served to the crewmate as a tool answer
+        throw new Error(
+          `The description template drew words that also stand elsewhere in the ${words.change} description, so the app could not find its own on the next push. Make the template's output differ from the project text.`,
+        );
       const limit = presentationBodyLimit(presentationFormat(destination));
       if (Array.from(body).length > limit)
         throw new Error(
@@ -668,7 +693,7 @@ export class ChangePresentations {
               ]),
             ),
             existing ? checks : "pending",
-            this.records(taskId),
+            lookup,
           ),
         ),
       existing,
@@ -679,9 +704,7 @@ export class ChangePresentations {
     await this.validateCurrent(story, forge, branch, remoteOnly);
     const region =
       kept?.region ??
-      attested(
-        presentationMarkdown(story, urls, existing ? checks : "pending", this.records(taskId)),
-      );
+      attested(presentationMarkdown(story, urls, existing ? checks : "pending", lookup));
     const fresh = await forge.changeFor(branch, which);
     if (existing?.number !== fresh?.number)
       throw new Error(`The ${words.change} changed during publication. Read it again.`);
@@ -705,6 +728,7 @@ export class ChangePresentations {
       state: "sending",
       region,
       regionHash: hash(region),
+      ...(description ? { descriptionTemplate: description.source } : {}),
       contentHash: inherited?.contentHash ?? kept?.contentHash ?? presentationContentHash(story),
       ...(inherited
         ? { refreshOf: inherited.refreshOf }
@@ -1002,7 +1026,8 @@ export class ChangePresentations {
       if (localPresentation(story.destination)) throw new Error(localStoryWords(named));
       if (!hostedPresentation(story.destination))
         throw new Error("A batch needs a host that keeps a description.");
-      this.assertBatchable(taskId, story, story.destination, forge);
+      const layout = this.options.descriptionTemplate?.(taskId) ?? null;
+      this.assertBatchable(taskId, story, story.destination, forge, layout);
       const released = await releaseClosedStoryPull(this.ledger(taskId, branch), forge);
       await this.validateCurrent(story, forge, branch);
       if (story.liveValidation?.verdict || this.proof.repairGate(taskId, story.head))
@@ -1015,6 +1040,7 @@ export class ChangePresentations {
           revision: named,
           head: story.head,
           contentHash: presentationContentHash(story),
+          descriptionTemplate: layout?.source ?? null,
         },
       }));
       return { branch, headSha: story.head, url: null, title };
@@ -1032,6 +1058,7 @@ export class ChangePresentations {
     story: ChangePresentation,
     destination: HostedPresentationDestination,
     forge: Forge,
+    layout: DescriptionTemplateDefinition | null,
   ): void {
     const limit = presentationBodyLimit(presentationFormat(destination));
     const region = presentationMarkdown(
@@ -1044,7 +1071,7 @@ export class ChangePresentations {
         ]),
       ),
       "pending",
-      this.records(taskId),
+      this.records(taskId, layout),
     );
     const size = Array.from([story.projectText, region].filter(Boolean).join("\n\n")).length;
     if (size <= limit) return;
@@ -1072,15 +1099,33 @@ export class ChangePresentations {
     number?: number,
   ): Promise<{ story: ChangePresentation; region: string }> {
     return this.serial(taskId, async () => {
-      const story = await this.atWidenedAudience(
-        this.publishedStory(taskId, branch, head, undefined, number),
-        forge,
-      );
+      const selected = this.publishedStory(taskId, branch, head, undefined, number);
+      // Read with the story in one synchronous step, so a request selected during the awaits below cannot change the layout; none saved is the app's own.
+      const changeRecord = this.ledger(taskId, branch, number);
+      const layout =
+        changeRecord.publication || changeRecord.published
+          ? changeRecord.published?.descriptionTemplate
+          : changeRecord.completion?.descriptionTemplate;
+      const story = await this.atWidenedAudience(selected, forge);
       if (!hostedPresentation(story.destination))
         throw new Error("A batch needs a host that keeps a description.");
       await this.validatePrepared(story, forge, true);
+      const { destination } = story;
+      const lookup = this.records(taskId, layout ? descriptionTemplateFromSource(layout) : null);
+      // The layout is drawn once before any attachment is sent, so a template that draws nothing stops here.
+      presentationMarkdown(
+        story,
+        new Map(
+          nativeAssets(story).map((asset) => [
+            asset.id,
+            presentationSizingUrl(destination.host, asset.mediaType),
+          ]),
+        ),
+        "pending",
+        lookup,
+      );
       const urls = await this.attachments.upload(story, branch, forge, story.destination);
-      return { story, region: presentationMarkdown(story, urls, "pending", this.records(taskId)) };
+      return { story, region: presentationMarkdown(story, urls, "pending", lookup) };
     });
   }
 
@@ -1093,8 +1138,17 @@ export class ChangePresentations {
   }
 
   /** The runbooks' sections for the host's records, read at each draw (`RecordSectionLookup`). */
-  private records(taskId: string): RecordSectionLookup {
-    return (id) => this.options.cardSection?.(taskId, id);
+  private records(
+    taskId: string,
+    description?: DescriptionTemplateDefinition | null,
+  ): RecordSectionLookup {
+    const lookup: RecordSectionLookup = (id) => this.options.cardSection?.(taskId, id);
+    // null is a layout retained as the app's own; undefined reads the runbook that is on now.
+    lookup.description =
+      description === undefined
+        ? this.options.descriptionTemplate?.(taskId)
+        : (description ?? undefined);
+    return lookup;
   }
 
   /** Local completion validates the committed code and retained files without reaching a forge. */
@@ -1431,6 +1485,9 @@ export class ChangePresentations {
           head: toHead,
           contentHash: ready.contentHash,
           refreshOf: ready.refreshOf ?? story.revision,
+          ...(ready.descriptionTemplate !== undefined
+            ? { descriptionTemplate: ready.descriptionTemplate }
+            : {}),
         },
       }));
     });
@@ -1587,6 +1644,7 @@ export class ChangePresentations {
       {
         contentHash: record.published?.contentHash ?? presentationContentHash(published),
         refreshOf: record.published?.refreshOf ?? published.revision,
+        ...(how.fromHead !== undefined ? { repair: true as const } : {}),
       },
       undefined,
       how.attests ? { attests: how.attests } : undefined,

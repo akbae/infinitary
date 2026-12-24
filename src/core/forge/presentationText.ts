@@ -50,3 +50,8 @@ export function presentationMarkdownText(value: string): string {
 export function presentationCommandMarkdown(command: string): string {
   return command.split("\n").map(presentationMarkdownText).join("\\\n");
 }
+
+/** A line that starts with a slash runs as a command on a host with quick actions; a leading backslash keeps it text. */
+export function escapeQuickActionLines(text: string): string {
+  return text.replace(/^([ \t]*)\//gm, "$1\\/");
+}

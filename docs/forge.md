@@ -2410,7 +2410,7 @@ Preparation refuses the story while any fault's cause is `change`, so the crewma
 The answer stays with the `prepare_change` call on the task's record: the saved story keeps no `faults`, so the merge card and the pull request show the fixed pictures with no list, and the work order to the home is unchanged.
 When a live validation record exists, the author supplies `validationRows`: one public scenario and evidence account per scenario id, exactly once.
 Preparation fills the recorded order, results and live counts from `liveValidationSummary`, never from those public words, and refuses missing, repeated or unknown scenario ids.
-The open Live validation table starts Checked on both the merge card and the Markdown description, after any section ordered before it ("A section"), with Scenario, Result and Evidence columns; live is part of Result.
+Unless a runbook's description template draws the description instead (`docs/runbooks.md`, "Description template"), the open Live validation table starts Checked on both the merge card and the Markdown description, after any section ordered before it ("A section"), with Scenario, Result and Evidence columns; live is part of Result.
 Checked facts cover only checks and review outside those scenarios.
 The table is the app's default Live validation section ("A section"), and a runbook may redraw it.
 A merge card's Evidence cell opens the retained pictures in the picture viewer, and names each retained transcript by one line, its name and size, that opens it in the log reader over the card (`resources/card-sections/live-validation/`; `docs/card-authoring.md`, "Proof logs"): a transcript's text never rides the card.
@@ -2420,6 +2420,7 @@ Awaiting live validation and No running surface show their line without a table;
 A story prepared before acceptance must be prepared again before its merge card can show, while older-format stories and changes with no record keep their existing presentation.
 `verification` keeps commands, file names and counts behind How it was checked on both surfaces; nonempty unfinished work folds under Not done.
 The card keeps its risk radar; the pull request gives one line naming dimensions above low and folds the seven-row assessment.
+Under a description template the pull request carries only what the template draws; the merge card is unchanged.
 Empty required-action and unfinished sections, a frozen checks status and story/version stamps are absent.
 Authors never put code versions, hashes or revision numbers in prose, captions, alt text, verification or project text, even folded; this is instruction only, with no prose refusal or redaction.
 Capture versions and applicability remain retained data, never rendered on new stories.
@@ -2488,6 +2489,9 @@ A version-one story keeps its own drawing of its checked facts and lines.
 The home trims what each fills, so a template may end each item of a list with a line break.
 A record's section is drawn each time the home draws the merge card or the pull request (`recordSections`, `src/core/forge/recordSections.ts`), never saved in `cardSections`, because the card joins the record's kept files when it is drawn; a saved story keeps only the record's summary, `liveValidation`, and its own `checked` and `verification`, so a story saved before these files draws the same words.
 The home draws it first among the sections at its order, so a section with the same number follows it.
+
+A runbook that is on may instead supply the whole generated region of a version-two story's description (`descriptionTemplate`, `docs/runbooks.md`, "Description template"): `tieredPresentationMarkdown` fills it from the story's fields in place of the headings above, on every ordinary publication and on every host, so sections are drawn only if the template draws them; with none, the region is unchanged.
+An accepted repair, or a kept region, republishes the layout retained with the publication (`PresentationPublication.descriptionTemplate`, or for a batch the layout confirmed on the branch version, else the one its own pull request published, which sizes the attachments and draws the batch alike), the app's own included, so a repair never changes the words the captain approved.
 The pull request's data carries no kept files and no approvals, so no template can publish them.
 A runbook that is on replaces a record's section by declaring the record's id with `from` naming the record; that id belongs to the record, so a manifest declaring it without `from`, or `from` under another id, is invalid.
 The replacement draws at its own title, place and order; when its schema refuses the record's data, or its card holds a question, field or button other than the log reader's, or fails the card shape check, the app's own section draws instead, so the record is always shown.

@@ -11,6 +11,7 @@ import {
   readKeptCardSections,
   sectionDataRefusal,
 } from "../runbooks/cardSections";
+import type { DescriptionTemplateDefinition } from "../runbooks/descriptionTemplate";
 import appCardSections from "./appCardSections.generated.json" with { type: "json" };
 
 /**
@@ -18,7 +19,11 @@ import appCardSections from "./appCardSections.generated.json" with { type: "jso
  * section from, when one replaces the app's default (docs/forge.md, "A
  * section").
  */
-export type RecordSectionLookup = (id: CardSectionRecord) => CardSectionDefinition | undefined;
+export type RecordSectionLookup = {
+  (id: CardSectionRecord): CardSectionDefinition | undefined;
+  /** The description template a runbook that is on supplies for the pull request (docs/runbooks.md, "Description template"). */
+  description?: DescriptionTemplateDefinition;
+};
 
 let defaults: ReadonlyMap<string, CardSectionDefinition> | undefined;
 

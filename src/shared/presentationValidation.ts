@@ -1,6 +1,10 @@
 import type { ChangePresentation } from "./changePresentation";
 import { LIVE_VALIDATION_WORDS, type LiveValidation, type SameFiles } from "./liveValidation";
-import { type LiveValidationSummary, liveValidationSummary } from "./liveValidationSummary";
+import {
+  LIVE_VALIDATION_RESULT_WORDS,
+  type LiveValidationSummary,
+  liveValidationSummary,
+} from "./liveValidationSummary";
 
 /** Public words belong to the author; result, order, evidence and counts belong to the record. */
 export function presentationValidation(
@@ -25,14 +29,27 @@ export function presentationValidation(
     throw new Error(
       "Give one public validation row for every recorded scenario, with no missing, repeated or unknown ids.",
     );
+  // Until a review accepts the proof, no scenario has passed, whatever a run observed.
+  const awaiting = summary.label === LIVE_VALIDATION_WORDS.awaiting;
+  const gaps = summary.rows
+    .filter(
+      (row) =>
+        !row.supplementary && (awaiting || row.result !== LIVE_VALIDATION_RESULT_WORDS.passedLive),
+    )
+    .map(({ id, result }) => ({
+      id,
+      action: rows.find((item) => item.id === id)?.scenario ?? "",
+      result: awaiting ? summary.label : result,
+    }));
   if (
     [LIVE_VALIDATION_WORDS.noSurface, LIVE_VALIDATION_WORDS.awaiting].some(
       (label) => label === summary.label,
     )
   )
-    return { ...summary, rows: [] };
+    return { ...summary, rows: [], gaps };
   return {
     ...summary,
+    gaps,
     rows: summary.rows.map((row) => {
       const publicRow = rows.find((item) => item.id === row.id)!;
       return {

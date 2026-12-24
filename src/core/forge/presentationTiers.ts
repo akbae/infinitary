@@ -1,5 +1,6 @@
 import { TIERED_STORY_HEADINGS } from "@shared/cardHeadings";
 import type { ChangePresentation, RetainedPresentationMedia } from "@shared/changePresentation";
+import { changeRequestHost } from "@shared/forgeKinds";
 import { fillMapPart } from "@shared/mapPart";
 import {
   hostedPresentation,
@@ -7,8 +8,11 @@ import {
   presentationFormat,
 } from "@shared/presentationDestination";
 import { RISK_DIMENSIONS, RISK_WORDS } from "@shared/risk";
+import { fillSectionTemplate } from "@shared/sectionFill";
+import { neutralizePipelineAttestation } from "./pipelineAttestation";
 import { placed } from "./presentationSections";
 import {
+  escapeQuickActionLines,
   presentationHtmlText as html,
   presentationMarkdownText as md,
   presentationCommandMarkdown,
@@ -40,6 +44,55 @@ function riskLine(story: ChangePresentation): string {
  */
 function withRecordSections(story: ChangePresentation, records?: RecordSectionLookup) {
   return [...recordSections(story, records), ...(story.cardSections ?? [])];
+}
+
+/**
+ * What a runbook's description template draws (docs/runbooks.md,
+ * "Description template"). `pictures` is the story's views as the app's own
+ * description draws them, already escaped, so a template draws it with
+ * `{{{pictures}}}`; every other value is escaped as it is drawn.
+ */
+function descriptionData(story: ChangePresentation, pictures: string) {
+  const live = story.liveValidation;
+  return {
+    title: story.title,
+    why: story.why,
+    whatChanged: story.whatChanged,
+    before: story.before,
+    after: story.after,
+    pictures,
+    checked: (story.checked ?? []).map(({ check, result, method }) => ({
+      check,
+      result,
+      ...(method === undefined ? {} : { method }),
+    })),
+    verification: story.verification,
+    unfinished: story.unfinished,
+    risk: {
+      raised: RISK_DIMENSIONS.filter((key) => story.risk[key].level !== "low").map((key) => ({
+        label: RISK_WORDS[key].label,
+        level: story.risk[key].level,
+        why: story.risk[key].why,
+      })),
+      rows: RISK_DIMENSIONS.map((key) => ({
+        label: RISK_WORDS[key].label,
+        level: story.risk[key].level,
+        why: story.risk[key].why,
+      })),
+    },
+    ...(live
+      ? {
+          validation: {
+            label: live.label,
+            reason: live.reason,
+            ...(live.verdict === undefined ? {} : { verdict: live.verdict }),
+            ...(live.live === undefined ? {} : { live: live.live }),
+            ...(live.total === undefined ? {} : { total: live.total }),
+            gaps: live.gaps ?? [],
+          },
+        }
+      : {}),
+  };
 }
 
 export const CARD_ONLY_MEDIA_WORDS =
@@ -128,6 +181,23 @@ export function tieredPresentationMarkdown(
         .join("\n\n"),
     )
     .join("\n\n");
+  if (records?.description) {
+    const drawn = neutralizePipelineAttestation(
+      fillSectionTemplate(
+        records.description.template,
+        descriptionData(story, views),
+        md,
+        records.description.partials,
+      ).trim(),
+    );
+    // A line starting with a slash is a quick action on a host that runs them.
+    const region = changeRequestHost(host)?.quickActions ? escapeQuickActionLines(drawn) : drawn;
+    if (!region)
+      throw new Error(
+        "The description template drew nothing for this story. Make it always draw something, since the app finds its own description by what it wrote.",
+      );
+    return region;
+  }
   const at = placed(withRecordSections(story, records), "markdown");
   return [
     `## ${TIERED_STORY_HEADINGS[0]}`,

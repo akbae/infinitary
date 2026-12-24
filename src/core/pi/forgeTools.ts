@@ -150,7 +150,7 @@ export const STORY_FILES_RULE =
 
 export function prepareChangeStoryDescription(mode?: AppToolWordsMode): string {
   return [
-    "why one sentence; whatChanged 1-5 one-clause bullets of user gain; before and after one sentence each with measured numbers; checked 1-6 observed {check, result} facts outside recorded scenarios. With live validation, give one public validationRows [{id, scenario, evidence}] per scenario (app adds results/counts). Kept files open only on the merge card, never upload.",
+    "why one sentence; whatChanged 1-5 one-clause bullets of user gain; before and after one sentence each with measured numbers; checked 1-6 observed {check, result, method?} facts (method: how it was tested, for a runbook's description template) outside recorded scenarios. With live validation, give one public validationRows [{id, scenario, evidence}] per scenario (app adds results/counts). Kept files open only on the merge card, never upload.",
     "Optional sections (up to 8): {id, data} matching a runbook schema, or {title, place why|what-changed|before-after|checked|how-it-was-checked|heading, order?, body, text} (body HTML file like whatChangedPart; text 1-20 PR lines).",
     WHAT_CHANGED_PART_RULE,
     STORY_FILES_RULE,

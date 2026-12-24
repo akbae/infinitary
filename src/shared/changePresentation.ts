@@ -128,6 +128,8 @@ export function presentationCardFiles(story: {
 export const presentationCheckSchema = z.strictObject({
   check: words,
   result: words,
+  /** How it was tested, drawn only by a runbook's description template; the app's own layouts never show it. */
+  method: words.optional(),
 });
 export const presentationValidationRowSchema = z.strictObject({
   id: z.string(),
@@ -384,6 +386,8 @@ export type PresentationReceipt = {
   problem?: string;
   possibleOrphan?: boolean;
 };
+/** The text of the description template a publication drew from (docs/runbooks.md, "Description template"). */
+export type DescriptionTemplateSource = { template: string; partials: Record<string, string> };
 export type PresentationPublication = {
   revision: number;
   head: string;
@@ -391,6 +395,8 @@ export type PresentationPublication = {
   /** The exact generated region sent; surrounding human text is not owned by the app. */
   region: string;
   regionHash: string;
+  /** The runbook's template this region was drawn from; absent when the app's own layout drew it. */
+  descriptionTemplate?: DescriptionTemplateSource;
   /** The content the completion offer approved; the host's republication inherits it. */
   contentHash?: string;
   /**
@@ -420,6 +426,12 @@ export type PresentationCompletion = {
   revision: number;
   head: string;
   contentHash: string;
+  /**
+   * The layout a batch's confirmation drew its description from: the runbook's
+   * template, or null for the app's own. An accepted repair's confirmation
+   * keeps it, so the batch republishes the layout that was approved.
+   */
+  descriptionTemplate?: DescriptionTemplateSource | null;
   /**
    * The revision its author confirmed, when this one is the host's
    * confirmation of it at an accepted repair's version, words unchanged.

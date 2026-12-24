@@ -19,7 +19,7 @@
 
 type Node =
   | { kind: "text"; text: string }
-  | { kind: "value"; name: string }
+  | { kind: "value"; name: string; raw?: true }
   | { kind: "partial"; name: string }
   | { kind: "section"; name: string; inverted: boolean; literal?: string; body: Node[] };
 
@@ -30,7 +30,10 @@ const PARTIAL = /^[A-Za-z0-9_-]+$/;
 const TAG = /\{\{([\s\S]*?)\}\}/g;
 
 /** A template's tags parsed and balanced, or an error naming the first tag it cannot read. */
-export function parseSectionTemplate(text: string): SectionTemplate {
+export function parseSectionTemplate(
+  text: string,
+  options: { raw?: readonly string[] } = {},
+): SectionTemplate {
   const root: Node[] = [];
   const open: { node: Extract<Node, { kind: "section" }>; close: string }[] = [];
   const into = () => open.at(-1)?.node.body ?? root;
@@ -41,7 +44,15 @@ export function parseSectionTemplate(text: string): SectionTemplate {
     if (before.includes("{{")) throw new Error(`An unclosed tag starts at "${clip(before)}".`);
     if (before) into().push({ kind: "text", text: before });
     at = match.index + match[0].length;
-    const inside = (match[1] ?? "").trim();
+    let inside = (match[1] ?? "").trim();
+    // {{{name}}} draws a value the host already escaped; only a template read with `raw`, and only for the names it lists, may.
+    const raw =
+      Boolean(options.raw) && text.charAt(match.index + 2) === "{" && text.charAt(at) === "}";
+    if (raw) {
+      at += 1;
+      TAG.lastIndex = at;
+      inside = inside.replace(/^\{\s*/, "");
+    }
     const sigil = inside.charAt(0);
     if (sigil === ">") {
       const name = inside.slice(1).trim();
@@ -74,7 +85,9 @@ export function parseSectionTemplate(text: string): SectionTemplate {
       continue;
     }
     if (!NAME.test(inside)) throw new Error(`{{${inside}}} is not a tag this fill reads.`);
-    into().push({ kind: "value", name: inside });
+    if (raw && !options.raw?.includes(inside))
+      throw new Error(`{{{${inside}}}} is not a value this template may draw as written.`);
+    into().push({ kind: "value", name: inside, ...(raw ? { raw: true as const } : {}) });
   }
   const after = text.slice(at);
   if (after.includes("{{")) throw new Error(`An unclosed tag starts at "${clip(after)}".`);
@@ -181,7 +194,9 @@ export function fillSectionTemplate(
           case "text":
             return node.text;
           case "value":
-            return escapeText(shown(lookup(stack, node.name)));
+            return node.raw
+              ? shown(lookup(stack, node.name))
+              : escapeText(shown(lookup(stack, node.name)));
           case "partial": {
             const partial = partials.get(node.name);
             if (!partial) throw new Error(`{{>${node.name}}} names no partial file.`);

@@ -90920,6 +90920,28 @@
               "verdict": {
                 "type": "string"
               },
+              "gaps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "action",
+                    "result"
+                  ]
+                }
+              },
               "approvals": {
                 "type": "array",
                 "items": {
@@ -151000,6 +151022,11 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 4000
+                        },
+                        "method": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
                         }
                       },
                       "required": [
@@ -151066,6 +151093,28 @@
                       },
                       "verdict": {
                         "type": "string"
+                      },
+                      "gaps": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "action": {
+                              "type": "string"
+                            },
+                            "result": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "action",
+                            "result"
+                          ]
+                        }
                       },
                       "approvals": {
                         "type": "array",
@@ -152430,6 +152479,11 @@
                               "type": "string",
                               "minLength": 1,
                               "maxLength": 4000
+                            },
+                            "method": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4000
                             }
                           },
                           "required": [
@@ -152496,6 +152550,28 @@
                           },
                           "verdict": {
                             "type": "string"
+                          },
+                          "gaps": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "action": {
+                                  "type": "string"
+                                },
+                                "result": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "action",
+                                "result"
+                              ]
+                            }
                           },
                           "approvals": {
                             "type": "array",
