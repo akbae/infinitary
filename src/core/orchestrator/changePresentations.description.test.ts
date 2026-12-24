@@ -165,6 +165,32 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
     expect(member.region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
   });
 
+  it("saves the layout it checked when the runbook is edited while confirming", async () => {
+    const at = await arrange({ host });
+    await at.prepare();
+    const { books, personal } = descriptionRunbooks(HOUSE);
+    let reads = 0;
+    at.setTemplate(() => {
+      const drawn = books.descriptionTemplate();
+      if (reads++ === 0) edit(personal, "{{#unfinished}}{{.}}{{/unfinished}}");
+      return drawn;
+    });
+    await at.service.confirmBranch(TASK, 1, at.forge, BRANCH, "feat: share the change story");
+    const { region } = await at.service.batchRegion(TASK, BRANCH, HEAD, at.forge);
+    expect(region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
+  });
+
+  it("draws a confirmation saved with no layout as the app's own after a runbook is switched on", async () => {
+    const { at } = await published();
+    await at.prepare();
+    await at.service.confirmBranch(TASK, 1, at.forge, BRANCH, "feat: share the change story");
+    const { books } = descriptionRunbooks(HOUSE);
+    at.setTemplate(() => books.descriptionTemplate());
+    const { region } = await at.service.batchRegion(TASK, BRANCH, HEAD, at.forge);
+    expect(region).toContain("## Why");
+    expect(region).not.toContain("How tested");
+  });
+
   it("refuses a batch's confirmation of a template that draws nothing, with nothing uploaded", async () => {
     const { at } = await published("{{#unfinished}}{{.}}{{/unfinished}}");
     await at.prepare();

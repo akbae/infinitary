@@ -1026,7 +1026,8 @@ export class ChangePresentations {
       if (localPresentation(story.destination)) throw new Error(localStoryWords(named));
       if (!hostedPresentation(story.destination))
         throw new Error("A batch needs a host that keeps a description.");
-      this.assertBatchable(taskId, story, story.destination, forge);
+      const layout = this.options.descriptionTemplate?.(taskId) ?? null;
+      this.assertBatchable(taskId, story, story.destination, forge, layout);
       const released = await releaseClosedStoryPull(this.ledger(taskId, branch), forge);
       await this.validateCurrent(story, forge, branch);
       if (story.liveValidation?.verdict || this.proof.repairGate(taskId, story.head))
@@ -1039,7 +1040,7 @@ export class ChangePresentations {
           revision: named,
           head: story.head,
           contentHash: presentationContentHash(story),
-          descriptionTemplate: this.options.descriptionTemplate?.(taskId)?.source ?? null,
+          descriptionTemplate: layout?.source ?? null,
         },
       }));
       return { branch, headSha: story.head, url: null, title };
@@ -1057,6 +1058,7 @@ export class ChangePresentations {
     story: ChangePresentation,
     destination: HostedPresentationDestination,
     forge: Forge,
+    layout: DescriptionTemplateDefinition | null,
   ): void {
     const limit = presentationBodyLimit(presentationFormat(destination));
     const region = presentationMarkdown(
@@ -1069,7 +1071,7 @@ export class ChangePresentations {
         ]),
       ),
       "pending",
-      this.records(taskId),
+      this.records(taskId, layout),
     );
     const size = Array.from([story.projectText, region].filter(Boolean).join("\n\n")).length;
     if (size <= limit) return;
@@ -1105,18 +1107,13 @@ export class ChangePresentations {
         throw new Error("A batch needs a host that keeps a description.");
       await this.validatePrepared(story, forge, true);
       const { destination } = story;
-      // The layout confirmed on this branch version, or else the one its own pull request published, sizes and draws the batch.
-      const changeRecord = this.options.tasks.delivery.changePresentation(taskId, branch);
+      // The layout of the very record the story came from, as readyPresentation selects it; none saved is the app's own.
+      const changeRecord = this.ledger(taskId, branch, number);
       const layout =
-        changeRecord?.completion?.descriptionTemplate !== undefined
-          ? changeRecord.completion.descriptionTemplate
-          : changeRecord?.published
-            ? (changeRecord.published.descriptionTemplate ?? null)
-            : undefined;
-      const lookup = this.records(
-        taskId,
-        layout === undefined ? undefined : layout ? descriptionTemplateFromSource(layout) : null,
-      );
+        changeRecord.publication || changeRecord.published
+          ? changeRecord.published?.descriptionTemplate
+          : changeRecord.completion?.descriptionTemplate;
+      const lookup = this.records(taskId, layout ? descriptionTemplateFromSource(layout) : null);
       // The layout is drawn once before any attachment is sent, so a template that draws nothing stops here.
       presentationMarkdown(
         story,
