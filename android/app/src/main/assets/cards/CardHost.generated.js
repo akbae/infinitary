@@ -286790,6 +286790,12 @@ ${startersHtml()}`;
     live: number().int().nonnegative().optional(),
     total: number().int().nonnegative().optional(),
     verdict: string().optional(),
+    /**
+     * The required scenarios not passed live, in the author's public words,
+     * kept when the display rows are cleared for a missing or absent proof
+     * (`presentationValidation`), so a description template can name them.
+     */
+    gaps: array(object({ id: string(), action: string(), result: string() })).optional(),
     /** Private audit only; never published in forge Markdown. */
     approvals: array(object({ scenario: string(), source: string(), runs: number() })).optional(),
     rows: array(

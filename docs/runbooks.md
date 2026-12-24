@@ -164,8 +164,11 @@ It uses the same tags as a card section's template, with `{{{name}}}` as well, w
 A template that cannot be read, or whose partials are missing or loop, makes the runbook invalid with the reason, as a card section does.
 The first runbook that is on for the task's project and names one draws the generated region of the description each time it is published, in place of the app's own; the merge card, the story schema, project text outside the region, republishing on each push and picture upload do not change.
 With none, the description is byte for byte the app's own.
-Each value is escaped as Markdown text as it is drawn; the data is `title`; the lists `why`, `whatChanged`, `before`, `after`, `verification` and `unfinished`; `pictures`, the story's views drawn as the app draws them and so drawn with `{{{pictures}}}`; `checked`, a list of `check` and `result`; `risk.raised` and `risk.rows`, lists of `label`, `level` and `why`; and, when the task keeps a validation record, `validation` with `label`, `reason`, `verdict`, `live`, `total` and `gaps`, a list of the required scenarios not passed live, each with `id`, `action` and `result`.
-The template draws nothing else: the app's sections and required actions appear only if it draws them.
+Each value is escaped as Markdown text as it is drawn, except `{{{pictures}}}`, the only name a template may draw as written.
+The data is `title`; the lists `why`, `whatChanged`, `before`, `after`, `verification` and `unfinished`; `pictures`, the story's views drawn as the app draws them; `checked`, a list of `check`, `result` and `method`, the optional way the story's author says each was tested, which the app's own layouts never show; `risk.raised` and `risk.rows`, lists of `label`, `level` and `why`; and, when the task keeps a validation record, `validation` with `label`, `reason`, `verdict`, `live`, `total` and `gaps`, a list of the required scenarios not passed live in the author's public words, each with `id`, `action` and `result`, kept also while the app's own table shows none.
+The template draws only these: the app's sections and the story's required actions are the app's own layout's, so they appear in the description only under it.
+A line of the drawn region that starts with a slash is escaped on a host that runs quick actions, the app's attestation marker is made inert, and a template that draws nothing for a story is refused before anything is sent.
+The template a publication drew from is kept with it, so an accepted repair republishes the same words after the runbook is edited or switched off.
 
 ## Reader offers
 

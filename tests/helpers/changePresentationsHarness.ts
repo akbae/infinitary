@@ -11,6 +11,7 @@ import { onTestFinished, vi } from "vitest";
 import type { Forge, ForgeChange } from "../../src/core/forge";
 import { ChangePresentations } from "../../src/core/orchestrator/changePresentations";
 import { stageChangePresentation } from "../../src/core/pi/changePresentation";
+import type { DescriptionTemplateDefinition } from "../../src/core/runbooks/descriptionTemplate";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -148,12 +149,14 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
   const readHead = vi.fn(async () => head);
   // Read the same map part shipped to the app.
   const runbooks = bundledRunbooks();
+  let template: DescriptionTemplateDefinition | undefined;
   const create = () =>
     new ChangePresentations({
       tasks,
       mediaDir: () => media,
       head: readHead,
       mapPart: () => runbooks.mapPart(),
+      descriptionTemplate: () => template,
     });
   let service = create();
   return {
@@ -182,6 +185,10 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
     },
     set change(value: ForgeChange | null) {
       change = value;
+    },
+    /** The description template the project's runbook supplies now; undefined switches it off. */
+    setTemplate(value: DescriptionTemplateDefinition | undefined) {
+      template = value;
     },
     setHead(value: string) {
       head = value;

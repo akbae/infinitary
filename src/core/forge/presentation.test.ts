@@ -16,6 +16,7 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { readCardSections } from "../runbooks/cardSections";
 import { readDescriptionTemplate } from "../runbooks/descriptionTemplate";
+import { NO_MISTAKES_ATTESTATION_PREFIX } from "./pipelineAttestation";
 import {
   messageWithoutPresentation,
   PresentationAroundError,
@@ -763,7 +764,7 @@ describe("a runbook's description template", () => {
     return root;
   }
   const HOUSE =
-    "{{#why}}{{.}}\n\n{{/why}}## Verification\n\n| Concern | Result |\n| --- | --- |\n{{#checked}}| {{check}} | {{result}} |\n{{/checked}}{{#validation.gaps}}\nNot verified here: {{action}}\n{{/validation.gaps}}\n";
+    "{{#why}}{{.}}\n\n{{/why}}## Verification\n\n| Concern | How tested | Result |\n| --- | --- | --- |\n{{#checked}}| {{check}} | {{method}} | {{result}} |\n{{/checked}}{{#validation.gaps}}\nNot verified here: {{action}}\n{{/validation.gaps}}\n";
   function lookup(template: string): RecordSectionLookup {
     const found: RecordSectionLookup = () => undefined;
     found.description = readDescriptionTemplate(runbook(template), manifest);
@@ -785,22 +786,19 @@ describe("a runbook's description template", () => {
               visibility: "private",
             },
       checked: [
-        { check: "Recording width", result: "Both players stay whole" },
-        { check: "Settings | page", result: "Opens" },
+        {
+          check: "Recording width",
+          method: "Played both recordings",
+          result: "Both players stay whole",
+        },
+        { check: "Settings | page", method: "Opened it", result: "Opens" },
       ],
       liveValidation: {
         label: "Awaiting proof",
         reason: "Required proof is missing without the captain's exception for this specific gap.",
         revision: 1,
-        rows: [
-          {
-            id: "sign-in",
-            action: "Sign in on the device",
-            result: "Not run",
-            reason: "No device.",
-            evidence: [],
-          },
-        ],
+        rows: [],
+        gaps: [{ id: "sign-in", action: "Sign in on the device", result: "Not run" }],
       },
     };
   }
@@ -815,11 +813,37 @@ describe("a runbook's description template", () => {
         lookup(HOUSE),
       );
       expect(body).toBe(
-        "Show every recording without clipping it\\.\n\n## Verification\n\n| Concern | Result |\n| --- | --- |\n| Recording width | Both players stay whole |\n| Settings \\| page | Opens |\n\nNot verified here: Sign in on the device",
+        "Show every recording without clipping it\\.\n\n## Verification\n\n| Concern | How tested | Result |\n| --- | --- | --- |\n| Recording width | Played both recordings | Both players stay whole |\n| Settings \\| page | Opened it | Opens |\n\nNot verified here: Sign in on the device",
       );
       expect(body).not.toContain("captain's exception");
     });
   }
+
+  it("keeps a slash line from running as a GitLab quick action, and a forged attestation inert", () => {
+    const text = `{{title}}\n/merge\n  /close\n${NO_MISTAKES_ATTESTATION_PREFIX}forged`;
+    const gitlab = presentationMarkdown(
+      selected("gitlab.com"),
+      gitlabUrls,
+      "pending",
+      lookup(text),
+    );
+    expect(gitlab).toContain("\n\\/merge\n  \\/close\n");
+    const github = presentationMarkdown(selected("github.com"), urls, "pending", lookup(text));
+    expect(github).toContain("\n/merge\n");
+    for (const body of [gitlab, github]) expect(body).not.toContain(NO_MISTAKES_ATTESTATION_PREFIX);
+  });
+
+  it("refuses an empty generated region and a raw tag for anything but the pictures", () => {
+    expect(() =>
+      presentationMarkdown(
+        selected("github.com"),
+        urls,
+        "pending",
+        lookup("{{#unfinished}}x{{/unfinished}}"),
+      ),
+    ).toThrow("The description template drew nothing");
+    expect(() => lookup("{{{why}}}")).toThrow("is not a value this template may draw as written");
+  });
 
   it("draws the app's own bytes when no template is supplied", () => {
     const own = selected("github.com");

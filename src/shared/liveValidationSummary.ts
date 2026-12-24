@@ -32,6 +32,12 @@ export const liveValidationSummarySchema = z.object({
   live: z.number().int().nonnegative().optional(),
   total: z.number().int().nonnegative().optional(),
   verdict: z.string().optional(),
+  /**
+   * The required scenarios not passed live, in the author's public words,
+   * kept when the display rows are cleared for a missing or absent proof
+   * (`presentationValidation`), so a description template can name them.
+   */
+  gaps: z.array(z.object({ id: z.string(), action: z.string(), result: z.string() })).optional(),
   /** Private audit only; never published in forge Markdown. */
   approvals: z
     .array(z.object({ scenario: z.string(), source: z.string(), runs: z.number() }))

@@ -58,7 +58,10 @@ import {
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
 import type { StagedChangePresentation } from "../pi/changePresentation";
-import type { DescriptionTemplateDefinition } from "../runbooks/descriptionTemplate";
+import {
+  type DescriptionTemplateDefinition,
+  descriptionTemplateFromSource,
+} from "../runbooks/descriptionTemplate";
 import { type StoryRequest, storyLedgers, storyNumberOf } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
 import type { TaskService } from "../tasks/taskService";
@@ -592,6 +595,13 @@ export class ChangePresentations {
     this.renameFor(story, ledger, existing, forge, title);
     const previousRegion =
       recovery?.replaceRegion ?? ledger.reconciled?.region ?? ledger.published?.region;
+    // An accepted repair republishes the words the approval covered, so it keeps the template then used.
+    const keptTemplate = ledger.published?.descriptionTemplate;
+    const description =
+      inherited || kept
+        ? keptTemplate && descriptionTemplateFromSource(keptTemplate)
+        : this.options.descriptionTemplate?.(taskId);
+    const lookup = this.records(taskId, description);
     if (opening?.record && !ledger.pipelineRecord) {
       this.options.tasks.delivery.updateChangePresentation(
         taskId,
@@ -675,7 +685,7 @@ export class ChangePresentations {
               ]),
             ),
             existing ? checks : "pending",
-            this.records(taskId),
+            lookup,
           ),
         ),
       existing,
@@ -686,9 +696,7 @@ export class ChangePresentations {
     await this.validateCurrent(story, forge, branch, remoteOnly);
     const region =
       kept?.region ??
-      attested(
-        presentationMarkdown(story, urls, existing ? checks : "pending", this.records(taskId)),
-      );
+      attested(presentationMarkdown(story, urls, existing ? checks : "pending", lookup));
     const fresh = await forge.changeFor(branch, which);
     if (existing?.number !== fresh?.number)
       throw new Error(`The ${words.change} changed during publication. Read it again.`);
@@ -712,6 +720,7 @@ export class ChangePresentations {
       state: "sending",
       region,
       regionHash: hash(region),
+      ...(description ? { descriptionTemplate: description.source } : {}),
       contentHash: inherited?.contentHash ?? kept?.contentHash ?? presentationContentHash(story),
       ...(inherited
         ? { refreshOf: inherited.refreshOf }
@@ -1100,9 +1109,14 @@ export class ChangePresentations {
   }
 
   /** The runbooks' sections for the host's records, read at each draw (`RecordSectionLookup`). */
-  private records(taskId: string): RecordSectionLookup {
+  private records(
+    taskId: string,
+    description: DescriptionTemplateDefinition | undefined = this.options.descriptionTemplate?.(
+      taskId,
+    ),
+  ): RecordSectionLookup {
     const lookup: RecordSectionLookup = (id) => this.options.cardSection?.(taskId, id);
-    lookup.description = this.options.descriptionTemplate?.(taskId);
+    lookup.description = description;
     return lookup;
   }
 

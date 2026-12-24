@@ -1598,6 +1598,7 @@ describe("public validation table", () => {
       live: 1,
       total: 1,
       verdict: "go",
+      gaps: [],
       rows: [
         {
           id: scenario.id,
@@ -1641,6 +1642,10 @@ describe("public validation table", () => {
     const summary = presentationValidation(run(plan()), head, publicRows)!;
     expect(summary.label).toBe("Awaiting live validation");
     expect(summary.rows).toEqual([]);
+    // A description template still names what has no proof yet, in the author's words.
+    expect(summary.gaps).toEqual([
+      { id: scenario.id, action: "Close a card by keyboard", result: "Awaiting live validation" },
+    ]);
     expect(validationMarkdown(summary)).not.toContain("| Scenario |");
     expect(pipelineAttestationSection(head, summary)).not.toContain('"live_validation"');
   });
@@ -1654,6 +1659,13 @@ describe("public validation table", () => {
       rows: [{ result: "Accepted without live proof" }],
     });
     expect(summary.rows[0]?.reason).toMatch(/^Accepted without live proof/);
+    expect(summary.gaps).toEqual([
+      {
+        id: scenario.id,
+        action: "Close a card by keyboard",
+        result: "Accepted without live proof",
+      },
+    ]);
     expect(validationMarkdown(summary)).not.toContain("✅");
   });
   it("keeps no-surface and no-record changes distinct", () => {

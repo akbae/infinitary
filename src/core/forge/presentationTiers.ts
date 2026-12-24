@@ -1,6 +1,5 @@
 import { TIERED_STORY_HEADINGS } from "@shared/cardHeadings";
 import type { ChangePresentation, RetainedPresentationMedia } from "@shared/changePresentation";
-import { LIVE_VALIDATION_RESULT_WORDS } from "@shared/liveValidationSummary";
 import { fillMapPart } from "@shared/mapPart";
 import {
   hostedPresentation,
@@ -9,6 +8,7 @@ import {
 } from "@shared/presentationDestination";
 import { RISK_DIMENSIONS, RISK_WORDS } from "@shared/risk";
 import { fillSectionTemplate } from "@shared/sectionFill";
+import { neutralizePipelineAttestation } from "./pipelineAttestation";
 import { placed } from "./presentationSections";
 import {
   presentationHtmlText as html,
@@ -59,7 +59,11 @@ function descriptionData(story: ChangePresentation, pictures: string) {
     before: story.before,
     after: story.after,
     pictures,
-    checked: (story.checked ?? []).map(({ check, result }) => ({ check, result })),
+    checked: (story.checked ?? []).map(({ check, result, method }) => ({
+      check,
+      result,
+      ...(method === undefined ? {} : { method }),
+    })),
     verification: story.verification,
     unfinished: story.unfinished,
     risk: {
@@ -82,12 +86,7 @@ function descriptionData(story: ChangePresentation, pictures: string) {
             ...(live.verdict === undefined ? {} : { verdict: live.verdict }),
             ...(live.live === undefined ? {} : { live: live.live }),
             ...(live.total === undefined ? {} : { total: live.total }),
-            gaps: live.rows
-              .filter(
-                (row) =>
-                  !row.supplementary && row.result !== LIVE_VALIDATION_RESULT_WORDS.passedLive,
-              )
-              .map(({ id, action, result }) => ({ id, action, result })),
+            gaps: live.gaps ?? [],
           },
         }
       : {}),
@@ -180,13 +179,23 @@ export function tieredPresentationMarkdown(
         .join("\n\n"),
     )
     .join("\n\n");
-  if (records?.description)
-    return fillSectionTemplate(
-      records.description.template,
-      descriptionData(story, views),
-      md,
-      records.description.partials,
-    ).trim();
+  if (records?.description) {
+    const drawn = neutralizePipelineAttestation(
+      fillSectionTemplate(
+        records.description.template,
+        descriptionData(story, views),
+        md,
+        records.description.partials,
+      ).trim(),
+    );
+    // A line starting with a slash is a quick action on a host that runs them.
+    const region = host === "github" ? drawn : drawn.replace(/^([ \t]*)\//gm, "$1\\/");
+    if (!region)
+      throw new Error(
+        "The description template drew nothing for this story. Make it always draw something, since the app finds its own description by what it wrote.",
+      );
+    return region;
+  }
   const at = placed(withRecordSections(story, records), "markdown");
   return [
     `## ${TIERED_STORY_HEADINGS[0]}`,

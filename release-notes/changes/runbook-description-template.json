@@ -1,9 +1,15 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "runbook-description-template",
-      "reason": "A runbook author can now supply the pull request description's layout in the runbook's own files; no built-in runbook uses it, so nothing a person sees in the app changes."
+      "kind": "feature",
+      "area": "cards",
+      "title": "A runbook can write your pull request descriptions in your own layout",
+      "body": "A runbook you turn on for a project can now supply the layout of the description the app publishes on the pull request, such as one sentence and a table of what was tested. A story's checks can also say how each was tested. Projects with no such runbook keep the layout they have today.",
+      "noPicture": "A runbook's own files shape the description on the host; no screen of the app changes.",
+      "noDocsSite": "No docs site page covers writing runbooks; the repository's runbook notes hold the new section.",
+      "provenance": { "origin": "change" }
     }
-  ]
+  ],
+  "exclusions": []
 }

@@ -32,7 +32,7 @@ const TAG = /\{\{([\s\S]*?)\}\}/g;
 /** A template's tags parsed and balanced, or an error naming the first tag it cannot read. */
 export function parseSectionTemplate(
   text: string,
-  options: { raw?: boolean } = {},
+  options: { raw?: readonly string[] } = {},
 ): SectionTemplate {
   const root: Node[] = [];
   const open: { node: Extract<Node, { kind: "section" }>; close: string }[] = [];
@@ -45,8 +45,9 @@ export function parseSectionTemplate(
     if (before) into().push({ kind: "text", text: before });
     at = match.index + match[0].length;
     let inside = (match[1] ?? "").trim();
-    // {{{name}}} draws a value the host already escaped; only a template read with `raw` may.
-    const raw = options.raw && text.charAt(match.index + 2) === "{" && text.charAt(at) === "}";
+    // {{{name}}} draws a value the host already escaped; only a template read with `raw`, and only for the names it lists, may.
+    const raw =
+      Boolean(options.raw) && text.charAt(match.index + 2) === "{" && text.charAt(at) === "}";
     if (raw) {
       at += 1;
       TAG.lastIndex = at;
@@ -84,6 +85,8 @@ export function parseSectionTemplate(
       continue;
     }
     if (!NAME.test(inside)) throw new Error(`{{${inside}}} is not a tag this fill reads.`);
+    if (raw && !options.raw?.includes(inside))
+      throw new Error(`{{{${inside}}}} is not a value this template may draw as written.`);
     into().push({ kind: "value", name: inside, ...(raw ? { raw: true as const } : {}) });
   }
   const after = text.slice(at);
