@@ -40,6 +40,7 @@ import {
 } from "./runCommand";
 import { startedByAgent, takeRunAgentMark } from "./runEnvironment";
 import { readRunStatus } from "./runStatus";
+import { isWindowlessLaunch } from "./windowlessLaunch";
 
 /**
  * Infinitary started by a command (docs/run.md; INF-1228's approved plan,
@@ -1310,5 +1311,16 @@ describe("following the installed app", () => {
     expect(updated).toHaveBeenCalledTimes(1);
     vi.advanceTimersByTime(180_000);
     expect(updated).toHaveBeenCalledTimes(1);
+  });
+
+  // INFI-37: a launchd starter's refused `run` raised the window every 10 seconds.
+  it("treats a start with no window as raising nothing, from a packaged copy or from source, and a person's launch as raising", () => {
+    const app = "/Applications/Infinitary.app/Contents/MacOS/Infinitary";
+    expect(isWindowlessLaunch([app, "run"])).toBe(true);
+    expect(isWindowlessLaunch(["/x/electron", "/src/out/main/index.js", "run"])).toBe(true);
+    expect(isWindowlessLaunch([app, "--no-sandbox", "status"])).toBe(true);
+    expect(isWindowlessLaunch([app])).toBe(false);
+    expect(isWindowlessLaunch(["/x/electron", "/src/out/main/index.js"])).toBe(false);
+    expect(isWindowlessLaunch([app, "-psn_0_12345"])).toBe(false);
   });
 });
