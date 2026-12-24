@@ -122,7 +122,11 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
   });
 
   it("refuses a template that draws nothing, or only the project text, before any upload", async () => {
-    for (const template of ["{{#unfinished}}{{.}}{{/unfinished}}", "Closes #24"]) {
+    for (const template of [
+      "{{#unfinished}}{{.}}{{/unfinished}}",
+      "Closes #24",
+      "Closes #24\n\nCloses #24",
+    ]) {
       const { at } = await published(template);
       await at.prepare();
       await expect(at.publish()).rejects.toThrow(/drew nothing|also stand elsewhere/);
@@ -138,24 +142,35 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
     expect(change.body).not.toContain(NO_MISTAKES_ATTESTATION_PREFIX);
   });
 
-  it("draws a batch's story from the template, refuses an empty one before any upload, and keeps the approved one on repair", async () => {
+  it("draws a batch's story from the layout confirmed on the branch, not the runbook's later edit", async () => {
     const { at, personal } = await published(HOUSE);
     await at.prepare();
     await at.service.confirmBranch(TASK, 1, at.forge, BRANCH, "feat: share the change story");
-    edit(personal, "{{#unfinished}}{{.}}{{/unfinished}}");
-    await expect(at.service.batchRegion(TASK, BRANCH, HEAD, at.forge)).rejects.toThrow(
-      "drew nothing",
-    );
-    expect(at.upload).not.toHaveBeenCalled();
-
-    edit(personal, HOUSE);
+    edit(personal, "Edited: {{title}}");
     const first = await at.service.batchRegion(TASK, BRANCH, HEAD, at.forge);
     expect(first.region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
 
-    edit(personal, "Edited: {{title}}");
     at.setHead(PUSHED);
     await at.service.confirmRepairedBranch(TASK, BRANCH, (head) => head === HEAD, PUSHED, at.forge);
     const repaired = await at.service.batchRegion(TASK, BRANCH, PUSHED, at.forge);
     expect(repaired.region).toBe(first.region);
+  });
+
+  it("draws a batch member that already has a pull request from the layout that pull request published", async () => {
+    const { at, personal } = await published(HOUSE);
+    await at.prepare();
+    await at.publish();
+    edit(personal, "Edited: {{title}}");
+    const member = await at.service.batchRegion(TASK, BRANCH, HEAD, at.forge, at.change?.number);
+    expect(member.region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
+  });
+
+  it("refuses a batch's confirmation of a template that draws nothing, with nothing uploaded", async () => {
+    const { at } = await published("{{#unfinished}}{{.}}{{/unfinished}}");
+    await at.prepare();
+    await expect(
+      at.service.confirmBranch(TASK, 1, at.forge, BRANCH, "feat: share the change story"),
+    ).rejects.toThrow("drew nothing");
+    expect(at.upload).not.toHaveBeenCalled();
   });
 });

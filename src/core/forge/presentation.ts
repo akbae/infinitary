@@ -321,6 +321,11 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
 /** A host's web editor changes line endings, not the person's words. */
 export const presentationLines = (text: string): string => text.replaceAll("\r\n", "\n");
 
+export const standsOnce = (body: string, text: string): boolean => {
+  const at = body.indexOf(text);
+  return at >= 0 && body.indexOf(text, at + 1) < 0;
+};
+
 /**
  * The texts the app itself wrote as a change's story, from its saved
  * publications (`PresentationPublication.region`): how the app finds its
@@ -340,10 +345,7 @@ function presentationBounds(
   taskId: string,
   written: WrittenStories,
 ): { first: number; end: number } | undefined {
-  const once = (text: string, from = 0) => {
-    const at = body.indexOf(text, from);
-    return at >= 0 && body.indexOf(text, at + 1) < 0 ? at : -1;
-  };
+  const once = (text: string) => (standsOnce(body, text) ? body.indexOf(text) : -1);
   const regions = written.flatMap((text) => (text ? [presentationLines(text)] : []));
   for (const region of regions) {
     const first = once(region);

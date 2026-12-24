@@ -53,6 +53,7 @@ import {
   replaceAroundPresentation,
   replacePresentationRegion,
   sameAroundPresentation,
+  standsOnce,
   storyAlone,
   type WhichChange,
 } from "../forge";
@@ -666,7 +667,7 @@ export class ChangePresentations {
       const body = outside
         ? `${neutralizePipelineAttestation(outside.above)}${region}${neutralizePipelineAttestation(outside.below)}`
         : changed;
-      if (description && presentationLines(body).split(presentationLines(region)).length !== 2)
+      if (description && !standsOnce(presentationLines(body), presentationLines(region)))
         // i18n-exempt: served to the crewmate as a tool answer
         throw new Error(
           `The description template drew words that also stand elsewhere in the ${words.change} description, so the app could not find its own on the next push. Make the template's output differ from the project text.`,
@@ -1104,15 +1105,17 @@ export class ChangePresentations {
         throw new Error("A batch needs a host that keeps a description.");
       await this.validatePrepared(story, forge, true);
       const { destination } = story;
-      // An accepted repair's confirmation keeps the layout its batch approved.
-      const completion = this.options.tasks.delivery.changePresentation(taskId, branch)?.completion;
+      // The layout confirmed on this branch version, or else the one its own pull request published, sizes and draws the batch.
+      const changeRecord = this.options.tasks.delivery.changePresentation(taskId, branch);
+      const layout =
+        changeRecord?.completion?.descriptionTemplate !== undefined
+          ? changeRecord.completion.descriptionTemplate
+          : changeRecord?.published
+            ? (changeRecord.published.descriptionTemplate ?? null)
+            : undefined;
       const lookup = this.records(
         taskId,
-        completion?.refreshOf === undefined
-          ? undefined
-          : completion.descriptionTemplate
-            ? descriptionTemplateFromSource(completion.descriptionTemplate)
-            : null,
+        layout === undefined ? undefined : layout ? descriptionTemplateFromSource(layout) : null,
       );
       // The layout is drawn once before any attachment is sent, so a template that draws nothing stops here.
       presentationMarkdown(
