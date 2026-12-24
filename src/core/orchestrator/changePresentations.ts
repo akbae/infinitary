@@ -1099,20 +1099,18 @@ export class ChangePresentations {
     number?: number,
   ): Promise<{ story: ChangePresentation; region: string }> {
     return this.serial(taskId, async () => {
-      const story = await this.atWidenedAudience(
-        this.publishedStory(taskId, branch, head, undefined, number),
-        forge,
-      );
-      if (!hostedPresentation(story.destination))
-        throw new Error("A batch needs a host that keeps a description.");
-      await this.validatePrepared(story, forge, true);
-      const { destination } = story;
-      // The layout of the very record the story came from, as readyPresentation selects it; none saved is the app's own.
+      const selected = this.publishedStory(taskId, branch, head, undefined, number);
+      // Read with the story in one synchronous step, so a request selected during the awaits below cannot change the layout; none saved is the app's own.
       const changeRecord = this.ledger(taskId, branch, number);
       const layout =
         changeRecord.publication || changeRecord.published
           ? changeRecord.published?.descriptionTemplate
           : changeRecord.completion?.descriptionTemplate;
+      const story = await this.atWidenedAudience(selected, forge);
+      if (!hostedPresentation(story.destination))
+        throw new Error("A batch needs a host that keeps a description.");
+      await this.validatePrepared(story, forge, true);
+      const { destination } = story;
       const lookup = this.records(taskId, layout ? descriptionTemplateFromSource(layout) : null);
       // The layout is drawn once before any attachment is sent, so a template that draws nothing stops here.
       presentationMarkdown(

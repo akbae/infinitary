@@ -165,6 +165,31 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
     expect(member.region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
   });
 
+  it("draws a batch member with the layout read alongside its story, though the ledger changes during the host reads", async () => {
+    const { at } = await published(HOUSE);
+    await at.prepare();
+    await at.publish();
+    const attachments = at.forge.attachments;
+    if (!attachments) throw new Error("The stand-in keeps attachments");
+    const read = attachments.destination;
+    attachments.destination = async (...args) => {
+      at.tasks.delivery.updateChangePresentation(
+        TASK,
+        (record) => {
+          const kept = record ?? { revisions: [], receipts: [] };
+          return {
+            ...kept,
+            published: kept.published && { ...kept.published, descriptionTemplate: undefined },
+          };
+        },
+        BRANCH,
+      );
+      return read(...args);
+    };
+    const { region } = await at.service.batchRegion(TASK, BRANCH, HEAD, at.forge);
+    expect(region).toBe(HOUSE_BODY.replace("Closes #24\n\n", ""));
+  });
+
   it("saves the layout it checked when the runbook is edited while confirming", async () => {
     const at = await arrange({ host });
     await at.prepare();
