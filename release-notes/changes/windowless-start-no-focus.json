@@ -6,6 +6,7 @@
       "area": "other",
       "title": "A background start no longer pulls Infinitary's window to the front",
       "body": "When another copy of Infinitary started in the background with no window, such as a login starter that kept restarting, your open window came forward and took focus each time. It now stays where it is. Opening Infinitary yourself still brings the window forward.",
+      "noPicture": "The fix stops the window moving focus when a background start is refused, so no view changes.",
       "provenance": { "origin": "change" }
     }
   ],
