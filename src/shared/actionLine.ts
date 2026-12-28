@@ -107,7 +107,7 @@ type ActionLineBase = {
     args: readonly unknown[],
     result: unknown,
     before: unknown,
-    actor: ActionActor,
+    actor?: ActionActor,
   ) => Record<string, unknown> | null;
   /**
    * A `trailOf` line whose act changes one setting of several (an

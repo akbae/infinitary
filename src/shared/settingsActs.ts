@@ -127,7 +127,7 @@ export const settingsActs = {
     },
     trailOf: (_args, result, before, actor) => {
       const { step } = before as HomeUpdate;
-      return actor.kind === "firstmate" &&
+      return actor?.kind === "firstmate" &&
         (step === "offered" || step === "failed") &&
         UPDATE_STARTED_STEPS.includes((result as HomeUpdate).step)
         ? { words: (actor.evidence ?? "").trim().slice(0, 200) }
