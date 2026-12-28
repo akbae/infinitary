@@ -1231,7 +1231,7 @@
     <string name="cardRequiredActionTerminalRanHere">It ran on %1$s at your press, with no terminal, and exited with status %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Run in Terminal</string>
     <string name="cardRequiredActionTerminalRunHere">Run it on %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer\'s own screen stays out of reach.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer\'s own screen stays out of reach.</string>
     <string name="cardRequiredActionTerminalRunning">Running on %1$s at your press, with no terminal. Stop ends it.</string>
     <string name="cardRequiredActionTerminalRunningNote">The command runs with no terminal. Stop ends it.</string>
     <string name="cardRequiredActionTerminalStop">Stop</string>

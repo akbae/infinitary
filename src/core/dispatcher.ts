@@ -30,6 +30,7 @@ import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
 import {
   asAView,
+  asHomeWindow,
   askedFromAView,
   askingView,
   askingViewActor,
@@ -1652,6 +1653,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     const answer = isCaptainInput(channel, actor)
       ? () => services.captainPlaces.during(routed)
       : routed;
+    if (actor?.kind === "captain" && actor.homeWindow) return asHomeWindow(answer);
     return actor?.kind === "captain" && actor.view
       ? asAView(answer, {
           view: actor.view,

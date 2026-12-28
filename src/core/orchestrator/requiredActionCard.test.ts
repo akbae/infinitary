@@ -98,8 +98,8 @@ describe("a terminal step's card", () => {
       "defer",
       "failed",
       "confirm",
-      `${REQUIRED_ACTION_RUN_HERE}3-this-mac`,
-      `${REQUIRED_ACTION_RUN_HERE}3-dev-1`,
+      `${REQUIRED_ACTION_RUN_HERE}3-0-this-mac`,
+      `${REQUIRED_ACTION_RUN_HERE}3-0-dev-1`,
       REQUIRED_ACTION_TERMINAL,
     ]);
   });
@@ -119,9 +119,10 @@ describe("a terminal step's card", () => {
         generation: 3,
         on: ["this-mac", "dev-1"],
         computer: "dev-1",
+        offer: 0,
       }),
     });
-    expect(body).toContain("It cannot answer a terminal prompt");
+    expect(body).toContain("terminal input ends at once");
   });
 
   it("draws Stop, and no Run it on, while a run with no terminal is out", () => {
@@ -172,12 +173,12 @@ describe("a terminal step's card as each window and phone reads it", () => {
     [
       "a window on another computer",
       { reads: true, here: ["dev-9"], runs: true },
-      ["confirm", "run-it-on-3-this-mac", "run-it-on-3-dev-1"],
+      ["confirm", "run-it-on-3-0-this-mac", "run-it-on-3-0-dev-1"],
     ],
     [
       "a phone",
       { reads: false, here: [], runs: true },
-      ["confirm", "run-it-on-3-this-mac", "run-it-on-3-dev-1"],
+      ["confirm", "run-it-on-3-0-this-mac", "run-it-on-3-0-dev-1"],
     ],
     [
       "a window from before Run it on a computer",

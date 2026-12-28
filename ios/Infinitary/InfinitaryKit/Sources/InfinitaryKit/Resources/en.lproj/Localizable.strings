@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "It ran on %1$@ at your press, with no terminal, and exited with status %2$@.";
 "cardRequiredActionTerminalRun" = "Run in Terminal";
 "cardRequiredActionTerminalRunHere" = "Run it on %1$@";
-"cardRequiredActionTerminalRunHereNote" = "A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer's own screen stays out of reach.";
+"cardRequiredActionTerminalRunHereNote" = "A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.";
 "cardRequiredActionTerminalRunning" = "Running on %1$@ at your press, with no terminal. Stop ends it.";
 "cardRequiredActionTerminalRunningNote" = "The command runs with no terminal. Stop ends it.";
 "cardRequiredActionTerminalStop" = "Stop";

@@ -53,7 +53,7 @@ export type TerminalStepsHost = {
   mayPress: () => boolean;
   /** Opens the step on the home, or sends the order to a computer that runs work. */
   open: (computerId: string, run: TerminalStepRun) => Promise<TerminalStepResult>;
-  /** Ends a run with no terminal on the home, or sends the order to the computer that holds it; false when that computer holds no such run. */
+  /** Ends a run with no terminal on the home, or sends the order to the computer that holds it; true only once that computer holds no live run of it. */
   stop: (computerId: string, runId: string) => Promise<boolean>;
   /** Tells the first mate a run that did not complete the step. */
   tell: (wake: TypedWake) => void;
@@ -76,6 +76,8 @@ export class TerminalSteps {
   >();
   /** Runs with no terminal the captain pressed Stop on, whose end is then theirs. */
   private readonly stopped = new Set<string>();
+  /** Runs a confirmed Stop already closed out, whose own late result then says nothing. */
+  private readonly finalized = new Set<string>();
 
   constructor(private readonly host: TerminalStepsHost) {}
 
@@ -140,7 +142,7 @@ export class TerminalSteps {
       terminal.on.join("\n") !== press.on.join("\n")
     )
       return { refused: "changed" };
-    const open = this.running.get(press.task);
+    const open = this.running.get(press.task) ?? action.opened;
     if (open)
       return {
         refused: "words",
@@ -226,7 +228,8 @@ export class TerminalSteps {
     } finally {
       this.running.delete(taskId);
     }
-    if (unattended && result.status === "unknown" && !this.stopped.has(run.runId)) {
+    if (this.finalized.delete(run.runId)) return;
+    if (unattended && result.status === "unknown") {
       this.unresolved(taskId, action, computerId);
       return;
     }
@@ -253,7 +256,12 @@ export class TerminalSteps {
   ): TerminalStepRefusal | undefined {
     const press = this.runPress(arg);
     const shown = press && this.shown(press, cardTaskId);
-    if (!press || !shown?.terminal.on.includes(press.computer)) return { refused: "changed" };
+    if (
+      !press ||
+      !shown?.terminal.on.includes(press.computer) ||
+      (shown.action.ended ?? 0) !== press.offer
+    )
+      return { refused: "changed" };
     if (!this.host.mayPress())
       return { refused: "words", words: m.cardRequiredActionTerminalWho() };
     const open = this.running.get(press.task) ?? shown.action.opened;
@@ -322,31 +330,26 @@ export class TerminalSteps {
   }
 
   /**
-   * Ends the run with no terminal. The thread says it stopped only once the
-   * run's end is heard; a computer that cannot confirm leaves the run on the
-   * step, and a computer that holds no such run lets the step be offered again.
+   * Ends the run with no terminal. The thread says it stopped only once its
+   * computer confirms that no live run of it remains; a reply that fails or
+   * says no leaves the run on the step, with its Stop drawn again.
    */
   async stop(arg: string | undefined): Promise<void> {
     const press = this.stopPress(arg);
     const action = press && this.host.task(press.task)?.action;
     const open = action?.opened;
     if (!press || !action || !open?.unattended || open.runId !== press.runId) return;
-    const waiting = this.running.has(press.task);
-    // A run this app still waits on ends through its own wait, as the captain's own.
-    if (waiting) this.stopped.add(open.runId);
-    const held = await this.host.stop(open.computer, open.runId).catch(() => undefined);
-    if (waiting) {
-      if (held !== true) {
-        this.stopped.delete(open.runId);
-        this.host.say(
-          action.cardId,
-          m.cardRequiredActionTerminalUnknown({ computer: this.name(open.computer) }),
-        );
-      }
+    const confirmed = await this.host.stop(open.computer, open.runId).catch(() => false);
+    if (!confirmed) {
+      this.host.say(
+        action.cardId,
+        m.cardRequiredActionTerminalUnknown({ computer: this.name(open.computer) }),
+      );
+      this.host.offerAgain(press.task);
       return;
     }
-    // No wait is left: the app restarted or lost the computer's reply.
-    if (held === true) this.stopped.add(open.runId);
+    this.stopped.add(open.runId);
+    if (this.running.has(press.task)) this.finalized.add(open.runId);
     this.heard(
       press.task,
       action,

@@ -51,8 +51,8 @@ function setup(options: {
   completion?: "terminal" | "manual";
   /** False for the command line, or a view the home does not know. */
   mayPress?: boolean;
-  /** What the computer says to Stop: "none" holds no such run, "fails" sends no reply. */
-  stopHeld?: "none" | "fails";
+  /** What the computer says to Stop: "refuses" cannot confirm the run ended, "fails" sends no reply. */
+  stopHeld?: "refuses" | "fails";
 }) {
   const step = action(options.on, options.completion);
   const said: string[] = [];
@@ -71,7 +71,10 @@ function setup(options: {
     // As the task record keeps it across a restart.
     opened: (_id, run) => {
       if (run) step.opened = run;
-      else delete step.opened;
+      else {
+        delete step.opened;
+        step.ended = (step.ended ?? 0) + 1;
+      }
     },
     offerAgain: (id) => offered.push(id),
     say: (_card, text) => said.push(text),
@@ -85,7 +88,7 @@ function setup(options: {
     stop: async (computer, runId) => {
       stops.push({ computer, runId });
       if (options.stopHeld === "fails") throw new Error("no reply");
-      return options.stopHeld !== "none";
+      return options.stopHeld !== "refuses";
     },
     open: async (computer, run) => {
       opened.push({ computer, run });
@@ -102,6 +105,7 @@ function setup(options: {
     generation: 2,
     on: options.on,
     computer: options.on[options.on.length - 1],
+    offer: 0,
   });
   const stopOf = (runId: string | undefined) =>
     JSON.stringify({ task: "task-1", generation: 2, on: options.on, runId });
@@ -343,7 +347,14 @@ describe("Run it on a computer", () => {
   it("refuses a computer the step does not name, and another generation", () => {
     const f = setup({ on: ["dev-1"], front: [] });
     const press = (extra: object) =>
-      JSON.stringify({ task: "task-1", generation: 2, on: ["dev-1"], computer: "dev-1", ...extra });
+      JSON.stringify({
+        task: "task-1",
+        generation: 2,
+        on: ["dev-1"],
+        computer: "dev-1",
+        offer: 0,
+        ...extra,
+      });
     expect(f.steps.checkHere(press({ computer: "this-mac" }), "task-1")).toEqual({
       refused: "changed",
     });
@@ -395,19 +406,54 @@ describe("Run it on a computer", () => {
     expect(f.steps.checkStop(f.stopOf("older-run"), "task-1")).toEqual({ refused: "changed" });
   });
 
-  it("keeps a run whose Stop the computer did not confirm, and says so", async () => {
+  it.each(["fails", "refuses"] as const)(
+    "keeps a run whose Stop the computer did not confirm (%s), draws Stop again and says so",
+    async (stopHeld) => {
+      let finish: (result: TerminalStepResult) => void = () => {};
+      const f = setup({ on: ["dev-1"], front: [], stopHeld });
+      f.host.open = () => new Promise((resolve) => (finish = resolve));
+      f.steps.checkHere(f.here, "task-1");
+      void f.steps.startHere(f.here);
+      await f.steps.stop(f.stopOf(f.step.opened?.runId));
+      expect(f.said.at(-1)).toBe(
+        "The result did not come back from Build box, so the step still waits.",
+      );
+      expect(f.step.opened).toBeDefined();
+      expect(f.offered).toHaveLength(2);
+      expect(f.steps.checkStop(f.stopOf(f.step.opened?.runId), "task-1")).toBeUndefined();
+      expect(f.steps.checkHere(f.here, "task-1")?.refused).toBe("words");
+      finish({ status: "ran", exit: 0, output: "" });
+    },
+  );
+
+  it("says it stopped on a confirmed Stop, and a late result of that run changes nothing", async () => {
     let finish: (result: TerminalStepResult) => void = () => {};
-    const f = setup({ on: ["dev-1"], front: [], stopHeld: "fails" });
+    const f = setup({ on: ["dev-1"], front: [] });
     f.host.open = () => new Promise((resolve) => (finish = resolve));
     f.steps.checkHere(f.here, "task-1");
-    void f.steps.startHere(f.here);
+    const started = f.steps.startHere(f.here);
     await f.steps.stop(f.stopOf(f.step.opened?.runId));
-    expect(f.said.at(-1)).toBe(
-      "The result did not come back from Build box, so the step still waits.",
-    );
-    expect(f.step.opened).toBeDefined();
-    expect(f.steps.checkHere(f.here, "task-1")?.refused).toBe("words");
+    expect(f.said.at(-1)).toBe("You stopped the run on Build box. The step still waits.");
+    expect(f.step.opened).toBeUndefined();
     finish({ status: "ran", exit: 0, output: "" });
+    await started;
+    expect(f.completed).toEqual([]);
+    expect(f.said.filter((line) => line.startsWith("You stopped"))).toHaveLength(1);
+  });
+
+  it("refuses a Run it on press from before the last run ended, and takes the new offer's", async () => {
+    const f = setup({ on: ["dev-1"], front: [], result: { status: "ran", exit: 1, output: "" } });
+    f.steps.checkHere(f.here, "task-1");
+    await f.steps.startHere(f.here);
+    expect(f.steps.checkHere(f.here, "task-1")).toEqual({ refused: "changed" });
+    const fresh = JSON.stringify({ ...JSON.parse(f.here), offer: 1 });
+    expect(f.steps.checkHere(fresh, "task-1")).toBeUndefined();
+  });
+
+  it("keeps Run in Terminal out while a run with no terminal is kept on the step", () => {
+    const f = setup({ on: ["dev-1"], front: ["dev-1"] });
+    f.step.opened = { runId: "run-9", computer: "dev-1", unattended: true };
+    expect(f.steps.check(f.press, "task-1")?.refused).toBe("words");
   });
 
   it("keeps a run whose result never came back, so no second run starts beside it", async () => {
@@ -429,14 +475,5 @@ describe("Run it on a computer", () => {
     expect(f.stops).toEqual([{ computer: "dev-1", runId: "run-9" }]);
     expect(f.said.at(-1)).toBe("You stopped the run on Build box. The step still waits.");
     expect(f.step.opened).toBeUndefined();
-  });
-
-  it("offers the step again when the computer holds no run to stop", async () => {
-    const f = setup({ on: ["dev-1"], front: [], stopHeld: "none" });
-    f.step.opened = { runId: "run-9", computer: "dev-1", unattended: true };
-    f.steps.lost("task-1");
-    await f.steps.stop(f.stopOf("run-9"));
-    expect(f.step.opened).toBeUndefined();
-    expect(f.said.at(-1)).toContain("did not come back");
   });
 });

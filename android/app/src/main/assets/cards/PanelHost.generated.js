@@ -40217,11 +40217,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。`;
       case "en-XA":
-        return `[Å Ŕûñ îţ ƀûţţöñ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţ çáññöţ áñšŵéŕ á ţéŕɱîñáļ þŕöɱþţ, šö á çöɱɱáñð ţĥáţ ŕéáðš îñþûţ éñðš ŵĥéñ ñöñé çöɱéš. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å Ŕûñ îţ ƀûţţöñ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer's own screen stays out of reach.‬`;
+        return `‮A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.‬`;
     }
-    return `A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer's own screen stays out of reach.`;
+    return `A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.`;
   }
   function cardRequiredActionTerminalRunning(input2) {
     const computer = input2.computer;
@@ -270387,7 +270387,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 =======
   const TERMINAL_RUN_HERE_OP = "run-terminal-step-here";
   const TERMINAL_STOP_OP = "stop-terminal-step";
-  terminalStepPressSchema.extend({ computer: computerId });
+  terminalStepPressSchema.extend({
+    computer: computerId,
+    /** Which offer of the step the button belongs to: a run's end makes the next offer a new one. */
+    offer: number().int().min(0)
+  });
   terminalStepPressSchema.extend({
     runId: string().min(1).max(64)
   });
@@ -271023,7 +271027,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * A Run in Terminal whose result the home still waits for. One left at a
      * start can no longer arrive, so that start offers the step again.
      */
+<<<<<<< HEAD
     opened: object({ runId: string(), computer: string() }).optional()
+=======
+    opened: object({ runId: string(), computer: string(), unattended: boolean().optional() }).optional(),
+    /** Runs of this offer that ended with the step still open; it names the offer a Run it on press belongs to. */
+    ended: number().int().positive().optional()
+>>>>>>> 4667b6349 (Accept Run it on only from the app's own window, proved by an in-memory key, and cover the work computer path)
   });
   const stepWayBackSchema = discriminatedUnion("kind", [
     object({ kind: literal("event"), event: string() }),

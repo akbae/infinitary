@@ -225,6 +225,8 @@ export const captainActionSchema = z.object({
   opened: z
     .object({ runId: z.string(), computer: z.string(), unattended: z.boolean().optional() })
     .optional(),
+  /** Runs of this offer that ended with the step still open; it names the offer a Run it on press belongs to. */
+  ended: z.number().int().positive().optional(),
 });
 export type CaptainAction = z.infer<typeof captainActionSchema>;
 export type RequiredActionOffer = {

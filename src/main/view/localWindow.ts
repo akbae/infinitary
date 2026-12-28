@@ -1,5 +1,6 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { LOCAL_CLIENT } from "@core/connection/connectionTypes";
+import { homeWindowKey } from "@core/connection/homeWindowKey";
 import { dialLocalDoor } from "@core/connection/localDoor";
 import {
   HomeLink,
@@ -114,7 +115,7 @@ export class LocalWindow {
     this.link = open({
       grant: DOOR_GRANT,
       // The door's address and key are read again at each dial.
-      dial: () => dialLocalDoor(options.door),
+      dial: () => dialLocalDoor(options.door, undefined, homeWindowKey()),
       // On one computer a drop is only a restart of the connection: dial again soon.
       retryMs: DOOR_RETRY_MS,
       // Both ends share one process, so a long stall holds both: ping slowly.

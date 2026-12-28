@@ -278,6 +278,8 @@ export const LOCAL_DOOR_FOLDER = "local-door";
 export const LOCAL_DOOR_FILES = { address: "address", pin: "pin", key: "key", run: "run" } as const;
 /** The header the local door's key travels in on the WebSocket upgrade. */
 export const LOCAL_DOOR_KEY_HEADER = "x-infinitary-local-key";
+/** The header the app's own window adds to prove it is the window, not another client of the account. */
+export const LOCAL_WINDOW_KEY_HEADER = "x-infinitary-window-key";
 /**
  * Where `infinitary-axi` posts on the local door's own listener, carrying
  * the door's key in the same header (docs/axi-commands.md, "Infinitary from

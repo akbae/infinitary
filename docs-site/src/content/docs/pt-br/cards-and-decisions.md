@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "49a8f44958dedbe6"
+    "688d6d113b32e9b1"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartões e decisões
@@ -337,7 +337,7 @@ Na janela do Infinitary em um computador que a etapa indica, **Executar no Termi
 Seu terminal mostra o comando de novo e só o executa quando você pressiona Return; fechar a janela não executa nada.
 Como terminou volta para a conversa do cartão com o final da saída, e uma etapa concluída pelo sucesso do comando se conclui sozinha.
 Em uma janela de outro computador, ou no telefone, **Executar em** um computador que a etapa nomeia executa o comando lá quando você pressiona, sem terminal e sem Return de sua parte; a etapa é concluída quando o comando termina com status 0.
-A execução não consegue responder a uma pergunta do terminal, e uma pergunta mostrada na tela desse computador fica fora de alcance; um comando que precise de uma não termina.
+A entrada de terminal da execução termina na hora, então ela não consegue responder a uma pergunta, e uma pergunta mostrada na tela desse computador fica fora de alcance.
 Enquanto uma execução está em andamento, **Parar** a encerra; um segundo **Executar em** espera até ela terminar.
 Se você executou o comando por conta própria, escolha **Executei por conta própria** no cartão, em qualquer janela ou no seu celular, e a etapa é concluída pela sua palavra.
 Quando um tripulante precisa de uma etapa assim antes de qualquer aprovação, como um relatório do disco que só um administrador pode executar, o cartão próprio da etapa aparece na hora, e o cartão do tripulante diz que ele já está à vista.

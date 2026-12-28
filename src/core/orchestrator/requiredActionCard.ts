@@ -212,7 +212,7 @@ export function requiredActionCard(
       // no swipe on a phone presses it.
       ...(terminal && !action.opened
         ? terminal.on.map((computer) => ({
-            id: `${REQUIRED_ACTION_RUN_HERE}${action.generation}-${computer}`,
+            id: `${REQUIRED_ACTION_RUN_HERE}${action.generation}-${action.ended ?? 0}-${computer}`,
             label: m.cardRequiredActionTerminalRunHere({ computer: name(computer) }),
             variant: "secondary" as const,
             effect: {
@@ -223,6 +223,7 @@ export function requiredActionCard(
                 generation: action.generation,
                 on: terminal.on,
                 computer,
+                offer: action.ended ?? 0,
               } satisfies TerminalStepRunPress),
             },
           }))

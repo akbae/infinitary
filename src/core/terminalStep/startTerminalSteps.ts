@@ -5,7 +5,7 @@ import {
   TERMINAL_STEP_STOP_ORDER,
   terminalStepResultSchema,
 } from "@shared/terminalStep";
-import { askedFromAView, askingView } from "../askedFromAView";
+import { askedFromAView, askedFromHomeWindow, askingView } from "../askedFromAView";
 import { askedFromTheCommand } from "../askedFromTheCommand";
 import { listsChange } from "../connection/contractChanges";
 import { TERMINAL_STEP, TERMINAL_STEP_HERE } from "../connection/terminalStepCompatibility";
@@ -90,7 +90,8 @@ export function startTerminalSteps({
     inFrontOf: (id) => askedInFrontOf(id === TERMINAL_HOME_ID ? null : id, () => devices.list()),
     mayPress: () =>
       !askedFromTheCommand() &&
-      (!askedFromAView() || devices.list().some((device) => device.id === askingView())),
+      (askedFromHomeWindow() ||
+        (askedFromAView() && devices.list().some((device) => device.id === askingView()))),
     open: async (computerId, run) => {
       if (computerId === TERMINAL_HOME_ID && run.unattended)
         return runUnattended(run, { platform: hostPlatform() });
@@ -105,7 +106,7 @@ export function startTerminalSteps({
     },
     stop: async (computerId, runId) =>
       computerId === TERMINAL_HOME_ID
-        ? stopUnattended(runId)
+        ? await stopUnattended(runId)
         : (await workDevices.ask(computerId, TERMINAL_STEP_STOP_ORDER, [runId])) === true,
     tell,
   });

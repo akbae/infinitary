@@ -296,7 +296,7 @@ In Infinitary's window on a computer the step names, **Run in Terminal** opens t
 Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
 How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
 In a window on another computer, or on your phone, **Run it on** a computer the step names runs the command there at your press, with no terminal and no Return from you, and the step completes when it exits with status 0.
-The run cannot answer a terminal prompt, and a prompt shown on that computer's own screen stays out of reach, so a command that needs one will not finish.
+The run's terminal input ends at once, so it cannot answer a prompt, and a prompt shown on that computer's own screen stays out of reach.
 While a run is out, **Stop** ends it; a second **Run it on** waits until it ends.
 If you ran the command yourself, choose **I ran it myself** on the card, in any window or on your phone, and the step completes on your word.
 When a crewmate needs such a step before anything is approved, such as a disk report only an administrator can run, the step's own card comes up at once, and the crewmate's card says it is up now.

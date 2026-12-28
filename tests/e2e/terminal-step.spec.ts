@@ -1,14 +1,20 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { userInfo } from "node:os";
 import { join } from "node:path";
+import { dialLocalDoor } from "@core/connection/localDoor";
 import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
+import { joinHome } from "../../src/core/helper/join";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { PROTOCOL_VERSION } from "../../src/shared/ipc";
 import type { RequiredAction } from "../../src/shared/requiredActions";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
+import { type HelperRun, startHelper } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { readInMain } from "./mainProcess";
@@ -331,8 +337,13 @@ test("Stop ends a run that is out, and a second run of the step is refused meanw
           expect.stringMatching(/^You stopped the run on .+\. The step still waits\.$/),
         ]),
       );
-    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).toBe(runId);
+    // The step is offered again under a new id, so a tap on the first offer reaches no later run.
+    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).not.toBe("");
+    expect(idOf(await phoneActions(), "run-it-on-")).not.toBe(runId);
     expect(await phoneActions()).not.toContain(stopId);
+    expect(await phone.invoke("inf:cards:act", [stepCard(row.id), runId, "chrome"])).toMatchObject({
+      refusal: expect.stringContaining("not offered"),
+    });
     // A tap on the old Stop reaches no later run.
     expect(await phone.invoke("inf:cards:act", [stepCard(row.id), stopId, "chrome"])).toMatchObject(
       { refusal: expect.stringContaining("not offered") },
@@ -341,6 +352,126 @@ test("Stop ends a run that is out, and a second run of the step is refused meanw
     expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
   } finally {
     await phone.close();
+    await launched.close();
+  }
+});
+
+/**
+ * The captain's "let me run terminal commands from mobile", across a real boundary: the home, a
+ * work computer joined to it (the helper as the work mode composes it, in this test's process),
+ * and clients that dial the home. A paired desktop view presses Run it on and Stop for the work
+ * computer, which runs and ends the command; a view that may only read, and a second program of
+ * the home's account on the local door, are refused both.
+ */
+const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
+const helpers: HelperRun[] = [];
+test.afterEach(async () => {
+  await Promise.all(helpers.splice(0).map((run) => run.stop()));
+});
+
+test("a paired desktop view runs and stops a step on a work computer, and a read-only view and another local program cannot", async () => {
+  process.env.PI_OFFLINE = "1";
+  const userDataDir = scratchDir("infinitary-terminal-step-");
+  const marker = join(scratchDir("infinitary-terminal-marker-"), "pid");
+  const first = await launchApp({ userDataDir });
+  const invite = await first.page.evaluate(() =>
+    window.infinitary.devices.invite({ kind: "work" }),
+  );
+  const dataDir = scratchDir("infinitary-e2e-computer-");
+  const joined = await joinHome({
+    text: invite.link,
+    dataDir,
+    io: { say: () => {}, ask: async () => "yes" },
+    device: { name: "Mac mini", user: BUILDER },
+    timeoutMs: 5_000,
+  });
+  if (!joined.ok) throw new Error(joined.reason);
+  await first.close();
+  const row = seed(userDataDir, `sh -c 'echo $$ > ${marker}; exec sleep 60'`, [
+    joined.grant.deviceId,
+  ]);
+  const launched = await launchApp({ userDataDir });
+  try {
+    const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+    if (!started.ok) throw new Error(started.reason);
+    helpers.push(started.run);
+    await expect
+      .poll(() => started.run.state().contact, { timeout: FIRST_CONTACT_TIMEOUT_MS })
+      .toBe("in-reach");
+    const pair = async (options: { protocolVersion?: string } = {}) => {
+      const { link } = await launched.page.evaluate(() =>
+        window.infinitary.devices.invite({ kind: "mac" }),
+      );
+      return connectClient(
+        await claimLink(link, {
+          kind: "mac",
+          name: "Another Mac",
+          system: "macos",
+          window: true,
+          user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+        }),
+        {
+          as: "view",
+          system: { system: "macos" },
+          changes: ["terminal-step", "terminal-step-here"],
+          ...options,
+        },
+      );
+    };
+    const view = await pair();
+    const major = Number(PROTOCOL_VERSION.split(".")[0]);
+    const readOnly = await pair({ protocolVersion: `${major - 1}.0.0` });
+    const local = await connectClient({} as never, {
+      open: () => dialLocalDoor(join(userDataDir, "local-door")),
+      as: "view",
+      system: { system: "macos" },
+      changes: ["terminal-step", "terminal-step-here"],
+    });
+    const actionsOf = async (client: typeof view) =>
+      (await client.invoke("inf:cards:list", []))
+        .find((card) => card.id === stepCard(row.id))
+        ?.actions.map((action) => action.id);
+    await resizeWindow(launched.app, launched.page, { width: 1280, height: 900 });
+    await expandDock(launched.page, "now");
+    await openGroup(launched.page, "waiting");
+    await pressRow(launched.page, row.key);
+    await expect(shownCard(launched.page, TITLE)).toBeVisible();
+    await expect.poll(async () => idOf(await actionsOf(view), "run-it-on-")).not.toBe("");
+    const runId = idOf(await actionsOf(view), "run-it-on-");
+    const attempt = (client: typeof view, id: string) =>
+      client.invoke("inf:cards:act", [stepCard(row.id), id, "chrome"]).then(
+        (value) => value,
+        (error: unknown) => ({ thrown: String(error) }),
+      );
+    // A view that may only read, and a second local program, start nothing.
+    for (const client of [readOnly, local]) {
+      expect(await attempt(client, runId)).toHaveProperty("thrown");
+      expect(existsSync(marker)).toBe(false);
+    }
+    expect(await thread(launched.page, row.id)).not.toEqual(
+      expect.arrayContaining([expect.stringMatching(/^Running on Mac mini/)]),
+    );
+    await view.invoke("inf:cards:act", [stepCard(row.id), runId, "chrome"]);
+    await expect
+      .poll(() => existsSync(marker) && readFileSync(marker, "utf8").trim() !== "")
+      .toBe(true);
+    const pid = Number(readFileSync(marker, "utf8"));
+    await expect.poll(async () => idOf(await actionsOf(view), "stop-run-")).not.toBe("");
+    const stopId = idOf(await actionsOf(view), "stop-run-");
+    // Neither refused client ends it.
+    for (const client of [readOnly, local]) await attempt(client, stopId);
+    expect(() => process.kill(pid, 0)).not.toThrow();
+    await view.invoke("inf:cards:act", [stepCard(row.id), stopId, "chrome"]);
+    await expect
+      .poll(() => thread(launched.page, row.id))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(/^You stopped the run on Mac mini\. The step still waits\.$/),
+        ]),
+      );
+    expect(() => process.kill(pid, 0)).toThrow();
+    await Promise.all([view.close(), readOnly.close(), local.close()]);
+  } finally {
     await launched.close();
   }
 });

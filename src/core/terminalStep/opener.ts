@@ -1,14 +1,15 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
+import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
-import { endWindowsTree } from "../tasks/windowsTree";
+import { endWindowsTreeAndWait } from "../tasks/windowsTree";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */
@@ -171,7 +172,10 @@ async function writeWrapper(
   return file;
 }
 
-const unattended = new Map<string, AbortController>();
+/** A run with no terminal this computer holds: its abort, and its end once the group is gone. */
+const unattended = new Map<string, { abort: AbortController; done: Promise<boolean> }>();
+
+const RUN_FOLDER = "infinitary-step-";
 
 /**
  * Runs one step with no terminal, at the captain's press from a view that is
@@ -179,8 +183,8 @@ const unattended = new Map<string, AbortController>();
  * computer"): the same wrapper, folder and version checks and result files
  * as `runInTerminal`, started as a program of its own in the person's
  * environment with the Return fed on its standard input. Its input ends
- * after that line and no terminal is there, so a command that prompts reads
- * the end of input and fails at once.
+ * after that line and no terminal is there, so a terminal read gets the end
+ * of input and the run cannot answer a prompt.
  */
 export async function runUnattended(
   run: TerminalStepRun,
@@ -189,13 +193,21 @@ export async function runUnattended(
   const windows = options.platform === "win32";
   const env = windows ? withoutModulePath(personEnv()) : personEnv();
   const stop = new AbortController();
+  let ended = true;
+  let finish: (ended: boolean) => void = () => {};
+  const done = new Promise<boolean>((resolve) => {
+    finish = resolve;
+  });
   // Registered before any setup, so a Stop that comes first still ends the run.
-  unattended.set(run.runId, stop);
-  const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
+  unattended.set(run.runId, { abort: stop, done });
   let child: ChildProcess | undefined;
   let exited = false;
+  let dir: string | undefined;
   try {
+    dir = await mkdtemp(join(tmpdir(), RUN_FOLDER));
     await chmod(dir, 0o700);
+    // Names the run to a Stop that finds no registry entry, after the app restarted.
+    await writeFile(join(dir, "run"), run.runId);
     const file = await writeWrapper(dir, run, options.platform);
     if (stop.signal.aborted) return { status: "unknown" };
     child = windows
@@ -224,19 +236,21 @@ export async function runUnattended(
       exited: () => exited,
     });
   } finally {
-    unattended.delete(run.runId);
     // Only a stop ends the group: a command that left something running on purpose keeps it.
-    if (child?.pid && stop.signal.aborted) await endGroup(child.pid, windows);
-    await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    if (child?.pid && stop.signal.aborted) ended = await endGroup(child.pid, windows);
+    // A folder whose group may still run stays, so a later Stop finds it.
+    if (dir && ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    unattended.delete(run.runId);
+    finish(ended);
   }
 }
 
 /**
  * Ends the wrapper's process group and waits until it is gone, so that nothing
  * the command started outlives the run and its folder; a group that ignores
- * the first signal gets the second after a second.
+ * the first signal gets the second after a second. False when it still runs.
  */
-async function endGroup(pid: number, windows: boolean): Promise<void> {
+async function endGroup(pid: number, windows: boolean): Promise<boolean> {
   const target = windows ? pid : -pid;
   const alive = () => {
     try {
@@ -246,23 +260,42 @@ async function endGroup(pid: number, windows: boolean): Promise<void> {
       return false;
     }
   };
-  // Windows has no group to signal: its tree ends by force from the wrapper's pid down.
-  const end = (signal: NodeJS.Signals) => {
-    if (windows) endWindowsTree(pid, () => process.kill(pid));
-    else process.kill(target, signal);
-  };
+  // Windows has no group to signal: taskkill ends the tree from the wrapper's pid down and says if it did.
+  if (windows) {
+    const gone = await endWindowsTreeAndWait(pid);
+    return gone && !alive();
+  }
   for (let waited = 0; alive() && waited <= 3_000; waited += 20) {
-    if (waited === 0) end("SIGTERM");
-    else if (waited === 1_000) end("SIGKILL");
+    if (waited === 0) process.kill(target, "SIGTERM");
+    else if (waited === 1_000) process.kill(target, "SIGKILL");
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
+  return !alive();
 }
 
-/** Ends a run with no terminal this computer holds; false when it holds none. */
-export function stopUnattended(runId: string): boolean {
-  const run = unattended.get(runId);
-  run?.abort();
-  return run !== undefined;
+/**
+ * Ends a run with no terminal this computer holds, and says whether no live
+ * run remains: true once its group is gone, or when no folder of this run is
+ * left (it ended, or never started); false when the group could not be ended.
+ */
+export async function stopUnattended(runId: string): Promise<boolean> {
+  const live = unattended.get(runId);
+  if (live) {
+    live.abort.abort();
+    return live.done;
+  }
+  const root = tmpdir();
+  for (const name of await readdir(root).catch(() => [] as string[])) {
+    if (!name.startsWith(RUN_FOLDER)) continue;
+    const dir = join(root, name);
+    if ((await readFile(join(dir, "run"), "utf8").catch(() => undefined)) !== runId) continue;
+    const pid = Number((await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim());
+    const ended =
+      !Number.isInteger(pid) || pid <= 0 || (await endGroup(pid, hostPlatform() === "win32"));
+    if (ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    return ended;
+  }
+  return true;
 }
 
 /**

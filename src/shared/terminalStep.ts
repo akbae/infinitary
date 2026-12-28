@@ -169,7 +169,11 @@ export type TerminalStepPress = z.infer<typeof terminalStepPressSchema>;
 export const TERMINAL_RUN_HERE_OP = "run-terminal-step-here" as const;
 /** The host op Stop carries (`TerminalStepPress` as JSON), drawn while a run with no terminal is out. */
 export const TERMINAL_STOP_OP = "stop-terminal-step" as const;
-export const terminalStepRunPressSchema = terminalStepPressSchema.extend({ computer: computerId });
+export const terminalStepRunPressSchema = terminalStepPressSchema.extend({
+  computer: computerId,
+  /** Which offer of the step the button belongs to: a run's end makes the next offer a new one. */
+  offer: z.number().int().min(0),
+});
 export type TerminalStepRunPress = z.infer<typeof terminalStepRunPressSchema>;
 /** Stop names the very run its card showed, so a tap on an older card never ends a newer run. */
 export const terminalStepStopPressSchema = terminalStepPressSchema.extend({

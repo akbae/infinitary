@@ -216,10 +216,12 @@ A window from before `terminal-step-here.md` gets neither Run it on nor Stop.
 
 The press runs the step on that computer through the same function Run in Terminal uses (`TerminalSteps.startHere`), with these differences:
 
-- The home accepts it only from its own window or a paired view, never the command line (`TerminalSteps.checkHere`); a paired view that may only read cannot send it.
+- The home accepts it only from its own window or a paired view, never the command line or another program of the account (`TerminalSteps.checkHere`).
+  The window proves itself with a key held in the app's memory and sent on its local-door dial (`src/core/connection/homeWindowKey.ts`); the door's key on disk alone does not.
+  A paired view that may only read cannot send it.
 - The wrapper (`src/core/terminalStep/wrapper.ts`) runs as a program of its own in the person's environment (`personEnv`), with no terminal and the Return fed on its standard input (`runUnattended`, `src/core/terminalStep/opener.ts`).
   The folder and version checks, the `pid`, `status` and `output` files, and the 200 lines and 16,000 characters the thread keeps are the same.
-- Its input ends after that one line and no terminal is there, so a terminal read gets the end of input and a command that waits on one ends when none comes; the card says so.
+- Its input ends after that one line and no terminal is there, so a terminal read gets the end of input and the run cannot answer a prompt; the card says so.
   A prompt a program shows on the computer's own screen, such as a system dialog, stays out of reach, and the card says that too.
 - A computer that runs work gets the same `inf:computer:terminal-step` order with `unattended` set, and only if it lists `terminal-step-here.md`; otherwise the card stays up and says to update it.
 - The thread hears "Running on <computer> at your press, with no terminal", then how it ended.

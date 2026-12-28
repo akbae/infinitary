@@ -59,6 +59,7 @@ export type RequestAnswerSeams = {
     changes: readonly string[] | undefined,
     version: string,
     phone: boolean,
+    homeWindow: boolean,
   ) => CoreActor | null;
   terminalReadsOf: (client: Client) => TerminalStepReads;
   send: (client: Client, frame: string, about?: FrameAbout) => void;
@@ -119,7 +120,15 @@ export async function answerRequest(
   if (refused) return reply({ ok: false, error: refused });
   const channel = frame.channel as CoreInvokeChannel;
   const actor = client.role
-    ? askerOf(client.device, client.role, channel, client.changes, client.speaks, client.phone)
+    ? askerOf(
+        client.device,
+        client.role,
+        channel,
+        client.changes,
+        client.speaks,
+        client.phone,
+        client.homeWindow,
+      )
     : null;
   if (!actor) {
     reply({

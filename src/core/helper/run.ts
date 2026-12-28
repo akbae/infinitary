@@ -1031,7 +1031,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       }
       if (channel === TERMINAL_STEP_STOP_ORDER) {
         const [runId] = terminalStepHereOrders[TERMINAL_STEP_STOP_ORDER].request.parse(args);
-        return stopUnattended(runId);
+        return await stopUnattended(runId);
       }
       if (channel === FSEVENTSD_AUTO_OFF_ORDER) {
         resourceOrders[FSEVENTSD_AUTO_OFF_ORDER].request.parse(args);

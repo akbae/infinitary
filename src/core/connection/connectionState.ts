@@ -20,6 +20,8 @@ export type Client = {
   readonly device: PairedDevice;
   /** Admitted by the local door's key, not by pairing: it outlives no pairing and is never one. */
   readonly local: boolean;
+  /** The local door client that proved it is the app's own window (`homeWindowKey`). */
+  readonly homeWindow: boolean;
   welcomed: boolean;
   /** What this connection does, from its hello: null until it is welcomed. */
   role: DeviceRole | null;
