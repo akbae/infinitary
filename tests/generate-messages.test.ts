@@ -9,6 +9,7 @@ import {
   PHONE_INFO_PLIST,
   PHONE_MESSAGES_PATH,
   readCatalogs,
+  readForkWording,
   readGlossaries,
   sortedGlossary,
 } from "../scripts/generate-messages";
@@ -231,5 +232,61 @@ describe("the phone's own messages", () => {
     expect(compileCatalogs(catalogs, missing).problems).toEqual([
       expect.stringContaining("CFBundleLocalizations must list"),
     ]);
+  });
+});
+
+// The captain's card-wording rule (d:d-6cchhg): the fork words its wordiest English shorter in one file.
+describe("the fork's shorter wording", () => {
+  const sentences = (text: string): string[] =>
+    text.split(/(?<=[.!?])\s+|\n+/).filter((part) => part.trim());
+  const words = (text: string): number => text.trim().split(/\s+/).length;
+  const wording = readForkWording();
+  const compile = (edit: Record<string, { was: string; now: string }>) =>
+    compileCatalogs(readCatalogs(), undefined, undefined, edit).problems;
+  // A message with no blanks, so its words reach the compiled file as written.
+  const [name, entry] = Object.entries(wording).find(([, { now }]) => !now.includes("{")) ?? [
+    "",
+    { was: "", now: "" },
+  ];
+
+  it("compiles the real wording with no problem", () => {
+    expect(compile(wording)).toEqual([]);
+  });
+
+  it("puts each now in the English and leaves the catalog files as they are", () => {
+    const compiled = compileCatalogs(readCatalogs(), undefined, undefined, wording).output;
+    expect(compiled).toContain(
+      JSON.stringify(entry.now)
+        .slice(1, -1)
+        .replace(/\bfirst mate/g, "brain"),
+    );
+    expect((catalog as Record<string, string>)[name]).toBe(entry.was);
+  });
+
+  it("refuses a name the English lacks", () => {
+    expect(compile({ noSuchMessage: { was: "a", now: "b" } })).toEqual([
+      expect.stringContaining("noSuchMessage is not in the English catalog"),
+    ]);
+  });
+
+  it("refuses a was that differs from the catalog", () => {
+    expect(compile({ [name]: { ...entry, was: `${entry.was} changed upstream` } })).toEqual([
+      expect.stringContaining('"was" differs'),
+    ]);
+  });
+
+  it("refuses a now that fills other placeholders", () => {
+    expect(compile({ [name]: { ...entry, now: `${entry.now} {extraBlank}` } })).toEqual([
+      expect.stringContaining("fills {"),
+    ]);
+  });
+
+  it("words no sentence over 25 words", () => {
+    const long = Object.entries(wording).flatMap(([id, { now }]) =>
+      sentences(now)
+        .filter((s) => words(s) > 25)
+        .map((s) => `${id}: ${s}`),
+    );
+    expect(long).toEqual([]);
   });
 });

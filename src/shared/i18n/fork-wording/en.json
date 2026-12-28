@@ -1,0 +1,1086 @@
+{
+  "accountsAntigravityOrchestrator": {
+    "was": "{model} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.",
+    "now": "Infinitary does not run {model}: Antigravity's own settings choose its thinking levels, and Infinitary cannot show them."
+  },
+  "accountsAntigravityRepositorySkillsOff": {
+    "was": "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on {here}. Claude models and the other providers' models still run.",
+    "now": "Your organization turned off project skills, so Antigravity starts no crewmate on {here}."
+  },
+  "accountsAntigravityToolCut": {
+    "was": "The Antigravity on {here} left out Infinitary's {tool} tool to stay within its limit for tools and skills, so Infinitary stopped the turn. Antigravity skills or workflows in the project may fill that limit: remove some, or update Infinitary, then start the task again.",
+    "now": "Antigravity on {here} dropped Infinitary's {tool} tool, so Infinitary stopped the turn. Remove some Antigravity skills or update Infinitary, then start the task again."
+  },
+  "accountsAntigravityToolsOverBudget": {
+    "was": "Infinitary's tools are larger than Antigravity's limit for tools and skills, which would leave out {tools}, so Infinitary did not start Antigravity. Update Infinitary, then start the task again.",
+    "now": "Infinitary's tools exceed Antigravity's limit and would omit {tools}, so Antigravity did not start. Update Infinitary, then start again."
+  },
+  "accountsAntigravityWarningClaude": {
+    "was": "Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.",
+    "now": "Claude models start in Not in use. Crewmates use your Claude allowance only after you place one in a level in Settings."
+  },
+  "accountsAntigravityWarningSignIn": {
+    "was": "Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.",
+    "now": "Infinitary uses Antigravity CLI's Google sign-in. It saves no sign-in and never sees your password."
+  },
+  "accountsClaudeLoginUnreadable": {
+    "was": "Infinitary couldn't read the Claude login on {here}, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock.",
+    "now": "Infinitary could not read the Claude sign-in on {here}, so it started no new one. Try again, or reopen Infinitary."
+  },
+  "accountsCustomApiCapabilityHint": {
+    "was": "Save checks the chosen profile and cache setting. Checks may incur charges; they do not prove reasoning or a cache hit. Your server may cache automatically, even with None. Model's own sends no reasoning setting, so the reasoning level you pick does not reach the model; some models still think at their own default.",
+    "now": "Save checks the chosen profile and cache setting. Checks may cost money."
+  },
+  "accountsCustomApiDestinationMixedNever": {
+    "was": "Infinitary can't send to this address. DNS answered {answered}. They point to more than one kind of network. Infinitary makes no exception for an answer that points to {here}, a link-local or a cloud metadata address.",
+    "now": "Infinitary cannot send to this address: DNS answered {answered}, mixing network kinds. It never sends to {here}, a link-local or a cloud metadata address."
+  },
+  "accountsCustomApiDestinationReservedNever": {
+    "was": "Infinitary can't send to this address. DNS answered {answered}. A reserved answer often comes from a proxy app or a DNS filter that answers for every name. Infinitary makes no exception for an answer that points to {here}, a link-local or a cloud metadata address.",
+    "now": "Infinitary can't send to this address. DNS answered {answered}. Infinitary never allows answers pointing to {here}, a link-local or a cloud metadata address."
+  },
+  "accountsCustomApiDisconnectWarning": {
+    "was": "Disconnect immediately stops matching work and your first mate if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.",
+    "now": "Disconnect stops matching work and your first mate if they use this connection. It removes only this connection and keeps your task history."
+  },
+  "accountsCustomApiException": {
+    "was": "Make an exception for {host}: send to it whatever DNS answers, apart from {who} itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way, such as a proxy app.",
+    "now": "Make an exception for {host}: send it whatever DNS answers, except {who} itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way."
+  },
+  "accountsCustomApiFileSets": {
+    "was": "Your connection file sets this connection's name, address, protocol, headers and models. Type the key, secret header values and any model size the file leaves out to keep on {who}, then save to check each model.",
+    "now": "Your connection file sets the name, address, protocol, headers and models. Type the key and secret header values to keep on {who}, then save."
+  },
+  "accountsCustomApiFindReasoningHint": {
+    "was": "Find compares replies to see if reasoning starts or stops, and tries the levels the server lists. It can send up to four short test requests per model before checking each level it finds.",
+    "now": "Find sends up to four short test requests per model."
+  },
+  "accountsCustomApiHomeChanged": {
+    "was": "The connection on {home} changed its address, protocol or headers, so this one is paused on {who} until you approve it again.",
+    "now": "The connection on {home} changed. It stays paused on {who} until you approve it."
+  },
+  "accountsCustomApiHomeSets": {
+    "was": "The connection on {home} sets this connection's name, address, protocol, headers and models. Type the key, secret header values and any model size it leaves out to keep on {who}, then save to check each model.",
+    "now": "The connection on {home} sets the name, address, protocol, headers and models. Type the key and secret header values to keep on {who}, then save."
+  },
+  "accountsCustomApiHttp": {
+    "was": "Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on {who}.",
+    "now": "Send over unencrypted HTTP. Anyone on the network can read the key, prompts, code and replies, or change replies that direct work on {who}."
+  },
+  "accountsCustomApiHttpPrivate": {
+    "was": "Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on {who}. On shared Wi-Fi, another private server may answer for your organization's name.",
+    "now": "Unencrypted HTTP lets anyone on the network read the key, prompts, project code and replies. They can also change replies that direct work on {who}."
+  },
+  "accountsCustomApiHttpPublic": {
+    "was": "Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on {who}. This includes the public internet; use only a server and network path you trust.",
+    "now": "This sends over unencrypted HTTP. Anyone on the network can read the key, prompts, code and replies, or change replies that direct work on {who}."
+  },
+  "accountsCustomApiPriceHint": {
+    "was": "US dollars per million tokens. A price you type replaces the one Infinitary knows for this model; a blank one keeps it, or stays unknown. Changing the name or prices never checks the model again.",
+    "now": "US dollars per million tokens. A price you type replaces the known one."
+  },
+  "accountsCustomApiTrustHint": {
+    "was": "Connect only a server you trust. It receives your key and what Infinitary sends, may charge for requests, and its model can direct work on {who}. Keys are kept in private files on {who}, not encrypted storage.",
+    "now": "Connect only a server you trust. It receives your key and what Infinitary sends, may charge for requests, and can direct work on {who}."
+  },
+  "accountsSavedResetSignInAgain": {
+    "was": "Codex could not read the allowance of {account}, so no reset was used. If this keeps happening, choose Use a saved reset on the account's row in Settings to sign Codex in again.",
+    "now": "Codex could not read the allowance of {account}, so no reset was used. Choose Use a saved reset on the account's row in Settings to sign in again."
+  },
+  "accountsSavedResetUnverified": {
+    "was": "Infinitary could not confirm that Codex is signed in to the same ChatGPT account as {account}, so no reset was used.",
+    "now": "Infinitary could not confirm Codex uses the same ChatGPT account as {account}, so it used no reset."
+  },
+  "automationNotesCarried": {
+    "was": "The notes of the automation \"{rule}\" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it",
+    "now": "The notes of the automation \"{rule}\" changed. Lines the newer notes lack go to the next task."
+  },
+  "automationScreenedNote": {
+    "was": "Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.",
+    "now": "Not sent to your first mate: these events miss the Only if condition."
+  },
+  "automationWaitsForNote": {
+    "was": "Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.",
+    "now": "Your first mate acts only on events that meet this."
+  },
+  "batchesControlStopUnread": {
+    "was": "The app asked to close {label} but could not read it back where the project lives, so it cannot tell whether it closed. New batches are paused, and the app reads it again on its next pass.",
+    "now": "The app could not confirm {label} closed. New batches pause until it checks again."
+  },
+  "cardAntigravityAgySignInBodyThere": {
+    "was": "Google asked that Infinitary use the sign-in Antigravity CLI keeps for itself. {account} {where} now runs on that computer's Antigravity CLI sign-in, and Infinitary deleted the Antigravity sign-ins it had saved there.",
+    "now": "Google asked Infinitary to use Antigravity CLI's own sign-in. {account} {where} now uses it, and Infinitary deleted its saved Antigravity sign-ins there."
+  },
+  "cardBrowserEngineDebuggingOff": {
+    "was": "Your organization lets the crew's browser open only in an installed Chrome or Edge, and its policy for {browser} turns off the remote debugging the crew's browser needs (RemoteDebuggingAllowed).",
+    "now": "Your organization's policy for {browser} turns off the remote debugging (RemoteDebuggingAllowed) the crew's browser needs."
+  },
+  "cardBrowserEngineExtensionMissing": {
+    "was": "Your organization lets the crew's browser open only in an installed Chrome or Edge, and the extension {extension} that its policy installs in {browser} did not start in time.",
+    "now": "Your organization allows the crew's browser only in Chrome or Edge. The extension {extension} did not start in {browser}."
+  },
+  "cardBrowserEngineNotInstalled": {
+    "was": "Your organization lets the crew's browser open only in an installed Chrome or Edge, and the computer that runs this task has neither.",
+    "now": "Your organization allows the crew's browser only in Chrome or Edge. This computer has neither."
+  },
+  "cardBrowserEngineTooOld": {
+    "was": "Your organization lets the crew's browser open only in an installed Chrome or Edge, and {browser} on the computer that runs this task is too old. Updating it lets the browser open.",
+    "now": "Your organization allows only Chrome or Edge for the crew's browser. {browser} on the computer that runs this task is too old. Update it."
+  },
+  "cardBrowserEngineWouldNotStart": {
+    "was": "Your organization lets the crew's browser open only in an installed Chrome or Edge, and {browser} on the computer that runs this task did not start.",
+    "now": "{browser} did not start. Your organization allows only Chrome or Edge."
+  },
+  "cardClaudeBypassBody": {
+    "was": "A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your first mate keeps working unless the policy accepts only its own permission rules.",
+    "now": "A Claude Code policy turns off permission bypass, so Claude Code would not run in auto mode. Your first mate keeps working unless the policy accepts only its own permission rules."
+  },
+  "cardClaudeBypassBodyThere": {
+    "was": "A Claude Code policy on {computer}, or from your Claude organization, turns off permission bypass for the Claude crewmates there, and Claude Code would not run in auto mode instead.",
+    "now": "A Claude Code policy on {computer} or your Claude organization turns off permission bypass for Claude crewmates there."
+  },
+  "cardClaudeBypassCrew": {
+    "was": "Claude crewmates cannot run commands or edit files under it, so their tasks stop and your first mate tells you which.",
+    "now": "Claude crewmates cannot run commands or edit files under it. Their tasks stop, and your first mate tells you which."
+  },
+  "cardClaudeBypassWays": {
+    "was": "To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least {rule} for your first mate. Otherwise, choose a model that is not Claude for your first mate and crew in Settings.",
+    "now": "To keep Claude, ask the administrator to allow auto mode, permission bypass or {rule}. Otherwise, choose a non-Claude model in Settings."
+  },
+  "cardClaudeBypassWaysThere": {
+    "was": "To keep Claude there, ask the policy's administrator to allow auto mode or permission bypass on {computer}. Otherwise, choose a model that is not Claude for the crew on {computer} in Settings.",
+    "now": "To keep Claude there, ask the policy's administrator to allow auto mode or permission bypass on {computer}. Or pick a non-Claude model in Settings."
+  },
+  "cardNotePageHint": {
+    "was": "The page is held still · press a spot, drag a box or draw · arrows step through the page, Enter writes the note",
+    "now": "Press a spot, drag a box or draw. Enter writes the note."
+  },
+  "cardReaderOffersLead": {
+    "was": "The crewmate on “{task}” reads words anyone can write, so each task it proposes waits for you, unless its automation already answers that kind of offer. Each row shows the goal and reason its task would be given.",
+    "now": "The crewmate on “{task}” reads words anyone can write. Each task it proposes waits for you, unless its automation already answers that offer."
+  },
+  "cardReaderPagesLead": {
+    "was": "The crewmate on “{task}” reads words anyone can write and now holds something of yours, so each new web address it opens waits for you: an address can carry what it read to whoever runs the site. Each row is one page, with its whole address.",
+    "now": "The crewmate on “{task}” reads text anyone can write and holds something of yours. Each new web address it opens waits for you."
+  },
+  "cardShareFirstWeek": {
+    "was": "In your first week, links last up to {days} days and {links} can be open; after it, {fullLinks} links of up to {fullDays} days.",
+    "now": "First week: links last up to {days} days, {links} open at once. After: {fullLinks} links of up to {fullDays} days."
+  },
+  "cardShareFirstWeekGrows": {
+    "was": "Until {date}, links last up to {days} days and {links} can be open; then {fullLinks} links of up to {fullDays} days.",
+    "now": "Until {date}: links last up to {days} days, {links} open. After: {fullLinks} links, up to {fullDays} days."
+  },
+  "cardSpentStartRoomNext": {
+    "was": "Signed in there with room: {models}. Your choice covers work it stops there from now until the reset, so start the stopped work again after you choose.",
+    "now": "Signed in there with room: {models}. Start the stopped work again after you choose."
+  },
+  "cardSpentStartRoomUnread": {
+    "was": "Signed in there with room: {models}. No reading says when it resets, so a model you choose runs only the tasks listed here, while Wait also holds later work it stops there until a reading shows its allowance back.",
+    "now": "Room there: {models}. A model you choose runs only the tasks listed here. Wait holds later work until its allowance is back."
+  },
+  "cardSpentTryOnce": {
+    "was": "If your first mate reaches {provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.",
+    "now": "If your first mate reaches {provider} on another sign-in, trying again sends your messages once. If the allowance is still used up, it pauses again."
+  },
+  "cardStallCrashHeld": {
+    "was": "The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it.",
+    "now": "The app stopped unexpectedly twice, so there is no Nudge. Your first mate chooses whether to steer, restart or move it."
+  },
+  "cardThreadWaitModelCredits": {
+    "was": "Saved, not sent yet: this task's model needs extra usage on your {provider} plan, and it is used up. It goes to {who} on its own once extra usage has room again or the plan resets.",
+    "now": "Saved, not sent: this model needs extra usage on your {provider} plan, and it is used up. It goes to {who} once extra usage has room."
+  },
+  "crewmateWaitsForModel": {
+    "was": "{left} is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can",
+    "now": "{left} is no longer on a level in Settings. This task waits for another model"
+  },
+  "crewmateWaitsForUpdate": {
+    "was": "{left} is on no level in Settings any more, and {computer} needs an update before this task can move to another model there, so it waits until then",
+    "now": "{left} is on no level in Settings. {computer} needs an update before this task can move to another model."
+  },
+  "devicesAppWhyHomeFirst": {
+    "was": "Its package manager already offers a newer version than this computer runs, so update this computer first, and that computer then follows by itself.",
+    "now": "A newer version is available. Update this computer first. That computer then follows."
+  },
+  "devicesHandOverTask": {
+    "was": "Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files",
+    "now": "Runs here now: your first mate took over its work here, with the same working copy and files"
+  },
+  "devicesJoinSetUpKept": {
+    "was": "Something is already set up here, so this window keeps its own first mate once your first mate’s computer adds this one. Then join it with Paste its link or Join by its address.",
+    "now": "This window keeps its own first mate. After your first mate's computer adds this one, join with Paste its link or Join by its address."
+  },
+  "devicesJoinSetUpStays": {
+    "was": "A first mate started outside this window runs here, so this window stays beside it once your first mate’s computer adds this one.",
+    "now": "This window stays beside the first mate running here once your first mate's computer adds this one."
+  },
+  "devicesMoveFirstMateStops": {
+    "was": "Your first mate cannot answer on {computer} until you sign in to {provider} there, so sign in there before you move it.",
+    "now": "Your first mate cannot answer on {computer} until you sign in to {provider} there. Sign in first."
+  },
+  "devicesMoveReachDeviceNone": {
+    "was": "{device} could not reach {computer} at any address it would give your devices, so it may not reach your first mate there after the move. Move now still goes.",
+    "now": "{device} could not reach {computer}, so it may not reach your first mate there after the move."
+  },
+  "devicesMoveReachLocalNetwork": {
+    "was": "macOS has not let Infinitary use your local network on this Mac, so it could not reach {computer} there. Allow it in System Settings › Privacy & Security › Local Network, then try again.",
+    "now": "macOS has not let Infinitary use your local network, so it could not reach {computer}. Allow it in System Settings > Privacy & Security > Local Network."
+  },
+  "devicesMoveReachNone": {
+    "was": "{computer} answered at none of the addresses it would give your devices, so they could not reach your first mate there. Your first mate stays here until one answers.",
+    "now": "Your devices could not reach your first mate on {computer}. Your first mate stays here until it answers."
+  },
+  "devicesPackageMaybeCard": {
+    "was": "Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Devices replaces that copy over this connection. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+    "now": "Devices replaces its own copy over this connection. Or it updates the Ubuntu package over Remote Login, which may ask for a password."
+  },
+  "devicesPackageMaybeMatch": {
+    "was": "Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+    "now": "Its older Infinitary does not say how it was installed. Match replaces its own copy, or updates its Ubuntu package over Remote Login, which may ask for a password. Otherwise, update Infinitary there."
+  },
+  "devicesPackageOnlyCard": {
+    "was": "It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+    "now": "On Ubuntu 24.04 or 26.04, Devices updates Infinitary over Remote Login and may ask for that account's password. Otherwise, update Infinitary there."
+  },
+  "devicesPackageOnlyMatch": {
+    "was": "It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+    "now": "On Ubuntu 24.04 or 26.04, Match updates Infinitary's package over Remote Login, which may ask for a password. Otherwise, update Infinitary on that computer."
+  },
+  "devicesPackageOnlyUpdate": {
+    "was": "If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your first mate lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+    "now": "For the Ubuntu package, update over Remote Login in Devices on the computer where your first mate lives. Otherwise, update Infinitary there."
+  },
+  "devicesPackageOrderCard": {
+    "was": "It runs Infinitary's Ubuntu package. Update it asks for the password of its account there, here in Devices, then installs the new package over this connection, with no Remote Login.",
+    "now": "It runs Infinitary's Ubuntu package. Update it asks for its account password here, then installs the new package, with no Remote Login."
+  },
+  "devicesPackageOrderMatch": {
+    "was": "It runs Infinitary's Ubuntu package. Match asks for the password of its account there, then installs the new package over this connection, with no Remote Login.",
+    "now": "It runs Infinitary's Ubuntu package. Match asks for that account's password, then installs the new package here."
+  },
+  "devicesSourceCardBody": {
+    "was": "This computer runs Infinitary from its code at commit {commit}, and {device} runs another build. Match has {device} get that committed code, build it and start from it. Changes not committed stay on this computer.",
+    "now": "{device} runs another build than commit {commit} here. Match has {device} get that code, build it and start from it. Uncommitted changes stay here."
+  },
+  "devicesSourceFailedHere": {
+    "was": "{device} could not start its build of this computer's code, so Match does not build it there again until this computer runs other code.",
+    "now": "{device} could not build this computer's code. Match retries after this computer runs other code."
+  },
+  "devicesSourceWentBack": {
+    "was": "{device} went back to the copy it ran before, because its build of this computer's code did not reach this computer in time.",
+    "now": "{device} went back to its earlier copy, because its new build did not arrive in time."
+  },
+  "devicesWorkCopyGone": {
+    "was": "{device} no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.",
+    "now": "{device} lost the Infinitary copy its work started from. Its work now starts from the installed copy."
+  },
+  "devicesWorkJoinHeldMessage": {
+    "was": "Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.",
+    "now": "Infinitary could not finish joining this computer's work into your first mate. It tries again each time it opens."
+  },
+  "devicesWorkJoined": {
+    "was": "This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer",
+    "now": "This computer's work joined your first mate. Its subscriptions, sign-ins and tasks are now your first mate's."
+  },
+  "dialogOnceClosedDetail": {
+    "was": "Use its window. If no window came forward, it may still be finishing its work, and you can open Infinitary here once it closes.",
+    "now": "Use its window. If none came forward, it is still finishing. Open Infinitary here once it closes."
+  },
+  "dialogSandboxOffPackageDetail": {
+    "was": "The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.",
+    "now": "The sandbox keeps web pages and cards apart from your computer. This system blocks it."
+  },
+  "feedAddRefusedUnreadable": {
+    "was": "Could not add \"{title}\": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.",
+    "now": "Could not add \"{title}\": your organization's policy could not be read."
+  },
+  "feedBatchBlockedHost": {
+    "was": "{project}: {label} passed its checks, and the project's host holds it for a required review or another rule on the main branch. It merges once that rule lets it through.",
+    "now": "{project}: {label} passed its checks. The host holds it for a required review or rule, then merges it."
+  },
+  "feedBatchChecksNotCancelled": {
+    "was": "{project}: {label} stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: {detail}",
+    "now": "{project}: {label} stopped, but its running checks were not cancelled where the project lives: {detail}"
+  },
+  "feedBatchHeldRemoved": {
+    "was": "{project}: {label} is held because the merge was refused where the project lives: {place} removed the pull request from its merge queue without merging it; its page there says why.",
+    "now": "{project}: {label} is held. {place} removed the pull request from its merge queue without merging it."
+  },
+  "feedBatchHeldRemovedHost": {
+    "was": "{project}: {label} is held because the merge was refused where the project lives: the project's host removed the pull request from its merge queue without merging it; its page there says why.",
+    "now": "{project}: {label} is held. The project's host removed the pull request from its merge queue."
+  },
+  "feedBatchHeldUnansweredHost": {
+    "was": "{project}: {label} is held because the project's host did not confirm the merge and the pull request is still open there. Nothing was sent again: Try again sends a new merge.",
+    "now": "{project}: {label} is held. The host did not confirm the merge. Try again sends a new merge."
+  },
+  "feedBatchLeftForWords": {
+    "was": "{project}: {task} left {label} because its crewmate had not answered your newer words 30 minutes after the checks passed. The other changes go on without it, and {task} goes back in line once its crewmate answers.",
+    "now": "{project}: {task} left {label}, because its crewmate had not answered your newer words. {task} rejoins once its crewmate answers."
+  },
+  "feedBatchMergeRunning": {
+    "was": "{project}: {place} took the merge of {label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.",
+    "now": "{project}: {place} took the merge of {label} and still reads it as running. Approved changes wait. \"Try again\" in Settings > Projects closes that pull request and merges the changes on a new one."
+  },
+  "feedBatchMergeRunningHost": {
+    "was": "{project}: the project's host took the merge of {label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.",
+    "now": "{project}: the host still shows the merge of {label} as running, so approved changes wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one."
+  },
+  "feedBatchStoryTooLong": {
+    "was": "{project}: {label} is open without the story of {titles}: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.",
+    "now": "{project}: {label} is open without the story of {titles}. The story is too long."
+  },
+  "feedBatchTrial": {
+    "was": "{project}: {label} runs its checks with its declared fix before the fix is approved. Once the fix is approved at this version and these checks pass, the batch merges as it is.",
+    "now": "{project}: {label} runs its checks with its declared fix. Once you approve the fix and checks pass, the batch merges."
+  },
+  "feedBatchWaitsForWords": {
+    "was": "{project}: {label} passed its checks and waits for {task}, whose crewmate has not yet answered your newer words. It merges once they answer, or goes on without {task} after 30 minutes.",
+    "now": "{project}: {label} passed its checks and waits for {task}'s crewmate to answer your newer words. It merges after they answer, or after 30 minutes."
+  },
+  "feedClaudeBypassWithheld": {
+    "was": "a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files",
+    "now": "a Claude Code policy blocks permission bypass and auto mode, so this crewmate cannot run commands or edit files"
+  },
+  "feedModelCreditsRanOut": {
+    "was": "this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets",
+    "now": "extra usage for this model is used up - it resumes when extra usage has room or the plan resets"
+  },
+  "feedReviewBranchHasCommit": {
+    "was": "its branch holds another commit, so it could not move to the builder's newer version - your first mate is told",
+    "now": "its branch has another commit, so it could not take the builder's newer version - your first mate is told"
+  },
+  "feedReviewCopyHasCommits": {
+    "was": "its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told",
+    "now": "its working copy has its own commits, so it could not take the builder's version. Your first mate is told"
+  },
+  "feedReviewCopyHasEdits": {
+    "was": "its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told",
+    "now": "its working copy has uncommitted edits, so it could not move to the builder's newer version. Your first mate is told"
+  },
+  "feedWriteUnknownOnWords": {
+    "was": "Sent {call} to {place} once without a card, on your words “{words}”; what came of it is unknown, and it is never sent again.",
+    "now": "Sent {call} to {place} once, on your words \"{words}\". The result is unknown, and it is never resent."
+  },
+  "firstCrewmateCards": {
+    "was": "When it has an answer, or needs you to choose, I bring that back here as a card like this one. Cards are the only part that needs you.",
+    "now": "When I have an answer or need you to choose, I bring it here as a card. Only cards need you."
+  },
+  "fseventsdAutoAfter": {
+    "was": "The service held {before}, so this Mac restarted it on its own after saving a diagnostic sample. The fresh copy uses {after}. Infinitary will reopen its affected Claude Code sessions at their next turn.",
+    "now": "This Mac restarted the service that held {before}. It now uses {after}. Infinitary reopens affected Claude Code sessions at their next turn."
+  },
+  "fseventsdAutomaticOffer": {
+    "was": "With Restart and keep it in check, {computer} looks at the service every 5 minutes and restarts it whenever it passes {size}, at most once a day, saving a sample first. You approve it once, in the same macOS prompt, and I’ll tell you each time it happens.",
+    "now": "With Restart and keep it in check, {computer} restarts the service past {size}, once a day at most, after saving a sample. You approve once in the macOS prompt."
+  },
+  "fseventsdStillOn": {
+    "was": "Computer cleanup is off, so Infinitary no longer watches the file change service. {computer} still restarts it on its own when it grows, so turn that off too. macOS asks for the administrator password on that Mac.",
+    "now": "Computer cleanup is off, so Infinitary no longer watches the file change service. {computer} still restarts it, so turn that off too."
+  },
+  "handoverRunContinueLater": {
+    "was": "Until the copy has been checked, Ctrl-C stops the move with nothing changed, and it starts again the next time {to} runs.",
+    "now": "Until the copy is checked, Ctrl-C stops the move with nothing changed. It restarts next time {to} runs."
+  },
+  "handoverRunWontStop": {
+    "was": "{to} asked it to save and stop, and it still holds your saved work. Nothing has been changed. Stopping it now ends it at once, without waiting for it to save.",
+    "now": "{to} asked it to save and stop, but it still holds your saved work. Stopping now skips the save."
+  },
+  "integrationsAskStillScreened": {
+    "was": "With Screen approval requests on, a decision model may also run an add or change in another project when it plainly belongs to a job you allowed this task.",
+    "now": "With Screen approval requests on, a decision model may run a change in another project, only for a job you allowed."
+  },
+  "integrationsAsksAlwaysHereLine": {
+    "was": "The same, and later calls in these same places run from any task without asking until you remove them in Settings.",
+    "now": "Later calls in these places run from any task without asking until you remove them in Settings."
+  },
+  "integrationsConfirmNothingAsks": {
+    "was": "“{action}” is set to run with no question from Infinitary. After an Always choice here, {asker} stops asking where that choice reaches, so nothing asks before it there. {asker} keeps it, not Infinitary.",
+    "now": "“{action}” runs with no question from Infinitary. After an Always choice, {asker} stops asking where it reaches. {asker} keeps it, not Infinitary."
+  },
+  "integrationsConfirmSendAsks": {
+    "was": "While your setting for “{action}” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops {asker}’s question on every one, so those you already allowed then go with no question. {asker} keeps it, not Infinitary.",
+    "now": "While “{action}” is Asks you, Infinitary asks before each one you have not allowed. An Always choice here stops {asker}'s question on every one."
+  },
+  "integrationsConnectOfferBodyGoogle": {
+    "was": "Your first mate and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.",
+    "now": "Your first mate and crew can then reach Google with your sign-in. Google and Infinitary ask you on a card before they change anything or send a message."
+  },
+  "integrationsGoogleAgentRefusedDetail": {
+    "was": "Google's Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.",
+    "now": "Google accepts only an AI-powered agent client. In Google Cloud, tick \"Use this client for an AI-powered agent\" and save."
+  },
+  "integrationsGoogleBlockedDetail": {
+    "was": "Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.",
+    "now": "Your organization's policy allows no Google MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are out of reach. Remove your sign-in or ask your organization."
+  },
+  "integrationsGoogleSetupLead": {
+    "was": "Google has each person make their own connection, called a client, for an app like Infinitary. It takes about two minutes on one Google page, and only your Google account can use it.",
+    "now": "Google has each person make their own client for an app like Infinitary. It takes two minutes."
+  },
+  "integrationsMcpHeldDetail": {
+    "was": "Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535, so this one does not start. Remove it, or add it again at such an address.",
+    "now": "Your organization's policy allows an MCP server here only at localhost or 127.0.0.1, port 1024 to 65535. This one does not start. Remove it, or add it at such an address."
+  },
+  "integrationsMcpLoopbackRule": {
+    "was": "Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.",
+    "now": "Your organization allows an MCP server here only at localhost or 127.0.0.1, with a port from 1024 to 65535."
+  },
+  "integrationsMcpLoopbackSignIn": {
+    "was": "The server's sign-in at {host} is on this computer, and your organization's policy reaches it only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.",
+    "now": "Your organization's policy allows the server's sign-in at {host} only at localhost or 127.0.0.1, with a port from 1024 to 65535."
+  },
+  "integrationsMcpNoRegistration": {
+    "was": "{name} does not let Infinitary register itself to sign in. Register an app of your own there, then connect with its ID under “Use an app of your own” in the MCP server form.",
+    "now": "{name} does not let Infinitary register to sign in. Register your own app there, then connect with its ID under \"Use an app of your own\"."
+  },
+  "integrationsMcpOwnAppHint": {
+    "was": "For a server that lets no app register itself. Register an app there with this return address, then enter its ID, and its secret if it has one. Infinitary keeps the secret in Secrets.",
+    "now": "Register an app on this server with this return address, then enter its ID and secret. Infinitary keeps the secret in Secrets."
+  },
+  "integrationsMcpRegistrationRejected": {
+    "was": "{name} did not let Infinitary register itself to sign in (status {status}). It may need an app of your own: register one there, then connect with its ID under “Use an app of your own” in the MCP server form.",
+    "now": "{name} refused Infinitary's registration (status {status}). Register your own app there, then connect with its ID under \"Use an app of your own\" in the MCP server form."
+  },
+  "integrationsMcpWindowsOpensWithApp": {
+    "was": "Windows does not start {file} by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.",
+    "now": "Windows does not start {file} by itself. Put the program that runs it in front of it."
+  },
+  "integrationsSlackSetupScopesHint": {
+    "was": "Leave this empty for the app Slack's page makes. For an app you already have, paste the User Token Scopes from its OAuth & Permissions page, and the sign-in asks only for those. That app also needs the Redirect URL {address} and its MCP server turned on.",
+    "now": "Leave empty to use the app Slack's page makes. For your own app, paste its User Token Scopes. It needs the Redirect URL {address} and MCP server on."
+  },
+  "integrationsXOfferBody": {
+    "was": "{name} connects through an X app you make on X's developer console, paid from your own X credits. Its tools then ask you on a card until you choose Always allow.",
+    "now": "{name} connects through an X app you make on X's developer console, paid from your own X credits. Its tools ask you on a card until you choose Always allow."
+  },
+  "integrationsXSetupRules": {
+    "was": "X's automation rules apply: a reply goes only to a post that mentions or quotes you, and an account that posts without your click needs X's Automated label.",
+    "now": "A reply goes only to a post that mentions or quotes you. An account posting without your click needs X's Automated label."
+  },
+  "integrationsXSetupStays": {
+    "was": "Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.",
+    "now": "Your first mate and crew use only the X tools Infinitary lists: search, reading, posting and replying."
+  },
+  "integrationsXSetupStepApp": {
+    "was": "In the app's sign-in settings, choose Native App, give it Read and write access, and set its callback address to this one:",
+    "now": "In the app's sign-in settings, choose Native App, give it Read and write access, and set this callback address:"
+  },
+  "integrationsXSetupStepCredits": {
+    "was": "Buy credits on the console. X charges each call at its own prices, such as $0.005 to read a post, $0.015 to post and $0.20 to post with a link, and the X row here says when the credits run out.",
+    "now": "Buy credits on the console. X charges each call, from $0.005 to read a post to $0.20 to post with a link. The X row says when credits run out."
+  },
+  "keptChecks": {
+    "was": "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.",
+    "now": "Your merge waits for the checks to pass. Your approval is kept."
+  },
+  "keptChecksFailed": {
+    "was": "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.",
+    "now": "Your merge waits for a fix: its checks failed. If the fix changed the work, you are asked again on a new card. Otherwise your merge runs once checks pass."
+  },
+  "keptEvidence": {
+    "was": "Cannot merge yet: its crewmate could not tell whether its last change kept the work you approved, so another crewmate is checking. Your merge is kept and runs if that check finds the work is still what you approved.",
+    "now": "Cannot merge yet: another crewmate checks the last change kept the work you approved. Your merge runs if it did."
+  },
+  "keptQueueOwn": {
+    "was": "Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.",
+    "now": "Waiting for the batch check: this version merges with your other approved changes as one batch pull request. Your merge is kept."
+  },
+  "keptRepairOpenedBuilder": {
+    "was": "A fix was needed while your approved change waited to merge, so a new crewmate conversation started on it at the level its crewmate worked at.",
+    "now": "Your approved change needed a fix, so a new crewmate conversation started on it."
+  },
+  "keptRepairOpenedNormal": {
+    "was": "A fix was needed while your approved change waited to merge, so a new crewmate conversation started on it at the Normal level.",
+    "now": "Your approved change needed a fix, so a new crewmate conversation started on it at the Normal level."
+  },
+  "mergeReviewChangesRunbook": {
+    "was": "{who} asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.",
+    "now": "{who} asked for changes on the pull request. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks."
+  },
+  "mergeReviewChangesRunbookUnnamed": {
+    "was": "A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.",
+    "now": "A reviewer asked for changes. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks."
+  },
+  "modelChoiceReviewKept": {
+    "was": "{model}, the other provider's model at this level, had {floor}% or less left, so the review stayed on the builder's provider.",
+    "now": "{model}, the other provider's model, had {floor}% or less left. The review stayed with the builder's provider."
+  },
+  "modelChoiceReviewKeptCredits": {
+    "was": "{model}, the other provider's model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder's provider.",
+    "now": "{model} had used up its allowance and would have spent credits, so the review stayed on the builder's provider."
+  },
+  "secretsApprovalCannotConfirm": {
+    "was": "This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.",
+    "now": "This computer cannot confirm it is you, so it offers no Allow, and no other device approves secret uses. On Linux, the .deb or .rpm package adds that confirmation."
+  },
+  "secretsApprovalCannotConfirmNoPassword": {
+    "was": "This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.",
+    "now": "This computer cannot confirm it is you, so it offers no Allow, and no other device approves secret uses. Set a Windows password in Windows Settings."
+  },
+  "secretsApprovalNever": {
+    "was": "Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something.",
+    "now": "Allowing approves this run and any test the crewmate's reason names. It never approves anything else, such as deploying."
+  },
+  "secretsBringApproveHere": {
+    "was": "This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate's computer. Nothing ran.",
+    "now": "This bring gives a kept key to its program. Approve it from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate's computer. Nothing ran."
+  },
+  "secretsMoveReplaceReason": {
+    "was": "Use the Secrets your first mate brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.",
+    "now": "Use the Secrets from its earlier computer, replace this computer's values, reset saved permissions and keep its approving devices."
+  },
+  "secretsMoveWaitingBody": {
+    "was": "Your Secrets came with your first mate, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.",
+    "now": "Your Secrets are sealed to this computer. Its keychain was locked or busy. Unlock it, then press Try again."
+  },
+  "secretsPcNoHello": {
+    "was": "This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on {home}.",
+    "now": "This PC cannot approve Secrets uses until Windows Hello is set up in Windows Settings. Or allow this use on {home}."
+  },
+  "settingsAutomationMissedRepeats": {
+    "was": "If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.",
+    "now": "Runs missed while Infinitary is closed or the computer sleeps happen once on return."
+  },
+  "settingsAutomationMissedRepeatsThere": {
+    "was": "If Infinitary is closed on {where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.",
+    "now": "If Infinitary is closed on {where} or the computer sleeps, missed runs happen once on return."
+  },
+  "settingsAutomationReviewSendsEvents": {
+    "was": "This prompt and a short summary of each event go to your AI subscription and stay in your first mate's conversation. Nothing else gets new access.",
+    "now": "This prompt and a short summary of each event go to your AI subscription and your first mate's conversation. Nothing else gets access."
+  },
+  "settingsAutomationUseOnNote": {
+    "was": "Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.",
+    "now": "Use on in Settings → Integrations excludes this rule's project, so it reads no events. List the project there."
+  },
+  "settingsAutomationZoneNote": {
+    "was": "Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.",
+    "now": "Runs at this time in the zone you pick, only while Infinitary is open and the computer is awake."
+  },
+  "settingsAutomationZoneNoteThere": {
+    "was": "Runs at this time in the zone you pick. Automation runs on {where}, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.",
+    "now": "Runs at this time in the zone you pick, on {where}, only while Infinitary is open and awake there. A missed run happens once on return."
+  },
+  "settingsBudgetHint": {
+    "was": "Counted from the estimated cost of each reply on every computer, from midnight, Monday or the 1st in this computer's time.",
+    "now": "Counted from each reply's estimated cost on every computer, from midnight, Monday or the 1st."
+  },
+  "settingsBudgetIntro": {
+    "was": "Infinitary reads no allowance for this account. A budget lets the crew pace its work to an amount you choose, as it paces a subscription, and pauses the account once the budget is spent.",
+    "now": "Infinitary reads no allowance for this account. A budget lets the crew pace its work and pauses the account when spent."
+  },
+  "settingsClaudePolicyCrewAskFirst": {
+    "was": "They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever your Crew actions setting.",
+    "now": "They work in Claude Code's ask-first mode. Reads and edits in the working copy run. Every other action needs your yes on a card."
+  },
+  "settingsClaudePolicyCrewAuto": {
+    "was": "They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action in place of Infinitary's, and an action it holds runs only after your yes on a card.",
+    "now": "The policy turns off permission bypass, so they use Claude Code's auto mode. An action its reviewer holds needs your yes on a card."
+  },
+  "settingsCostLimitDescription": {
+    "was": "A task and the work under it stop at a safe point and ask you once their estimated spend passes {limit}, as Settings → Usage estimates it.",
+    "now": "A task and its work stop and ask you once their estimated spend passes {limit}. Settings → Usage shows the estimate."
+  },
+  "settingsCostLimitDescriptionRecent": {
+    "was": "A task and the work under it stop at a safe point and ask you once their estimated spend passes {limit}, as Settings → Usage estimates it. In the last {days} days, {asked} of {tasks} tasks would have asked.",
+    "now": "A task stops and asks you once its estimated spend passes {limit}. In the last {days} days, {asked} of {tasks} tasks would have asked."
+  },
+  "settingsCrewActionsDescription": {
+    "was": "How much your crew does without your yes. Full access runs every command and edit. Automatic review has a reviewer check each one against your organization's rules first. Ask first runs a command, or an edit outside the working copy, only after your yes on a card.",
+    "now": "How much your crew does without your yes. Full access runs every command and edit. Automatic review checks each against your organization's rules. Ask first needs your yes on a card."
+  },
+  "settingsDecisionUseActionReviewReads": {
+    "was": "Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task's goal, your words, the crewmate's recent work and your organization's review rules.",
+    "now": "Under Automatic review, Infinitary checks each command, web request or outside edit before it runs and stops a risky one."
+  },
+  "settingsDecisionUseAwakeReads": {
+    "was": "While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.",
+    "now": "While your crew works, the computer stays awake while plugged in, unless your standing directions say otherwise. It reads those directions, the time and the power state."
+  },
+  "settingsDecisionUseCardReaderChoice": {
+    "was": "The crewmate sees which readings did not pass and decides whether to rewrite the card; a card is never held back. Turn this off at any time.",
+    "now": "The crewmate sees which readings failed and decides whether to rewrite the card. Turn this off any time."
+  },
+  "settingsDecisionUseCardReaderReads": {
+    "was": "When a crewmate shows you a card, it learns whether the card's sentences are short and its opening says what it means for you, so it can rewrite one before you have to ask. It reads the card's title and open text.",
+    "now": "A crewmate may rewrite a card with long sentences. It reads the card's title and open text."
+  },
+  "settingsDecisionUseComputerReads": {
+    "was": "When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task's title, goal and priority, your standing directions, and each computer's room and models.",
+    "now": "A new task starts where your standing directions point. It reads the task's title, goal and priority, and each computer's room and models."
+  },
+  "settingsDecisionUseEventScreenReads": {
+    "was": "When an automation sets an Only if condition, events that plainly do not meet it skip your first mate and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.",
+    "now": "Events that plainly miss an automation's Only if condition skip your first mate and show in its history. It reads each event's summary and the condition."
+  },
+  "settingsDecisionUseEventScreenShared": {
+    "was": "Each new event's summary, such as an email's sender and subject, and the automation's Only if condition go to the model answering decisions.",
+    "now": "Each new event's summary and the automation's Only if condition go to the decision model."
+  },
+  "settingsDecisionUseInsideJobChoice": {
+    "was": "Only a request that plainly belongs to that job runs without your answer, once, and the task's record names it. Removals, a project's settings and anything unsure still ask you. Turn this off at any time.",
+    "now": "A request that plainly belongs to that job runs once without your answer, and the task's record names it. Removals, project settings and anything unsure still ask you."
+  },
+  "settingsDecisionUseInsideJobCost": {
+    "was": "For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.",
+    "now": "For each request awaiting your answer, it asks up to one short question per allowed job, within 15 seconds. Your own model may answer, using some of your plan's allowance."
+  },
+  "settingsDecisionUseInsideJobReads": {
+    "was": "When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, and lets it run once if it plainly does. It reads that job and the new request's project and path.",
+    "now": "A request that would wait for you runs once if it plainly belongs to a job you allowed. It reads that job and the request."
+  },
+  "settingsDecisionUseInsideJobShared": {
+    "was": "The lines and reason of a job you allowed a task, and the method, project and path of that task's new request, go to the model answering decisions. The new request's own reason does not.",
+    "now": "The lines and reason of an allowed job, and the method, project and path of the new request, go to the model answering decisions. The new request's reason does not."
+  },
+  "settingsDecisionUseKindReads": {
+    "was": "Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.",
+    "now": "Each new task runs on a model that fits the work, so easy tasks use less allowance. It reads the task's title, goal, your words and project."
+  },
+  "settingsDecisionUseMergeReads": {
+    "was": "At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.",
+    "now": "At a merge request, it checks the card, file names, review and your words against your standing directions. No diff is sent."
+  },
+  "settingsDecisionUseReplyChecksReads": {
+    "was": "When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.",
+    "now": "Your first mate offers to keep how you like things done as a standing direction. It reads your new replies, the conversation around them and the card you answered."
+  },
+  "settingsDecisionUseReviewerReads": {
+    "was": "When an independent review starts, it runs on the model your standing directions call for, or on the usual pick. It reads the task's title and goal, your standing directions and the models you placed.",
+    "now": "An independent review reads the task's title and goal, your standing directions and placed models."
+  },
+  "settingsDecisionUseSavedResetReads": {
+    "was": "When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.",
+    "now": "It weighs using a saved reset against waiting. It reads the account's plan, allowance, saved resets and waiting work."
+  },
+  "settingsDecisionUseTagsReads": {
+    "was": "Each new task in a project with tags is checked against those tags, and gets the tags it fits. It reads the task's title, goal and your words, its project and the task it is part of.",
+    "now": "Each new task in a project with tags gets the tags it fits. It reads the task's title, goal and project."
+  },
+  "settingsDecisionsGoogleShared": {
+    "was": "{model} ({vendor}) answers Infinitary's decision questions, like your other models. Questions can include task details, your replies, nearby conversation and code. On a free-tier key, Google may use what is sent to improve its products, and people may read it.",
+    "now": "{model} ({vendor}) answers Infinitary's decision questions, which can include task details, replies and code. On a free-tier key, Google may use this to improve its products, and people may read it."
+  },
+  "settingsDecisionsProviderShared": {
+    "was": "{model} ({vendor}) answers Infinitary's decision questions through {provider}, like your other models. Questions can include task details, your replies, nearby conversation and code. Turning it on asks it one test question with none of your words.",
+    "now": "{model} ({vendor}) answers decision questions through {provider}. They can include task details, your replies and code."
+  },
+  "settingsDevicesAbilityRunLine": {
+    "was": "It keeps a live copy of your first mate, so it can take over if the computer that runs it is out of reach.",
+    "now": "It keeps a live copy of your first mate. It can take over if the computer that runs it is out of reach."
+  },
+  "settingsDevicesAddedSay": {
+    "was": "Your devices try these after the addresses of {home}, which does not listen on them: each reaches it through something in between, such as a forwarded port.",
+    "now": "Your devices try these after {home}'s addresses, each through something between, such as a forwarded port."
+  },
+  "settingsDevicesCarryLeft": {
+    "was": "What only {from} holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.",
+    "now": "What only {from} holds stays there: later commits, uncommitted edits, untracked files and task folders."
+  },
+  "settingsDevicesHeldLine": {
+    "was": "It has not reached this computer since it joined. macOS lets Infinitary on {device} use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.",
+    "now": "It has not reached this computer since it joined. macOS lets Infinitary on {device} use your local network only once someone there allows it. Meanwhile this computer uses your SSH key."
+  },
+  "settingsDevicesIntroHere": {
+    "was": "Your first mate lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your first mate can move there. {reads}",
+    "now": "Your first mate lives on this computer. Computers you add can control it or run work. Running as another user here runs work. {reads}"
+  },
+  "settingsDevicesIntroThere": {
+    "was": "Your first mate lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your first mate can move there. {reads}",
+    "now": "Your first mate lives on this computer. You can control it from any computer you add, and any added computer can run work. {reads}"
+  },
+  "settingsDevicesMoveSay": {
+    "was": "Your first mate keeps working while its record crosses, pauses for the last copy, then runs on {device}, and your other devices follow on their own.",
+    "now": "Your first mate keeps working while its record crosses, then runs on {device}. Your other devices follow."
+  },
+  "settingsDevicesMoveSecretsGoApproversHere": {
+    "was": "Your Secrets go along, sealed with {device}'s own lock, once you confirm on this computer at Move now. Your approving devices go along, and this computer becomes one. Saved choices start empty there.",
+    "now": "At Move now, your Secrets and approving devices go to this computer, sealed with {device}'s own lock. Saved choices start empty."
+  },
+  "settingsDevicesMoveSecretsGoOwn": {
+    "was": "Your Secrets go along, sealed with {device}'s own lock, once you confirm on this computer at Move now. {device} keeps Secrets of its own, so your first mate there asks which to use.",
+    "now": "Your Secrets go along, sealed with {device}'s own lock, once you confirm at Move now. {device} keeps its own Secrets, so your first mate there asks which to use."
+  },
+  "settingsDevicesPanelPhoneAppScanStores": {
+    "was": "Scan a code with your phone’s camera to get Infinitary: the App Store for an iPhone or iPad, Google Play for an Android phone.",
+    "now": "Scan a code with your phone: App Store for iPhone or iPad, Google Play for Android."
+  },
+  "settingsDevicesPanelUserCommandLogInWindows": {
+    "was": "Sign in to Windows as the user who should run the work, install Infinitary there, and run this once in PowerShell.",
+    "now": "Sign in to Windows as the user who should run the work, install Infinitary there, and run this in PowerShell."
+  },
+  "settingsDevicesSignInsPasteBackHere": {
+    "was": "Open the link in your browser here and sign in. {who} finishes the sign-in itself when your browser comes back. If the page your browser ends on cannot be reached, copy its address and paste it here.",
+    "now": "Open the link in your browser here and sign in. {who} finishes when your browser comes back. If the final page cannot load, paste its address here."
+  },
+  "settingsGeneralKeptFilesDescription": {
+    "was": "A crewmate's evidence, temporary folder and scratch, counted from each task's close. A longer time moves them into a Kept working files folder, apart from the task's record. Files already deleted cannot come back.",
+    "now": "A crewmate's evidence, temporary folder and scratch move to a Kept working files folder. They move after a longer time from each task's close."
+  },
+  "settingsGeneralModelAccountDescription": {
+    "was": "The model your first mate itself answers with, and the {provider} account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.",
+    "now": "The model your first mate answers with, and its {provider} account. A change applies when idle."
+  },
+  "settingsGeneralModelDescription": {
+    "was": "The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.",
+    "now": "The model your first mate answers with. Auto tries your models for hard tasks first."
+  },
+  "settingsGeneralPurgeDescriptionKnowledge": {
+    "was": "Removes every task, with its working copy, its notes, its cards and its kept working files, and all the knowledge the crew recorded. Your projects, sign-ins and settings stay.",
+    "now": "Removes every task, with its working copy, notes, cards and files, and all crew knowledge. Your projects, sign-ins and settings stay."
+  },
+  "settingsGeneralResetDeletesBoth": {
+    "was": "Infinitary deletes everything it keeps on both, including tasks, sign-ins, Secrets, settings and paired devices, then each opens as if just installed.",
+    "now": "Infinitary deletes everything on both: tasks, sign-ins, Secrets, settings and paired devices. Each then opens as new."
+  },
+  "settingsHooksDescription": {
+    "was": "Run your own Claude Code hooks before and after each crewmate call, on every model. A hook can stop a call or fail its result. Nothing runs until you turn on a hook below.",
+    "now": "Run your own Claude Code hooks around each crewmate call. A hook can stop a call. Nothing runs until you turn on a hook."
+  },
+  "settingsHooksNotRunWorkingCopyFile": {
+    "was": "Its command names a project file Infinitary cannot keep a copy of, so a crewmate's working copy would decide what runs.",
+    "now": "Its command names a project file Infinitary cannot copy, so a crewmate's working copy would decide what runs."
+  },
+  "settingsHooksOrganizationClaudeNote": {
+    "was": "On a Claude crewmate, a hook that Claude Code's own managed settings also hold is left to Claude Code: it answers that hook by its own rules, runs it beside your hooks and writes no line on the task's timeline.",
+    "now": "Claude Code runs a hook its managed settings also hold, by its own rules, and writes no timeline line."
+  },
+  "settingsHooksWhere": {
+    "was": "Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of each command and the files it names; what the programs they start do is not kept.",
+    "now": "Hooks run in the crewmate's working copy on its computer."
+  },
+  "settingsIntegrationsCommandIntro": {
+    "was": "Programs on {computer}, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.",
+    "now": "Programs on {computer} and your own AI agents can read and act on your cards and tasks, and talk to your first mate as you. A crewmate never gets this command."
+  },
+  "settingsKeyboardCardOverlayDescriptionWindows": {
+    "was": "Press {key} in any app, even a borderless full-screen game, to answer the waiting card at the edge of the screen. Press it again or Escape to go back. Over a game in exclusive full screen the key opens nothing: set the game to borderless or windowed.",
+    "now": "Press {key} in any app to answer the waiting card. Press it again or Escape to go back. It opens nothing over exclusive full screen."
+  },
+  "settingsKeyboardCardOverlayNotAllowed": {
+    "was": "{key} cannot show the cards: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.",
+    "now": "{key} cannot show the cards. Use a key with Control, Option or Command, not Escape, Tab, Return, Space or Delete."
+  },
+  "settingsKeyboardPrefixDescription": {
+    "was": "The key every Tmux key starts with, such as {key} then N for the next card. It works anywhere, while typing too. Changing it here moves every key that starts with it.",
+    "now": "The key every Tmux key starts with, such as {key} then N. Changing it moves every key that starts with it."
+  },
+  "settingsKeyboardRecorderKeysSecond": {
+    "was": "Enter saves · {addKey} adds it beside the other keys · Esc cancels · Another key now makes it two keys",
+    "now": "Enter saves · {addKey} adds a key · Esc cancels · Another key makes two"
+  },
+  "settingsLevelsHintPremium": {
+    "was": "Crew never picks this automatically; your first mate's Auto may fall back to it after your models for hard and normal tasks.",
+    "now": "Crew never picks this. Your first mate's Auto may fall back to it."
+  },
+  "settingsLiveVoiceKeyNote": {
+    "was": "Infinitary keeps the key in Secrets and sends it only to Google, to list its live models and to open each call.",
+    "now": "Infinitary keeps the key in Secrets and sends it only to Google."
+  },
+  "settingsLiveVoiceNoModels": {
+    "was": "No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter",
+    "now": "No live voice model yet · sign in to Grok, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter"
+  },
+  "settingsLiveVoiceShared": {
+    "was": "While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to {provider}'s {model}. Audio is never kept on this computer.",
+    "now": "In a call, your speech, the front card's text and your first mate's replies go to {provider}'s {model}. Audio is never kept."
+  },
+  "settingsLiveVoiceSharedOpenrouter": {
+    "was": "While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's {model}. Audio is never kept on this computer.",
+    "now": "During a call, what you say, the card's words and choices, and your first mate's spoken replies go to OpenRouter, then to xAI's {model}. This computer keeps no audio."
+  },
+  "settingsModelsDormantPins": {
+    "was": "These pins were off before the upgrade. Infinitary won’t try them unless you restore them. To let Infinitary choose where a project runs again, choose Automatic in Projects → Runs on.",
+    "now": "These pins were off before the upgrade, so Infinitary skips them. To let Infinitary choose, pick Automatic in Projects → Runs on."
+  },
+  "settingsOutsideDataDescription": {
+    "was": "Replaces the {what} your first mate and crew read with a note, in every saved conversation, on {computer} and on the computers that run your work. It also goes on its own {days} days after it was read.",
+    "now": "Replaces the {what} your first mate and crew read with a note, in every saved conversation, on {computer} and the computers that run your work. It also goes on its own {days} days after reading."
+  },
+  "settingsPolicyHooksRun": {
+    "was": "They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.",
+    "now": "They run before or after each crewmate call, ahead of your own hooks."
+  },
+  "settingsPolicyRepositorySkillsBehind": {
+    "was": "Update Infinitary on {computer} before it runs this task: your organization turned off project skills, and only a newer version leaves them out.",
+    "now": "Update Infinitary on {computer} before it runs this task. Your organization turned off project skills, which only a newer version omits."
+  },
+  "settingsPolicyUnreadableDescription": {
+    "was": "Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.",
+    "now": "Infinitary could not read it. Until it can, other settings stay off, no MCP server starts, and the crew asks first."
+  },
+  "settingsPolicyUpdateChannelStable": {
+    "was": "This computer updates only to stable releases, and waits for the next one rather than going back to an older version.",
+    "now": "This computer updates only to stable releases and never goes back to an older version."
+  },
+  "settingsProjectsBatchOwn": {
+    "was": "Your approved changes merge together: Infinitary combines them into one batch pull request, one commit for each change, and merges it once its checks pass.",
+    "now": "Infinitary merges your approved changes in one batch pull request, one commit per change, after its checks pass."
+  },
+  "settingsProjectsBatchWaitingSince": {
+    "was": "Waiting since {since}: {place} took the merge and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again closes that pull request and combines the changes on a new one.",
+    "now": "Waiting since {since}: {place} took the merge and still reads it as running. Try again closes that pull request and combines the changes on a new one."
+  },
+  "settingsProjectsBatchWaitingSinceHost": {
+    "was": "Waiting since {since}: the project's host took the merge and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again closes that pull request and combines the changes on a new one.",
+    "now": "Waiting since {since}: the project's host still reads the merge as running. Approved changes wait. \"Try again\" closes that pull request and merges the changes on a new one."
+  },
+  "settingsProjectsDelivery": {
+    "was": "Offered as a pull request where the project lives, merged together with your other approved changes as one batch pull request, or merged locally with no pull request.",
+    "now": "A pull request where the project lives, a batch pull request with your other approved changes, or a local merge."
+  },
+  "settingsProjectsDisclosureOff": {
+    "was": "When a crewmate reviews a pull request someone else opened on this project, its comment does not say AI helped write it.",
+    "now": "A crewmate's review comment on someone else's pull request does not say AI helped write it."
+  },
+  "settingsProjectsIntro": {
+    "was": "Add a project here or ask your first mate, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.",
+    "now": "Add a project here or ask your first mate. Open one to change how it works. A row shows only what differs from a new project."
+  },
+  "settingsReaderIntro": {
+    "was": "A command that asks your hub how much allowance is left and prints it as JSON. Infinitary runs it every five minutes from the home folder of the computer that keeps this account.",
+    "now": "A command that prints your hub's allowance left as JSON. Infinitary runs it every five minutes."
+  },
+  "settingsRunbookBringSecretsDescription": {
+    "was": "How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.",
+    "now": "How a crewmate moves secrets from another tool into Secrets. No agent sees a value."
+  },
+  "settingsRunbookComputerCleanupDescription": {
+    "was": "A read-only look after permission, a card to choose which leftovers to stop or delete, and the watch on each Mac's file change service.",
+    "now": "A read-only look after permission, a card to pick leftovers to stop or delete, and a file watch."
+  },
+  "settingsRunbookFromFirstmateDescription": {
+    "was": "How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.",
+    "now": "How projects, queued work and preferences move from a kunchenguid/firstmate folder into Infinitary. The folder stays unchanged. Read only during a move."
+  },
+  "settingsRunbookHeartbeatDescription": {
+    "was": "When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your first mate looks it over, moves it on or asks you once.",
+    "now": "When work waits with nothing to wake it, your first mate checks it or asks you once. It also checks after 55 quiet minutes."
+  },
+  "settingsRunbookOutsideWorkItemsDescription": {
+    "was": "When work answers an issue, ticket or request kept outside the app, a task of its own tells that item how the work ended, after your click.",
+    "now": "When work answers an outside issue, ticket or request, a task tells that item how the work ended, after your click."
+  },
+  "settingsRunbookProgramsDescription": {
+    "was": "How work a script can decide becomes a program: the first mate hands it to a crewmate, which writes and starts it.",
+    "now": "The first mate hands scriptable work to a crewmate, who writes a program."
+  },
+  "settingsRunbookPullCommentsDescription": {
+    "was": "A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.",
+    "now": "A crewmate answers comments on its pull request until it merges. It fixes clear ones and asks you about unclear ones."
+  },
+  "settingsSecretsCrewOffAppImage": {
+    "was": "Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.",
+    "now": "Install Infinitary from the .deb, .rpm or Arch package, not the AppImage."
+  },
+  "settingsSecretsCrewOffApprover": {
+    "was": "Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.",
+    "now": "Or approve from a phone, Mac or Windows PC. On a computer that controls your first mate, turn on Approves secret uses in Settings → Devices."
+  },
+  "settingsSecretsCrewOffBody": {
+    "was": "It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.",
+    "now": "It cannot confirm it is you, which allowing a use needs. Uses saved with Always allow still run."
+  },
+  "settingsSecretsCrewOffNoDesktop": {
+    "was": "This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.",
+    "now": "Polkit cannot ask you here, as this computer has no desktop screen. Set up a phone, Mac or Windows PC to approve secret uses: turn on Approves secret uses on its row in Settings → Devices."
+  },
+  "settingsSecretsCrewOffNoPassword": {
+    "was": "Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.",
+    "now": "Your Windows account has no password. Set one in Windows Settings, Accounts, Sign-in options."
+  },
+  "settingsSecretsCrewOffPackage": {
+    "was": "Start Infinitary from the desktop session at this computer, where polkit can ask you: it refuses a remote desktop, SSH or a session in the background. If it runs there already, start polkit and your desktop's polkit authentication agent, or reinstall Infinitary's package.",
+    "now": "Start Infinitary from the desktop session at this computer, where polkit can ask you. Otherwise, start polkit and your desktop's polkit authentication agent, or reinstall Infinitary's package."
+  },
+  "settingsSecretsCrewOffRemote": {
+    "was": "You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.",
+    "now": "Polkit cannot ask you over remote desktop or SSH. Log in at this computer's screen, or turn on \"Approves secret uses\" on a device's row in Settings > Devices."
+  },
+  "settingsSecretsCustodyLinux": {
+    "was": "Kept on this computer. Your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.",
+    "now": "Your crew uses them only with your approval. Any program you run can reach them while your secret store is unlocked."
+  },
+  "settingsSecretsKeptDecisionModels": {
+    "was": "Infinitary keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.",
+    "now": "Infinitary sends this key to a decision model you turned on without asking. Replace or remove it in Settings → Intelligence."
+  },
+  "settingsSecretsKeptForProgram": {
+    "was": "Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.",
+    "now": "Infinitary gives this to a server you added in Integrations at each start, without asking. Adding it was your consent. Remove the server to forget it."
+  },
+  "settingsSecretsKeptLiveVoice": {
+    "was": "Infinitary keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.",
+    "now": "Infinitary sends this Gemini live voice key without asking, as you consented by adding it. Replace or remove it in Settings → Intelligence."
+  },
+  "settingsSecretsKeptWebSearch": {
+    "was": "Infinitary keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → Intelligence.",
+    "now": "Infinitary keeps this key for a search service you added to Web search, and sends it without asking. Remove it in Settings → Intelligence."
+  },
+  "settingsSecretsKeyringSetUpHow": {
+    "was": "Choose a password for a new keyring on {mac} and type it twice. Use your login password there so the keyring opens each time you log in. It goes to {mac} once and is kept nowhere.",
+    "now": "Choose a password for a new keyring on {mac} and type it twice. It goes to {mac} once and is kept nowhere."
+  },
+  "settingsSecretsRecoveryCannotConfirm": {
+    "was": "Infinitary can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restoring them from a backup or starting over needs this computer to confirm it is you, which it cannot do.",
+    "now": "Infinitary can no longer read the secrets and saved decisions here, so no use is allowed. Restoring or starting over needs this computer to confirm it is you, which it cannot."
+  },
+  "settingsSecretsRecoveryCannotConfirmThere": {
+    "was": "Infinitary can no longer read the secrets and saved decisions kept on {mac}, so no use is allowed. Restoring them from a backup or starting over needs {mac} to confirm it is you, which it cannot do. What to do on {mac}:",
+    "now": "Infinitary can no longer read the secrets and saved decisions on {mac}, so it allows no use. A restore needs {mac} to confirm it is you. What to do on {mac}:"
+  },
+  "settingsSecretsRowOfferSays": {
+    "was": "Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it {seconds} seconds later. What you do there stays yours.",
+    "now": "Copy value on its row puts the value on your first mate's computer clipboard once it confirms it is you. It clears {seconds} seconds later."
+  },
+  "settingsSharingAskBody": {
+    "was": "The local model was trained on decision records people chose to share. Your first mate can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.",
+    "now": "Your first mate can send redacted decision records, shown in full before sending. The app asks only once."
+  },
+  "settingsSharingCatalogNote": {
+    "was": "Each event also carries the app version and the install ID, and nothing else: no text you wrote, no names, no paths.",
+    "now": "Each event carries only the app version and install ID: no text, names or paths."
+  },
+  "settingsSharingEventOutputReported": {
+    "was": "Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.",
+    "now": "Phone: a report of a model's words, sent with Report once whatever Diagnostics says."
+  },
+  "settingsSharingInstallIdNote": {
+    "was": "The install ID is random, tied to nothing about you or {place}, and replaced with a new one whenever Diagnostics is turned off and back on.",
+    "now": "The install ID is random, not tied to you or {place}, and replaced when Diagnostics is turned off and on."
+  },
+  "settingsSharingUpdateCheck": {
+    "was": "Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.",
+    "now": "Whatever Diagnostics says, the update check tells Infinitary Labs whether this computer checked today and this month. It carries no ID."
+  },
+  "settingsSoundOwnDescription": {
+    "was": "Describe the music you want, and your first mate writes it as a style for the app’s own instruments, listed under Yours.",
+    "now": "Describe the music you want. Your first mate writes it as a style for the app's instruments, listed under Yours."
+  },
+  "settingsSoundPauseWhenAwayDescription": {
+    "was": "Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.",
+    "now": "Pauses while your screen is off or locked."
+  },
+  "settingsSoundStyleMoonlitDeckDescription": {
+    "was": "Sparse and a little mysterious: a low drone, a music box and a slow harp over soft waves and a night wind.",
+    "now": "Sparse and mysterious: low drone, music box, slow harp."
+  },
+  "settingsSpeedCostGrok": {
+    "was": "Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.",
+    "now": "Grok charges Fast at 2× its token rate. On a Grok subscription, Fast uses about 6× Standard's weekly credits on Grok 4.5 to 4.7, and 2× on others."
+  },
+  "settingsSubscriptionsPersonalResourcesDescription": {
+    "was": "New crewmate sessions use the global instructions and skills of the computer where your first mate lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.",
+    "now": "New crewmate sessions use the global instructions and skills of your first mate's computer. Other computers keep a copy."
+  },
+  "settingsSummaryPointDescriptionAutomatic": {
+    "was": "Your first mate and crew summarize a conversation at {tokens} tokens, or sooner where a model charges more past a lower point.",
+    "now": "Your first mate and crew summarize a conversation at {tokens} tokens, or sooner where a model costs more."
+  },
+  "settingsSummaryPointDescriptionTokens": {
+    "was": "Your first mate and crew summarize a conversation at {tokens} tokens, or at a model's own limit when it is smaller.",
+    "now": "Your first mate and crew summarize a conversation at {tokens} tokens, or at a smaller model limit."
+  },
+  "settingsTwoHomesStay": {
+    "was": "This computer stays with {name}. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.",
+    "now": "This computer stays with {name}. Keep one in Settings → Devices on either. The other stops running your first mate and keeps a copy."
+  },
+  "settingsUpdateBySelfAbout": {
+    "was": "On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.",
+    "now": "A copy run from source updates and restarts itself once a change is ready and nothing has run for a minute."
+  },
+  "settingsUsageAttributionRecorded": {
+    "was": "Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.",
+    "now": "Older records name the model recorded then, and older Claude totals can include other models."
+  },
+  "settingsUsageConnectionLineSecure": {
+    "was": "Your crew’s usage is not reaching {host}, your reporting connection in Settings → Intelligence. The app could not connect to {host} securely. If {host} is your company’s own, have this computer trust it, then quit and reopen Infinitary.",
+    "now": "Your crew's usage is not reaching {host}, your reporting connection in Settings → Intelligence. The app could not connect securely. If {host} is your company's, make this computer trust it."
+  },
+  "settingsUsageConnectionStandard": {
+    "was": "Sends your crew’s usage to {host} in the standard OpenTelemetry format: timing, models, tokens and estimated cost, never prompts or replies.",
+    "now": "Sends your crew's usage to {host} in OpenTelemetry format: timing, models, tokens and cost, never prompts or replies."
+  },
+  "settingsUsageConnectionStandardWords": {
+    "was": "Sends your crew’s usage to {host} in the standard OpenTelemetry format: timing, models, tokens and estimated cost, with prompts and replies.",
+    "now": "Sends your crew's usage to {host} in OpenTelemetry format: timing, models, tokens, cost, prompts and replies."
+  },
+  "settingsUsageReportingManagedRefused": {
+    "was": "Your crew’s usage and errors on your first mate’s computer are not reaching {host}, which your organization’s Claude Code settings name. {host} keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once {host} takes them. Ask your organization to check its Claude Code reporting settings.",
+    "now": "Your crew's usage and errors are not reaching {host}, which your organization's Claude Code settings name. The app sends them once {host} accepts. Ask your organization to check its settings."
+  },
+  "settingsUsageReportingManagedSecure": {
+    "was": "Your crew’s usage and errors on your first mate’s computer are not reaching {host}, which your organization’s Claude Code settings name. The app keeps failing to connect to {host} securely. It keeps the reports there for up to 7 days and sends them once {host} takes them. Ask your organization to check its Claude Code reporting settings.",
+    "now": "Your crew's usage and errors are not reaching {host}. The app keeps reports up to 7 days and sends them once {host} accepts. Ask your organization to check its Claude Code settings."
+  },
+  "settingsUsageReportingManagedUnreachable": {
+    "was": "Your crew’s usage and errors on your first mate’s computer are not reaching {host}, which your organization’s Claude Code settings name. The app keeps failing to reach {host}. It keeps the reports there for up to 7 days and sends them once {host} takes them.",
+    "now": "Your crew's usage and errors are not reaching {host}, named in your organization's Claude Code settings. The app keeps reports up to 7 days and sends them once {host} takes them."
+  },
+  "settingsUsageReportingRefused": {
+    "was": "Your crew’s usage is not reaching {host}, which the Claude Code settings on your first mate’s computer name. {host} keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.",
+    "now": "Your crew's usage is not reaching {host}. {host} keeps refusing the reports. Check your company's reporting settings."
+  },
+  "settingsUsageReportingSecure": {
+    "was": "Your crew’s usage is not reaching {host}, which the Claude Code settings on your first mate’s computer name. The app keeps failing to connect to {host} securely. Check the reporting settings your company gave you for Claude Code.",
+    "now": "Your crew's usage is not reaching {host}. The app cannot connect securely. Check the Claude Code reporting settings your company gave you."
+  },
+  "settingsUsageReportsTo": {
+    "was": "Your crew’s usage is also reported to {host}, as the Claude Code settings on your first mate’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.",
+    "now": "Your crew's usage also goes to {host}, as your first mate's Claude Code settings ask."
+  },
+  "settingsWebsiteSignInsLead": {
+    "was": "Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.",
+    "now": "Sites you signed in to in a task's browser. Each computer keeps its own. Later tasks use each site without asking, or ask you each time."
+  },
+  "shareUncontainedSaid": {
+    "was": "This card carries scripts of its own, and no web browser can keep them from sending what they read to another site, so nothing of it loads here.",
+    "now": "This card carries scripts that could send what they read to another site, so nothing of it loads here."
+  },
+  "shellGateStillNeeds": {
+    "was": "Your first mate still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.",
+    "now": "Your first mate needs an account: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter (API key) or Amazon Bedrock (AWS sign-in)."
+  },
+  "taskBacklogStartedOnReasonHeld": {
+    "was": "Your first mate started this task again from the backlog: {reason}. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.",
+    "now": "Your first mate restarted this task from the backlog: {reason}. The turn stays held until your first mate steers, restarts or moves it."
+  },
+  "taskBacklogStartedOnWordsHeld": {
+    "was": "Your first mate started this task again from the backlog on your words: “{words}”. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.",
+    "now": "Your first mate restarted this task from the backlog on your words: \"{words}\". The app stopped twice, so the turn stays held until your first mate steers, restarts or moves it."
+  },
+  "taskRecordCrashHeldGuidance": {
+    "was": "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.",
+    "now": "Its turn may have crashed the app, so the app stopped it. Your first mate chooses whether to steer, restart or move it."
+  },
+  "taskRecordLeftBacklogHeldFirstmate": {
+    "was": "Your first mate started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.",
+    "now": "Your first mate restarted this task from the backlog. The app stopped unexpectedly twice, so the turn stays held until your first mate steers it."
+  },
+  "taskRecordLeftBacklogHeldYou": {
+    "was": "You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.",
+    "now": "The app stopped unexpectedly twice during this turn. It stays held until your first mate steers it, restarts it or moves it."
+  },
+  "updateRootForeignRule": {
+    "was": "Another sudo rule already has the name Infinitary gives its own, so Infinitary left it as it is and nothing was installed.",
+    "now": "Another sudo rule has the name Infinitary gives its own. Infinitary left it and installed nothing."
+  },
+  "updateStartReturned": {
+    "was": "returned to the queue - Infinitary on {name} must be updated before it can start; it starts by itself once it is",
+    "now": "returned to the queue - update Infinitary on {name} first; it then starts by itself"
+  },
+  "viewPillControlOff": {
+    "was": "This computer takes work for your first mate on {name}. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on {name}.",
+    "now": "This computer takes work for your first mate on {name} but cannot control it. To control it, turn on Can control your first mate for this computer in Settings → Devices on {name}."
+  },
+  "viewWorkBackgroundOff": {
+    "was": "This computer cannot run work for {home}: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.",
+    "now": "This computer cannot run work for {home}: Infinitary may not run in the background. On a Mac, turn it on in System Settings › General › Login Items."
+  },
+  "viewWorkLocalNetwork": {
+    "was": "The work this computer runs for {home} in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.",
+    "now": "The work this computer runs for {home} has not reached it: macOS blocks Infinitary from your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again."
+  }
+}

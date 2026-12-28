@@ -274,7 +274,7 @@ describe("plainProblem for a typed failure", () => {
     expect(
       plainProblem("You're out of usage credits. Switch to another model to continue.", typed),
     ).toBe(
-      "this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets",
+      "extra usage for this model is used up - it resumes when extra usage has room or the plan resets",
     );
   });
 });

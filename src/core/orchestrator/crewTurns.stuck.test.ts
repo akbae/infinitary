@@ -253,7 +253,7 @@ describe("a crewmate stuck at its provider", () => {
     expect(inbox.stuck(taskId)).toMatchObject({ refusals: 1 });
     expect(statusOf(harness)).toBe(AT_PROVIDER_WORDS.stuck);
     expect(feedOf(harness).at(-1)).toMatch(
-      /^Stuck at its provider: a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files, 1 try in a row since .+ - the app stopped retrying, and your brain is choosing what to do$/,
+      /^Stuck at its provider: a Claude Code policy blocks permission bypass and auto mode, so this crewmate cannot run commands or edit files, 1 try in a row since .+ - the app stopped retrying, and your brain is choosing what to do$/,
     );
     expect(stuckWakes(ops)).toHaveLength(1);
     expect(stuckWakes(ops)[0]).toContain("turns permission bypass off");
@@ -310,7 +310,7 @@ describe("a crewmate stuck at its provider", () => {
     const there = cards.filter((card) => card.id === claudeBypassThereCardId(MINI));
     expect(there).toHaveLength(1);
     expect(there[0]?.body).toContain(
-      "A Claude Code policy on Studio Mac mini, or from your Claude organization, turns off permission bypass for the Claude crewmates there, and Claude Code would not run in auto mode instead.",
+      "A Claude Code policy on Studio Mac mini or your Claude organization turns off permission bypass for Claude crewmates there.",
     );
     expect(there[0]?.body).not.toContain("this computer");
   });

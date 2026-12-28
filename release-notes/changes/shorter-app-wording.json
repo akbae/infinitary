@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "shorter-app-wording",
+      "kind": "improvement",
+      "area": "other",
+      "title": "The app's longest messages are shorter",
+      "body": "The app's wordiest messages now use shorter sentences, one fact each, and keep every risk, cost and next step. Background and examples are cut.",
+      "noPicture": "Only the words of existing screens change.",
+      "noDocsSite": "No docs page quotes these messages.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

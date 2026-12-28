@@ -165,7 +165,7 @@ describe("a sign-in on a computer that runs work", () => {
   it("says another user on this Mac finishes a browser sign-in itself, with the address as the way back", () => {
     const html = pasteBack(CODEX_LINK, BUILDER);
     expect(html).toContain(
-      "Open the link in your browser here and sign in. Builder finishes the sign-in itself when your browser comes back. If the page your browser ends on cannot be reached, copy its address and paste it here.",
+      "Open the link in your browser here and sign in. Builder finishes when your browser comes back. If the final page cannot load, paste its address here.",
     );
     expect(html).toContain('aria-label="The address for Builder"');
   });

@@ -166,7 +166,7 @@ describe("action permissions and channel parity", () => {
     const add = ACTIONS["integration-add"];
     const view = { integrations: [], addable: [{ kind: "google", name: "Google" }] };
     expect(add.offer?.({ kind: "google" }, view, { platform: "darwin" })?.paragraphs).toEqual([
-      "Your brain and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.",
+      "Your brain and crew can then reach Google with your sign-in. Google and Infinitary ask you on a card before they change anything or send a message.",
       "Open Integrations to sign in to Google.",
     ]);
   });

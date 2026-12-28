@@ -208,7 +208,7 @@ describe("Settings -> Devices", () => {
   it("says beside the way to add one that running as another user can read your home folder's files", () => {
     // macOS opens every home folder to every user on the Mac (FI3-862).
     expect(render()).toContain(
-      "Running as another user on this computer runs work, and your brain can move there. Like every user here, it can read files in your home folder.",
+      "Running as another user here runs work. Like every user here, it can read files in your home folder.",
     );
   });
 
@@ -609,7 +609,7 @@ describe("Settings -> Devices", () => {
     const { seenAt: _never, ...joined } = MINI;
     const held: DeviceView = { ...joined, heldOnLocalNetwork: true };
     expect(heldLine(held)).toBe(
-      "It has not reached this computer since it joined. macOS lets Infinitary on Mac mini use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.",
+      "It has not reached this computer since it joined. macOS lets Infinitary on Mac mini use your local network only once someone there allows it. Meanwhile this computer uses your SSH key.",
     );
     expect(lines(held)).toEqual({
       identity: `a computer · joined today ${time(MINI.pairedAt)}`,
@@ -1152,11 +1152,11 @@ describe("Settings -> Devices", () => {
     };
     const html = render({ devices: [linux] });
     expect(html).toContain(
-      "Has Infinitary 0.1.20, older than this computer&#x27;s. It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary&#x27;s Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+      "Has Infinitary 0.1.20, older than this computer&#x27;s. On Ubuntu 24.04 or 26.04, Match updates Infinitary&#x27;s package over Remote Login, which may ask for a password. Otherwise, update Infinitary on that computer.",
     );
     expect(html).toContain(`>${m.settingsDevicesMatch()}<`);
     expect(render({ devices: [{ ...linux, systemPackage: "maybe" }] })).toContain(
-      "Has Infinitary 0.1.20, older than this computer&#x27;s. Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Infinitary&#x27;s Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.",
+      "Has Infinitary 0.1.20, older than this computer&#x27;s. Its older Infinitary does not say how it was installed. Match replaces its own copy, or updates its Ubuntu package over Remote Login, which may ask for a password. Otherwise, update Infinitary there.",
     );
     expect(render({ devices: [{ ...linux, systemPackage: undefined }] })).not.toContain(
       "Remote Login",

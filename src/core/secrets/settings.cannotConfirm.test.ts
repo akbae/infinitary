@@ -190,8 +190,7 @@ describe("a use card on a computer that cannot confirm the person", () => {
     expect((await f.settings.view()).noPassword).toBeUndefined();
     f.cannotConfirm();
     await f.click(SECRETS_WORDS.once, use.card());
-    const why =
-      "Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.";
+    const why = "Set a Windows password in Windows Settings.";
     expect(use.labels()).toEqual([SECRETS_WORDS.deny]);
     expect(use.card()?.body).toContain(why);
     expect(use.card()?.body).not.toContain("On Linux");
@@ -213,7 +212,7 @@ describe("a use card on a computer that cannot confirm the person", () => {
     f.cannotConfirm();
     await f.click(SECRETS_WORDS.once);
     expect(shared()?.actions.map((action) => action.label)).toEqual([SECRETS_WORDS.deny]);
-    expect(shared()?.body).toContain("Your Windows account has no password");
+    expect(shared()?.body).toContain("Set a Windows password in Windows Settings");
     expect(shared()?.body).not.toContain("allow from");
     expect(f.confirms()).toBe(0);
   });

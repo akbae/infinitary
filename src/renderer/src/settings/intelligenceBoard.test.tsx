@@ -172,9 +172,8 @@ describe("Firstmate account picker", () => {
       html.indexOf('aria-label="Brain account"'),
     );
     expect(html).toContain("Brain model and account");
-    expect(html).toContain("and the Codex account it answers on");
-    expect(html).toContain("crew work keeps its own preferred account");
-    expect(html).toContain("a change applies at the next idle moment");
+    expect(html).toContain("and its Codex account");
+    expect(html).toContain("A change applies when idle.");
   });
 
   it("keeps the model row as it was when there is no account to choose", () => {
@@ -182,7 +181,7 @@ describe("Firstmate account picker", () => {
     expect(html).not.toContain('aria-label="Brain account"');
     expect(html).not.toContain("Brain model and account");
     expect(firstmateSeatDescription()).toBe(
-      "The model your brain itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.",
+      "The model your brain answers with. Auto tries your models for hard tasks first.",
     );
   });
 

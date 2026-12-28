@@ -125,7 +125,7 @@ describe("the review a task's pull request reading keeps", () => {
     observePullReview(tasks, "invite", changes, 5_000, false);
     observePullReview(tasks, "invite", { ...changes }, 6_000, false);
     expect(runbookLines(tasks)).toEqual([
-      "@bob asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.",
+      "@bob asked for changes on the pull request. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks.",
     ]);
   });
 
