@@ -6,6 +6,7 @@
       "area": "cards",
       "title": "The Hooks card and six other hand-over cards use short words of their own",
       "body": "The Hooks card no longer shows a long line written for the model twice. It says how many changed hooks to turn on again, or where hooks are in Settings. Six other cards say what to open in Settings in one short line.",
+      "noPicture": "Only the words on seven cards change; no layout or control looks different.",
       "provenance": { "origin": "change" }
     }
   ],
