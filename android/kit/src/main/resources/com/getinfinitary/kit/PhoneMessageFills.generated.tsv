@@ -2286,6 +2286,30 @@ fseventsdTurnedOff	computer
 fseventsdTurnedOffTitle	computer	
 fseventsdTurningOff		
 fseventsdUnconfirmed		
+handoverOfferAddedAddressList		
+handoverOfferAddedAddressRemove		
+handoverOfferAddedAddressTitle		
+handoverOfferCustomTitle		
+handoverOfferCustomWhere		
+handoverOfferDecisionKeyClick		
+handoverOfferDecisionKeyTitle		
+handoverOfferDecisionKeyWhere		
+handoverOfferDeviceAddressLink		
+handoverOfferDeviceAddressNothing		
+handoverOfferDeviceAddressTitle		
+handoverOfferHooksChangedEach		
+handoverOfferHooksChangedPress		
+handoverOfferHooksChangedTitle	count	
+handoverOfferHooksClick		
+handoverOfferHooksTitle		
+handoverOfferHooksWhere		
+handoverOfferIntegrationKeyClick		
+handoverOfferIntegrationKeyTitle		
+handoverOfferIntegrationKeyWhere		
+handoverOfferNotNow		
+handoverOfferOpenSettings		
+handoverOfferSignInTitle		
+handoverOfferSignInWhere		
 handoverQuit		
 handoverRunBothFolders	from,to	
 handoverRunBusy	to	

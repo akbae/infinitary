@@ -83891,6 +83891,799 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `I couldn’t confirm the restart. Check the latest reading before trying again.`;
   }
+  function handoverOfferAddedAddressList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "de":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "es":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "fr":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "ja":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "ko":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "pl":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "pt-BR":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "ru":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "vi":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "zh-Hans":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "zh-Hant":
+        return `Settings → Devices lists each address you added, under its computer's row.`;
+      case "en-XA":
+        return `[Šéţţîñĝš → Ðéṽîçéš ļîšţš éáçĥ áððŕéšš ýöû áððéð, ûñðéŕ îţš çöɱþûţéŕ'š ŕöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Settings → Devices lists each address you added, under its computer's row.‬`;
+    }
+    return `Settings → Devices lists each address you added, under its computer's row.`;
+  }
+  function handoverOfferAddedAddressRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Each has a Remove button.`;
+      case "de":
+        return `Each has a Remove button.`;
+      case "es":
+        return `Each has a Remove button.`;
+      case "fr":
+        return `Each has a Remove button.`;
+      case "ja":
+        return `Each has a Remove button.`;
+      case "ko":
+        return `Each has a Remove button.`;
+      case "pl":
+        return `Each has a Remove button.`;
+      case "pt-BR":
+        return `Each has a Remove button.`;
+      case "ru":
+        return `Each has a Remove button.`;
+      case "vi":
+        return `Each has a Remove button.`;
+      case "zh-Hans":
+        return `Each has a Remove button.`;
+      case "zh-Hant":
+        return `Each has a Remove button.`;
+      case "en-XA":
+        return `[Éáçĥ ĥáš á Ŕéɱöṽé ƀûţţöñ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each has a Remove button.‬`;
+    }
+    return `Each has a Remove button.`;
+  }
+  function handoverOfferAddedAddressTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Remove an added address in Settings`;
+      case "de":
+        return `Remove an added address in Settings`;
+      case "es":
+        return `Remove an added address in Settings`;
+      case "fr":
+        return `Remove an added address in Settings`;
+      case "ja":
+        return `Remove an added address in Settings`;
+      case "ko":
+        return `Remove an added address in Settings`;
+      case "pl":
+        return `Remove an added address in Settings`;
+      case "pt-BR":
+        return `Remove an added address in Settings`;
+      case "ru":
+        return `Remove an added address in Settings`;
+      case "vi":
+        return `Remove an added address in Settings`;
+      case "zh-Hans":
+        return `Remove an added address in Settings`;
+      case "zh-Hant":
+        return `Remove an added address in Settings`;
+      case "en-XA":
+        return `[Ŕéɱöṽé áñ áððéð áððŕéšš îñ Šéţţîñĝš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove an added address in Settings‬`;
+    }
+    return `Remove an added address in Settings`;
+  }
+  function handoverOfferCustomTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Enter a custom connection in Settings`;
+      case "de":
+        return `Enter a custom connection in Settings`;
+      case "es":
+        return `Enter a custom connection in Settings`;
+      case "fr":
+        return `Enter a custom connection in Settings`;
+      case "ja":
+        return `Enter a custom connection in Settings`;
+      case "ko":
+        return `Enter a custom connection in Settings`;
+      case "pl":
+        return `Enter a custom connection in Settings`;
+      case "pt-BR":
+        return `Enter a custom connection in Settings`;
+      case "ru":
+        return `Enter a custom connection in Settings`;
+      case "vi":
+        return `Enter a custom connection in Settings`;
+      case "zh-Hans":
+        return `Enter a custom connection in Settings`;
+      case "zh-Hant":
+        return `Enter a custom connection in Settings`;
+      case "en-XA":
+        return `[Éñţéŕ á çûšţöɱ çöññéçţîöñ îñ Šéţţîñĝš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter a custom connection in Settings‬`;
+    }
+    return `Enter a custom connection in Settings`;
+  }
+  function handoverOfferCustomWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "de":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "es":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "fr":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "ja":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "ko":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "pl":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "pt-BR":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "ru":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "vi":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "zh-Hans":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "zh-Hant":
+        return `Open Settings → Intelligence and enter its details there.`;
+      case "en-XA":
+        return `[Öþéñ Šéţţîñĝš → Îñţéļļîĝéñçé áñð éñţéŕ îţš ðéţáîļš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Settings → Intelligence and enter its details there.‬`;
+    }
+    return `Open Settings → Intelligence and enter its details there.`;
+  }
+  function handoverOfferDecisionKeyClick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Only you type the key.`;
+      case "de":
+        return `Only you type the key.`;
+      case "es":
+        return `Only you type the key.`;
+      case "fr":
+        return `Only you type the key.`;
+      case "ja":
+        return `Only you type the key.`;
+      case "ko":
+        return `Only you type the key.`;
+      case "pl":
+        return `Only you type the key.`;
+      case "pt-BR":
+        return `Only you type the key.`;
+      case "ru":
+        return `Only you type the key.`;
+      case "vi":
+        return `Only you type the key.`;
+      case "zh-Hans":
+        return `Only you type the key.`;
+      case "zh-Hant":
+        return `Only you type the key.`;
+      case "en-XA":
+        return `[Öñļý ýöû ţýþé ţĥé ķéý. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only you type the key.‬`;
+    }
+    return `Only you type the key.`;
+  }
+  function handoverOfferDecisionKeyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Enter or remove a decision key in Settings`;
+      case "de":
+        return `Enter or remove a decision key in Settings`;
+      case "es":
+        return `Enter or remove a decision key in Settings`;
+      case "fr":
+        return `Enter or remove a decision key in Settings`;
+      case "ja":
+        return `Enter or remove a decision key in Settings`;
+      case "ko":
+        return `Enter or remove a decision key in Settings`;
+      case "pl":
+        return `Enter or remove a decision key in Settings`;
+      case "pt-BR":
+        return `Enter or remove a decision key in Settings`;
+      case "ru":
+        return `Enter or remove a decision key in Settings`;
+      case "vi":
+        return `Enter or remove a decision key in Settings`;
+      case "zh-Hans":
+        return `Enter or remove a decision key in Settings`;
+      case "zh-Hant":
+        return `Enter or remove a decision key in Settings`;
+      case "en-XA":
+        return `[Éñţéŕ öŕ ŕéɱöṽé á ðéçîšîöñ ķéý îñ Šéţţîñĝš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter or remove a decision key in Settings‬`;
+    }
+    return `Enter or remove a decision key in Settings`;
+  }
+  function handoverOfferDecisionKeyWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Open Settings → Intelligence.`;
+      case "de":
+        return `Open Settings → Intelligence.`;
+      case "es":
+        return `Open Settings → Intelligence.`;
+      case "fr":
+        return `Open Settings → Intelligence.`;
+      case "ja":
+        return `Open Settings → Intelligence.`;
+      case "ko":
+        return `Open Settings → Intelligence.`;
+      case "pl":
+        return `Open Settings → Intelligence.`;
+      case "pt-BR":
+        return `Open Settings → Intelligence.`;
+      case "ru":
+        return `Open Settings → Intelligence.`;
+      case "vi":
+        return `Open Settings → Intelligence.`;
+      case "zh-Hans":
+        return `Open Settings → Intelligence.`;
+      case "zh-Hant":
+        return `Open Settings → Intelligence.`;
+      case "en-XA":
+        return `[Öþéñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Settings → Intelligence.‬`;
+    }
+    return `Open Settings → Intelligence.`;
+  }
+  function handoverOfferDeviceAddressLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `A device link carries every address of this computer.`;
+      case "de":
+        return `A device link carries every address of this computer.`;
+      case "es":
+        return `A device link carries every address of this computer.`;
+      case "fr":
+        return `A device link carries every address of this computer.`;
+      case "ja":
+        return `A device link carries every address of this computer.`;
+      case "ko":
+        return `A device link carries every address of this computer.`;
+      case "pl":
+        return `A device link carries every address of this computer.`;
+      case "pt-BR":
+        return `A device link carries every address of this computer.`;
+      case "ru":
+        return `A device link carries every address of this computer.`;
+      case "vi":
+        return `A device link carries every address of this computer.`;
+      case "zh-Hans":
+        return `A device link carries every address of this computer.`;
+      case "zh-Hant":
+        return `A device link carries every address of this computer.`;
+      case "en-XA":
+        return `[Å ðéṽîçé ļîñķ çáŕŕîéš éṽéŕý áððŕéšš öƒ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A device link carries every address of this computer.‬`;
+    }
+    return `A device link carries every address of this computer.`;
+  }
+  function handoverOfferDeviceAddressNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Settings → Devices has nothing to choose.`;
+      case "de":
+        return `Settings → Devices has nothing to choose.`;
+      case "es":
+        return `Settings → Devices has nothing to choose.`;
+      case "fr":
+        return `Settings → Devices has nothing to choose.`;
+      case "ja":
+        return `Settings → Devices has nothing to choose.`;
+      case "ko":
+        return `Settings → Devices has nothing to choose.`;
+      case "pl":
+        return `Settings → Devices has nothing to choose.`;
+      case "pt-BR":
+        return `Settings → Devices has nothing to choose.`;
+      case "ru":
+        return `Settings → Devices has nothing to choose.`;
+      case "vi":
+        return `Settings → Devices has nothing to choose.`;
+      case "zh-Hans":
+        return `Settings → Devices has nothing to choose.`;
+      case "zh-Hant":
+        return `Settings → Devices has nothing to choose.`;
+      case "en-XA":
+        return `[Šéţţîñĝš → Ðéṽîçéš ĥáš ñöţĥîñĝ ţö çĥööšé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Settings → Devices has nothing to choose.‬`;
+    }
+    return `Settings → Devices has nothing to choose.`;
+  }
+  function handoverOfferDeviceAddressTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `There is no address to choose`;
+      case "de":
+        return `There is no address to choose`;
+      case "es":
+        return `There is no address to choose`;
+      case "fr":
+        return `There is no address to choose`;
+      case "ja":
+        return `There is no address to choose`;
+      case "ko":
+        return `There is no address to choose`;
+      case "pl":
+        return `There is no address to choose`;
+      case "pt-BR":
+        return `There is no address to choose`;
+      case "ru":
+        return `There is no address to choose`;
+      case "vi":
+        return `There is no address to choose`;
+      case "zh-Hans":
+        return `There is no address to choose`;
+      case "zh-Hant":
+        return `There is no address to choose`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö áððŕéšš ţö çĥööšé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no address to choose‬`;
+    }
+    return `There is no address to choose`;
+  }
+  function handoverOfferHooksChangedEach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Each runs its old approved copy until you do.`;
+      case "de":
+        return `Each runs its old approved copy until you do.`;
+      case "es":
+        return `Each runs its old approved copy until you do.`;
+      case "fr":
+        return `Each runs its old approved copy until you do.`;
+      case "ja":
+        return `Each runs its old approved copy until you do.`;
+      case "ko":
+        return `Each runs its old approved copy until you do.`;
+      case "pl":
+        return `Each runs its old approved copy until you do.`;
+      case "pt-BR":
+        return `Each runs its old approved copy until you do.`;
+      case "ru":
+        return `Each runs its old approved copy until you do.`;
+      case "vi":
+        return `Each runs its old approved copy until you do.`;
+      case "zh-Hans":
+        return `Each runs its old approved copy until you do.`;
+      case "zh-Hant":
+        return `Each runs its old approved copy until you do.`;
+      case "en-XA":
+        return `[Éáçĥ ŕûñš îţš öļð áþþŕöṽéð çöþý ûñţîļ ýöû ðö. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each runs its old approved copy until you do.‬`;
+    }
+    return `Each runs its old approved copy until you do.`;
+  }
+  function handoverOfferHooksChangedPress() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "de":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "es":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "fr":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "ja":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "ko":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "pl":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "pt-BR":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "ru":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "vi":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "zh-Hans":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "zh-Hant":
+        return `Press Turn on again on each row in Settings → General.`;
+      case "en-XA":
+        return `[Þŕéšš Ţûŕñ öñ áĝáîñ öñ éáçĥ ŕöŵ îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press Turn on again on each row in Settings → General.‬`;
+    }
+    return `Press Turn on again on each row in Settings → General.`;
+  }
+  function handoverOfferHooksChangedTitle(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on ${count} changed hooks again`;
+      case "de":
+        return `Turn on ${count} changed hooks again`;
+      case "es":
+        return `Turn on ${count} changed hooks again`;
+      case "fr":
+        return `Turn on ${count} changed hooks again`;
+      case "ja":
+        return `Turn on ${count} changed hooks again`;
+      case "ko":
+        return `Turn on ${count} changed hooks again`;
+      case "pl":
+        return `Turn on ${count} changed hooks again`;
+      case "pt-BR":
+        return `Turn on ${count} changed hooks again`;
+      case "ru":
+        return `Turn on ${count} changed hooks again`;
+      case "vi":
+        return `Turn on ${count} changed hooks again`;
+      case "zh-Hans":
+        return `Turn on ${count} changed hooks again`;
+      case "zh-Hant":
+        return `Turn on ${count} changed hooks again`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ${count} çĥáñĝéð ĥööķš áĝáîñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on ‬${count}‮ changed hooks again‬`;
+    }
+    return `Turn on ${count} changed hooks again`;
+  }
+  function handoverOfferHooksClick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Only your click turns a hook on or off.`;
+      case "de":
+        return `Only your click turns a hook on or off.`;
+      case "es":
+        return `Only your click turns a hook on or off.`;
+      case "fr":
+        return `Only your click turns a hook on or off.`;
+      case "ja":
+        return `Only your click turns a hook on or off.`;
+      case "ko":
+        return `Only your click turns a hook on or off.`;
+      case "pl":
+        return `Only your click turns a hook on or off.`;
+      case "pt-BR":
+        return `Only your click turns a hook on or off.`;
+      case "ru":
+        return `Only your click turns a hook on or off.`;
+      case "vi":
+        return `Only your click turns a hook on or off.`;
+      case "zh-Hans":
+        return `Only your click turns a hook on or off.`;
+      case "zh-Hant":
+        return `Only your click turns a hook on or off.`;
+      case "en-XA":
+        return `[Öñļý ýöûŕ çļîçķ ţûŕñš á ĥööķ öñ öŕ öƒƒ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only your click turns a hook on or off.‬`;
+    }
+    return `Only your click turns a hook on or off.`;
+  }
+  function handoverOfferHooksTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn hooks on or off in Settings`;
+      case "de":
+        return `Turn hooks on or off in Settings`;
+      case "es":
+        return `Turn hooks on or off in Settings`;
+      case "fr":
+        return `Turn hooks on or off in Settings`;
+      case "ja":
+        return `Turn hooks on or off in Settings`;
+      case "ko":
+        return `Turn hooks on or off in Settings`;
+      case "pl":
+        return `Turn hooks on or off in Settings`;
+      case "pt-BR":
+        return `Turn hooks on or off in Settings`;
+      case "ru":
+        return `Turn hooks on or off in Settings`;
+      case "vi":
+        return `Turn hooks on or off in Settings`;
+      case "zh-Hans":
+        return `Turn hooks on or off in Settings`;
+      case "zh-Hant":
+        return `Turn hooks on or off in Settings`;
+      case "en-XA":
+        return `[Ţûŕñ ĥööķš öñ öŕ öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn hooks on or off in Settings‬`;
+    }
+    return `Turn hooks on or off in Settings`;
+  }
+  function handoverOfferHooksWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Hooks are in Settings → General.`;
+      case "de":
+        return `Hooks are in Settings → General.`;
+      case "es":
+        return `Hooks are in Settings → General.`;
+      case "fr":
+        return `Hooks are in Settings → General.`;
+      case "ja":
+        return `Hooks are in Settings → General.`;
+      case "ko":
+        return `Hooks are in Settings → General.`;
+      case "pl":
+        return `Hooks are in Settings → General.`;
+      case "pt-BR":
+        return `Hooks are in Settings → General.`;
+      case "ru":
+        return `Hooks are in Settings → General.`;
+      case "vi":
+        return `Hooks are in Settings → General.`;
+      case "zh-Hans":
+        return `Hooks are in Settings → General.`;
+      case "zh-Hant":
+        return `Hooks are in Settings → General.`;
+      case "en-XA":
+        return `[Ĥööķš áŕé îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hooks are in Settings → General.‬`;
+    }
+    return `Hooks are in Settings → General.`;
+  }
+  function handoverOfferIntegrationKeyClick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Only you type it, never in a message.`;
+      case "de":
+        return `Only you type it, never in a message.`;
+      case "es":
+        return `Only you type it, never in a message.`;
+      case "fr":
+        return `Only you type it, never in a message.`;
+      case "ja":
+        return `Only you type it, never in a message.`;
+      case "ko":
+        return `Only you type it, never in a message.`;
+      case "pl":
+        return `Only you type it, never in a message.`;
+      case "pt-BR":
+        return `Only you type it, never in a message.`;
+      case "ru":
+        return `Only you type it, never in a message.`;
+      case "vi":
+        return `Only you type it, never in a message.`;
+      case "zh-Hans":
+        return `Only you type it, never in a message.`;
+      case "zh-Hant":
+        return `Only you type it, never in a message.`;
+      case "en-XA":
+        return `[Öñļý ýöû ţýþé îţ, ñéṽéŕ îñ á ɱéššáĝé. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only you type it, never in a message.‬`;
+    }
+    return `Only you type it, never in a message.`;
+  }
+  function handoverOfferIntegrationKeyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Enter an integration's key in Settings`;
+      case "de":
+        return `Enter an integration's key in Settings`;
+      case "es":
+        return `Enter an integration's key in Settings`;
+      case "fr":
+        return `Enter an integration's key in Settings`;
+      case "ja":
+        return `Enter an integration's key in Settings`;
+      case "ko":
+        return `Enter an integration's key in Settings`;
+      case "pl":
+        return `Enter an integration's key in Settings`;
+      case "pt-BR":
+        return `Enter an integration's key in Settings`;
+      case "ru":
+        return `Enter an integration's key in Settings`;
+      case "vi":
+        return `Enter an integration's key in Settings`;
+      case "zh-Hans":
+        return `Enter an integration's key in Settings`;
+      case "zh-Hant":
+        return `Enter an integration's key in Settings`;
+      case "en-XA":
+        return `[Éñţéŕ áñ îñţéĝŕáţîöñ'š ķéý îñ Šéţţîñĝš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter an integration's key in Settings‬`;
+    }
+    return `Enter an integration's key in Settings`;
+  }
+  function handoverOfferIntegrationKeyWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "de":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "es":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "fr":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "ja":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "ko":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "pl":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "pt-BR":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "ru":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "vi":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "zh-Hans":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "zh-Hant":
+        return `Add or remove the key in Settings → Integrations.`;
+      case "en-XA":
+        return `[Åðð öŕ ŕéɱöṽé ţĥé ķéý îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add or remove the key in Settings → Integrations.‬`;
+    }
+    return `Add or remove the key in Settings → Integrations.`;
+  }
+  function handoverOfferNotNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Not now`;
+      case "de":
+        return `Not now`;
+      case "es":
+        return `Not now`;
+      case "fr":
+        return `Not now`;
+      case "ja":
+        return `Not now`;
+      case "ko":
+        return `Not now`;
+      case "pl":
+        return `Not now`;
+      case "pt-BR":
+        return `Not now`;
+      case "ru":
+        return `Not now`;
+      case "vi":
+        return `Not now`;
+      case "zh-Hans":
+        return `Not now`;
+      case "zh-Hant":
+        return `Not now`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function handoverOfferOpenSettings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Open Settings`;
+      case "de":
+        return `Open Settings`;
+      case "es":
+        return `Open Settings`;
+      case "fr":
+        return `Open Settings`;
+      case "ja":
+        return `Open Settings`;
+      case "ko":
+        return `Open Settings`;
+      case "pl":
+        return `Open Settings`;
+      case "pt-BR":
+        return `Open Settings`;
+      case "ru":
+        return `Open Settings`;
+      case "vi":
+        return `Open Settings`;
+      case "zh-Hans":
+        return `Open Settings`;
+      case "zh-Hant":
+        return `Open Settings`;
+      case "en-XA":
+        return `[Öþéñ Šéţţîñĝš ~~~~~]`;
+      case "ar-XB":
+        return `‮Open Settings‬`;
+    }
+    return `Open Settings`;
+  }
+  function handoverOfferSignInTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Sign in to an account in Settings`;
+      case "de":
+        return `Sign in to an account in Settings`;
+      case "es":
+        return `Sign in to an account in Settings`;
+      case "fr":
+        return `Sign in to an account in Settings`;
+      case "ja":
+        return `Sign in to an account in Settings`;
+      case "ko":
+        return `Sign in to an account in Settings`;
+      case "pl":
+        return `Sign in to an account in Settings`;
+      case "pt-BR":
+        return `Sign in to an account in Settings`;
+      case "ru":
+        return `Sign in to an account in Settings`;
+      case "vi":
+        return `Sign in to an account in Settings`;
+      case "zh-Hans":
+        return `Sign in to an account in Settings`;
+      case "zh-Hant":
+        return `Sign in to an account in Settings`;
+      case "en-XA":
+        return `[Šîĝñ îñ ţö áñ áççöûñţ îñ Šéţţîñĝš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign in to an account in Settings‬`;
+    }
+    return `Sign in to an account in Settings`;
+  }
+  function handoverOfferSignInWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "de":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "es":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "fr":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "ja":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "ko":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "pl":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "pt-BR":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "ru":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "vi":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "zh-Hans":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "zh-Hant":
+        return `Open Settings → Intelligence to add an account or sign in again.`;
+      case "en-XA":
+        return `[Öþéñ Šéţţîñĝš → Îñţéļļîĝéñçé ţö áðð áñ áççöûñţ öŕ šîĝñ îñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Settings → Intelligence to add an account or sign in again.‬`;
+    }
+    return `Open Settings → Intelligence to add an account or sign in again.`;
+  }
   function handoverQuit() {
     switch (currentLanguage()) {
       case "ar":
@@ -254443,6 +255236,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fseventsdTurnedOffTitle,
     fseventsdTurningOff,
     fseventsdUnconfirmed,
+    handoverOfferAddedAddressList,
+    handoverOfferAddedAddressRemove,
+    handoverOfferAddedAddressTitle,
+    handoverOfferCustomTitle,
+    handoverOfferCustomWhere,
+    handoverOfferDecisionKeyClick,
+    handoverOfferDecisionKeyTitle,
+    handoverOfferDecisionKeyWhere,
+    handoverOfferDeviceAddressLink,
+    handoverOfferDeviceAddressNothing,
+    handoverOfferDeviceAddressTitle,
+    handoverOfferHooksChangedEach,
+    handoverOfferHooksChangedPress,
+    handoverOfferHooksChangedTitle,
+    handoverOfferHooksClick,
+    handoverOfferHooksTitle,
+    handoverOfferHooksWhere,
+    handoverOfferIntegrationKeyClick,
+    handoverOfferIntegrationKeyTitle,
+    handoverOfferIntegrationKeyWhere,
+    handoverOfferNotNow,
+    handoverOfferOpenSettings,
+    handoverOfferSignInTitle,
+    handoverOfferSignInWhere,
     handoverQuit,
     handoverRunBothFolders,
     handoverRunBusy,
@@ -261273,6 +262090,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "fseventsdTurnedOffTitle": ["computer"],
     "fseventsdTurningOff": [],
     "fseventsdUnconfirmed": [],
+    "handoverOfferAddedAddressList": [],
+    "handoverOfferAddedAddressRemove": [],
+    "handoverOfferAddedAddressTitle": [],
+    "handoverOfferCustomTitle": [],
+    "handoverOfferCustomWhere": [],
+    "handoverOfferDecisionKeyClick": [],
+    "handoverOfferDecisionKeyTitle": [],
+    "handoverOfferDecisionKeyWhere": [],
+    "handoverOfferDeviceAddressLink": [],
+    "handoverOfferDeviceAddressNothing": [],
+    "handoverOfferDeviceAddressTitle": [],
+    "handoverOfferHooksChangedEach": [],
+    "handoverOfferHooksChangedPress": [],
+    "handoverOfferHooksChangedTitle": ["count"],
+    "handoverOfferHooksClick": [],
+    "handoverOfferHooksTitle": [],
+    "handoverOfferHooksWhere": [],
+    "handoverOfferIntegrationKeyClick": [],
+    "handoverOfferIntegrationKeyTitle": [],
+    "handoverOfferIntegrationKeyWhere": [],
+    "handoverOfferNotNow": [],
+    "handoverOfferOpenSettings": [],
+    "handoverOfferSignInTitle": [],
+    "handoverOfferSignInWhere": [],
     "handoverQuit": [],
     "handoverRunBothFolders": ["from", "to"],
     "handoverRunBusy": ["to"],

@@ -1,7 +1,9 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
 import { approvalModeSchema, type CrewActionsView } from "./approvalMode";
+import { wordedOffer } from "./handoverWords";
 import type { HooksView } from "./hooks";
+import { said } from "./i18n/said";
 
 /**
  * The catalog line for the person's Crew actions pick (docs/managed-policy.md,
@@ -73,5 +75,17 @@ export const crewActionsLines = {
     },
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done
     done: () => "offered to open the hooks list",
+    offer: (_v, current) => {
+      const changed = (current as HooksView).rows.filter((row) => row.state === "changed").length;
+      return changed > 0
+        ? wordedOffer("hooks", said("handoverOfferHooksChangedTitle", { count: String(changed) }), [
+            said("handoverOfferHooksChangedEach"),
+            said("handoverOfferHooksChangedPress"),
+          ])
+        : wordedOffer("hooks", said("handoverOfferHooksTitle"), [
+            said("handoverOfferHooksWhere"),
+            said("handoverOfferHooksClick"),
+          ]);
+    },
   },
 } as const satisfies Record<string, ActionLine>;

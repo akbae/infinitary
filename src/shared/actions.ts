@@ -34,6 +34,7 @@ import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
 import { handoverLines } from "./handoverActions";
+import { wordedOffer } from "./handoverWords";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, type Said, type SaidPart, said } from "./i18n/said";
 import { integrationLines, integrationsBrief, projectSignInFacts } from "./integrationActions";
@@ -171,8 +172,10 @@ function guidance(
   channels: CoreInvokeChannel[] = [],
   handover?: ActionLine["handover"],
   auditText = "Settings action completed",
+  offer?: ActionLine["offer"],
 ): ActionLine {
   return {
+    ...(offer ? { offer } : {}),
     area,
     tier,
     line,
@@ -185,7 +188,7 @@ function guidance(
     toRequest: () => [],
     readValue: () => ({}),
     done: () => auditText,
-  };
+  } as ActionLine;
 }
 /**
  * A direction change as app_change takes it: its evidence is the reason
@@ -480,8 +483,8 @@ const actionLines = {
           : `Let task browsers reach ${site}?`,
         paragraphs: [
           suffix
-            ? `Task browsers on all your computers could then open every site whose name ends in ${site}, on an office, home or VPN network, over https or http.`
-            : `Task browsers on all your computers could then open ${site} on an office, home or VPN network, over https or http.`,
+            ? `Task browsers on all your computers could then open every site ending in ${site}, over https or http.`
+            : `Task browsers on all your computers could then open ${site}, over https or http.`,
           "Any page a crewmate opens could reach it too, as in an ordinary browser. It never reaches a program that listens only inside this computer, or cloud metadata addresses. You can remove it in Settings → Integrations → Private sites.",
         ],
         label: "Allow",
@@ -756,6 +759,11 @@ const actionLines = {
     ["inf:devices:address:set"],
     "devices",
     `changed where devices find ${HERE.this}`,
+    () =>
+      wordedOffer("device-address", said("handoverOfferDeviceAddressTitle"), [
+        said("handoverOfferDeviceAddressLink"),
+        said("handoverOfferDeviceAddressNothing"),
+      ]),
   ),
   "device-added-address": guidance(
     "general",
@@ -766,6 +774,11 @@ const actionLines = {
     "devices",
     // i18n-exempt: activity trail line matching sibling device-* actions
     `removed an address a window gave ${HERE.this}`,
+    () =>
+      wordedOffer("device-added-address", said("handoverOfferAddedAddressTitle"), [
+        said("handoverOfferAddedAddressList"),
+        said("handoverOfferAddedAddressRemove"),
+      ]),
   ),
   "device-tailscale": {
     area: "general",
@@ -787,7 +800,7 @@ const actionLines = {
       paragraphs: v.enabled
         ? [
             // i18n-exempt: handover card words matching sibling device-invite/device-sign-in offers
-            `Turning on Tailscale joins ${HERE.this} directly to your Tailscale network as its own device, so other devices on the same tailnet can reach it.`,
+            `Turning on Tailscale joins ${HERE.this} to your Tailscale network as its own device. Other devices on that tailnet can then reach it.`,
             // i18n-exempt: handover card words matching sibling device-invite/device-sign-in offers
             "Turn on Tailscale opens Devices in Settings and switches it on so you can sign in on Tailscale's page.",
           ]
@@ -860,6 +873,10 @@ const actionLines = {
       ["inf:accounts:add", "inf:accounts:sign-in"],
       "subscriptions",
       "account sign-in requested",
+      () =>
+        wordedOffer("account-sign-in", said("handoverOfferSignInTitle"), [
+          said("handoverOfferSignInWhere"),
+        ]),
     ),
     waitsOnPerson: true,
   },
@@ -870,6 +887,10 @@ const actionLines = {
     ["inf:accounts:custom:save"],
     "subscriptions",
     "custom connection saved",
+    () =>
+      wordedOffer("custom-connection", said("handoverOfferCustomTitle"), [
+        said("handoverOfferCustomWhere"),
+      ]),
   ),
   "decision-key": guidance(
     "intelligence",
@@ -878,6 +899,11 @@ const actionLines = {
     ["inf:decisions:key:set", "inf:decisions:key:remove"],
     "subscriptions",
     "decision key changed",
+    () =>
+      wordedOffer("decision-key", said("handoverOfferDecisionKeyTitle"), [
+        said("handoverOfferDecisionKeyWhere"),
+        said("handoverOfferDecisionKeyClick"),
+      ]),
   ),
   "panel-remove": guidance(
     "panels",
@@ -1019,6 +1045,11 @@ const actionLines = {
     ["inf:integrations:secret", "inf:integrations:client"],
     "settings",
     "integration key changed",
+    () =>
+      wordedOffer("integration-key", said("handoverOfferIntegrationKeyTitle"), [
+        said("handoverOfferIntegrationKeyWhere"),
+        said("handoverOfferIntegrationKeyClick"),
+      ]),
   ),
   "integration-check": {
     area: "integrations",

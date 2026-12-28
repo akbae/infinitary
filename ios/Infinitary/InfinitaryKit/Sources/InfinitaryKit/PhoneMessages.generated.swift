@@ -2292,6 +2292,30 @@ public enum PhoneMessages {
     public static func `fseventsdTurnedOffTitle`(`computer`: String) -> String { PhoneWords.format("fseventsdTurnedOffTitle", [`computer`]) }
     public static func `fseventsdTurningOff`() -> String { PhoneWords.format("fseventsdTurningOff", []) }
     public static func `fseventsdUnconfirmed`() -> String { PhoneWords.format("fseventsdUnconfirmed", []) }
+    public static func `handoverOfferAddedAddressList`() -> String { PhoneWords.format("handoverOfferAddedAddressList", []) }
+    public static func `handoverOfferAddedAddressRemove`() -> String { PhoneWords.format("handoverOfferAddedAddressRemove", []) }
+    public static func `handoverOfferAddedAddressTitle`() -> String { PhoneWords.format("handoverOfferAddedAddressTitle", []) }
+    public static func `handoverOfferCustomTitle`() -> String { PhoneWords.format("handoverOfferCustomTitle", []) }
+    public static func `handoverOfferCustomWhere`() -> String { PhoneWords.format("handoverOfferCustomWhere", []) }
+    public static func `handoverOfferDecisionKeyClick`() -> String { PhoneWords.format("handoverOfferDecisionKeyClick", []) }
+    public static func `handoverOfferDecisionKeyTitle`() -> String { PhoneWords.format("handoverOfferDecisionKeyTitle", []) }
+    public static func `handoverOfferDecisionKeyWhere`() -> String { PhoneWords.format("handoverOfferDecisionKeyWhere", []) }
+    public static func `handoverOfferDeviceAddressLink`() -> String { PhoneWords.format("handoverOfferDeviceAddressLink", []) }
+    public static func `handoverOfferDeviceAddressNothing`() -> String { PhoneWords.format("handoverOfferDeviceAddressNothing", []) }
+    public static func `handoverOfferDeviceAddressTitle`() -> String { PhoneWords.format("handoverOfferDeviceAddressTitle", []) }
+    public static func `handoverOfferHooksChangedEach`() -> String { PhoneWords.format("handoverOfferHooksChangedEach", []) }
+    public static func `handoverOfferHooksChangedPress`() -> String { PhoneWords.format("handoverOfferHooksChangedPress", []) }
+    public static func `handoverOfferHooksChangedTitle`(`count`: String) -> String { PhoneWords.format("handoverOfferHooksChangedTitle", [`count`]) }
+    public static func `handoverOfferHooksClick`() -> String { PhoneWords.format("handoverOfferHooksClick", []) }
+    public static func `handoverOfferHooksTitle`() -> String { PhoneWords.format("handoverOfferHooksTitle", []) }
+    public static func `handoverOfferHooksWhere`() -> String { PhoneWords.format("handoverOfferHooksWhere", []) }
+    public static func `handoverOfferIntegrationKeyClick`() -> String { PhoneWords.format("handoverOfferIntegrationKeyClick", []) }
+    public static func `handoverOfferIntegrationKeyTitle`() -> String { PhoneWords.format("handoverOfferIntegrationKeyTitle", []) }
+    public static func `handoverOfferIntegrationKeyWhere`() -> String { PhoneWords.format("handoverOfferIntegrationKeyWhere", []) }
+    public static func `handoverOfferNotNow`() -> String { PhoneWords.format("handoverOfferNotNow", []) }
+    public static func `handoverOfferOpenSettings`() -> String { PhoneWords.format("handoverOfferOpenSettings", []) }
+    public static func `handoverOfferSignInTitle`() -> String { PhoneWords.format("handoverOfferSignInTitle", []) }
+    public static func `handoverOfferSignInWhere`() -> String { PhoneWords.format("handoverOfferSignInWhere", []) }
     public static func `handoverQuit`() -> String { PhoneWords.format("handoverQuit", []) }
     public static func `handoverRunBothFolders`(`from`: String, `to`: String) -> String { PhoneWords.format("handoverRunBothFolders", [`from`, `to`]) }
     public static func `handoverRunBusy`(`to`: String) -> String { PhoneWords.format("handoverRunBusy", [`to`]) }
@@ -10506,6 +10530,30 @@ extension PhoneWords {
         "fseventsdTurnedOffTitle": ["computer"],
         "fseventsdTurningOff": [],
         "fseventsdUnconfirmed": [],
+        "handoverOfferAddedAddressList": [],
+        "handoverOfferAddedAddressRemove": [],
+        "handoverOfferAddedAddressTitle": [],
+        "handoverOfferCustomTitle": [],
+        "handoverOfferCustomWhere": [],
+        "handoverOfferDecisionKeyClick": [],
+        "handoverOfferDecisionKeyTitle": [],
+        "handoverOfferDecisionKeyWhere": [],
+        "handoverOfferDeviceAddressLink": [],
+        "handoverOfferDeviceAddressNothing": [],
+        "handoverOfferDeviceAddressTitle": [],
+        "handoverOfferHooksChangedEach": [],
+        "handoverOfferHooksChangedPress": [],
+        "handoverOfferHooksChangedTitle": ["count"],
+        "handoverOfferHooksClick": [],
+        "handoverOfferHooksTitle": [],
+        "handoverOfferHooksWhere": [],
+        "handoverOfferIntegrationKeyClick": [],
+        "handoverOfferIntegrationKeyTitle": [],
+        "handoverOfferIntegrationKeyWhere": [],
+        "handoverOfferNotNow": [],
+        "handoverOfferOpenSettings": [],
+        "handoverOfferSignInTitle": [],
+        "handoverOfferSignInWhere": [],
         "handoverQuit": [],
         "handoverRunBothFolders": ["from", "to"],
         "handoverRunBusy": ["to"],

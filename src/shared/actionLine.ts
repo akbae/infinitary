@@ -12,7 +12,7 @@ import type { CoreInvokeChannel } from "./ipc";
  * turn (INF-638), with its reason as evidence.
  */
 export type ActionTier = "asked" | "own-words" | "hands" | "yours" | "judgment";
-export type ActionLine = {
+type ActionLineBase = {
   alwaysTrail?: boolean;
   /**
    * Its channels wait on a person, such as a browser sign-in that can take
@@ -47,7 +47,6 @@ export type ActionLine = {
   /** A core request, or a window's own that only a window answers (`WINDOW_ONLY_CHANNELS`). */
   change: CoreInvokeChannel | "inf:keyboard:reminders:set" | "inf:keyboard:change" | null;
   channels?: CoreInvokeChannel[];
-  handover?: "settings" | "subscriptions" | "projects" | "devices";
   /**
    * A multi-machine line (docs/devices.md): with no host to hand it over,
    * the Firstmate is told the line alone, since no button it can put on a
@@ -62,21 +61,6 @@ export type ActionLine = {
    * only the captain's click on it runs the line's change.
    */
   proposes?: true;
-  /**
-   * The card a hands line offers in place of acting, from the value the
-   * Firstmate passed and the line's current value: its words and its one
-   * button. Absent, the host offers a plain Open Settings card. It throws a
-   * reason when the value names nothing it can offer.
-   */
-  offer?: (
-    value: Record<string, unknown>,
-    current: unknown,
-    /**
-     * The system the home runs, for a line whose words name its settings,
-     * and what `offerReads` read, for an offer whose row reads it too.
-     */
-    here: { platform: string; also?: unknown },
-  ) => HandoverOffer;
   /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
   offerReads?: CoreInvokeChannel;
   current: CoreInvokeChannel | "inf:keyboard:reminders" | "inf:keyboard:keys" | null;
@@ -141,6 +125,27 @@ export type ActionLine = {
    */
   refuses?: (args: readonly unknown[]) => string | null;
 };
+type HandoverKind = "settings" | "subscriptions" | "projects" | "devices";
+type HandoverOfferFn = (
+  value: Record<string, unknown>,
+  current: unknown,
+  /**
+   * The system the home runs, for a line whose words name its settings,
+   * and what `offerReads` read, for an offer whose row reads it too.
+   */
+  here: { platform: string; also?: unknown },
+) => HandoverOffer;
+/**
+ * A line with a handover always has its own offer: the card it puts up in
+ * place of acting, from the value the first mate passed and the line's
+ * current value, in its own short words, never the line the model reads. It
+ * throws a reason when the value names nothing it can offer.
+ */
+export type ActionLine = ActionLineBase &
+  (
+    | { handover: HandoverKind; offer: HandoverOfferFn }
+    | { handover?: undefined; offer?: HandoverOfferFn }
+  );
 /**
  * The card the host files for the captain when the Firstmate asks for a
  * hands action (app_change): built by the host from typed facts, never by

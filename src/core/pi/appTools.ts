@@ -98,9 +98,8 @@ function heardOf(
 }
 
 /**
- * The card a hands line offers: the line's own when it has one, built from
- * the value the Firstmate passed and the line's current value, or a plain
- * Open Settings card that says the line.
+ * The card a hands line offers: the line's own, built from the value the
+ * Firstmate passed and the line's current value.
  */
 export async function handoverOffer(
   dispatch: CoreDispatch,
@@ -123,14 +122,7 @@ export async function handoverOffer(
     // Every kind closed; a kind closed alone is refused where its path is.
     if (!someRemoteAllowed(policy.effective)) throw new Error(REMOTE_ACCESS_DISABLED);
   }
-  if (!line.offer)
-    return {
-      cardId: `app-${action}`,
-      title: line.line,
-      paragraphs: [line.line],
-      label: "Open Settings",
-      decline: "Not now",
-    };
+  if (!line.offer) throw new Error(`${action} has no hand-over card.`);
   // A value the line does not read is refused, never offered as something
   // else: an address that is not one never becomes a card for a link.
   const value = parseWithZodRefusal(line.value, raw ?? {}, { prefix: "value" }) as Record<
