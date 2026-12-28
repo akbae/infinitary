@@ -209,6 +209,8 @@ and sends nothing. Any panel may also open Settings from his own click or key:
 `point.openSettings(section, item?)` opens a section by id (`automation`, say) and hands it
 an item to show, such as an automation's id; it answers `false` for a section this window
 does not offer.
+A link, `<a href="https://...">`, opens in the captain's browser from his own click or Enter
+on it in the desktop window; in the phone app a panel's link opens nothing.
 
 `sql` in `manifest.json` names the published views of the app's record the extension may
 query, by their versioned names (`"sql": ["v_usage_v1"]`). In the panel,
