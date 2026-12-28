@@ -124,7 +124,7 @@ export const handoverLines = {
       if (!offersAddressChange(device))
         throw new Error(`${HERE.This} does not reach ${label} by its address now.`);
       return deviceCard("app-device-change-address", device, `Change the address of ${label}?`, [
-        `Open ${label} in Settings → Devices, choose Change address in its ⋯ menu, and type the address it answers at now.`,
+        `Open ${label} in Settings → Devices and choose Change address in its ⋯ menu. Type the address it answers at now.`,
         `${HERE.This} looks there first and keeps the new address only if the same ${COMPUTER.one} answers.`,
       ]);
     },
@@ -187,7 +187,7 @@ export const handoverLines = {
         device,
         `Keep a copy of your brain on ${label}?`,
         [
-          `${label} would keep a live copy of your brain's record, so it could run your brain and take over if ${HERE.this} is lost. The copy is never opened there.`,
+          `${label} would keep a live copy of your brain's record. It could then run your brain if ${HERE.this} is lost. The copy is never opened there.`,
           `Open ${label} in Settings → Devices and turn on Can run your brain on its row.`,
         ],
         true,
@@ -272,7 +272,7 @@ export const handoverLines = {
         cardId: "app-keep-home",
         title: "Keep one of your two first mates",
         paragraphs: [
-          `The first mate on ${other.name} answers with this brain's number too, so acts that cannot be undone wait until you keep one.`,
+          `The first mate on ${other.name} answers with this brain's number too. Acts that cannot be undone wait until you keep one.`,
           "Settings → Devices asks which one to keep. The other stops running your brain and keeps a copy.",
         ],
         label: "Open Devices",
