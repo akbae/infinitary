@@ -83,32 +83,48 @@ const holdsPhrase = (text: string, phrase: string) =>
     "iu",
   ).test(text);
 
-// i18n-exempt: the reasons of a tool refusal served to the crewmate
+// i18n-exempt: the reasons of a tool refusal served to the crewmate, each saying what passes
+const SAYS = {
+  prose: (held: number, limit: number) =>
+    `It would hold ${servedNumber(held)} characters of prose outside the story's project text, over the limit of ${servedNumber(limit)}. Tables, folds, code, headings and lines that are one link are not counted: shorten the story's sentences or move detail into a table row.`,
+  body: (held: number, limit: number) =>
+    `It would hold ${servedNumber(held)} characters outside the story's project text, over the limit of ${servedNumber(limit)}. Shorten the story or the words around it.`,
+  absent:
+    "The story's project text would not stand in it. Pass around with from as the earlier text published there, whole, and to as the story's project text.",
+  repeated: (stands: number) =>
+    `The story's project text would stand in it ${stands} times, and it stands once. Take the other copy out with around.`,
+  mark: (mark: string, stands: number, held: number) =>
+    `"${mark}" would stand in it ${stands} times, and the story's project text holds it ${held} times, so an earlier project text is still there. Pass around with from as that earlier text, whole.`,
+  block: ({ start, end }: Block) => `block between ${start} and ${end}`,
+  phrase: (where: string, phrase: string) =>
+    `The ${where} holds "${phrase}". Generate the block again so it does not.`,
+  uncounted: (where: string, prefix: string) =>
+    `The ${where} holds no line starting with "${prefix}" that counts what changed. Publish the generated block unedited.`,
+  rowless: (where: string) =>
+    `The ${where} counts changes and holds no table row for them. Generate the block again.`,
+  heading: (where: string, heading: string) =>
+    `A ${heading} heading would stand beside the ${where}, and the description carries none with that block. Leave out the story fields that draw it, or change the words around the story with around.`,
+  refused: (change: string, problems: readonly string[]) =>
+    `Nothing was sent: the ${change} description fails this project's description check.\n${problems.map((problem) => `- ${problem}`).join("\n")}`,
+};
+
 function blockProblems(body: string, block: Block): string[] {
-  const where = `block between ${block.start} and ${block.end}`;
+  const where = SAYS.block(block);
   return blocksIn(body, block).flatMap(({ at, end, inner }) => {
     const problems = (block.refuses ?? [])
       .filter((phrase) => holdsPhrase(body.slice(at, end), phrase))
-      .map((phrase) => `The ${where} holds "${phrase}". Generate the block again so it does not.`);
+      .map((phrase) => SAYS.phrase(where, phrase));
     if (block.counts) {
       const prefix = block.counts;
       const line = inner.split("\n").find((each) => each.trim().startsWith(prefix));
       const counts = line?.slice(line.lastIndexOf(":") + 1).match(/\d+/g);
-      if (!counts)
-        problems.push(
-          `The ${where} holds no line starting with "${prefix}" that counts what changed. Publish the generated block unedited.`,
-        );
+      if (!counts) problems.push(SAYS.uncounted(where, prefix));
       else if (counts.some((each) => Number(each) > 0) && !hasTableRow(inner))
-        problems.push(
-          `The ${where} counts changes and holds no table row for them. Generate the block again.`,
-        );
+        problems.push(SAYS.rowless(where));
     }
     const outside = `${body.slice(0, at)}${body.slice(end)}`.split("\n").map(bare);
     for (const heading of block.excludes ?? [])
-      if (outside.includes(heading.toLowerCase()))
-        problems.push(
-          `A ${heading} heading would stand beside the ${where}, and the description carries none with that block. Leave out the story fields that draw it, or change the words around the story with around.`,
-        );
+      if (outside.includes(heading.toLowerCase())) problems.push(SAYS.heading(where, heading));
     return problems;
   });
 }
@@ -116,7 +132,7 @@ function blockProblems(body: string, block: Block): string[] {
 /**
  * Refuses a description that fails the check the project's runbook declares
  * (docs/runbooks.md, "Description check"), read against the exact text about
- * to be sent; each reason says what passes.
+ * to be sent.
  */
 export function checkDescription(
   check: DescriptionCheck | undefined,
@@ -137,35 +153,17 @@ export function checkDescription(
         measured = `${measured.slice(0, at)}${measured.slice(end)}`;
   const prose = size(proseLines(measured).join("\n"));
   const all = size(measured.trim());
-  // i18n-exempt: the reasons of a tool refusal served to the crewmate
   if (check.prose !== undefined && prose > check.prose)
-    problems.push(
-      `It would hold ${servedNumber(prose)} characters of prose outside the story's project text, over the limit of ${servedNumber(check.prose)}. Tables, folds, code, headings and lines that are one link are not counted: shorten the story's sentences or move detail into a table row.`,
-    );
-  if (check.body !== undefined && all > check.body)
-    problems.push(
-      `It would hold ${servedNumber(all)} characters outside the story's project text, over the limit of ${servedNumber(check.body)}. Shorten the story or the words around it.`,
-    );
+    problems.push(SAYS.prose(prose, check.prose));
+  if (check.body !== undefined && all > check.body) problems.push(SAYS.body(all, check.body));
   if (check.projectText) {
     const stands = forms.reduce((sum, form) => sum + count(body, form), 0);
-    if (projectText && stands === 0)
-      problems.push(
-        `The story's project text would not stand in it. Pass around with from as the earlier text published there, whole, and to as the story's project text.`,
-      );
-    if (stands > 1)
-      problems.push(
-        `The story's project text would stand in it ${stands} times, and it stands once. Take the other copy out with around.`,
-      );
+    if (projectText && stands === 0) problems.push(SAYS.absent);
+    if (stands > 1) problems.push(SAYS.repeated(stands));
     for (const mark of check.projectText.marks ?? [])
       if (count(body, mark) !== count(projectText, mark))
-        problems.push(
-          `"${mark}" would stand in it ${count(body, mark)} times, and the story's project text holds it ${count(projectText, mark)} times, so an earlier project text is still there. Pass around with from as that earlier text, whole.`,
-        );
+        problems.push(SAYS.mark(mark, count(body, mark), count(projectText, mark)));
   }
   for (const block of check.blocks ?? []) problems.push(...blockProblems(body, block));
-  if (problems.length)
-    // i18n-exempt: a tool refusal served to the crewmate
-    throw new Error(
-      `Nothing was sent: the ${change} description fails this project's description check.\n${problems.map((problem) => `- ${problem}`).join("\n")}`,
-    );
+  if (problems.length) throw new Error(SAYS.refused(change, problems));
 }
