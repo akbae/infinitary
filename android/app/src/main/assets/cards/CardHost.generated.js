@@ -7397,11 +7397,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 由一個規劃模型和一個執行模型組成，各自的推理等級由 Antigravity 自己的設定選擇，Infinitary 既無法選擇也無法顯示它們，因此不執行它。`;
       case "en-XA":
-        return `[${model} þáîŕš á þļáññéŕ áñð áñ éẋéçûţöŕ, éáçĥ ŵîţĥ á ţĥîñķîñĝ ļéṽéļ, ţĥáţ Åñţîĝŕáṽîţý'š öŵñ šéţţîñĝš çĥööšé, áñð Îñƒîñîţáŕý çáñ ñéîţĥéŕ çĥööšé ñöŕ šĥöŵ ţĥéɱ, šö îţ ðöéš ñöţ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ðöéš ñöţ ŕûñ ${model}: Åñţîĝŕáṽîţý'š öŵñ šéţţîñĝš çĥööšé îţš ţĥîñķîñĝ ļéṽéļš, áñð Îñƒîñîţáŕý çáññöţ šĥöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.‬`;
+        return `‮Infinitary does not run ‬${model}‮: Antigravity's own settings choose its thinking levels, and Infinitary cannot show them.‬`;
     }
-    return `${model} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`;
+    return `Infinitary does not run ${model}: Antigravity's own settings choose its thinking levels, and Infinitary cannot show them.`;
   }
   function accountsAntigravityRepositorySkillsOff(input2) {
     const here = input2.here;
@@ -7431,11 +7431,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織關閉了專案技能，而 Antigravity 會自行載入專案的技能，所以它不會在 ${here} 上啟動船員。Claude 模型和其他供應商的模型仍會執行。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ þŕöĵéçţ šķîļļš, áñð Åñţîĝŕáṽîţý ļöáðš á þŕöĵéçţ'š öŵñ šķîļļš îţšéļƒ, šö îţ šţáŕţš ñö çŕéŵɱáţé öñ ${here}. Çļáûðé ɱöðéļš áñð ţĥé öţĥéŕ þŕöṽîðéŕš' ɱöðéļš šţîļļ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ þŕöĵéçţ šķîļļš, šö Åñţîĝŕáṽîţý šţáŕţš ñö çŕéŵɱáţé öñ ${here}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on ‬${here}‮. Claude models and the other providers' models still run.‬`;
+        return `‮Your organization turned off project skills, so Antigravity starts no crewmate on ‬${here}‮.‬`;
     }
-    return `Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on ${here}. Claude models and the other providers' models still run.`;
+    return `Your organization turned off project skills, so Antigravity starts no crewmate on ${here}.`;
   }
   function accountsAntigravitySignInGo() {
     switch (currentLanguage()) {
@@ -7668,11 +7668,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${here} 上的 Antigravity 為了不超出它對工具和技能的上限，拿掉了 Infinitary 的 ${tool} 工具，所以 Infinitary 停止了這一輪。專案裡的 Antigravity 技能或工作流程可能佔滿了這個上限：請移除一些或更新 Infinitary，然後重新開始任務。`;
       case "en-XA":
-        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} ļéƒţ öûţ Îñƒîñîţáŕý'š ${tool} ţööļ ţö šţáý ŵîţĥîñ îţš ļîɱîţ ƒöŕ ţööļš áñð šķîļļš, šö Îñƒîñîţáŕý šţöþþéð ţĥé ţûŕñ. Åñţîĝŕáṽîţý šķîļļš öŕ ŵöŕķƒļöŵš îñ ţĥé þŕöĵéçţ ɱáý ƒîļļ ţĥáţ ļîɱîţ: ŕéɱöṽé šöɱé, öŕ ûþðáţé Îñƒîñîţáŕý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñţîĝŕáṽîţý öñ ${here} ðŕöþþéð Îñƒîñîţáŕý'š ${tool} ţööļ, šö Îñƒîñîţáŕý šţöþþéð ţĥé ţûŕñ. Ŕéɱöṽé šöɱé Åñţîĝŕáṽîţý šķîļļš öŕ ûþðáţé Îñƒîñîţáŕý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The Antigravity on ‬${here}‮ left out Infinitary's ‬${tool}‮ tool to stay within its limit for tools and skills, so Infinitary stopped the turn. Antigravity skills or workflows in the project may fill that limit: remove some, or update Infinitary, then start the task again.‬`;
+        return `‮Antigravity on ‬${here}‮ dropped Infinitary's ‬${tool}‮ tool, so Infinitary stopped the turn. Remove some Antigravity skills or update Infinitary, then start the task again.‬`;
     }
-    return `The Antigravity on ${here} left out Infinitary's ${tool} tool to stay within its limit for tools and skills, so Infinitary stopped the turn. Antigravity skills or workflows in the project may fill that limit: remove some, or update Infinitary, then start the task again.`;
+    return `Antigravity on ${here} dropped Infinitary's ${tool} tool, so Infinitary stopped the turn. Remove some Antigravity skills or update Infinitary, then start the task again.`;
   }
   function accountsAntigravityToolsOverBudget(input2) {
     const tools = input2.tools;
@@ -7702,11 +7702,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 的工具超出了 Antigravity 對工具和技能的上限，會拿掉 ${tools}，所以 Infinitary 沒有啟動 Antigravity。請更新 Infinitary，然後重新開始任務。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý'š ţööļš áŕé ļáŕĝéŕ ţĥáñ Åñţîĝŕáṽîţý'š ļîɱîţ ƒöŕ ţööļš áñð šķîļļš, ŵĥîçĥ ŵöûļð ļéáṽé öûţ ${tools}, šö Îñƒîñîţáŕý ðîð ñöţ šţáŕţ Åñţîĝŕáṽîţý. Ûþðáţé Îñƒîñîţáŕý, ţĥéñ šţáŕţ ţĥé ţášķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý'š ţööļš éẋçééð Åñţîĝŕáṽîţý'š ļîɱîţ áñð ŵöûļð öɱîţ ${tools}, šö Åñţîĝŕáṽîţý ðîð ñöţ šţáŕţ. Ûþðáţé Îñƒîñîţáŕý, ţĥéñ šţáŕţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary's tools are larger than Antigravity's limit for tools and skills, which would leave out ‬${tools}‮, so Infinitary did not start Antigravity. Update Infinitary, then start the task again.‬`;
+        return `‮Infinitary's tools exceed Antigravity's limit and would omit ‬${tools}‮, so Antigravity did not start. Update Infinitary, then start again.‬`;
     }
-    return `Infinitary's tools are larger than Antigravity's limit for tools and skills, which would leave out ${tools}, so Infinitary did not start Antigravity. Update Infinitary, then start the task again.`;
+    return `Infinitary's tools exceed Antigravity's limit and would omit ${tools}, so Antigravity did not start. Update Infinitary, then start again.`;
   }
   function accountsAntigravityTurnLimit(input2) {
     const reason = input2.reason;
@@ -7835,11 +7835,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的方案提供的 Claude 模型一開始在「未使用」中，所以只有在你於設定中把其中一個放到某個等級後，船員才會花用你方案中的 Claude 額度。`;
       case "en-XA":
-        return `[Çļáûðé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš šţáŕţ îñ Ñöţ îñ ûšé, šö çŕéŵɱáţéš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé öñļý áƒţéŕ ýöû þļáçé öñé îñ á ļéṽéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé ɱöðéļš šţáŕţ îñ Ñöţ îñ ûšé. Çŕéŵɱáţéš ûšé ýöûŕ Çļáûðé áļļöŵáñçé öñļý áƒţéŕ ýöû þļáçé öñé îñ á ļéṽéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.‬`;
+        return `‮Claude models start in Not in use. Crewmates use your Claude allowance only after you place one in a level in Settings.‬`;
     }
-    return `Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.`;
+    return `Claude models start in Not in use. Crewmates use your Claude allowance only after you place one in a level in Settings.`;
   }
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {
@@ -7968,11 +7968,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 使用 Antigravity CLI 已登入的 Google 帳號，不儲存自己的登入，因此永遠看不到你的密碼或權杖。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ûšéš ţĥé Ĝööĝļé áççöûñţ Åñţîĝŕáṽîţý ÇĻÎ îš šîĝñéð îñ ţö áñð šáṽéš ñö šîĝñ-îñ öƒ îţš öŵñ, šö îţ ñéṽéŕ šééš ýöûŕ þáššŵöŕð öŕ ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ûšéš Åñţîĝŕáṽîţý ÇĻÎ'š Ĝööĝļé šîĝñ-îñ. Îţ šáṽéš ñö šîĝñ-îñ áñð ñéṽéŕ šééš ýöûŕ þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.‬`;
+        return `‮Infinitary uses Antigravity CLI's Google sign-in. It saves no sign-in and never sees your password.‬`;
     }
-    return `Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own, so it never sees your password or tokens.`;
+    return `Infinitary uses Antigravity CLI's Google sign-in. It saves no sign-in and never sees your password.`;
   }
   function accountsAntigravityWarningSuspend() {
     switch (currentLanguage()) {
@@ -8302,11 +8302,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法讀取 ${here} 上的 Claude 登入，因此沒有在它之上開始新的登入。請再試一次；如果持續發生，請結束 Infinitary，然後從 Dock 開啟它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļðñ'ţ ŕéáð ţĥé Çļáûðé ļöĝîñ öñ ${here}, šö îţ ðîðñ'ţ šţáŕţ á ñéŵ šîĝñ-îñ öṽéŕ îţ. Ţŕý áĝáîñ - îƒ îţ ķééþš ĥáþþéñîñĝ, ǫûîţ Îñƒîñîţáŕý áñð öþéñ îţ ƒŕöɱ ţĥé Ðöçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð ţĥé Çļáûðé šîĝñ-îñ öñ ${here}, šö îţ šţáŕţéð ñö ñéŵ öñé. Ţŕý áĝáîñ, öŕ ŕéöþéñ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary couldn't read the Claude login on ‬${here}‮, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock.‬`;
+        return `‮Infinitary could not read the Claude sign-in on ‬${here}‮, so it started no new one. Try again, or reopen Infinitary.‬`;
     }
-    return `Infinitary couldn't read the Claude login on ${here}, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock.`;
+    return `Infinitary could not read the Claude sign-in on ${here}, so it started no new one. Try again, or reopen Infinitary.`;
   }
   function accountsClaudeLoginUnreadableReopen(input2) {
     const here = input2.here;
@@ -10557,11 +10557,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「儲存」會檢查所選的設定檔和快取設定。檢查可能產生費用；檢查結果不代表確實有推理或命中快取。即使選「無」，你的伺服器也可能自動快取。「模型預設」不會傳送推理設定，所以你選的推理等級不會傳給模型；有些模型仍會依自身預設進行推理。`;
       case "en-XA":
-        return `[Šáṽé çĥéçķš ţĥé çĥöšéñ þŕöƒîļé áñð çáçĥé šéţţîñĝ. Çĥéçķš ɱáý îñçûŕ çĥáŕĝéš; ţĥéý ðö ñöţ þŕöṽé ŕéášöñîñĝ öŕ á çáçĥé ĥîţ. Ýöûŕ šéŕṽéŕ ɱáý çáçĥé áûţöɱáţîçáļļý, éṽéñ ŵîţĥ Ñöñé. Ṁöðéļ'š öŵñ šéñðš ñö ŕéášöñîñĝ šéţţîñĝ, šö ţĥé ŕéášöñîñĝ ļéṽéļ ýöû þîçķ ðöéš ñöţ ŕéáçĥ ţĥé ɱöðéļ; šöɱé ɱöðéļš šţîļļ ţĥîñķ áţ ţĥéîŕ öŵñ ðéƒáûļţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šáṽé çĥéçķš ţĥé çĥöšéñ þŕöƒîļé áñð çáçĥé šéţţîñĝ. Çĥéçķš ɱáý çöšţ ɱöñéý. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Save checks the chosen profile and cache setting. Checks may incur charges; they do not prove reasoning or a cache hit. Your server may cache automatically, even with None. Model's own sends no reasoning setting, so the reasoning level you pick does not reach the model; some models still think at their own default.‬`;
+        return `‮Save checks the chosen profile and cache setting. Checks may cost money.‬`;
     }
-    return `Save checks the chosen profile and cache setting. Checks may incur charges; they do not prove reasoning or a cache hit. Your server may cache automatically, even with None. Model's own sends no reasoning setting, so the reasoning level you pick does not reach the model; some models still think at their own default.`;
+    return `Save checks the chosen profile and cache setting. Checks may cost money.`;
   }
   function accountsCustomApiCertificate(input2) {
     const host = input2.host;
@@ -11988,11 +11988,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法傳送到這個位址。DNS 回應了 ${answered2}。這些回應指向不只一種網路。對於指向 ${here}、鏈路本機位址或雲端中繼資料位址的回應，Infinitary 不設例外。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Ţĥéý þöîñţ ţö ɱöŕé ţĥáñ öñé ķîñð öƒ ñéţŵöŕķ. Îñƒîñîţáŕý ɱáķéš ñö éẋçéþţîöñ ƒöŕ áñ áñšŵéŕ ţĥáţ þöîñţš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çáññöţ šéñð ţö ţĥîš áððŕéšš: ÐÑŠ áñšŵéŕéð ${answered2}, ɱîẋîñĝ ñéţŵöŕķ ķîñðš. Îţ ñéṽéŕ šéñðš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary can't send to this address. DNS answered ‬${answered2}‮. They point to more than one kind of network. Infinitary makes no exception for an answer that points to ‬${here}‮, a link-local or a cloud metadata address.‬`;
+        return `‮Infinitary cannot send to this address: DNS answered ‬${answered2}‮, mixing network kinds. It never sends to ‬${here}‮, a link-local or a cloud metadata address.‬`;
     }
-    return `Infinitary can't send to this address. DNS answered ${answered2}. They point to more than one kind of network. Infinitary makes no exception for an answer that points to ${here}, a link-local or a cloud metadata address.`;
+    return `Infinitary cannot send to this address: DNS answered ${answered2}, mixing network kinds. It never sends to ${here}, a link-local or a cloud metadata address.`;
   }
   function accountsCustomApiDestinationRefused() {
     switch (currentLanguage()) {
@@ -12090,11 +12090,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法傳送到這個位址。DNS 回應了 ${answered2}。保留位址的回應通常來自代理程式，或會替所有名稱回應的 DNS 過濾器。對於指向 ${here}、鏈路本機位址或雲端中繼資料位址的回應，Infinitary 不設例外。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Å ŕéšéŕṽéð áñšŵéŕ öƒţéñ çöɱéš ƒŕöɱ á þŕöẋý áþþ öŕ á ÐÑŠ ƒîļţéŕ ţĥáţ áñšŵéŕš ƒöŕ éṽéŕý ñáɱé. Îñƒîñîţáŕý ɱáķéš ñö éẋçéþţîöñ ƒöŕ áñ áñšŵéŕ ţĥáţ þöîñţš ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çáñ'ţ šéñð ţö ţĥîš áððŕéšš. ÐÑŠ áñšŵéŕéð ${answered2}. Îñƒîñîţáŕý ñéṽéŕ áļļöŵš áñšŵéŕš þöîñţîñĝ ţö ${here}, á ļîñķ-ļöçáļ öŕ á çļöûð ɱéţáðáţá áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary can't send to this address. DNS answered ‬${answered2}‮. A reserved answer often comes from a proxy app or a DNS filter that answers for every name. Infinitary makes no exception for an answer that points to ‬${here}‮, a link-local or a cloud metadata address.‬`;
+        return `‮Infinitary can't send to this address. DNS answered ‬${answered2}‮. Infinitary never allows answers pointing to ‬${here}‮, a link-local or a cloud metadata address.‬`;
     }
-    return `Infinitary can't send to this address. DNS answered ${answered2}. A reserved answer often comes from a proxy app or a DNS filter that answers for every name. Infinitary makes no exception for an answer that points to ${here}, a link-local or a cloud metadata address.`;
+    return `Infinitary can't send to this address. DNS answered ${answered2}. Infinitary never allows answers pointing to ${here}, a link-local or a cloud metadata address.`;
   }
   function accountsCustomApiDialogLabel() {
     switch (currentLanguage()) {
@@ -12257,11 +12257,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `中斷連線會立即停止相關的工作；如果你的大副正在使用這個連線，也會一併停止。它只會在本機移除這個連線，保留你的任務紀錄，也不會把停止的工作移到其他伺服器。它無法撤銷伺服器上的金鑰，也無法清除已經傳送的內容。`;
       case "en-XA":
-        return `[Ðîšçöññéçţ îɱɱéðîáţéļý šţöþš ɱáţçĥîñĝ ŵöŕķ áñð ýöûŕ ƀŕáîñ îƒ îţ ûšéš ţĥîš çöññéçţîöñ. Îţ ŕéɱöṽéš öñļý ţĥîš çöññéçţîöñ ļöçáļļý, ķééþš ýöûŕ ţášķ ĥîšţöŕý, áñð ðöéš ñöţ ɱöṽé šţöþþéð ŵöŕķ ţö áñöţĥéŕ šéŕṽéŕ. Îţ çáññöţ ŕéṽöķé ţĥé šéŕṽéŕ’š ķéý öŕ éŕášé çöñţéñţ áļŕéáðý šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðîšçöññéçţ šţöþš ɱáţçĥîñĝ ŵöŕķ áñð ýöûŕ ƀŕáîñ îƒ ţĥéý ûšé ţĥîš çöññéçţîöñ. Îţ ŕéɱöṽéš öñļý ţĥîš çöññéçţîöñ áñð ķééþš ýöûŕ ţášķ ĥîšţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Disconnect immediately stops matching work and your brain if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.‬`;
+        return `‮Disconnect stops matching work and your brain if they use this connection. It removes only this connection and keeps your task history.‬`;
     }
-    return `Disconnect immediately stops matching work and your brain if it uses this connection. It removes only this connection locally, keeps your task history, and does not move stopped work to another server. It cannot revoke the server’s key or erase content already sent.`;
+    return `Disconnect stops matching work and your brain if they use this connection. It removes only this connection and keeps your task history.`;
   }
   function accountsCustomApiEdit() {
     switch (currentLanguage()) {
@@ -12392,11 +12392,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `為 ${host} 設定例外：不論 DNS 回應什麼都傳送過去，但 ${who} 本身、鏈路本機位址和雲端中繼資料位址除外。只有在你知道 DNS 為何這樣回應時（例如使用代理程式）才這麼做。`;
       case "en-XA":
-        return `[Ṁáķé áñ éẋçéþţîöñ ƒöŕ ${host}: šéñð ţö îţ ŵĥáţéṽéŕ ÐÑŠ áñšŵéŕš, áþáŕţ ƒŕöɱ ${who} îţšéļƒ, ļîñķ-ļöçáļ áñð çļöûð ɱéţáðáţá áððŕéššéš. Ðö ţĥîš öñļý îƒ ýöû ķñöŵ ŵĥý ÐÑŠ áñšŵéŕš ţĥîš ŵáý, šûçĥ áš á þŕöẋý áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéñð ${host} ŵĥáţéṽéŕ ÐÑŠ áñšŵéŕš, éẋçéþţ ${who} îţšéļƒ, ļîñķ-ļöçáļ áñð çļöûð ɱéţáðáţá áððŕéššéš. Ðö ţĥîš öñļý îƒ ýöû ķñöŵ ŵĥý ÐÑŠ áñšŵéŕš ţĥîš ŵáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Make an exception for ‬${host}‮: send to it whatever DNS answers, apart from ‬${who}‮ itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way, such as a proxy app.‬`;
+        return `‮Send ‬${host}‮ whatever DNS answers, except ‬${who}‮ itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.‬`;
     }
-    return `Make an exception for ${host}: send to it whatever DNS answers, apart from ${who} itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way, such as a proxy app.`;
+    return `Send ${host} whatever DNS answers, except ${who} itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.`;
   }
   function accountsCustomApiExceptionLine() {
     switch (currentLanguage()) {
@@ -13640,11 +13640,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個連線的名稱、位址、通訊協定、標頭和模型由你的連線檔案設定。輸入要存放在 ${who} 上的金鑰、機密標頭的值以及檔案未寫明的模型大小，然後儲存以檢查每個模型。`;
       case "en-XA":
-        return `[Ýöûŕ çöññéçţîöñ ƒîļé šéţš ţĥîš çöññéçţîöñ'š ñáɱé, áððŕéšš, þŕöţöçöļ, ĥéáðéŕš áñð ɱöðéļš. Ţýþé ţĥé ķéý, šéçŕéţ ĥéáðéŕ ṽáļûéš áñð áñý ɱöðéļ šîžé ţĥé ƒîļé ļéáṽéš öûţ ţö ķééþ öñ ${who}, ţĥéñ šáṽé ţö çĥéçķ éáçĥ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çöññéçţîöñ ƒîļé šéţš ţĥé ñáɱé, áððŕéšš, þŕöţöçöļ, ĥéáðéŕš áñð ɱöðéļš. Ţýþé ţĥé ķéý áñð šéçŕéţ ĥéáðéŕ ṽáļûéš ţö ķééþ öñ ${who}, ţĥéñ šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your connection file sets this connection's name, address, protocol, headers and models. Type the key, secret header values and any model size the file leaves out to keep on ‬${who}‮, then save to check each model.‬`;
+        return `‮Your connection file sets the name, address, protocol, headers and models. Type the key and secret header values to keep on ‬${who}‮, then save.‬`;
     }
-    return `Your connection file sets this connection's name, address, protocol, headers and models. Type the key, secret header values and any model size the file leaves out to keep on ${who}, then save to check each model.`;
+    return `Your connection file sets the name, address, protocol, headers and models. Type the key and secret header values to keep on ${who}, then save.`;
   }
   function accountsCustomApiFileStop() {
     switch (currentLanguage()) {
@@ -13905,11 +13905,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `尋找會比較回覆，觀察推理是否開始或停止，並嘗試伺服器列出的等級。檢查找到的每個等級前，每個模型最多可能收到四次簡短的測試請求。`;
       case "en-XA":
-        return `[Ƒîñð çöɱþáŕéš ŕéþļîéš ţö šéé îƒ ŕéášöñîñĝ šţáŕţš öŕ šţöþš, áñð ţŕîéš ţĥé ļéṽéļš ţĥé šéŕṽéŕ ļîšţš. Îţ çáñ šéñð ûþ ţö ƒöûŕ šĥöŕţ ţéšţ ŕéǫûéšţš þéŕ ɱöðéļ ƀéƒöŕé çĥéçķîñĝ éáçĥ ļéṽéļ îţ ƒîñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒîñð šéñðš ûþ ţö ƒöûŕ šĥöŕţ ţéšţ ŕéǫûéšţš þéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Find compares replies to see if reasoning starts or stops, and tries the levels the server lists. It can send up to four short test requests per model before checking each level it finds.‬`;
+        return `‮Find sends up to four short test requests per model.‬`;
     }
-    return `Find compares replies to see if reasoning starts or stops, and tries the levels the server lists. It can send up to four short test requests per model before checking each level it finds.`;
+    return `Find sends up to four short test requests per model.`;
   }
   function accountsCustomApiFirstMate() {
     switch (currentLanguage()) {
@@ -14205,11 +14205,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${home} 上的連線變更了位址、通訊協定或標頭，因此 ${who} 上的這個連線會暫停，直到你重新核准。`;
       case "en-XA":
-        return `[Ţĥé çöññéçţîöñ öñ ${home} çĥáñĝéð îţš áððŕéšš, þŕöţöçöļ öŕ ĥéáðéŕš, šö ţĥîš öñé îš þáûšéð öñ ${who} ûñţîļ ýöû áþþŕöṽé îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöññéçţîöñ öñ ${home} çĥáñĝéð. Îţ šţáýš þáûšéð öñ ${who} ûñţîļ ýöû áþþŕöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The connection on ‬${home}‮ changed its address, protocol or headers, so this one is paused on ‬${who}‮ until you approve it again.‬`;
+        return `‮The connection on ‬${home}‮ changed. It stays paused on ‬${who}‮ until you approve it.‬`;
     }
-    return `The connection on ${home} changed its address, protocol or headers, so this one is paused on ${who} until you approve it again.`;
+    return `The connection on ${home} changed. It stays paused on ${who} until you approve it.`;
   }
   function accountsCustomApiHomeGone(input2) {
     const home = input2.home;
@@ -14310,11 +14310,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個連線的名稱、位址、通訊協定、標頭和模型由 ${home} 上的連線設定。輸入要存放在 ${who} 上的金鑰、機密標頭的值以及未寫明的模型大小，然後儲存以檢查每個模型。`;
       case "en-XA":
-        return `[Ţĥé çöññéçţîöñ öñ ${home} šéţš ţĥîš çöññéçţîöñ'š ñáɱé, áððŕéšš, þŕöţöçöļ, ĥéáðéŕš áñð ɱöðéļš. Ţýþé ţĥé ķéý, šéçŕéţ ĥéáðéŕ ṽáļûéš áñð áñý ɱöðéļ šîžé îţ ļéáṽéš öûţ ţö ķééþ öñ ${who}, ţĥéñ šáṽé ţö çĥéçķ éáçĥ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöññéçţîöñ öñ ${home} šéţš ţĥé ñáɱé, áððŕéšš, þŕöţöçöļ, ĥéáðéŕš áñð ɱöðéļš. Ţýþé ţĥé ķéý áñð šéçŕéţ ĥéáðéŕ ṽáļûéš ţö ķééþ öñ ${who}, ţĥéñ šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The connection on ‬${home}‮ sets this connection's name, address, protocol, headers and models. Type the key, secret header values and any model size it leaves out to keep on ‬${who}‮, then save to check each model.‬`;
+        return `‮The connection on ‬${home}‮ sets the name, address, protocol, headers and models. Type the key and secret header values to keep on ‬${who}‮, then save.‬`;
     }
-    return `The connection on ${home} sets this connection's name, address, protocol, headers and models. Type the key, secret header values and any model size it leaves out to keep on ${who}, then save to check each model.`;
+    return `The connection on ${home} sets the name, address, protocol, headers and models. Type the key and secret header values to keep on ${who}, then save.`;
   }
   function accountsCustomApiHomeTag(input2) {
     const home = input2.home;
@@ -14412,11 +14412,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `透過未加密的 HTTP 傳送。網路路徑上的任何人都能讀取金鑰、提示、專案程式碼和回覆，或竄改會指揮 ${who} 上工作的回覆。`;
       case "en-XA":
-        return `[Šéñð öṽéŕ ûñéñçŕýþţéð ĤŢŢÞ. Åñýöñé öñ ţĥé ñéţŵöŕķ þáţĥ çáñ ŕéáð ţĥé ķéý, þŕöɱþţš, þŕöĵéçţ çöðé áñð ŕéþļîéš, öŕ çĥáñĝé ŕéþļîéš ţĥáţ ðîŕéçţ ŵöŕķ öñ ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéñð öṽéŕ ûñéñçŕýþţéð ĤŢŢÞ. Åñýöñé öñ ţĥé ñéţŵöŕķ çáñ ŕéáð ţĥé ķéý, þŕöɱþţš, çöðé áñð ŕéþļîéš, öŕ çĥáñĝé ŕéþļîéš ţĥáţ ðîŕéçţ ŵöŕķ öñ ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on ‬${who}‮.‬`;
+        return `‮Send over unencrypted HTTP. Anyone on the network can read the key, prompts, code and replies, or change replies that direct work on ‬${who}‮.‬`;
     }
-    return `Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on ${who}.`;
+    return `Send over unencrypted HTTP. Anyone on the network can read the key, prompts, code and replies, or change replies that direct work on ${who}.`;
   }
   function accountsCustomApiHttpApproved() {
     switch (currentLanguage()) {
@@ -14512,11 +14512,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `透過未加密的 HTTP 傳送。網路路徑上的任何人都能讀取金鑰、提示、專案程式碼和回覆，或竄改會指揮 ${who} 上工作的回覆。在共用 Wi-Fi 上，可能有另一台私人伺服器冒用你組織的名稱回應。`;
       case "en-XA":
-        return `[Šéñð öṽéŕ ûñéñçŕýþţéð ĤŢŢÞ. Åñýöñé öñ ţĥé ñéţŵöŕķ þáţĥ çáñ ŕéáð ţĥé ķéý, þŕöɱþţš, þŕöĵéçţ çöðé áñð ŕéþļîéš, öŕ çĥáñĝé ŕéþļîéš ţĥáţ ðîŕéçţ ŵöŕķ öñ ${who}. Öñ šĥáŕéð Ŵî-Ƒî, áñöţĥéŕ þŕîṽáţé šéŕṽéŕ ɱáý áñšŵéŕ ƒöŕ ýöûŕ öŕĝáñîžáţîöñ'š ñáɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûñéñçŕýþţéð ĤŢŢÞ ļéţš áñýöñé öñ ţĥé ñéţŵöŕķ ŕéáð ţĥé ķéý, þŕöɱþţš, þŕöĵéçţ çöðé áñð ŕéþļîéš. Ţĥéý çáñ áļšö çĥáñĝé ŕéþļîéš ţĥáţ ðîŕéçţ ŵöŕķ öñ ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on ‬${who}‮. On shared Wi-Fi, another private server may answer for your organization's name.‬`;
+        return `‮Unencrypted HTTP lets anyone on the network read the key, prompts, project code and replies. They can also change replies that direct work on ‬${who}‮.‬`;
     }
-    return `Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on ${who}. On shared Wi-Fi, another private server may answer for your organization's name.`;
+    return `Unencrypted HTTP lets anyone on the network read the key, prompts, project code and replies. They can also change replies that direct work on ${who}.`;
   }
   function accountsCustomApiHttpPublic(input2) {
     const who = input2.who;
@@ -14546,11 +14546,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `透過未加密的 HTTP 傳送。網路路徑上的任何人都能讀取金鑰、提示、專案程式碼和回覆，或竄改會指揮 ${who} 上工作的回覆。這包括公用網際網路；請只使用你信任的伺服器和網路路徑。`;
       case "en-XA":
-        return `[Šéñð öṽéŕ ûñéñçŕýþţéð ĤŢŢÞ. Åñýöñé öñ ţĥé ñéţŵöŕķ þáţĥ çáñ ŕéáð ţĥé ķéý, þŕöɱþţš, þŕöĵéçţ çöðé áñð ŕéþļîéš, öŕ çĥáñĝé ŕéþļîéš ţĥáţ ðîŕéçţ ŵöŕķ öñ ${who}. Ţĥîš îñçļûðéš ţĥé þûƀļîç îñţéŕñéţ; ûšé öñļý á šéŕṽéŕ áñð ñéţŵöŕķ þáţĥ ýöû ţŕûšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš šéñðš öṽéŕ ûñéñçŕýþţéð ĤŢŢÞ. Åñýöñé öñ ţĥé ñéţŵöŕķ çáñ ŕéáð ţĥé ķéý, þŕöɱþţš, çöðé áñð ŕéþļîéš, öŕ çĥáñĝé ŕéþļîéš ţĥáţ ðîŕéçţ ŵöŕķ öñ ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on ‬${who}‮. This includes the public internet; use only a server and network path you trust.‬`;
+        return `‮This sends over unencrypted HTTP. Anyone on the network can read the key, prompts, code and replies, or change replies that direct work on ‬${who}‮.‬`;
     }
-    return `Send over unencrypted HTTP. Anyone on the network path can read the key, prompts, project code and replies, or change replies that direct work on ${who}. This includes the public internet; use only a server and network path you trust.`;
+    return `This sends over unencrypted HTTP. Anyone on the network can read the key, prompts, code and replies, or change replies that direct work on ${who}.`;
   }
   function accountsCustomApiHttpToSave() {
     switch (currentLanguage()) {
@@ -16199,11 +16199,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每百萬 token 的美元價格。你輸入的價格會取代 Infinitary 已知的該模型價格；留空則保留已知價格，否則仍為未知。修改名稱或價格不會重新檢查模型。`;
       case "en-XA":
-        return `[ÛŠ ðöļļáŕš þéŕ ɱîļļîöñ ţöķéñš. Å þŕîçé ýöû ţýþé ŕéþļáçéš ţĥé öñé Îñƒîñîţáŕý ķñöŵš ƒöŕ ţĥîš ɱöðéļ; á ƀļáñķ öñé ķééþš îţ, öŕ šţáýš ûñķñöŵñ. Çĥáñĝîñĝ ţĥé ñáɱé öŕ þŕîçéš ñéṽéŕ çĥéçķš ţĥé ɱöðéļ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ÛŠ ðöļļáŕš þéŕ ɱîļļîöñ ţöķéñš. Å þŕîçé ýöû ţýþé ŕéþļáçéš ţĥé ķñöŵñ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮US dollars per million tokens. A price you type replaces the one Infinitary knows for this model; a blank one keeps it, or stays unknown. Changing the name or prices never checks the model again.‬`;
+        return `‮US dollars per million tokens. A price you type replaces the known one.‬`;
     }
-    return `US dollars per million tokens. A price you type replaces the one Infinitary knows for this model; a blank one keeps it, or stays unknown. Changing the name or prices never checks the model again.`;
+    return `US dollars per million tokens. A price you type replaces the known one.`;
   }
   function accountsCustomApiPriceInput() {
     switch (currentLanguage()) {
@@ -19129,11 +19129,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只連線到你信任的伺服器。它會收到你的金鑰和 Infinitary 傳送的內容，可能會對要求收費，它的模型也能指揮 ${who} 上的工作。金鑰存放在 ${who} 上的私人檔案中，而不是加密儲存空間。`;
       case "en-XA":
-        return `[Çöññéçţ öñļý á šéŕṽéŕ ýöû ţŕûšţ. Îţ ŕéçéîṽéš ýöûŕ ķéý áñð ŵĥáţ Îñƒîñîţáŕý šéñðš, ɱáý çĥáŕĝé ƒöŕ ŕéǫûéšţš, áñð îţš ɱöðéļ çáñ ðîŕéçţ ŵöŕķ öñ ${who}. Ķéýš áŕé ķéþţ îñ þŕîṽáţé ƒîļéš öñ ${who}, ñöţ éñçŕýþţéð šţöŕáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöññéçţ öñļý á šéŕṽéŕ ýöû ţŕûšţ. Îţ ŕéçéîṽéš ýöûŕ ķéý áñð ŵĥáţ Îñƒîñîţáŕý šéñðš, ɱáý çĥáŕĝé ƒöŕ ŕéǫûéšţš, áñð çáñ ðîŕéçţ ŵöŕķ öñ ${who}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Connect only a server you trust. It receives your key and what Infinitary sends, may charge for requests, and its model can direct work on ‬${who}‮. Keys are kept in private files on ‬${who}‮, not encrypted storage.‬`;
+        return `‮Connect only a server you trust. It receives your key and what Infinitary sends, may charge for requests, and can direct work on ‬${who}‮.‬`;
     }
-    return `Connect only a server you trust. It receives your key and what Infinitary sends, may charge for requests, and its model can direct work on ${who}. Keys are kept in private files on ${who}, not encrypted storage.`;
+    return `Connect only a server you trust. It receives your key and what Infinitary sends, may charge for requests, and can direct work on ${who}.`;
   }
   function accountsCustomApiUnencrypted() {
     switch (currentLanguage()) {
@@ -19874,11 +19874,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Codex 無法讀取 ${account} 的額度，因此沒有使用重設。如果反覆發生，請在設定中該帳號那一列選擇「使用已儲存的重設」，讓 Codex 重新登入。`;
       case "en-XA":
-        return `[Çöðéẋ çöûļð ñöţ ŕéáð ţĥé áļļöŵáñçé öƒ ${account}, šö ñö ŕéšéţ ŵáš ûšéð. Îƒ ţĥîš ķééþš ĥáþþéñîñĝ, çĥööšé Ûšé á šáṽéð ŕéšéţ öñ ţĥé áççöûñţ'š ŕöŵ îñ Šéţţîñĝš ţö šîĝñ Çöðéẋ îñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöðéẋ çöûļð ñöţ ŕéáð ţĥé áļļöŵáñçé öƒ ${account}, šö ñö ŕéšéţ ŵáš ûšéð. Çĥööšé Ûšé á šáṽéð ŕéšéţ öñ ţĥé áççöûñţ'š ŕöŵ îñ Šéţţîñĝš ţö šîĝñ îñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Codex could not read the allowance of ‬${account}‮, so no reset was used. If this keeps happening, choose Use a saved reset on the account's row in Settings to sign Codex in again.‬`;
+        return `‮Codex could not read the allowance of ‬${account}‮, so no reset was used. Choose Use a saved reset on the account's row in Settings to sign in again.‬`;
     }
-    return `Codex could not read the allowance of ${account}, so no reset was used. If this keeps happening, choose Use a saved reset on the account's row in Settings to sign Codex in again.`;
+    return `Codex could not read the allowance of ${account}, so no reset was used. Choose Use a saved reset on the account's row in Settings to sign in again.`;
   }
   function accountsSavedResetSignInFailed() {
     switch (currentLanguage()) {
@@ -20043,11 +20043,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法確認 Codex 登入的是與 ${account} 相同的 ChatGPT 帳號，因此沒有使用重設。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ţĥáţ Çöðéẋ îš šîĝñéð îñ ţö ţĥé šáɱé ÇĥáţĜÞŢ áççöûñţ áš ${account}, šö ñö ŕéšéţ ŵáš ûšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ Çöðéẋ ûšéš ţĥé šáɱé ÇĥáţĜÞŢ áççöûñţ áš ${account}, šö îţ ûšéð ñö ŕéšéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary could not confirm that Codex is signed in to the same ChatGPT account as ‬${account}‮, so no reset was used.‬`;
+        return `‮Infinitary could not confirm Codex uses the same ChatGPT account as ‬${account}‮, so it used no reset.‬`;
     }
-    return `Infinitary could not confirm that Codex is signed in to the same ChatGPT account as ${account}, so no reset was used.`;
+    return `Infinitary could not confirm Codex uses the same ChatGPT account as ${account}, so it used no reset.`;
   }
   function accountsSavedResetUsed(input2) {
     const account = input2.account;
@@ -21060,11 +21060,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `自動化「${rule}」的筆記在交給這項任務之後有了變化；這項任務新增而較新筆記裡沒有的行，會交給這個自動化的下一項任務`;
       case "en-XA":
-        return `[Ţĥé ñöţéš öƒ ţĥé áûţöɱáţîöñ "${rule}" çĥáñĝéð áƒţéŕ ţĥîš ţášķ ŵáš ĥáñðéð ţĥéɱ; ţĥé ļîñéš îţ áððéð ţĥáţ ţĥé ñéŵéŕ ñöţéš ļáçķ ĝö ţö ţĥé ñéẋţ ţášķ šéŕṽîñĝ îţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ñöţéš öƒ ţĥé áûţöɱáţîöñ "${rule}" çĥáñĝéð. Ļîñéš ţĥé ñéŵéŕ ñöţéš ļáçķ ĝö ţö ţĥé ñéẋţ ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The notes of the automation "‬${rule}‮" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it‬`;
+        return `‮The notes of the automation "‬${rule}‮" changed. Lines the newer notes lack go to the next task.‬`;
     }
-    return `The notes of the automation "${rule}" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it`;
+    return `The notes of the automation "${rule}" changed. Lines the newer notes lack go to the next task.`;
   }
   function automationRunAlsoSkipped(input2) {
     const count = input2.count;
@@ -21316,11 +21316,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `未傳送給你的大副：判斷模型認為這些事件明顯不符合此自動化的「僅當」條件。`;
       case "en-XA":
-        return `[Ñöţ šéñţ ţö ýöûŕ ƀŕáîñ: ţĥé ðéçîšîöñ ɱöðéļ ŕéáð ţĥéšé éṽéñţš áš þļáîñļý ñöţ ɱééţîñĝ ţĥîš áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţ šéñţ ţö ýöûŕ ƀŕáîñ: ţĥéšé éṽéñţš ɱîšš ţĥé Öñļý îƒ çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Not sent to your brain: the decision model read these events as plainly not meeting this automation's Only if condition.‬`;
+        return `‮Not sent to your brain: these events miss the Only if condition.‬`;
     }
-    return `Not sent to your brain: the decision model read these events as plainly not meeting this automation's Only if condition.`;
+    return `Not sent to your brain: these events miss the Only if condition.`;
   }
   function automationStateCompleted() {
     switch (currentLanguage()) {
@@ -21547,11 +21547,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副只會處理符合此條件的事件。在設定中開啟事件篩選時，明顯不符合此條件的事件不會交給你的大副，但仍列在此自動化的紀錄中。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ áçţš öñļý öñ éṽéñţš ţĥáţ ɱééţ ţĥîš. Ŵĥîļé ţĥé éṽéñţ šçŕééñ îš öñ îñ Šéţţîñĝš, áñ éṽéñţ ţĥáţ þļáîñļý ðöéš ñöţ ɱééţ ţĥîš šķîþš ýöûŕ ƀŕáîñ áñð îš šţîļļ ļîšţéð îñ ţĥîš áûţöɱáţîöñ'š ĥîšţöŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áçţš öñļý öñ éṽéñţš ţĥáţ ɱééţ ţĥîš. ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your brain and is still listed in this automation's history.‬`;
+        return `‮Your brain acts only on events that meet this.‬`;
     }
-    return `Your brain acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your brain and is still listed in this automation's history.`;
+    return `Your brain acts only on events that meet this.`;
   }
   function automationWaitsForPlaceholder() {
     switch (currentLanguage()) {
@@ -22365,11 +22365,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `應用程式已要求關閉 ${label}，但在專案所在之處讀不回來，所以無法確定它是否已關閉。新的批次已暫停，應用程式會在下一輪再讀一次。`;
       case "en-XA":
-        return `[Ţĥé áþþ ášķéð ţö çļöšé ${label} ƀûţ çöûļð ñöţ ŕéáð îţ ƀáçķ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, šö îţ çáññöţ ţéļļ ŵĥéţĥéŕ îţ çļöšéð. Ñéŵ ƀáţçĥéš áŕé þáûšéð, áñð ţĥé áþþ ŕéáðš îţ áĝáîñ öñ îţš ñéẋţ þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ çöûļð ñöţ çöñƒîŕɱ ${label} çļöšéð. Ñéŵ ƀáţçĥéš þáûšé ûñţîļ îţ çĥéçķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app asked to close ‬${label}‮ but could not read it back where the project lives, so it cannot tell whether it closed. New batches are paused, and the app reads it again on its next pass.‬`;
+        return `‮The app could not confirm ‬${label}‮ closed. New batches pause until it checks again.‬`;
     }
-    return `The app asked to close ${label} but could not read it back where the project lives, so it cannot tell whether it closed. New batches are paused, and the app reads it again on its next pass.`;
+    return `The app could not confirm ${label} closed. New batches pause until it checks again.`;
   }
   function batchesReadWords() {
     switch (currentLanguage()) {
@@ -24146,11 +24146,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 要求 Infinitary 使用 Antigravity CLI 自己保存的登入。${where}的 ${account} 現在使用那台電腦上 Antigravity CLI 的登入執行，Infinitary 已刪除先前在那裡儲存的 Antigravity 登入。`;
       case "en-XA":
-        return `[Ĝööĝļé ášķéð ţĥáţ Îñƒîñîţáŕý ûšé ţĥé šîĝñ-îñ Åñţîĝŕáṽîţý ÇĻÎ ķééþš ƒöŕ îţšéļƒ. ${account} ${where} ñöŵ ŕûñš öñ ţĥáţ çöɱþûţéŕ'š Åñţîĝŕáṽîţý ÇĻÎ šîĝñ-îñ, áñð Îñƒîñîţáŕý ðéļéţéð ţĥé Åñţîĝŕáṽîţý šîĝñ-îñš îţ ĥáð šáṽéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé ášķéð Îñƒîñîţáŕý ţö ûšé Åñţîĝŕáṽîţý ÇĻÎ'š öŵñ šîĝñ-îñ. ${account} ${where} ñöŵ ûšéš îţ, áñð Îñƒîñîţáŕý ðéļéţéð îţš šáṽéð Åñţîĝŕáṽîţý šîĝñ-îñš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google asked that Infinitary use the sign-in Antigravity CLI keeps for itself. ‬${account}‮ ‬${where}‮ now runs on that computer's Antigravity CLI sign-in, and Infinitary deleted the Antigravity sign-ins it had saved there.‬`;
+        return `‮Google asked Infinitary to use Antigravity CLI's own sign-in. ‬${account}‮ ‬${where}‮ now uses it, and Infinitary deleted its saved Antigravity sign-ins there.‬`;
     }
-    return `Google asked that Infinitary use the sign-in Antigravity CLI keeps for itself. ${account} ${where} now runs on that computer's Antigravity CLI sign-in, and Infinitary deleted the Antigravity sign-ins it had saved there.`;
+    return `Google asked Infinitary to use Antigravity CLI's own sign-in. ${account} ${where} now uses it, and Infinitary deleted its saved Antigravity sign-ins there.`;
   }
   function cardAntigravityAgySignInCheck() {
     switch (currentLanguage()) {
@@ -26559,11 +26559,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而組織對 ${browser} 的原則關閉了船員的瀏覽器所需的遠端偵錯（RemoteDebuggingAllowed）。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ļéţš ţĥé çŕéŵ'š ƀŕöŵšéŕ öþéñ öñļý îñ áñ îñšţáļļéð Çĥŕöɱé öŕ Éðĝé, áñð îţš þöļîçý ƒöŕ ${browser} ţûŕñš öƒƒ ţĥé ŕéɱöţé ðéƀûĝĝîñĝ ţĥé çŕéŵ'š ƀŕöŵšéŕ ñééðš (ŔéɱöţéÐéƀûĝĝîñĝÅļļöŵéð). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý ƒöŕ ${browser} ţûŕñš öƒƒ ţĥé ŕéɱöţé ðéƀûĝĝîñĝ (ŔéɱöţéÐéƀûĝĝîñĝÅļļöŵéð) ţĥé çŕéŵ'š ƀŕöŵšéŕ ñééðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization lets the crew's browser open only in an installed Chrome or Edge, and its policy for ‬${browser}‮ turns off the remote debugging the crew's browser needs (RemoteDebuggingAllowed).‬`;
+        return `‮Your organization's policy for ‬${browser}‮ turns off the remote debugging (RemoteDebuggingAllowed) the crew's browser needs.‬`;
     }
-    return `Your organization lets the crew's browser open only in an installed Chrome or Edge, and its policy for ${browser} turns off the remote debugging the crew's browser needs (RemoteDebuggingAllowed).`;
+    return `Your organization's policy for ${browser} turns off the remote debugging (RemoteDebuggingAllowed) the crew's browser needs.`;
   }
   function cardBrowserEngineExtensionMissing(input2) {
     const browser = input2.browser;
@@ -26594,11 +26594,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而組織原則在 ${browser} 中安裝的擴充功能 ${extension} 沒有及時啟動。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ļéţš ţĥé çŕéŵ'š ƀŕöŵšéŕ öþéñ öñļý îñ áñ îñšţáļļéð Çĥŕöɱé öŕ Éðĝé, áñð ţĥé éẋţéñšîöñ ${extension} ţĥáţ îţš þöļîçý îñšţáļļš îñ ${browser} ðîð ñöţ šţáŕţ îñ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ áļļöŵš ţĥé çŕéŵ'š ƀŕöŵšéŕ öñļý îñ Çĥŕöɱé öŕ Éðĝé. Ţĥé éẋţéñšîöñ ${extension} ðîð ñöţ šţáŕţ îñ ${browser}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization lets the crew's browser open only in an installed Chrome or Edge, and the extension ‬${extension}‮ that its policy installs in ‬${browser}‮ did not start in time.‬`;
+        return `‮Your organization allows the crew's browser only in Chrome or Edge. The extension ‬${extension}‮ did not start in ‬${browser}‮.‬`;
     }
-    return `Your organization lets the crew's browser open only in an installed Chrome or Edge, and the extension ${extension} that its policy installs in ${browser} did not start in time.`;
+    return `Your organization allows the crew's browser only in Chrome or Edge. The extension ${extension} did not start in ${browser}.`;
   }
   function cardBrowserEngineNotInstalled() {
     switch (currentLanguage()) {
@@ -26627,11 +26627,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而執行這項任務的電腦上兩者都沒有。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ļéţš ţĥé çŕéŵ'š ƀŕöŵšéŕ öþéñ öñļý îñ áñ îñšţáļļéð Çĥŕöɱé öŕ Éðĝé, áñð ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥîš ţášķ ĥáš ñéîţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ áļļöŵš ţĥé çŕéŵ'š ƀŕöŵšéŕ öñļý îñ Çĥŕöɱé öŕ Éðĝé. Ţĥîš çöɱþûţéŕ ĥáš ñéîţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization lets the crew's browser open only in an installed Chrome or Edge, and the computer that runs this task has neither.‬`;
+        return `‮Your organization allows the crew's browser only in Chrome or Edge. This computer has neither.‬`;
     }
-    return `Your organization lets the crew's browser open only in an installed Chrome or Edge, and the computer that runs this task has neither.`;
+    return `Your organization allows the crew's browser only in Chrome or Edge. This computer has neither.`;
   }
   function cardBrowserEngineTooOld(input2) {
     const browser = input2.browser;
@@ -26661,11 +26661,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而執行這項任務的電腦上的 ${browser} 版本太舊。更新後即可開啟瀏覽器。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ļéţš ţĥé çŕéŵ'š ƀŕöŵšéŕ öþéñ öñļý îñ áñ îñšţáļļéð Çĥŕöɱé öŕ Éðĝé, áñð ${browser} öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥîš ţášķ îš ţöö öļð. Ûþðáţîñĝ îţ ļéţš ţĥé ƀŕöŵšéŕ öþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ áļļöŵš öñļý Çĥŕöɱé öŕ Éðĝé ƒöŕ ţĥé çŕéŵ'š ƀŕöŵšéŕ. ${browser} öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥîš ţášķ îš ţöö öļð. Ûþðáţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization lets the crew's browser open only in an installed Chrome or Edge, and ‬${browser}‮ on the computer that runs this task is too old. Updating it lets the browser open.‬`;
+        return `‮Your organization allows only Chrome or Edge for the crew's browser. ‬${browser}‮ on the computer that runs this task is too old. Update it.‬`;
     }
-    return `Your organization lets the crew's browser open only in an installed Chrome or Edge, and ${browser} on the computer that runs this task is too old. Updating it lets the browser open.`;
+    return `Your organization allows only Chrome or Edge for the crew's browser. ${browser} on the computer that runs this task is too old. Update it.`;
   }
   function cardBrowserEngineWouldNotStart(input2) {
     const browser = input2.browser;
@@ -26695,11 +26695,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而執行這項任務的電腦上的 ${browser} 沒有啟動。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ ļéţš ţĥé çŕéŵ'š ƀŕöŵšéŕ öþéñ öñļý îñ áñ îñšţáļļéð Çĥŕöɱé öŕ Éðĝé, áñð ${browser} öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥîš ţášķ ðîð ñöţ šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${browser} ðîð ñöţ šţáŕţ. Ýöûŕ öŕĝáñîžáţîöñ áļļöŵš öñļý Çĥŕöɱé öŕ Éðĝé. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization lets the crew's browser open only in an installed Chrome or Edge, and ‬${browser}‮ on the computer that runs this task did not start.‬`;
+        return `${browser}‮ did not start. Your organization allows only Chrome or Edge.‬`;
     }
-    return `Your organization lets the crew's browser open only in an installed Chrome or Edge, and ${browser} on the computer that runs this task did not start.`;
+    return `${browser} did not start. Your organization allows only Chrome or Edge.`;
   }
   function cardBrowserFit() {
     switch (currentLanguage()) {
@@ -29099,11 +29099,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦上或你的 Claude 組織設定的一項 Claude Code 政策關閉了權限繞過，Claude Code 也不會改用自動模式執行。Infinitary 允許使用它自己的工具，因此你的大副會繼續工作，除非該政策只接受它自己的權限規則。`;
       case "en-XA":
-        return `[Å Çļáûðé Çöðé þöļîçý öñ ţĥîš çöɱþûţéŕ, öŕ ƒŕöɱ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ, ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, áñð Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé îñšţéáð. Îñƒîñîţáŕý áļļöŵš îţš öŵñ ţööļš, šö ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ûñļéšš ţĥé þöļîçý áççéþţš öñļý îţš öŵñ þéŕɱîššîöñ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å Çļáûðé Çöðé þöļîçý ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, šö Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé. Ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ûñļéšš ţĥé þöļîçý áççéþţš öñļý îţš öŵñ þéŕɱîššîöñ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your brain keeps working unless the policy accepts only its own permission rules.‬`;
+        return `‮A Claude Code policy turns off permission bypass, so Claude Code would not run in auto mode. Your brain keeps working unless the policy accepts only its own permission rules.‬`;
     }
-    return `A Claude Code policy on this computer, or from your Claude organization, turns off permission bypass, and Claude Code would not run in auto mode instead. Infinitary allows its own tools, so your brain keeps working unless the policy accepts only its own permission rules.`;
+    return `A Claude Code policy turns off permission bypass, so Claude Code would not run in auto mode. Your brain keeps working unless the policy accepts only its own permission rules.`;
   }
   function cardClaudeBypassBodyThere(input2) {
     const computer = input2.computer;
@@ -29133,11 +29133,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 上或你的 Claude 組織設定的一項 Claude Code 政策，為那裡的 Claude 船員關閉了權限繞過，Claude Code 也不會改用自動模式執行。`;
       case "en-XA":
-        return `[Å Çļáûðé Çöðé þöļîçý öñ ${computer}, öŕ ƒŕöɱ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ, ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš ƒöŕ ţĥé Çļáûðé çŕéŵɱáţéš ţĥéŕé, áñð Çļáûðé Çöðé ŵöûļð ñöţ ŕûñ îñ áûţö ɱöðé îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å Çļáûðé Çöðé þöļîçý öñ ${computer} öŕ ýöûŕ Çļáûðé öŕĝáñîžáţîöñ ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš ƒöŕ Çļáûðé çŕéŵɱáţéš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A Claude Code policy on ‬${computer}‮, or from your Claude organization, turns off permission bypass for the Claude crewmates there, and Claude Code would not run in auto mode instead.‬`;
+        return `‮A Claude Code policy on ‬${computer}‮ or your Claude organization turns off permission bypass for Claude crewmates there.‬`;
     }
-    return `A Claude Code policy on ${computer}, or from your Claude organization, turns off permission bypass for the Claude crewmates there, and Claude Code would not run in auto mode instead.`;
+    return `A Claude Code policy on ${computer} or your Claude organization turns off permission bypass for Claude crewmates there.`;
   }
   function cardClaudeBypassCrew() {
     switch (currentLanguage()) {
@@ -29166,11 +29166,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在此政策下，Claude 船員無法執行指令或編輯檔案，因此它們的任務會停止，你的大副會告訴你是哪幾項。`;
       case "en-XA":
-        return `[Çļáûðé çŕéŵɱáţéš çáññöţ ŕûñ çöɱɱáñðš öŕ éðîţ ƒîļéš ûñðéŕ îţ, šö ţĥéîŕ ţášķš šţöþ áñð ýöûŕ ƀŕáîñ ţéļļš ýöû ŵĥîçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé çŕéŵɱáţéš çáññöţ ŕûñ çöɱɱáñðš öŕ éðîţ ƒîļéš ûñðéŕ îţ. Ţĥéîŕ ţášķš šţöþ, áñð ýöûŕ ƀŕáîñ ţéļļš ýöû ŵĥîçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude crewmates cannot run commands or edit files under it, so their tasks stop and your brain tells you which.‬`;
+        return `‮Claude crewmates cannot run commands or edit files under it. Their tasks stop, and your brain tells you which.‬`;
     }
-    return `Claude crewmates cannot run commands or edit files under it, so their tasks stop and your brain tells you which.`;
+    return `Claude crewmates cannot run commands or edit files under it. Their tasks stop, and your brain tells you which.`;
   }
   function cardClaudeBypassSomeComputer() {
     switch (currentLanguage()) {
@@ -29266,11 +29266,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `若要繼續使用 Claude，請該政策的管理員允許自動模式或權限繞過，或至少為你的大副允許 ${rule}。否則，請在設定中為你的大副和船員選擇非 Claude 的模型。`;
       case "en-XA":
-        return `[Ţö ķééþ Çļáûðé, ášķ ţĥé þöļîçý'š áðɱîñîšţŕáţöŕ ţö áļļöŵ áûţö ɱöðé öŕ þéŕɱîššîöñ ƀýþášš, öŕ áţ ļéášţ ${rule} ƒöŕ ýöûŕ ƀŕáîñ. Öţĥéŕŵîšé, çĥööšé á ɱöðéļ ţĥáţ îš ñöţ Çļáûðé ƒöŕ ýöûŕ ƀŕáîñ áñð çŕéŵ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ķééþ Çļáûðé, ášķ ţĥé áðɱîñîšţŕáţöŕ ţö áļļöŵ áûţö ɱöðé, þéŕɱîššîöñ ƀýþášš öŕ ${rule}. Öţĥéŕŵîšé, çĥööšé á ñöñ-Çļáûðé ɱöðéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least ‬${rule}‮ for your brain. Otherwise, choose a model that is not Claude for your brain and crew in Settings.‬`;
+        return `‮To keep Claude, ask the administrator to allow auto mode, permission bypass or ‬${rule}‮. Otherwise, choose a non-Claude model in Settings.‬`;
     }
-    return `To keep Claude, ask the policy's administrator to allow auto mode or permission bypass, or at least ${rule} for your brain. Otherwise, choose a model that is not Claude for your brain and crew in Settings.`;
+    return `To keep Claude, ask the administrator to allow auto mode, permission bypass or ${rule}. Otherwise, choose a non-Claude model in Settings.`;
   }
   function cardClaudeBypassWaysThere(input2) {
     const computer = input2.computer;
@@ -29300,11 +29300,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `若要在那裡繼續使用 Claude，請該政策的管理員在 ${computer} 上允許自動模式或權限繞過。否則，請在設定中為 ${computer} 上的船員選擇非 Claude 的模型。`;
       case "en-XA":
-        return `[Ţö ķééþ Çļáûðé ţĥéŕé, ášķ ţĥé þöļîçý'š áðɱîñîšţŕáţöŕ ţö áļļöŵ áûţö ɱöðé öŕ þéŕɱîššîöñ ƀýþášš öñ ${computer}. Öţĥéŕŵîšé, çĥööšé á ɱöðéļ ţĥáţ îš ñöţ Çļáûðé ƒöŕ ţĥé çŕéŵ öñ ${computer} îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţö ķééþ Çļáûðé ţĥéŕé, ášķ ţĥé þöļîçý'š áðɱîñîšţŕáţöŕ ţö áļļöŵ áûţö ɱöðé öŕ þéŕɱîššîöñ ƀýþášš öñ ${computer}. Öŕ þîçķ á ñöñ-Çļáûðé ɱöðéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮To keep Claude there, ask the policy's administrator to allow auto mode or permission bypass on ‬${computer}‮. Otherwise, choose a model that is not Claude for the crew on ‬${computer}‮ in Settings.‬`;
+        return `‮To keep Claude there, ask the policy's administrator to allow auto mode or permission bypass on ‬${computer}‮. Or pick a non-Claude model in Settings.‬`;
     }
-    return `To keep Claude there, ask the policy's administrator to allow auto mode or permission bypass on ${computer}. Otherwise, choose a model that is not Claude for the crew on ${computer} in Settings.`;
+    return `To keep Claude there, ask the policy's administrator to allow auto mode or permission bypass on ${computer}. Or pick a non-Claude model in Settings.`;
   }
   function cardClaudeOwnFolderBody(input2) {
     const account = input2.account;
@@ -35686,11 +35686,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `頁面已定格 · 按一下某處、拖出一個框或畫線 · 方向鍵在頁面各部分之間移動，Enter 寫備註`;
       case "en-XA":
-        return `[Ţĥé þáĝé îš ĥéļð šţîļļ · þŕéšš á šþöţ, ðŕáĝ á ƀöẋ öŕ ðŕáŵ · áŕŕöŵš šţéþ ţĥŕöûĝĥ ţĥé þáĝé, Éñţéŕ ŵŕîţéš ţĥé ñöţé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš á šþöţ, ðŕáĝ á ƀöẋ öŕ ðŕáŵ. Éñţéŕ ŵŕîţéš ţĥé ñöţé. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The page is held still · press a spot, drag a box or draw · arrows step through the page, Enter writes the note‬`;
+        return `‮Press a spot, drag a box or draw. Enter writes the note.‬`;
     }
-    return `The page is held still · press a spot, drag a box or draw · arrows step through the page, Enter writes the note`;
+    return `Press a spot, drag a box or draw. Enter writes the note.`;
   }
   function cardNotePagePicture() {
     switch (currentLanguage()) {
@@ -37714,11 +37714,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「${task}」上的船員會讀取任何人都能寫的內容，所以它提議的每個任務都要等你決定，除非它的自動化已經答覆了這類提議。每一列顯示其任務將收到的目標和原因。`;
       case "en-XA":
-        return `[Ţĥé çŕéŵɱáţé öñ “${task}” ŕéáðš ŵöŕðš áñýöñé çáñ ŵŕîţé, šö éáçĥ ţášķ îţ þŕöþöšéš ŵáîţš ƒöŕ ýöû, ûñļéšš îţš áûţöɱáţîöñ áļŕéáðý áñšŵéŕš ţĥáţ ķîñð öƒ öƒƒéŕ. Éáçĥ ŕöŵ šĥöŵš ţĥé ĝöáļ áñð ŕéášöñ îţš ţášķ ŵöûļð ƀé ĝîṽéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çŕéŵɱáţé öñ “${task}” ŕéáðš ŵöŕðš áñýöñé çáñ ŵŕîţé. Éáçĥ ţášķ îţ þŕöþöšéš ŵáîţš ƒöŕ ýöû, ûñļéšš îţš áûţöɱáţîöñ áļŕéáðý áñšŵéŕš ţĥáţ öƒƒéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The crewmate on “‬${task}‮” reads words anyone can write, so each task it proposes waits for you, unless its automation already answers that kind of offer. Each row shows the goal and reason its task would be given.‬`;
+        return `‮The crewmate on “‬${task}‮” reads words anyone can write. Each task it proposes waits for you, unless its automation already answers that offer.‬`;
     }
-    return `The crewmate on “${task}” reads words anyone can write, so each task it proposes waits for you, unless its automation already answers that kind of offer. Each row shows the goal and reason its task would be given.`;
+    return `The crewmate on “${task}” reads words anyone can write. Each task it proposes waits for you, unless its automation already answers that offer.`;
   }
   function cardReaderOffersTitle(input2) {
     const place = input2.place;
@@ -37815,11 +37815,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「${task}」上的船員會讀取任何人都能寫的內容，並且現在持有你的東西，所以它開啟的每個新網址都要等你決定：網址可能把它讀到的內容帶給網站的經營者。每一列是一個網頁及其完整網址。`;
       case "en-XA":
-        return `[Ţĥé çŕéŵɱáţé öñ “${task}” ŕéáðš ŵöŕðš áñýöñé çáñ ŵŕîţé áñð ñöŵ ĥöļðš šöɱéţĥîñĝ öƒ ýöûŕš, šö éáçĥ ñéŵ ŵéƀ áððŕéšš îţ öþéñš ŵáîţš ƒöŕ ýöû: áñ áððŕéšš çáñ çáŕŕý ŵĥáţ îţ ŕéáð ţö ŵĥöéṽéŕ ŕûñš ţĥé šîţé. Éáçĥ ŕöŵ îš öñé þáĝé, ŵîţĥ îţš ŵĥöļé áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çŕéŵɱáţé öñ “${task}” ŕéáðš ţéẋţ áñýöñé çáñ ŵŕîţé áñð ĥöļðš šöɱéţĥîñĝ öƒ ýöûŕš. Éáçĥ ñéŵ ŵéƀ áððŕéšš îţ öþéñš ŵáîţš ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The crewmate on “‬${task}‮” reads words anyone can write and now holds something of yours, so each new web address it opens waits for you: an address can carry what it read to whoever runs the site. Each row is one page, with its whole address.‬`;
+        return `‮The crewmate on “‬${task}‮” reads text anyone can write and holds something of yours. Each new web address it opens waits for you.‬`;
     }
-    return `The crewmate on “${task}” reads words anyone can write and now holds something of yours, so each new web address it opens waits for you: an address can carry what it read to whoever runs the site. Each row is one page, with its whole address.`;
+    return `The crewmate on “${task}” reads text anyone can write and holds something of yours. Each new web address it opens waits for you.`;
   }
   function cardReaderPagesTitle() {
     switch (currentLanguage()) {
@@ -42469,11 +42469,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你的第一週，連結最長有效 ${days} 天，最多可同時開放 ${links} 個；之後可開放 ${fullLinks} 個，每個最長 ${fullDays} 天。`;
       case "en-XA":
-        return `[Îñ ýöûŕ ƒîŕšţ ŵééķ, ļîñķš ļášţ ûþ ţö ${days} ðáýš áñð ${links} çáñ ƀé öþéñ; áƒţéŕ îţ, ${fullLinks} ļîñķš öƒ ûþ ţö ${fullDays} ðáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒîŕšţ ŵééķ: ļîñķš ļášţ ûþ ţö ${days} ðáýš, ${links} öþéñ áţ öñçé. Åƒţéŕ: ${fullLinks} ļîñķš öƒ ûþ ţö ${fullDays} ðáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In your first week, links last up to ‬${days}‮ days and ‬${links}‮ can be open; after it, ‬${fullLinks}‮ links of up to ‬${fullDays}‮ days.‬`;
+        return `‮First week: links last up to ‬${days}‮ days, ‬${links}‮ open at once. After: ‬${fullLinks}‮ links of up to ‬${fullDays}‮ days.‬`;
     }
-    return `In your first week, links last up to ${days} days and ${links} can be open; after it, ${fullLinks} links of up to ${fullDays} days.`;
+    return `First week: links last up to ${days} days, ${links} open at once. After: ${fullLinks} links of up to ${fullDays} days.`;
   }
   function cardShareFirstWeekGrows(input2) {
     const date2 = input2.date;
@@ -42507,11 +42507,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${date2} 之前，連結最長有效 ${days} 天，最多可同時開放 ${links} 個；之後可開放 ${fullLinks} 個，每個最長 ${fullDays} 天。`;
       case "en-XA":
-        return `[Ûñţîļ ${date2}, ļîñķš ļášţ ûþ ţö ${days} ðáýš áñð ${links} çáñ ƀé öþéñ; ţĥéñ ${fullLinks} ļîñķš öƒ ûþ ţö ${fullDays} ðáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûñţîļ ${date2}: ļîñķš ļášţ ûþ ţö ${days} ðáýš, ${links} öþéñ. Åƒţéŕ: ${fullLinks} ļîñķš, ûþ ţö ${fullDays} ðáýš. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Until ‬${date2}‮, links last up to ‬${days}‮ days and ‬${links}‮ can be open; then ‬${fullLinks}‮ links of up to ‬${fullDays}‮ days.‬`;
+        return `‮Until ‬${date2}‮: links last up to ‬${days}‮ days, ‬${links}‮ open. After: ‬${fullLinks}‮ links, up to ‬${fullDays}‮ days.‬`;
     }
-    return `Until ${date2}, links last up to ${days} days and ${links} can be open; then ${fullLinks} links of up to ${fullDays} days.`;
+    return `Until ${date2}: links last up to ${days} days, ${links} open. After: ${fullLinks} links, up to ${fullDays} days.`;
   }
   function cardShareHideHeading() {
     switch (currentLanguage()) {
@@ -44962,11 +44962,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡已登入且有額度的模型：${models}。你的選擇適用於從現在到重設之前在那裡因此停下的工作，所以選擇之後請重新開始停下的工作。`;
       case "en-XA":
-        return `[Šîĝñéð îñ ţĥéŕé ŵîţĥ ŕööɱ: ${models}. Ýöûŕ çĥöîçé çöṽéŕš ŵöŕķ îţ šţöþš ţĥéŕé ƒŕöɱ ñöŵ ûñţîļ ţĥé ŕéšéţ, šö šţáŕţ ţĥé šţöþþéð ŵöŕķ áĝáîñ áƒţéŕ ýöû çĥööšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîĝñéð îñ ţĥéŕé ŵîţĥ ŕööɱ: ${models}. Šţáŕţ ţĥé šţöþþéð ŵöŕķ áĝáîñ áƒţéŕ ýöû çĥööšé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Signed in there with room: ‬${models}‮. Your choice covers work it stops there from now until the reset, so start the stopped work again after you choose.‬`;
+        return `‮Signed in there with room: ‬${models}‮. Start the stopped work again after you choose.‬`;
     }
-    return `Signed in there with room: ${models}. Your choice covers work it stops there from now until the reset, so start the stopped work again after you choose.`;
+    return `Signed in there with room: ${models}. Start the stopped work again after you choose.`;
   }
   function cardSpentStartRoomUnread(input2) {
     const models = input2.models;
@@ -44996,11 +44996,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在那裡已登入且有額度的模型：${models}。沒有讀數說明額度何時重設，所以你選擇的模型只執行這裡列出的任務，而選擇等待會讓之後在那裡停下的工作也保持停止，直到讀數顯示額度恢復。`;
       case "en-XA":
-        return `[Šîĝñéð îñ ţĥéŕé ŵîţĥ ŕööɱ: ${models}. Ñö ŕéáðîñĝ šáýš ŵĥéñ îţ ŕéšéţš, šö á ɱöðéļ ýöû çĥööšé ŕûñš öñļý ţĥé ţášķš ļîšţéð ĥéŕé, ŵĥîļé Ŵáîţ áļšö ĥöļðš ļáţéŕ ŵöŕķ îţ šţöþš ţĥéŕé ûñţîļ á ŕéáðîñĝ šĥöŵš îţš áļļöŵáñçé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕööɱ ţĥéŕé: ${models}. Å ɱöðéļ ýöû çĥööšé ŕûñš öñļý ţĥé ţášķš ļîšţéð ĥéŕé. Ŵáîţ ĥöļðš ļáţéŕ ŵöŕķ ûñţîļ îţš áļļöŵáñçé îš ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Signed in there with room: ‬${models}‮. No reading says when it resets, so a model you choose runs only the tasks listed here, while Wait also holds later work it stops there until a reading shows its allowance back.‬`;
+        return `‮Room there: ‬${models}‮. A model you choose runs only the tasks listed here. Wait holds later work until its allowance is back.‬`;
     }
-    return `Signed in there with room: ${models}. No reading says when it resets, so a model you choose runs only the tasks listed here, while Wait also holds later work it stops there until a reading shows its allowance back.`;
+    return `Room there: ${models}. A model you choose runs only the tasks listed here. Wait holds later work until its allowance is back.`;
   }
   function cardSpentStartRun(input2) {
     const model = input2.model;
@@ -45303,11 +45303,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果你的大副透過另一個登入（例如你自己的設定傳入的權杖）連到 ${provider}，再試一次會把你的訊息送出一次；如果額度仍已用完，它會再次暫停。`;
       case "en-XA":
-        return `[Îƒ ýöûŕ ƀŕáîñ ŕéáçĥéš ${provider} öñ áñöţĥéŕ šîĝñ-îñ, šûçĥ áš á ţöķéñ ýöûŕ öŵñ šéţûþ þáššéš, ţŕýîñĝ áĝáîñ šéñðš ýöûŕ ɱéššáĝéš öñçé; îƒ ţĥé áļļöŵáñçé îš šţîļļ ûšéð ûþ, îţ þáûšéš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ ýöûŕ ƀŕáîñ ŕéáçĥéš ${provider} öñ áñöţĥéŕ šîĝñ-îñ, ţŕýîñĝ áĝáîñ šéñðš ýöûŕ ɱéššáĝéš öñçé. Îƒ ţĥé áļļöŵáñçé îš šţîļļ ûšéð ûþ, îţ þáûšéš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If your brain reaches ‬${provider}‮ on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.‬`;
+        return `‮If your brain reaches ‬${provider}‮ on another sign-in, trying again sends your messages once. If the allowance is still used up, it pauses again.‬`;
     }
-    return `If your brain reaches ${provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.`;
+    return `If your brain reaches ${provider} on another sign-in, trying again sends your messages once. If the allowance is still used up, it pauses again.`;
   }
   function cardStallCrashHeld() {
     switch (currentLanguage()) {
@@ -45336,11 +45336,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `應用程式在它的回合中意外停止了兩次，所以沒有「催促」：由你的大副決定是引導它、重新開始還是移走它。`;
       case "en-XA":
-        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥéŕé îš ñö Ñûðĝé: ýöûŕ ƀŕáîñ çĥööšéš ŵĥéţĥéŕ ţö šţééŕ îţ, ŕéšţáŕţ îţ öŕ ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé, šö ţĥéŕé îš ñö Ñûðĝé. Ýöûŕ ƀŕáîñ çĥööšéš ŵĥéţĥéŕ ţö šţééŕ, ŕéšţáŕţ öŕ ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app stopped unexpectedly twice during its turn, so there is no Nudge: your brain chooses whether to steer it, restart it or move it.‬`;
+        return `‮The app stopped unexpectedly twice, so there is no Nudge. Your brain chooses whether to steer, restart or move it.‬`;
     }
-    return `The app stopped unexpectedly twice during its turn, so there is no Nudge: your brain chooses whether to steer it, restart it or move it.`;
+    return `The app stopped unexpectedly twice, so there is no Nudge. Your brain chooses whether to steer, restart or move it.`;
   }
   function cardStallPullRequest(input2) {
     const pullRequest = input2.pullRequest;
@@ -46601,11 +46601,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已儲存，尚未傳送：這個任務的模型需要你 ${provider} 方案的額外用量，而它已用完。額外用量重新有餘裕或方案重置後，它會自動傳給 ${who}。`;
       case "en-XA":
-        return `[Šáṽéð, ñöţ šéñţ ýéţ: ţĥîš ţášķ'š ɱöðéļ ñééðš éẋţŕá ûšáĝé öñ ýöûŕ ${provider} þļáñ, áñð îţ îš ûšéð ûþ. Îţ ĝöéš ţö ${who} öñ îţš öŵñ öñçé éẋţŕá ûšáĝé ĥáš ŕööɱ áĝáîñ öŕ ţĥé þļáñ ŕéšéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šáṽéð, ñöţ šéñţ: ţĥîš ɱöðéļ ñééðš éẋţŕá ûšáĝé öñ ýöûŕ ${provider} þļáñ, áñð îţ îš ûšéð ûþ. Îţ ĝöéš ţö ${who} öñçé éẋţŕá ûšáĝé ĥáš ŕööɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Saved, not sent yet: this task's model needs extra usage on your ‬${provider}‮ plan, and it is used up. It goes to ‬${who}‮ on its own once extra usage has room again or the plan resets.‬`;
+        return `‮Saved, not sent: this model needs extra usage on your ‬${provider}‮ plan, and it is used up. It goes to ‬${who}‮ once extra usage has room.‬`;
     }
-    return `Saved, not sent yet: this task's model needs extra usage on your ${provider} plan, and it is used up. It goes to ${who} on its own once extra usage has room again or the plan resets.`;
+    return `Saved, not sent: this model needs extra usage on your ${provider} plan, and it is used up. It goes to ${who} once extra usage has room.`;
   }
   function cardThreadWaitReworkAuthor(input2) {
     const who = input2.who;
@@ -61519,11 +61519,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${left} 已不在設定中的任何等級裡，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手`;
       case "en-XA":
-        return `[${left} îš öñ ñö ļéṽéļ îñ Šéţţîñĝš áñý ɱöŕé, áñð ñö öţĥéŕ ɱöðéļ öñ ýöûŕ ļéṽéļš çáñ ţáķé ţĥîš ţášķ, šö îţ ŵáîţš ûñţîļ öñé çáñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${left} îš ñö ļöñĝéŕ öñ á ļéṽéļ îñ Šéţţîñĝš. Ţĥîš ţášķ ŵáîţš ƒöŕ áñöţĥéŕ ɱöðéļ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${left}‮ is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can‬`;
+        return `${left}‮ is no longer on a level in Settings. This task waits for another model‬`;
     }
-    return `${left} is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can`;
+    return `${left} is no longer on a level in Settings. This task waits for another model`;
   }
   function crewmateWaitsForUpdate(input2) {
     const computer = input2.computer;
@@ -61554,11 +61554,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${left} 已不在設定中的任何等級裡，而 ${computer} 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時`;
       case "en-XA":
-        return `[${left} îš öñ ñö ļéṽéļ îñ Šéţţîñĝš áñý ɱöŕé, áñð ${computer} ñééðš áñ ûþðáţé ƀéƒöŕé ţĥîš ţášķ çáñ ɱöṽé ţö áñöţĥéŕ ɱöðéļ ţĥéŕé, šö îţ ŵáîţš ûñţîļ ţĥéñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${left} îš öñ ñö ļéṽéļ îñ Šéţţîñĝš. ${computer} ñééðš áñ ûþðáţé ƀéƒöŕé ţĥîš ţášķ çáñ ɱöṽé ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${left}‮ is on no level in Settings any more, and ‬${computer}‮ needs an update before this task can move to another model there, so it waits until then‬`;
+        return `${left}‮ is on no level in Settings. ‬${computer}‮ needs an update before this task can move to another model.‬`;
     }
-    return `${left} is on no level in Settings any more, and ${computer} needs an update before this task can move to another model there, so it waits until then`;
+    return `${left} is on no level in Settings. ${computer} needs an update before this task can move to another model.`;
   }
   function crewmateWorking() {
     switch (currentLanguage()) {
@@ -63130,11 +63130,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `那裡的套件管理工具已提供比這台電腦更新的版本，請先更新這台電腦，那台電腦之後會自動跟上。`;
       case "en-XA":
-        return `[Îţš þáçķáĝé ɱáñáĝéŕ áļŕéáðý öƒƒéŕš á ñéŵéŕ ṽéŕšîöñ ţĥáñ ţĥîš çöɱþûţéŕ ŕûñš, šö ûþðáţé ţĥîš çöɱþûţéŕ ƒîŕšţ, áñð ţĥáţ çöɱþûţéŕ ţĥéñ ƒöļļöŵš ƀý îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ñéŵéŕ ṽéŕšîöñ îš áṽáîļáƀļé. Ûþðáţé ţĥîš çöɱþûţéŕ ƒîŕšţ. Ţĥáţ çöɱþûţéŕ ţĥéñ ƒöļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its package manager already offers a newer version than this computer runs, so update this computer first, and that computer then follows by itself.‬`;
+        return `‮A newer version is available. Update this computer first. That computer then follows.‬`;
     }
-    return `Its package manager already offers a newer version than this computer runs, so update this computer first, and that computer then follows by itself.`;
+    return `A newer version is available. Update this computer first. That computer then follows.`;
   }
   function devicesAppWhyInstallation(input2) {
     const version2 = input2.version;
@@ -64119,11 +64119,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `現在在這裡執行：你的大副來到了原本執行它的電腦，並接手了它的工作，工作副本和檔案維持不變`;
       case "en-XA":
-        return `[Ŕûñš ĥéŕé ñöŵ: ýöûŕ ƀŕáîñ áŕŕîṽéð öñ ţĥé çöɱþûţéŕ ţĥáţ ŕáñ îţ áñð ţööķ îţš ŵöŕķ öṽéŕ, ŵîţĥ ţĥé šáɱé ŵöŕķîñĝ çöþý áñð ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš ĥéŕé ñöŵ: ýöûŕ ƀŕáîñ ţööķ öṽéŕ îţš ŵöŕķ ĥéŕé, ŵîţĥ ţĥé šáɱé ŵöŕķîñĝ çöþý áñð ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs here now: your brain arrived on the computer that ran it and took its work over, with the same working copy and files‬`;
+        return `‮Runs here now: your brain took over its work here, with the same working copy and files‬`;
     }
-    return `Runs here now: your brain arrived on the computer that ran it and took its work over, with the same working copy and files`;
+    return `Runs here now: your brain took over its work here, with the same working copy and files`;
   }
   function devicesHomeAccountAsk() {
     switch (currentLanguage()) {
@@ -66604,11 +66604,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡已經設定過內容，所以你大副的電腦加入這台電腦後，這個視窗仍保留自己的大副。之後請用「貼上它的連結」或「用位址加入」加入。`;
       case "en-XA":
-        return `[Šöɱéţĥîñĝ îš áļŕéáðý šéţ ûþ ĥéŕé, šö ţĥîš ŵîñðöŵ ķééþš îţš öŵñ ƀŕáîñ öñçé ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áððš ţĥîš öñé. Ţĥéñ ĵöîñ îţ ŵîţĥ Þášţé îţš ļîñķ öŕ Ĵöîñ ƀý îţš áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŵîñðöŵ ķééþš îţš öŵñ ƀŕáîñ. Åƒţéŕ ýöûŕ ƀŕáîñ'š çöɱþûţéŕ áððš ţĥîš öñé, ĵöîñ ŵîţĥ Þášţé îţš ļîñķ öŕ Ĵöîñ ƀý îţš áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Something is already set up here, so this window keeps its own brain once your brain’s computer adds this one. Then join it with Paste its link or Join by its address.‬`;
+        return `‮This window keeps its own brain. After your brain's computer adds this one, join with Paste its link or Join by its address.‬`;
     }
-    return `Something is already set up here, so this window keeps its own brain once your brain’s computer adds this one. Then join it with Paste its link or Join by its address.`;
+    return `This window keeps its own brain. After your brain's computer adds this one, join with Paste its link or Join by its address.`;
   }
   function devicesJoinSetUpLocal() {
     switch (currentLanguage()) {
@@ -66868,11 +66868,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這裡執行著一個在此視窗之外啟動的大副，所以你大副的電腦加入這台電腦後，這個視窗仍留在它旁邊。`;
       case "en-XA":
-        return `[Å ƀŕáîñ šţáŕţéð öûţšîðé ţĥîš ŵîñðöŵ ŕûñš ĥéŕé, šö ţĥîš ŵîñðöŵ šţáýš ƀéšîðé îţ öñçé ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áððš ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŵîñðöŵ šţáýš ƀéšîðé ţĥé ƀŕáîñ ŕûññîñĝ ĥéŕé öñçé ýöûŕ ƀŕáîñ'š çöɱþûţéŕ áððš ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A brain started outside this window runs here, so this window stays beside it once your brain’s computer adds this one.‬`;
+        return `‮This window stays beside the brain running here once your brain's computer adds this one.‬`;
     }
-    return `A brain started outside this window runs here, so this window stays beside it once your brain’s computer adds this one.`;
+    return `This window stays beside the brain running here once your brain's computer adds this one.`;
   }
   function devicesJoinSetUpSub() {
     switch (currentLanguage()) {
@@ -67406,11 +67406,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在你於 ${computer} 上登入 ${provider} 之前，你的大副無法在那裡回覆，所以請在搬移前先在那裡登入。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ çáññöţ áñšŵéŕ öñ ${computer} ûñţîļ ýöû šîĝñ îñ ţö ${provider} ţĥéŕé, šö šîĝñ îñ ţĥéŕé ƀéƒöŕé ýöû ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çáññöţ áñšŵéŕ öñ ${computer} ûñţîļ ýöû šîĝñ îñ ţö ${provider} ţĥéŕé. Šîĝñ îñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain cannot answer on ‬${computer}‮ until you sign in to ‬${provider}‮ there, so sign in there before you move it.‬`;
+        return `‮Your brain cannot answer on ‬${computer}‮ until you sign in to ‬${provider}‮ there. Sign in first.‬`;
     }
-    return `Your brain cannot answer on ${computer} until you sign in to ${provider} there, so sign in there before you move it.`;
+    return `Your brain cannot answer on ${computer} until you sign in to ${provider} there. Sign in first.`;
   }
   function devicesMoveGiveAddress() {
     switch (currentLanguage()) {
@@ -68398,11 +68398,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 在它會提供給你裝置的所有位址上都沒能連線到 ${computer}，所以搬移後可能無法在那裡連線到你的大副。立即搬移仍然可用。`;
       case "en-XA":
-        return `[${device} çöûļð ñöţ ŕéáçĥ ${computer} áţ áñý áððŕéšš îţ ŵöûļð ĝîṽé ýöûŕ ðéṽîçéš, šö îţ ɱáý ñöţ ŕéáçĥ ýöûŕ ƀŕáîñ ţĥéŕé áƒţéŕ ţĥé ɱöṽé. Ṁöṽé ñöŵ šţîļļ ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} çöûļð ñöţ ŕéáçĥ ${computer}, šö îţ ɱáý ñöţ ŕéáçĥ ýöûŕ ƀŕáîñ ţĥéŕé áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ could not reach ‬${computer}‮ at any address it would give your devices, so it may not reach your brain there after the move. Move now still goes.‬`;
+        return `${device}‮ could not reach ‬${computer}‮, so it may not reach your brain there after the move.‬`;
     }
-    return `${device} could not reach ${computer} at any address it would give your devices, so it may not reach your brain there after the move. Move now still goes.`;
+    return `${device} could not reach ${computer}, so it may not reach your brain there after the move.`;
   }
   function devicesMoveReachDevices(input2) {
     const computer = input2.computer;
@@ -68535,11 +68535,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `macOS 沒有允許這台 Mac 上的 Infinitary 使用你的區域網路，所以它無法在那裡連上 ${computer}。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。`;
       case "en-XA":
-        return `[ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñ ţĥîš Ṁáç, šö îţ çöûļð ñöţ ŕéáçĥ ${computer} ţĥéŕé. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ, šö îţ çöûļð ñöţ ŕéáçĥ ${computer}. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš > Þŕîṽáçý & Šéçûŕîţý > Ļöçáļ Ñéţŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮macOS has not let Infinitary use your local network on this Mac, so it could not reach ‬${computer}‮ there. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
+        return `‮macOS has not let Infinitary use your local network, so it could not reach ‬${computer}‮. Allow it in System Settings > Privacy & Security > Local Network.‬`;
     }
-    return `macOS has not let Infinitary use your local network on this Mac, so it could not reach ${computer} there. Allow it in System Settings › Privacy & Security › Local Network, then try again.`;
+    return `macOS has not let Infinitary use your local network, so it could not reach ${computer}. Allow it in System Settings > Privacy & Security > Local Network.`;
   }
   function devicesMoveReachNoAnswer() {
     switch (currentLanguage()) {
@@ -68602,11 +68602,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 在它會提供給你裝置的所有位址上都沒有回應，所以你的裝置無法在那裡連線到你的大副。在有位址回應之前，你的大副會留在這裡。`;
       case "en-XA":
-        return `[${computer} áñšŵéŕéð áţ ñöñé öƒ ţĥé áððŕéššéš îţ ŵöûļð ĝîṽé ýöûŕ ðéṽîçéš, šö ţĥéý çöûļð ñöţ ŕéáçĥ ýöûŕ ƀŕáîñ ţĥéŕé. Ýöûŕ ƀŕáîñ šţáýš ĥéŕé ûñţîļ öñé áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ðéṽîçéš çöûļð ñöţ ŕéáçĥ ýöûŕ ƀŕáîñ öñ ${computer}. Ýöûŕ ƀŕáîñ šţáýš ĥéŕé ûñţîļ îţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${computer}‮ answered at none of the addresses it would give your devices, so they could not reach your brain there. Your brain stays here until one answers.‬`;
+        return `‮Your devices could not reach your brain on ‬${computer}‮. Your brain stays here until it answers.‬`;
     }
-    return `${computer} answered at none of the addresses it would give your devices, so they could not reach your brain there. Your brain stays here until one answers.`;
+    return `Your devices could not reach your brain on ${computer}. Your brain stays here until it answers.`;
   }
   function devicesMoveReachNotHere(input2) {
     const computer = input2.computer;
@@ -70664,11 +70664,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的舊版 Infinitary 不會說明自己是如何安裝的。如果它保留著自己的副本，「裝置」會透過這個連線取代這個副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，「裝置」會改為透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Îţš öļðéŕ Îñƒîñîţáŕý ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Îƒ îţ ķééþš á çöþý öƒ îţš öŵñ, Ðéṽîçéš ŕéþļáçéš ţĥáţ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ îñšţéáð. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðéṽîçéš ŕéþļáçéš îţš öŵñ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Öŕ îţ ûþðáţéš ţĥé Ûƀûñţû þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ, ŵĥîçĥ ɱáý ášķ ƒöŕ á þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Devices replaces that copy over this connection. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
+        return `‮Devices replaces its own copy over this connection. Or it updates the Ubuntu package over Remote Login, which may ask for a password.‬`;
     }
-    return `Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Devices replaces that copy over this connection. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
+    return `Devices replaces its own copy over this connection. Or it updates the Ubuntu package over Remote Login, which may ask for a password.`;
   }
   function devicesPackageMaybeMatch() {
     switch (currentLanguage()) {
@@ -70697,11 +70697,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的舊版 Infinitary 不會說明自己是如何安裝的。如果它保留著自己的副本，「對齊」會透過這個連線取代這個副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，「對齊」會改為透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Îţš öļðéŕ Îñƒîñîţáŕý ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Îƒ îţ ķééþš á çöþý öƒ îţš öŵñ, Ṁáţçĥ ŕéþļáçéš ţĥáţ çöþý öṽéŕ ţĥîš çöññéçţîöñ. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ îñšţéáð. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš öļðéŕ Îñƒîñîţáŕý ðöéš ñöţ šáý ĥöŵ îţ ŵáš îñšţáļļéð. Ṁáţçĥ ŕéþļáçéš îţš öŵñ çöþý, öŕ ûþðáţéš îţš Ûƀûñţû þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ, ŵĥîçĥ ɱáý ášķ ƒöŕ á þáššŵöŕð. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
+        return `‮Its older Infinitary does not say how it was installed. Match replaces its own copy, or updates its Ubuntu package over Remote Login, which may ask for a password. Otherwise, update Infinitary there.‬`;
     }
-    return `Its older Infinitary does not say how it was installed. If it keeps a copy of its own, Match replaces that copy over this connection. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login instead. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
+    return `Its older Infinitary does not say how it was installed. Match replaces its own copy, or updates its Ubuntu package over Remote Login, which may ask for a password. Otherwise, update Infinitary there.`;
   }
   function devicesPackageOnly(input2) {
     const device = input2.device;
@@ -70764,11 +70764,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它上面沒有可供這個連線取代的 Infinitary 副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，「裝置」會透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Îţ ķééþš ñö çöþý öƒ Îñƒîñîţáŕý ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñ Ûƀûñţû 24.04 öŕ 26.04, Ðéṽîçéš ûþðáţéš Îñƒîñîţáŕý öṽéŕ Ŕéɱöţé Ļöĝîñ áñð ɱáý ášķ ƒöŕ ţĥáţ áççöûñţ'š þáššŵöŕð. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
+        return `‮On Ubuntu 24.04 or 26.04, Devices updates Infinitary over Remote Login and may ask for that account's password. Otherwise, update Infinitary there.‬`;
     }
-    return `It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Devices updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
+    return `On Ubuntu 24.04 or 26.04, Devices updates Infinitary over Remote Login and may ask for that account's password. Otherwise, update Infinitary there.`;
   }
   function devicesPackageOnlyMatch() {
     switch (currentLanguage()) {
@@ -70797,11 +70797,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它上面沒有可供這個連線取代的 Infinitary 副本。如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，「對齊」會透過「遠端登入」更新這個套件。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Îţ ķééþš ñö çöþý öƒ Îñƒîñîţáŕý ƒöŕ ţĥîš çöññéçţîöñ ţö ŕéþļáçé. Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš ţĥáţ þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñ Ûƀûñţû 24.04 öŕ 26.04, Ṁáţçĥ ûþðáţéš Îñƒîñîţáŕý'š þáçķáĝé öṽéŕ Ŕéɱöţé Ļöĝîñ, ŵĥîçĥ ɱáý ášķ ƒöŕ á þáššŵöŕð. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
+        return `‮On Ubuntu 24.04 or 26.04, Match updates Infinitary's package over Remote Login, which may ask for a password. Otherwise, update Infinitary on that computer.‬`;
     }
-    return `It keeps no copy of Infinitary for this connection to replace. If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, Match updates that package over Remote Login. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
+    return `On Ubuntu 24.04 or 26.04, Match updates Infinitary's package over Remote Login, which may ask for a password. Otherwise, update Infinitary on that computer.`;
   }
   function devicesPackageOnlyRetry() {
     switch (currentLanguage()) {
@@ -70863,11 +70863,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果它在 Ubuntu 24.04 或 26.04 上執行 Infinitary 的 Ubuntu 套件，請在你的大副所在電腦的「裝置」中透過「遠端登入」更新它。「遠端登入」可能會要求輸入它那邊帳號的密碼。否則，請在那台電腦上更新 Infinitary。`;
       case "en-XA":
-        return `[Îƒ îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé öñ Ûƀûñţû 24.04 öŕ 26.04, ûþðáţé îţ öṽéŕ Ŕéɱöţé Ļöĝîñ îñ Ðéṽîçéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš. Ŕéɱöţé Ļöĝîñ ɱáý ášķ ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒöŕ ţĥé Ûƀûñţû þáçķáĝé, ûþðáţé öṽéŕ Ŕéɱöţé Ļöĝîñ îñ Ðéṽîçéš öñ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš. Öţĥéŕŵîšé, ûþðáţé Îñƒîñîţáŕý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your brain lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.‬`;
+        return `‮For the Ubuntu package, update over Remote Login in Devices on the computer where your brain lives. Otherwise, update Infinitary there.‬`;
     }
-    return `If it runs Infinitary's Ubuntu package on Ubuntu 24.04 or 26.04, update it over Remote Login in Devices on the computer where your brain lives. Remote Login may ask for the password of its account there. Otherwise, update Infinitary on that computer.`;
+    return `For the Ubuntu package, update over Remote Login in Devices on the computer where your brain lives. Otherwise, update Infinitary there.`;
   }
   function devicesPackageOrderCard() {
     switch (currentLanguage()) {
@@ -70896,11 +70896,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它執行 Infinitary 的 Ubuntu 套件。「更新」會在「裝置」這裡要求輸入它那邊帳號的密碼，然後透過這個連線安裝新的套件，無需「遠端登入」。`;
       case "en-XA":
-        return `[Îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé. Ûþðáţé îţ ášķš ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé, ĥéŕé îñ Ðéṽîçéš, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé öṽéŕ ţĥîš çöññéçţîöñ, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé. Ûþðáţé îţ ášķš ƒöŕ îţš áççöûñţ þáššŵöŕð ĥéŕé, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It runs Infinitary's Ubuntu package. Update it asks for the password of its account there, here in Devices, then installs the new package over this connection, with no Remote Login.‬`;
+        return `‮It runs Infinitary's Ubuntu package. Update it asks for its account password here, then installs the new package, with no Remote Login.‬`;
     }
-    return `It runs Infinitary's Ubuntu package. Update it asks for the password of its account there, here in Devices, then installs the new package over this connection, with no Remote Login.`;
+    return `It runs Infinitary's Ubuntu package. Update it asks for its account password here, then installs the new package, with no Remote Login.`;
   }
   function devicesPackageOrderMatch() {
     switch (currentLanguage()) {
@@ -70929,11 +70929,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它執行 Infinitary 的 Ubuntu 套件。「對齊」會要求輸入它那邊帳號的密碼，然後透過這個連線安裝新的套件，無需「遠端登入」。`;
       case "en-XA":
-        return `[Îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé. Ṁáţçĥ ášķš ƒöŕ ţĥé þáššŵöŕð öƒ îţš áççöûñţ ţĥéŕé, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé öṽéŕ ţĥîš çöññéçţîöñ, ŵîţĥ ñö Ŕéɱöţé Ļöĝîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŕûñš Îñƒîñîţáŕý'š Ûƀûñţû þáçķáĝé. Ṁáţçĥ ášķš ƒöŕ ţĥáţ áççöûñţ'š þáššŵöŕð, ţĥéñ îñšţáļļš ţĥé ñéŵ þáçķáĝé ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It runs Infinitary's Ubuntu package. Match asks for the password of its account there, then installs the new package over this connection, with no Remote Login.‬`;
+        return `‮It runs Infinitary's Ubuntu package. Match asks for that account's password, then installs the new package here.‬`;
     }
-    return `It runs Infinitary's Ubuntu package. Match asks for the password of its account there, then installs the new package over this connection, with no Remote Login.`;
+    return `It runs Infinitary's Ubuntu package. Match asks for that account's password, then installs the new package here.`;
   }
   function devicesPasswordFreeLine() {
     switch (currentLanguage()) {
@@ -72681,11 +72681,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦從提交 ${commit} 的程式碼執行 Infinitary，而 ${device} 執行的是另一個建置。「對齊」會讓 ${device} 取得這份已提交的程式碼，建置後從中啟動。未提交的變更留在這台電腦上。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ŕûñš Îñƒîñîţáŕý ƒŕöɱ îţš çöðé áţ çöɱɱîţ ${commit}, áñð ${device} ŕûñš áñöţĥéŕ ƀûîļð. Ṁáţçĥ ĥáš ${device} ĝéţ ţĥáţ çöɱɱîţţéð çöðé, ƀûîļð îţ áñð šţáŕţ ƒŕöɱ îţ. Çĥáñĝéš ñöţ çöɱɱîţţéð šţáý öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ŕûñš áñöţĥéŕ ƀûîļð ţĥáñ çöɱɱîţ ${commit} ĥéŕé. Ṁáţçĥ ĥáš ${device} ĝéţ ţĥáţ çöðé, ƀûîļð îţ áñð šţáŕţ ƒŕöɱ îţ. Ûñçöɱɱîţţéð çĥáñĝéš šţáý ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer runs Infinitary from its code at commit ‬${commit}‮, and ‬${device}‮ runs another build. Match has ‬${device}‮ get that committed code, build it and start from it. Changes not committed stay on this computer.‬`;
+        return `${device}‮ runs another build than commit ‬${commit}‮ here. Match has ‬${device}‮ get that code, build it and start from it. Uncommitted changes stay here.‬`;
     }
-    return `This computer runs Infinitary from its code at commit ${commit}, and ${device} runs another build. Match has ${device} get that committed code, build it and start from it. Changes not committed stay on this computer.`;
+    return `${device} runs another build than commit ${commit} here. Match has ${device} get that code, build it and start from it. Uncommitted changes stay here.`;
   }
   function devicesSourceCardKeychain(input2) {
     const device = input2.device;
@@ -72985,11 +72985,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 無法啟動用這台電腦的程式碼建置的版本，所以在這台電腦執行其他程式碼之前，「對齊」不會在那裡再次建置。`;
       case "en-XA":
-        return `[${device} çöûļð ñöţ šţáŕţ îţš ƀûîļð öƒ ţĥîš çöɱþûţéŕ'š çöðé, šö Ṁáţçĥ ðöéš ñöţ ƀûîļð îţ ţĥéŕé áĝáîñ ûñţîļ ţĥîš çöɱþûţéŕ ŕûñš öţĥéŕ çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} çöûļð ñöţ ƀûîļð ţĥîš çöɱþûţéŕ'š çöðé. Ṁáţçĥ ŕéţŕîéš áƒţéŕ ţĥîš çöɱþûţéŕ ŕûñš öţĥéŕ çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ could not start its build of this computer's code, so Match does not build it there again until this computer runs other code.‬`;
+        return `${device}‮ could not build this computer's code. Match retries after this computer runs other code.‬`;
     }
-    return `${device} could not start its build of this computer's code, so Match does not build it there again until this computer runs other code.`;
+    return `${device} could not build this computer's code. Match retries after this computer runs other code.`;
   }
   function devicesSourceFailedInstall(input2) {
     const device = input2.device;
@@ -73424,11 +73424,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 已回到先前執行的副本，因為它用這台電腦的程式碼建置的版本沒有及時連上這台電腦。`;
       case "en-XA":
-        return `[${device} ŵéñţ ƀáçķ ţö ţĥé çöþý îţ ŕáñ ƀéƒöŕé, ƀéçáûšé îţš ƀûîļð öƒ ţĥîš çöɱþûţéŕ'š çöðé ðîð ñöţ ŕéáçĥ ţĥîš çöɱþûţéŕ îñ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ŵéñţ ƀáçķ ţö îţš éáŕļîéŕ çöþý, ƀéçáûšé îţš ñéŵ ƀûîļð ðîð ñöţ áŕŕîṽé îñ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ went back to the copy it ran before, because its build of this computer's code did not reach this computer in time.‬`;
+        return `${device}‮ went back to its earlier copy, because its new build did not arrive in time.‬`;
     }
-    return `${device} went back to the copy it ran before, because its build of this computer's code did not reach this computer in time.`;
+    return `${device} went back to its earlier copy, because its new build did not arrive in time.`;
   }
   function devicesTakesNoWork(input2) {
     const device = input2.device;
@@ -74069,11 +74069,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${device} 上已經沒有它的工作原先啟動的那份 Infinitary 副本，所以它的工作現在從那裡安裝的 Infinitary 啟動。`;
       case "en-XA":
-        return `[${device} ñö ļöñĝéŕ ĥáð ţĥé çöþý öƒ Îñƒîñîţáŕý îţš ŵöŕķ šţáŕţéð ƒŕöɱ, šö îţš ŵöŕķ ñöŵ šţáŕţš ƒŕöɱ ţĥé Îñƒîñîţáŕý îñšţáļļéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${device} ļöšţ ţĥé Îñƒîñîţáŕý çöþý îţš ŵöŕķ šţáŕţéð ƒŕöɱ. Îţš ŵöŕķ ñöŵ šţáŕţš ƒŕöɱ ţĥé îñšţáļļéð çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${device}‮ no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.‬`;
+        return `${device}‮ lost the Infinitary copy its work started from. Its work now starts from the installed copy.‬`;
     }
-    return `${device} no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.`;
+    return `${device} lost the Infinitary copy its work started from. Its work now starts from the installed copy.`;
   }
   function devicesWorkJoinHeldMessage() {
     switch (currentLanguage()) {
@@ -74102,11 +74102,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 開始把這台電腦的工作併入你的大副，但中途停止後未能把一切恢復原狀。Infinitary 每次開啟時都會再試一次。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý šţáŕţéð ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƀŕáîñ áñð çöûļð ñöţ þûţ éṽéŕýţĥîñĝ ƀáçķ áƒţéŕ îţ šţöþþéð þáŕţ ŵáý. Îñƒîñîţáŕý ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ƒîñîšĥ ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƀŕáîñ. Îţ ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary started joining this computer's work into your brain and could not put everything back after it stopped part way. Infinitary tries again each time it opens.‬`;
+        return `‮Infinitary could not finish joining this computer's work into your brain. It tries again each time it opens.‬`;
     }
-    return `Infinitary started joining this computer's work into your brain and could not put everything back after it stopped part way. Infinitary tries again each time it opens.`;
+    return `Infinitary could not finish joining this computer's work into your brain. It tries again each time it opens.`;
   }
   function devicesWorkJoinHeldNext() {
     switch (currentLanguage()) {
@@ -74201,11 +74201,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦的工作已併入你的大副：它的訂閱、登入和任務現在都歸你的大副所有，設定 → 裝置中只顯示一台電腦`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĵöîñéð ýöûŕ ƀŕáîñ: îţš šûƀšçŕîþţîöñš, šîĝñ-îñš áñð ţášķš áŕé ýöûŕ ƀŕáîñ'š öŵñ ñöŵ, áñð Šéţţîñĝš → Ðéṽîçéš šĥöŵš öñé çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĵöîñéð ýöûŕ ƀŕáîñ. Îţš šûƀšçŕîþţîöñš, šîĝñ-îñš áñð ţášķš áŕé ñöŵ ýöûŕ ƀŕáîñ'š. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer's work joined your brain: its subscriptions, sign-ins and tasks are your brain's own now, and Settings → Devices shows one computer‬`;
+        return `‮This computer's work joined your brain. Its subscriptions, sign-ins and tasks are now your brain's.‬`;
     }
-    return `This computer's work joined your brain: its subscriptions, sign-ins and tasks are your brain's own now, and Settings → Devices shows one computer`;
+    return `This computer's work joined your brain. Its subscriptions, sign-ins and tasks are now your brain's.`;
   }
   function devicesWorkSavedByNewer() {
     switch (currentLanguage()) {
@@ -74500,11 +74500,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請使用它的視窗。如果沒有視窗出現，它可能仍在完成工作；它關閉後，你可以在這裡開啟 Infinitary。`;
       case "en-XA":
-        return `[Ûšé îţš ŵîñðöŵ. Îƒ ñö ŵîñðöŵ çáɱé ƒöŕŵáŕð, îţ ɱáý šţîļļ ƀé ƒîñîšĥîñĝ îţš ŵöŕķ, áñð ýöû çáñ öþéñ Îñƒîñîţáŕý ĥéŕé öñçé îţ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšé îţš ŵîñðöŵ. Îƒ ñöñé çáɱé ƒöŕŵáŕð, îţ îš šţîļļ ƒîñîšĥîñĝ. Öþéñ Îñƒîñîţáŕý ĥéŕé öñçé îţ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Use its window. If no window came forward, it may still be finishing its work, and you can open Infinitary here once it closes.‬`;
+        return `‮Use its window. If none came forward, it is still finishing. Open Infinitary here once it closes.‬`;
     }
-    return `Use its window. If no window came forward, it may still be finishing its work, and you can open Infinitary here once it closes.`;
+    return `Use its window. If none came forward, it is still finishing. Open Infinitary here once it closes.`;
   }
   function dialogOpenInDock() {
     switch (currentLanguage()) {
@@ -74632,11 +74632,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `沙盒讓網頁和卡片與電腦的其餘部分隔開。這個系統不允許 Infinitary 建立沙盒，例如在容器中，所以 Infinitary 會在沒有沙盒的情況下執行。`;
       case "en-XA":
-        return `[Ţĥé šáñðƀöẋ ķééþš ŵéƀ þáĝéš áñð çáŕðš áþáŕţ ƒŕöɱ ţĥé ŕéšţ öƒ ýöûŕ çöɱþûţéŕ. Ţĥîš šýšţéɱ ðöéš ñöţ ļéţ Îñƒîñîţáŕý ɱáķé îţ, áš îñ á çöñţáîñéŕ, šö Îñƒîñîţáŕý ŕûñš ŵîţĥöûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šáñðƀöẋ ķééþš ŵéƀ þáĝéš áñð çáŕðš áþáŕţ ƒŕöɱ ýöûŕ çöɱþûţéŕ. Ţĥîš šýšţéɱ ƀļöçķš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.‬`;
+        return `‮The sandbox keeps web pages and cards apart from your computer. This system blocks it.‬`;
     }
-    return `The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.`;
+    return `The sandbox keeps web pages and cards apart from your computer. This system blocks it.`;
   }
   function displayXvfbFailed() {
     switch (currentLanguage()) {
@@ -74901,11 +74901,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無法新增「${title}」：無法讀取你所在組織政策的某個來源，因此無法從任何位置新增作業手冊或面板。`;
       case "en-XA":
-        return `[Çöûļð ñöţ áðð "${title}": á šöûŕçé öƒ ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý çöûļð ñöţ ƀé ŕéáð, šö ñö ŕûñƀööķ öŕ þáñéļ çáñ ƀé áððéð ƒŕöɱ áñýŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöûļð ñöţ áðð "${title}": ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Could not add "‬${title}‮": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.‬`;
+        return `‮Could not add "‬${title}‮": your organization's policy could not be read.‬`;
     }
-    return `Could not add "${title}": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.`;
+    return `Could not add "${title}": your organization's policy could not be read.`;
   }
   function feedAmbientMusicOff(input2) {
     const style = input2.style;
@@ -75218,11 +75218,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：${label} 已通過檢查，但專案的主機因必要的審查或主分支的其他規則擋下它。等這條規則放行後，它就會合併。`;
       case "en-XA":
-        return `[${project}: ${label} þáššéð îţš çĥéçķš, áñð ţĥé þŕöĵéçţ'š ĥöšţ ĥöļðš îţ ƒöŕ á ŕéǫûîŕéð ŕéṽîéŵ öŕ áñöţĥéŕ ŕûļé öñ ţĥé ɱáîñ ƀŕáñçĥ. Îţ ɱéŕĝéš öñçé ţĥáţ ŕûļé ļéţš îţ ţĥŕöûĝĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} þáššéð îţš çĥéçķš. Ţĥé ĥöšţ ĥöļðš îţ ƒöŕ á ŕéǫûîŕéð ŕéṽîéŵ öŕ ŕûļé, ţĥéñ ɱéŕĝéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ passed its checks, and the project's host holds it for a required review or another rule on the main branch. It merges once that rule lets it through.‬`;
+        return `${project}‮: ‬${label}‮ passed its checks. The host holds it for a required review or rule, then merges it.‬`;
     }
-    return `${project}: ${label} passed its checks, and the project's host holds it for a required review or another rule on the main branch. It merges once that rule lets it through.`;
+    return `${project}: ${label} passed its checks. The host holds it for a required review or rule, then merges it.`;
   }
   function feedBatchChecksNotCancelled(input2) {
     const detail = input2.detail;
@@ -75254,11 +75254,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：${label} 已停止，但在專案所在之處仍在執行的檢查未能取消，它們會執行到結束：${detail}`;
       case "en-XA":
-        return `[${project}: ${label} šţöþþéð, ƀûţ ţĥé çĥéçķš šţîļļ ŕûññîñĝ ƒöŕ îţ ŵéŕé ñöţ çáñçéļļéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, šö ţĥéý ŕûñ ûñţîļ ţĥéý ƒîñîšĥ: ${detail} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} šţöþþéð, ƀûţ îţš ŕûññîñĝ çĥéçķš ŵéŕé ñöţ çáñçéļļéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš: ${detail} ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: ‬${detail}`;
+        return `${project}‮: ‬${label}‮ stopped, but its running checks were not cancelled where the project lives: ‬${detail}`;
     }
-    return `${project}: ${label} stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: ${detail}`;
+    return `${project}: ${label} stopped, but its running checks were not cancelled where the project lives: ${detail}`;
   }
   function feedBatchCreditMissing(input2) {
     const people = input2.people;
@@ -75626,11 +75626,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：合併在專案所在處遭到拒絕，${label} 已暫緩：${place} 沒有合併就把 pull request 移出合併佇列；原因見那裡的頁面。`;
       case "en-XA":
-        return `[${project}: ${label} îš ĥéļð ƀéçáûšé ţĥé ɱéŕĝé ŵáš ŕéƒûšéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš: ${place} ŕéɱöṽéð ţĥé þûļļ ŕéǫûéšţ ƒŕöɱ îţš ɱéŕĝé ǫûéûé ŵîţĥöûţ ɱéŕĝîñĝ îţ; îţš þáĝé ţĥéŕé šáýš ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} îš ĥéļð. ${place} ŕéɱöṽéð ţĥé þûļļ ŕéǫûéšţ ƒŕöɱ îţš ɱéŕĝé ǫûéûé ŵîţĥöûţ ɱéŕĝîñĝ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ is held because the merge was refused where the project lives: ‬${place}‮ removed the pull request from its merge queue without merging it; its page there says why.‬`;
+        return `${project}‮: ‬${label}‮ is held. ‬${place}‮ removed the pull request from its merge queue without merging it.‬`;
     }
-    return `${project}: ${label} is held because the merge was refused where the project lives: ${place} removed the pull request from its merge queue without merging it; its page there says why.`;
+    return `${project}: ${label} is held. ${place} removed the pull request from its merge queue without merging it.`;
   }
   function feedBatchHeldRemovedHost(input2) {
     const label = input2.label;
@@ -75661,11 +75661,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：合併在專案所在處遭到拒絕，${label} 已暫緩：專案的主機沒有合併就把 pull request 移出合併佇列；原因見那裡的頁面。`;
       case "en-XA":
-        return `[${project}: ${label} îš ĥéļð ƀéçáûšé ţĥé ɱéŕĝé ŵáš ŕéƒûšéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš: ţĥé þŕöĵéçţ'š ĥöšţ ŕéɱöṽéð ţĥé þûļļ ŕéǫûéšţ ƒŕöɱ îţš ɱéŕĝé ǫûéûé ŵîţĥöûţ ɱéŕĝîñĝ îţ; îţš þáĝé ţĥéŕé šáýš ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} îš ĥéļð. Ţĥé þŕöĵéçţ'š ĥöšţ ŕéɱöṽéð ţĥé þûļļ ŕéǫûéšţ ƒŕöɱ îţš ɱéŕĝé ǫûéûé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ is held because the merge was refused where the project lives: the project's host removed the pull request from its merge queue without merging it; its page there says why.‬`;
+        return `${project}‮: ‬${label}‮ is held. The project's host removed the pull request from its merge queue.‬`;
     }
-    return `${project}: ${label} is held because the merge was refused where the project lives: the project's host removed the pull request from its merge queue without merging it; its page there says why.`;
+    return `${project}: ${label} is held. The project's host removed the pull request from its merge queue.`;
   }
   function feedBatchHeldUnanswered(input2) {
     const label = input2.label;
@@ -75732,11 +75732,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：專案的主機沒有確認合併，pull request 在那裡仍然開著，${label} 已暫緩。沒有再次傳送任何內容：再試一次會傳送一次新的合併。`;
       case "en-XA":
-        return `[${project}: ${label} îš ĥéļð ƀéçáûšé ţĥé þŕöĵéçţ'š ĥöšţ ðîð ñöţ çöñƒîŕɱ ţĥé ɱéŕĝé áñð ţĥé þûļļ ŕéǫûéšţ îš šţîļļ öþéñ ţĥéŕé. Ñöţĥîñĝ ŵáš šéñţ áĝáîñ: Ţŕý áĝáîñ šéñðš á ñéŵ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} îš ĥéļð. Ţĥé ĥöšţ ðîð ñöţ çöñƒîŕɱ ţĥé ɱéŕĝé. Ţŕý áĝáîñ šéñðš á ñéŵ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ is held because the project's host did not confirm the merge and the pull request is still open there. Nothing was sent again: Try again sends a new merge.‬`;
+        return `${project}‮: ‬${label}‮ is held. The host did not confirm the merge. Try again sends a new merge.‬`;
     }
-    return `${project}: ${label} is held because the project's host did not confirm the merge and the pull request is still open there. Nothing was sent again: Try again sends a new merge.`;
+    return `${project}: ${label} is held. The host did not confirm the merge. Try again sends a new merge.`;
   }
   function feedBatchHeldUnnamed(input2) {
     const label = input2.label;
@@ -75803,11 +75803,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：檢查通過 30 分鐘後，${task} 的船員仍未回答你的新話，所以 ${task} 已離開 ${label}。其他變更不帶它繼續，等船員回答後 ${task} 會重新排隊。`;
       case "en-XA":
-        return `[${project}: ${task} ļéƒţ ${label} ƀéçáûšé îţš çŕéŵɱáţé ĥáð ñöţ áñšŵéŕéð ýöûŕ ñéŵéŕ ŵöŕðš 30 ɱîñûţéš áƒţéŕ ţĥé çĥéçķš þáššéð. Ţĥé öţĥéŕ çĥáñĝéš ĝö öñ ŵîţĥöûţ îţ, áñð ${task} ĝöéš ƀáçķ îñ ļîñé öñçé îţš çŕéŵɱáţé áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${task} ļéƒţ ${label}, ƀéçáûšé îţš çŕéŵɱáţé ĥáð ñöţ áñšŵéŕéð ýöûŕ ñéŵéŕ ŵöŕðš. ${task} ŕéĵöîñš öñçé îţš çŕéŵɱáţé áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${task}‮ left ‬${label}‮ because its crewmate had not answered your newer words 30 minutes after the checks passed. The other changes go on without it, and ‬${task}‮ goes back in line once its crewmate answers.‬`;
+        return `${project}‮: ‬${task}‮ left ‬${label}‮, because its crewmate had not answered your newer words. ‬${task}‮ rejoins once its crewmate answers.‬`;
     }
-    return `${project}: ${task} left ${label} because its crewmate had not answered your newer words 30 minutes after the checks passed. The other changes go on without it, and ${task} goes back in line once its crewmate answers.`;
+    return `${project}: ${task} left ${label}, because its crewmate had not answered your newer words. ${task} rejoins once its crewmate answers.`;
   }
   function feedBatchMergeRunning(input2) {
     const label = input2.label;
@@ -75839,11 +75839,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：${place} 已接受 ${label} 的合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。在「設定 → 專案」中按再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
       case "en-XA":
-        return `[${project}: ${place} ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Þŕöĵéçţš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${place} ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ. Åþþŕöṽéð çĥáñĝéš ŵáîţ. "Ţŕý áĝáîñ" îñ Šéţţîñĝš > Þŕöĵéçţš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð ɱéŕĝéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${place}‮ took the merge of ‬${label}‮ and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.‬`;
+        return `${project}‮: ‬${place}‮ took the merge of ‬${label}‮ and still reads it as running. Approved changes wait. "Try again" in Settings > Projects closes that pull request and merges the changes on a new one.‬`;
     }
-    return `${project}: ${place} took the merge of ${label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.`;
+    return `${project}: ${place} took the merge of ${label} and still reads it as running. Approved changes wait. "Try again" in Settings > Projects closes that pull request and merges the changes on a new one.`;
   }
   function feedBatchMergeRunningHost(input2) {
     const label = input2.label;
@@ -75874,11 +75874,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：專案的主機已接受 ${label} 的合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。在「設定 → 專案」中按再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
       case "en-XA":
-        return `[${project}: ţĥé þŕöĵéçţ'š ĥöšţ ţööķ ţĥé ɱéŕĝé öƒ ${label} áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Þŕöĵéçţš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ţĥé ĥöšţ šţîļļ šĥöŵš ţĥé ɱéŕĝé öƒ ${label} áš ŕûññîñĝ, šö áþþŕöṽéð çĥáñĝéš ŵáîţ. Ţŕý áĝáîñ îñ Šéţţîñĝš → Þŕöĵéçţš çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: the project's host took the merge of ‬${label}‮ and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.‬`;
+        return `${project}‮: the host still shows the merge of ‬${label}‮ as running, so approved changes wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.‬`;
     }
-    return `${project}: the project's host took the merge of ${label} and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.`;
+    return `${project}: the host still shows the merge of ${label} as running, so approved changes wait. Try again in Settings → Projects closes that pull request and combines the changes on a new one.`;
   }
   function feedBatchMergedMany(input2) {
     const count = formatNumber(input2.count);
@@ -76246,11 +76246,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：${label} 已開啟，但缺少 ${titles} 的變更說明：它超出專案所在處一則描述或留言能容納的長度，因此這個批次無法帶上它。`;
       case "en-XA":
-        return `[${project}: ${label} îš öþéñ ŵîţĥöûţ ţĥé šţöŕý öƒ ${titles}: îţ îš ļöñĝéŕ ţĥáñ öñé ðéšçŕîþţîöñ öŕ çöɱɱéñţ ĥöļðš ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, šö ţĥé ƀáţçĥ çáññöţ çáŕŕý îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} îš öþéñ ŵîţĥöûţ ţĥé šţöŕý öƒ ${titles}. Ţĥé šţöŕý îš ţöö ļöñĝ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ is open without the story of ‬${titles}‮: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.‬`;
+        return `${project}‮: ‬${label}‮ is open without the story of ‬${titles}‮. The story is too long.‬`;
     }
-    return `${project}: ${label} is open without the story of ${titles}: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.`;
+    return `${project}: ${label} is open without the story of ${titles}. The story is too long.`;
   }
   function feedBatchTrial(input2) {
     const label = input2.label;
@@ -76281,11 +76281,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：${label} 在宣告的修正核准前，就帶著這個修正執行檢查。修正在這個版本核准且這些檢查通過後，這批變更會原樣合併。`;
       case "en-XA":
-        return `[${project}: ${label} ŕûñš îţš çĥéçķš ŵîţĥ îţš ðéçļáŕéð ƒîẋ ƀéƒöŕé ţĥé ƒîẋ îš áþþŕöṽéð. Öñçé ţĥé ƒîẋ îš áþþŕöṽéð áţ ţĥîš ṽéŕšîöñ áñð ţĥéšé çĥéçķš þášš, ţĥé ƀáţçĥ ɱéŕĝéš áš îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} ŕûñš îţš çĥéçķš ŵîţĥ îţš ðéçļáŕéð ƒîẋ. Öñçé ýöû áþþŕöṽé ţĥé ƒîẋ áñð çĥéçķš þášš, ţĥé ƀáţçĥ ɱéŕĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ runs its checks with its declared fix before the fix is approved. Once the fix is approved at this version and these checks pass, the batch merges as it is.‬`;
+        return `${project}‮: ‬${label}‮ runs its checks with its declared fix. Once you approve the fix and checks pass, the batch merges.‬`;
     }
-    return `${project}: ${label} runs its checks with its declared fix before the fix is approved. Once the fix is approved at this version and these checks pass, the batch merges as it is.`;
+    return `${project}: ${label} runs its checks with its declared fix. Once you approve the fix and checks pass, the batch merges.`;
   }
   function feedBatchTrialFailed(input2) {
     const checks = input2.checks;
@@ -76388,11 +76388,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${project}：${label} 已通過檢查，正在等 ${task}，它的船員還沒回答你的新話。船員回答後就會合併，30 分鐘後則不帶 ${task} 繼續。`;
       case "en-XA":
-        return `[${project}: ${label} þáššéð îţš çĥéçķš áñð ŵáîţš ƒöŕ ${task}, ŵĥöšé çŕéŵɱáţé ĥáš ñöţ ýéţ áñšŵéŕéð ýöûŕ ñéŵéŕ ŵöŕðš. Îţ ɱéŕĝéš öñçé ţĥéý áñšŵéŕ, öŕ ĝöéš öñ ŵîţĥöûţ ${task} áƒţéŕ 30 ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${project}: ${label} þáššéð îţš çĥéçķš áñð ŵáîţš ƒöŕ ${task}'š çŕéŵɱáţé ţö áñšŵéŕ ýöûŕ ñéŵéŕ ŵöŕðš. Îţ ɱéŕĝéš áƒţéŕ ţĥéý áñšŵéŕ, öŕ áƒţéŕ 30 ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${project}‮: ‬${label}‮ passed its checks and waits for ‬${task}‮, whose crewmate has not yet answered your newer words. It merges once they answer, or goes on without ‬${task}‮ after 30 minutes.‬`;
+        return `${project}‮: ‬${label}‮ passed its checks and waits for ‬${task}‮'s crewmate to answer your newer words. It merges after they answer, or after 30 minutes.‬`;
     }
-    return `${project}: ${label} passed its checks and waits for ${task}, whose crewmate has not yet answered your newer words. It merges once they answer, or goes on without ${task} after 30 minutes.`;
+    return `${project}: ${label} passed its checks and waits for ${task}'s crewmate to answer your newer words. It merges after they answer, or after 30 minutes.`;
   }
   function feedBranchPushed() {
     switch (currentLanguage()) {
@@ -77192,11 +77192,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `一項 Claude Code 政策讓這位船員既不能使用權限繞過也不能使用自動模式，因此它無法執行指令或編輯檔案`;
       case "en-XA":
-        return `[á Çļáûðé Çöðé þöļîçý ļéáṽéš ţĥîš çŕéŵɱáţé ñéîţĥéŕ þéŕɱîššîöñ ƀýþášš ñöŕ áûţö ɱöðé, šö îţ çáññöţ ŕûñ çöɱɱáñðš öŕ éðîţ ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[á Çļáûðé Çöðé þöļîçý ƀļöçķš þéŕɱîššîöñ ƀýþášš áñð áûţö ɱöðé, šö ţĥîš çŕéŵɱáţé çáññöţ ŕûñ çöɱɱáñðš öŕ éðîţ ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files‬`;
+        return `‮a Claude Code policy blocks permission bypass and auto mode, so this crewmate cannot run commands or edit files‬`;
     }
-    return `a Claude Code policy leaves this crewmate neither permission bypass nor auto mode, so it cannot run commands or edit files`;
+    return `a Claude Code policy blocks permission bypass and auto mode, so this crewmate cannot run commands or edit files`;
   }
   function feedComputerControlOff(input2) {
     const name = input2.name;
@@ -79088,11 +79088,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這個模型需要額外用量，而它已用完 - 額外用量重新有餘裕或方案重置後會繼續`;
       case "en-XA":
-        return `[ţĥîš ɱöðéļ ñééðš éẋţŕá ûšáĝé, áñð îţ îš ûšéð ûþ - îţ ĝöéš öñ öñçé éẋţŕá ûšáĝé ĥáš ŕööɱ áĝáîñ öŕ ţĥé þļáñ ŕéšéţš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[éẋţŕá ûšáĝé ƒöŕ ţĥîš ɱöðéļ îš ûšéð ûþ - îţ ŕéšûɱéš ŵĥéñ éẋţŕá ûšáĝé ĥáš ŕööɱ öŕ ţĥé þļáñ ŕéšéţš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets‬`;
+        return `‮extra usage for this model is used up - it resumes when extra usage has room or the plan resets‬`;
     }
-    return `this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets`;
+    return `extra usage for this model is used up - it resumes when extra usage has room or the plan resets`;
   }
   function feedMoved(input2) {
     const key = input2.key;
@@ -80312,11 +80312,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的分支上有另一個提交，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ƀŕáñçĥ ĥöļðš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ƀŕáñçĥ ĥáš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ţáķé ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its branch holds another commit, so it could not move to the builder's newer version - your brain is told‬`;
+        return `‮its branch has another commit, so it could not take the builder's newer version - your brain is told‬`;
     }
-    return `its branch holds another commit, so it could not move to the builder's newer version - your brain is told`;
+    return `its branch has another commit, so it could not take the builder's newer version - your brain is told`;
   }
   function feedReviewCopyHasCommits() {
     switch (currentLanguage()) {
@@ -80345,11 +80345,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作副本裡有自己的提交，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ŵöŕķîñĝ çöþý ĥáš çöɱɱîţš öƒ îţš öŵñ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš îţš öŵñ çöɱɱîţš, šö îţ çöûļð ñöţ ţáķé ţĥé ƀûîļðéŕ'š ṽéŕšîöñ. Ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its working copy has commits of its own, so it could not move to the builder's newer version - your brain is told‬`;
+        return `‮its working copy has its own commits, so it could not take the builder's version. Your brain is told‬`;
     }
-    return `its working copy has commits of its own, so it could not move to the builder's newer version - your brain is told`;
+    return `its working copy has its own commits, so it could not take the builder's version. Your brain is told`;
   }
   function feedReviewCopyHasEdits() {
     switch (currentLanguage()) {
@@ -80378,11 +80378,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作副本裡有尚未提交的編輯，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ŵöŕķîñĝ çöþý ĥáš éðîţš ñöţ çöɱɱîţţéð ýéţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš ûñçöɱɱîţţéð éðîţš, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ. Ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its working copy has edits not committed yet, so it could not move to the builder's newer version - your brain is told‬`;
+        return `‮its working copy has uncommitted edits, so it could not move to the builder's newer version. Your brain is told‬`;
     }
-    return `its working copy has edits not committed yet, so it could not move to the builder's newer version - your brain is told`;
+    return `its working copy has uncommitted edits, so it could not move to the builder's newer version. Your brain is told`;
   }
   function feedReviewFindings() {
     switch (currentLanguage()) {
@@ -81383,11 +81383,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依照你的話「${words2}」，已不經卡片將 ${call} 傳送到 ${place} 一次；結果不明，且不會再次傳送。`;
       case "en-XA":
-        return `[Šéñţ ${call} ţö ${place} öñçé ŵîţĥöûţ á çáŕð, öñ ýöûŕ ŵöŕðš “${words2}”; ŵĥáţ çáɱé öƒ îţ îš ûñķñöŵñ, áñð îţ îš ñéṽéŕ šéñţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéñţ ${call} ţö ${place} öñçé, öñ ýöûŕ ŵöŕðš "${words2}". Ţĥé ŕéšûļţ îš ûñķñöŵñ, áñð îţ îš ñéṽéŕ ŕéšéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sent ‬${call}‮ to ‬${place}‮ once without a card, on your words “‬${words2}‮”; what came of it is unknown, and it is never sent again.‬`;
+        return `‮Sent ‬${call}‮ to ‬${place}‮ once, on your words "‬${words2}‮". The result is unknown, and it is never resent.‬`;
     }
-    return `Sent ${call} to ${place} once without a card, on your words “${words2}”; what came of it is unknown, and it is never sent again.`;
+    return `Sent ${call} to ${place} once, on your words "${words2}". The result is unknown, and it is never resent.`;
   }
   function feedYouChose(input2) {
     const choice = input2.choice;
@@ -82071,11 +82071,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `等它有了答案，或需要你做選擇時，我會用像這張一樣的卡片把它帶回這裡。只有卡片需要你處理。`;
       case "en-XA":
-        return `[Ŵĥéñ îţ ĥáš áñ áñšŵéŕ, öŕ ñééðš ýöû ţö çĥööšé, Î ƀŕîñĝ ţĥáţ ƀáçķ ĥéŕé áš á çáŕð ļîķé ţĥîš öñé. Çáŕðš áŕé ţĥé öñļý þáŕţ ţĥáţ ñééðš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ Î ĥáṽé áñ áñšŵéŕ öŕ ñééð ýöû ţö çĥööšé, Î ƀŕîñĝ îţ ĥéŕé áš á çáŕð. Öñļý çáŕðš ñééð ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When it has an answer, or needs you to choose, I bring that back here as a card like this one. Cards are the only part that needs you.‬`;
+        return `‮When I have an answer or need you to choose, I bring it here as a card. Only cards need you.‬`;
     }
-    return `When it has an answer, or needs you to choose, I bring that back here as a card like this one. Cards are the only part that needs you.`;
+    return `When I have an answer or need you to choose, I bring it here as a card. Only cards need you.`;
   }
   function firstCrewmateHandoff() {
     switch (currentLanguage()) {
@@ -82537,11 +82537,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這項服務佔用了 ${before}，所以這台 Mac 在儲存診斷樣本後自動將它重新啟動。新的程序佔用 ${after}。Infinitary 會在下一回合重新開啟受影響的 Claude Code 工作階段。`;
       case "en-XA":
-        return `[Ţĥé šéŕṽîçé ĥéļð ${before}, šö ţĥîš Ṁáç ŕéšţáŕţéð îţ öñ îţš öŵñ áƒţéŕ šáṽîñĝ á ðîáĝñöšţîç šáɱþļé. Ţĥé ƒŕéšĥ çöþý ûšéš ${after}. Îñƒîñîţáŕý ŵîļļ ŕéöþéñ îţš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš Ṁáç ŕéšţáŕţéð ţĥé šéŕṽîçé ţĥáţ ĥéļð ${before}. Îţ ñöŵ ûšéš ${after}. Îñƒîñîţáŕý ŕéöþéñš áƒƒéçţéð Çļáûðé Çöðé šéššîöñš áţ ţĥéîŕ ñéẋţ ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The service held ‬${before}‮, so this Mac restarted it on its own after saving a diagnostic sample. The fresh copy uses ‬${after}‮. Infinitary will reopen its affected Claude Code sessions at their next turn.‬`;
+        return `‮This Mac restarted the service that held ‬${before}‮. It now uses ‬${after}‮. Infinitary reopens affected Claude Code sessions at their next turn.‬`;
     }
-    return `The service held ${before}, so this Mac restarted it on its own after saving a diagnostic sample. The fresh copy uses ${after}. Infinitary will reopen its affected Claude Code sessions at their next turn.`;
+    return `This Mac restarted the service that held ${before}. It now uses ${after}. Infinitary reopens affected Claude Code sessions at their next turn.`;
   }
   function fseventsdAutoBefore(input2) {
     const before = input2.before;
@@ -82809,11 +82809,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `選擇「重新啟動並自動看管」後，${computer} 每 5 分鐘檢查一次這項服務，一旦超過 ${size} 就先儲存樣本再重新啟動，每天最多一次。你只需在同一個 macOS 提示中核准一次，每次重新啟動我都會告訴你。`;
       case "en-XA":
-        return `[Ŵîţĥ Ŕéšţáŕţ áñð ķééþ îţ îñ çĥéçķ, ${computer} ļööķš áţ ţĥé šéŕṽîçé éṽéŕý 5 ɱîñûţéš áñð ŕéšţáŕţš îţ ŵĥéñéṽéŕ îţ þáššéš ${size}, áţ ɱöšţ öñçé á ðáý, šáṽîñĝ á šáɱþļé ƒîŕšţ. Ýöû áþþŕöṽé îţ öñçé, îñ ţĥé šáɱé ɱáçÖŠ þŕöɱþţ, áñð Î’ļļ ţéļļ ýöû éáçĥ ţîɱé îţ ĥáþþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵîţĥ Ŕéšţáŕţ áñð ķééþ îţ îñ çĥéçķ, ${computer} ŕéšţáŕţš ţĥé šéŕṽîçé þášţ ${size}, öñçé á ðáý áţ ɱöšţ, áƒţéŕ šáṽîñĝ á šáɱþļé. Ýöû áþþŕöṽé öñçé îñ ţĥé ɱáçÖŠ þŕöɱþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮With Restart and keep it in check, ‬${computer}‮ looks at the service every 5 minutes and restarts it whenever it passes ‬${size}‮, at most once a day, saving a sample first. You approve it once, in the same macOS prompt, and I’ll tell you each time it happens.‬`;
+        return `‮With Restart and keep it in check, ‬${computer}‮ restarts the service past ‬${size}‮, once a day at most, after saving a sample. You approve once in the macOS prompt.‬`;
     }
-    return `With Restart and keep it in check, ${computer} looks at the service every 5 minutes and restarts it whenever it passes ${size}, at most once a day, saving a sample first. You approve it once, in the same macOS prompt, and I’ll tell you each time it happens.`;
+    return `With Restart and keep it in check, ${computer} restarts the service past ${size}, once a day at most, after saving a sample. You approve once in the macOS prompt.`;
   }
   function fseventsdAutomaticOn(input2) {
     const computer = input2.computer;
@@ -83582,11 +83582,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Computer cleanup 已關閉，因此 Infinitary 不再看管檔案變更服務。${computer} 在服務變大時仍會自行重新啟動它，所以也請把它關閉。macOS 會在那台 Mac 上要求輸入管理者密碼。`;
       case "en-XA":
-        return `[Çöɱþûţéŕ çļéáñûþ îš öƒƒ, šö Îñƒîñîţáŕý ñö ļöñĝéŕ ŵáţçĥéš ţĥé ƒîļé çĥáñĝé šéŕṽîçé. ${computer} šţîļļ ŕéšţáŕţš îţ öñ îţš öŵñ ŵĥéñ îţ ĝŕöŵš, šö ţûŕñ ţĥáţ öƒƒ ţöö. ɱáçÖŠ ášķš ƒöŕ ţĥé áðɱîñîšţŕáţöŕ þáššŵöŕð öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöɱþûţéŕ çļéáñûþ îš öƒƒ, šö Îñƒîñîţáŕý ñö ļöñĝéŕ ŵáţçĥéš ţĥé ƒîļé çĥáñĝé šéŕṽîçé. ${computer} šţîļļ ŕéšţáŕţš îţ, šö ţûŕñ ţĥáţ öƒƒ ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Computer cleanup is off, so Infinitary no longer watches the file change service. ‬${computer}‮ still restarts it on its own when it grows, so turn that off too. macOS asks for the administrator password on that Mac.‬`;
+        return `‮Computer cleanup is off, so Infinitary no longer watches the file change service. ‬${computer}‮ still restarts it, so turn that off too.‬`;
     }
-    return `Computer cleanup is off, so Infinitary no longer watches the file change service. ${computer} still restarts it on its own when it grows, so turn that off too. macOS asks for the administrator password on that Mac.`;
+    return `Computer cleanup is off, so Infinitary no longer watches the file change service. ${computer} still restarts it, so turn that off too.`;
   }
   function fseventsdStillOnTitle(input2) {
     const computer = input2.computer;
@@ -84054,11 +84054,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在副本檢查完成之前，按 Ctrl-C 會停止移動且不做任何變更；下次執行 ${to} 時會重新開始。`;
       case "en-XA":
-        return `[Ûñţîļ ţĥé çöþý ĥáš ƀééñ çĥéçķéð, Çţŕļ-Ç šţöþš ţĥé ɱöṽé ŵîţĥ ñöţĥîñĝ çĥáñĝéð, áñð îţ šţáŕţš áĝáîñ ţĥé ñéẋţ ţîɱé ${to} ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûñţîļ ţĥé çöþý îš çĥéçķéð, Çţŕļ-Ç šţöþš ţĥé ɱöṽé ŵîţĥ ñöţĥîñĝ çĥáñĝéð. Îţ ŕéšţáŕţš ñéẋţ ţîɱé ${to} ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Until the copy has been checked, Ctrl-C stops the move with nothing changed, and it starts again the next time ‬${to}‮ runs.‬`;
+        return `‮Until the copy is checked, Ctrl-C stops the move with nothing changed. It restarts next time ‬${to}‮ runs.‬`;
     }
-    return `Until the copy has been checked, Ctrl-C stops the move with nothing changed, and it starts again the next time ${to} runs.`;
+    return `Until the copy is checked, Ctrl-C stops the move with nothing changed. It restarts next time ${to} runs.`;
   }
   function handoverRunCopying(input2) {
     const size = input2.size;
@@ -84536,11 +84536,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${to} 已請它儲存並停止，但它仍佔用著你儲存的工作。沒有做任何變更。立即停止會直接結束它，不再等待它儲存。`;
       case "en-XA":
-        return `[${to} ášķéð îţ ţö šáṽé áñð šţöþ, áñð îţ šţîļļ ĥöļðš ýöûŕ šáṽéð ŵöŕķ. Ñöţĥîñĝ ĥáš ƀééñ çĥáñĝéð. Šţöþþîñĝ îţ ñöŵ éñðš îţ áţ öñçé, ŵîţĥöûţ ŵáîţîñĝ ƒöŕ îţ ţö šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${to} ášķéð îţ ţö šáṽé áñð šţöþ, ƀûţ îţ šţîļļ ĥöļðš ýöûŕ šáṽéð ŵöŕķ. Šţöþþîñĝ ñöŵ šķîþš ţĥé šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${to}‮ asked it to save and stop, and it still holds your saved work. Nothing has been changed. Stopping it now ends it at once, without waiting for it to save.‬`;
+        return `${to}‮ asked it to save and stop, but it still holds your saved work. Stopping now skips the save.‬`;
     }
-    return `${to} asked it to save and stop, and it still holds your saved work. Nothing has been changed. Stopping it now ends it at once, without waiting for it to save.`;
+    return `${to} asked it to save and stop, but it still holds your saved work. Stopping now skips the save.`;
   }
   function handoverStopNow() {
     switch (currentLanguage()) {
@@ -85703,11 +85703,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `開啟篩查核准請求後，如果另一個專案中的新增或變更明顯屬於你為此任務允許的工作，決策模型也可能執行它。`;
       case "en-XA":
-        return `[Ŵîţĥ Šçŕééñ áþþŕöṽáļ ŕéǫûéšţš öñ, á ðéçîšîöñ ɱöðéļ ɱáý áļšö ŕûñ áñ áðð öŕ çĥáñĝé îñ áñöţĥéŕ þŕöĵéçţ ŵĥéñ îţ þļáîñļý ƀéļöñĝš ţö á ĵöƀ ýöû áļļöŵéð ţĥîš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵîţĥ Šçŕééñ áþþŕöṽáļ ŕéǫûéšţš öñ, á ðéçîšîöñ ɱöðéļ ɱáý ŕûñ á çĥáñĝé îñ áñöţĥéŕ þŕöĵéçţ, öñļý ƒöŕ á ĵöƀ ýöû áļļöŵéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮With Screen approval requests on, a decision model may also run an add or change in another project when it plainly belongs to a job you allowed this task.‬`;
+        return `‮With Screen approval requests on, a decision model may run a change in another project, only for a job you allowed.‬`;
     }
-    return `With Screen approval requests on, a decision model may also run an add or change in another project when it plainly belongs to a job you allowed this task.`;
+    return `With Screen approval requests on, a decision model may run a change in another project, only for a job you allowed.`;
   }
   function integrationsAskTask() {
     switch (currentLanguage()) {
@@ -86001,11 +86001,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `同樣如此，之後在這些相同位置的呼叫會在任何任務中直接執行，不再詢問，直到你在設定中移除它們。`;
       case "en-XA":
-        return `[Ţĥé šáɱé, áñð ļáţéŕ çáļļš îñ ţĥéšé šáɱé þļáçéš ŕûñ ƒŕöɱ áñý ţášķ ŵîţĥöûţ ášķîñĝ ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļáţéŕ çáļļš îñ ţĥéšé þļáçéš ŕûñ ƒŕöɱ áñý ţášķ ŵîţĥöûţ ášķîñĝ ûñţîļ ýöû ŕéɱöṽé ţĥéɱ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The same, and later calls in these same places run from any task without asking until you remove them in Settings.‬`;
+        return `‮Later calls in these places run from any task without asking until you remove them in Settings.‬`;
     }
-    return `The same, and later calls in these same places run from any task without asking until you remove them in Settings.`;
+    return `Later calls in these places run from any task without asking until you remove them in Settings.`;
   }
   function integrationsClientFileNotTaken(input2) {
     const name = input2.name;
@@ -86137,11 +86137,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「${action}」已設定為不經 Infinitary 詢問直接進行。在這裡選擇「一律」後，${asker} 在該選擇適用的範圍內不再詢問，因此那裡不會再有任何詢問。這個選擇由 ${asker} 保存，而不是 Infinitary。`;
       case "en-XA":
-        return `[“${action}” îš šéţ ţö ŕûñ ŵîţĥ ñö ǫûéšţîöñ ƒŕöɱ Îñƒîñîţáŕý. Åƒţéŕ áñ Åļŵáýš çĥöîçé ĥéŕé, ${asker} šţöþš ášķîñĝ ŵĥéŕé ţĥáţ çĥöîçé ŕéáçĥéš, šö ñöţĥîñĝ ášķš ƀéƒöŕé îţ ţĥéŕé. ${asker} ķééþš îţ, ñöţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[“${action}” ŕûñš ŵîţĥ ñö ǫûéšţîöñ ƒŕöɱ Îñƒîñîţáŕý. Åƒţéŕ áñ Åļŵáýš çĥöîçé, ${asker} šţöþš ášķîñĝ ŵĥéŕé îţ ŕéáçĥéš. ${asker} ķééþš îţ, ñöţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮“‬${action}‮” is set to run with no question from Infinitary. After an Always choice here, ‬${asker}‮ stops asking where that choice reaches, so nothing asks before it there. ‬${asker}‮ keeps it, not Infinitary.‬`;
+        return `‮“‬${action}‮” runs with no question from Infinitary. After an Always choice, ‬${asker}‮ stops asking where it reaches. ‬${asker}‮ keeps it, not Infinitary.‬`;
     }
-    return `“${action}” is set to run with no question from Infinitary. After an Always choice here, ${asker} stops asking where that choice reaches, so nothing asks before it there. ${asker} keeps it, not Infinitary.`;
+    return `“${action}” runs with no question from Infinitary. After an Always choice, ${asker} stops asking where it reaches. ${asker} keeps it, not Infinitary.`;
   }
   function integrationsConfirmSendAsks(input2) {
     const action = input2.action;
@@ -86172,11 +86172,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只要你對「${action}」的設定是「詢問你」，凡是你尚未以其他方式允許的，Infinitary 仍會每次詢問你。在這裡選擇「一律」會停止 ${asker} 對每一次的詢問，因此你已允許的那些將不再有任何詢問。這個選擇由 ${asker} 保存，而不是 Infinitary。`;
       case "en-XA":
-        return `[Ŵĥîļé ýöûŕ šéţţîñĝ ƒöŕ “${action}” îš Åšķš ýöû, Îñƒîñîţáŕý šţîļļ ášķš ýöû ƀéƒöŕé éáçĥ öñé ýöû ĥáṽé ñöţ áļļöŵéð áñöţĥéŕ ŵáý. Åñ Åļŵáýš çĥöîçé ĥéŕé šţöþš ${asker}’š ǫûéšţîöñ öñ éṽéŕý öñé, šö ţĥöšé ýöû áļŕéáðý áļļöŵéð ţĥéñ ĝö ŵîţĥ ñö ǫûéšţîöñ. ${asker} ķééþš îţ, ñöţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîļé “${action}” îš Åšķš ýöû, Îñƒîñîţáŕý ášķš ƀéƒöŕé éáçĥ öñé ýöû ĥáṽé ñöţ áļļöŵéð. Åñ Åļŵáýš çĥöîçé ĥéŕé šţöþš ${asker}'š ǫûéšţîöñ öñ éṽéŕý öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮While your setting for “‬${action}‮” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops ‬${asker}‮’s question on every one, so those you already allowed then go with no question. ‬${asker}‮ keeps it, not Infinitary.‬`;
+        return `‮While “‬${action}‮” is Asks you, Infinitary asks before each one you have not allowed. An Always choice here stops ‬${asker}‮'s question on every one.‬`;
     }
-    return `While your setting for “${action}” is Asks you, Infinitary still asks you before each one you have not allowed another way. An Always choice here stops ${asker}’s question on every one, so those you already allowed then go with no question. ${asker} keeps it, not Infinitary.`;
+    return `While “${action}” is Asks you, Infinitary asks before each one you have not allowed. An Always choice here stops ${asker}'s question on every one.`;
   }
   function integrationsConfirmStepLine(input2) {
     const action = input2.action;
@@ -86445,11 +86445,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `之後，你的大副和船員可以用你的登入存取 Google。在他們讀取或更改他人擁有或可見的內容之前，Google 會親自詢問你；他們每次傳送訊息之前，Infinitary 都會在卡片上詢問你。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ çáñ ţĥéñ ŕéáçĥ Ĝööĝļé ŵîţĥ ýöûŕ šîĝñ-îñ. Ĝööĝļé ášķš ýöû îţšéļƒ ƀéƒöŕé ţĥéý ŕéáð öŕ çĥáñĝé ŵĥáţ öţĥéŕš öŵñ öŕ šéé, áñð Îñƒîñîţáŕý ášķš ýöû öñ á çáŕð ƀéƒöŕé éáçĥ ɱéššáĝé ţĥéý šéñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ çáñ ţĥéñ ŕéáçĥ Ĝööĝļé ŵîţĥ ýöûŕ šîĝñ-îñ. Ĝööĝļé áñð Îñƒîñîţáŕý ášķ ýöû öñ á çáŕð ƀéƒöŕé ţĥéý çĥáñĝé áñýţĥîñĝ öŕ šéñð á ɱéššáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.‬`;
+        return `‮Your brain and crew can then reach Google with your sign-in. Google and Infinitary ask you on a card before they change anything or send a message.‬`;
     }
-    return `Your brain and your crew can then reach Google with your sign-in. Google asks you itself before they read or change what others own or see, and Infinitary asks you on a card before each message they send.`;
+    return `Your brain and crew can then reach Google with your sign-in. Google and Infinitary ask you on a card before they change anything or send a message.`;
   }
   function integrationsConnectOfferButton() {
     switch (currentLanguage()) {
@@ -86712,11 +86712,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 的 Gmail、日曆和雲端硬碟伺服器只接受標記為 AI 代理使用的用戶端。在 Google Cloud 中開啟你的用戶端，勾選「Use this client for an AI-powered agent」並儲存。你回來時，Infinitary 會再次檢查。`;
       case "en-XA":
-        return `[Ĝööĝļé'š Ĝɱáîļ, Çáļéñðáŕ áñð Ðŕîṽé šéŕṽéŕš öñļý ţáķé á çļîéñţ ɱáŕķéð ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ. Öþéñ ýöûŕ çļîéñţ îñ Ĝööĝļé Çļöûð, ţîçķ “Ûšé ţĥîš çļîéñţ ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ” áñð šáṽé. Îñƒîñîţáŕý çĥéçķš áĝáîñ ŵĥéñ ýöû çöɱé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé áççéþţš öñļý áñ ÅÎ-þöŵéŕéð áĝéñţ çļîéñţ. Îñ Ĝööĝļé Çļöûð, ţîçķ "Ûšé ţĥîš çļîéñţ ƒöŕ áñ ÅÎ-þöŵéŕéð áĝéñţ" áñð šáṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google's Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.‬`;
+        return `‮Google accepts only an AI-powered agent client. In Google Cloud, tick "Use this client for an AI-powered agent" and save.‬`;
     }
-    return `Google's Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.`;
+    return `Google accepts only an AI-powered agent client. In Google Cloud, tick "Use this client for an AI-powered agent" and save.`;
   }
   function integrationsGoogleBlocked() {
     switch (currentLanguage()) {
@@ -86778,11 +86778,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件和試算表。你的登入會保留。移除它，或請你的組織允許它們。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñöñé öƒ Ĝööĝļé'š ṀÇÞ šéŕṽéŕš, šö Ĝɱáîļ, Çáļéñðáŕ, Ðŕîṽé, Ðöçš áñð Šĥééţš áŕé ñöţ ŕéáçĥéð. Ýöûŕ šîĝñ-îñ îš ķéþţ. Ŕéɱöṽé îţ, öŕ ášķ ýöûŕ öŕĝáñîžáţîöñ ţö áļļöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñö Ĝööĝļé ṀÇÞ šéŕṽéŕš, šö Ĝɱáîļ, Çáļéñðáŕ, Ðŕîṽé, Ðöçš áñð Šĥééţš áŕé öûţ öƒ ŕéáçĥ. Ŕéɱöṽé ýöûŕ šîĝñ-îñ öŕ ášķ ýöûŕ öŕĝáñîžáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.‬`;
+        return `‮Your organization's policy allows no Google MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are out of reach. Remove your sign-in or ask your organization.‬`;
     }
-    return `Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.`;
+    return `Your organization's policy allows no Google MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are out of reach. Remove your sign-in or ask your organization.`;
   }
   function integrationsGoogleChecking() {
     switch (currentLanguage()) {
@@ -88025,11 +88025,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Google 要求每個人為 Infinitary 這樣的應用程式建立自己的連線，稱為用戶端。在一個 Google 頁面上大約兩分鐘即可完成，而且只有你的 Google 帳號能使用它。`;
       case "en-XA":
-        return `[Ĝööĝļé ĥáš éáçĥ þéŕšöñ ɱáķé ţĥéîŕ öŵñ çöññéçţîöñ, çáļļéð á çļîéñţ, ƒöŕ áñ áþþ ļîķé Îñƒîñîţáŕý. Îţ ţáķéš áƀöûţ ţŵö ɱîñûţéš öñ öñé Ĝööĝļé þáĝé, áñð öñļý ýöûŕ Ĝööĝļé áççöûñţ çáñ ûšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝööĝļé ĥáš éáçĥ þéŕšöñ ɱáķé ţĥéîŕ öŵñ çļîéñţ ƒöŕ áñ áþþ ļîķé Îñƒîñîţáŕý. Îţ ţáķéš ţŵö ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Google has each person make their own connection, called a client, for an app like Infinitary. It takes about two minutes on one Google page, and only your Google account can use it.‬`;
+        return `‮Google has each person make their own client for an app like Infinitary. It takes two minutes.‬`;
     }
-    return `Google has each person make their own connection, called a client, for an app like Infinitary. It takes about two minutes on one Google page, and only your Google account can use it.`;
+    return `Google has each person make their own client for an app like Infinitary. It takes two minutes.`;
   }
   function integrationsGoogleSetupOpenPage() {
     switch (currentLanguage()) {
@@ -89317,11 +89317,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織的政策只透過 localhost 或 127.0.0.1、連接埠 1024 到 65535 連線這台電腦上的 MCP 伺服器，所以這個伺服器不會啟動。請移除它，或用這樣的位址重新加入。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý ŕéáçĥéš áñ ṀÇÞ šéŕṽéŕ öñ ţĥîš çöɱþûţéŕ öñļý áţ ļöçáļĥöšţ öŕ 127.0.0.1, ŵîţĥ á þöŕţ ƒŕöɱ 1024 ţö 65535, šö ţĥîš öñé ðöéš ñöţ šţáŕţ. Ŕéɱöṽé îţ, öŕ áðð îţ áĝáîñ áţ šûçĥ áñ áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš áñ ṀÇÞ šéŕṽéŕ ĥéŕé öñļý áţ ļöçáļĥöšţ öŕ 127.0.0.1, þöŕţ 1024 ţö 65535. Ţĥîš öñé ðöéš ñöţ šţáŕţ. Ŕéɱöṽé îţ, öŕ áðð îţ áţ šûçĥ áñ áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535, so this one does not start. Remove it, or add it again at such an address.‬`;
+        return `‮Your organization's policy allows an MCP server here only at localhost or 127.0.0.1, port 1024 to 65535. This one does not start. Remove it, or add it at such an address.‬`;
     }
-    return `Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535, so this one does not start. Remove it, or add it again at such an address.`;
+    return `Your organization's policy allows an MCP server here only at localhost or 127.0.0.1, port 1024 to 65535. This one does not start. Remove it, or add it at such an address.`;
   }
   function integrationsMcpLoopbackRule() {
     switch (currentLanguage()) {
@@ -89350,11 +89350,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的組織的政策只透過 localhost 或 127.0.0.1 連線這台電腦上的 MCP 伺服器，而且位址裡要寫明 1024 到 65535 之間的連接埠。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý ŕéáçĥéš áñ ṀÇÞ šéŕṽéŕ öñ ţĥîš çöɱþûţéŕ öñļý áţ ļöçáļĥöšţ öŕ 127.0.0.1, ŵîţĥ á þöŕţ ƒŕöɱ 1024 ţö 65535 ŵŕîţţéñ îñ ţĥé áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ áļļöŵš áñ ṀÇÞ šéŕṽéŕ ĥéŕé öñļý áţ ļöçáļĥöšţ öŕ 127.0.0.1, ŵîţĥ á þöŕţ ƒŕöɱ 1024 ţö 65535. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.‬`;
+        return `‮Your organization allows an MCP server here only at localhost or 127.0.0.1, with a port from 1024 to 65535.‬`;
     }
-    return `Your organization's policy reaches an MCP server on this computer only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.`;
+    return `Your organization allows an MCP server here only at localhost or 127.0.0.1, with a port from 1024 to 65535.`;
   }
   function integrationsMcpLoopbackSignIn(input2) {
     const host = input2.host;
@@ -89384,11 +89384,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `伺服器在 ${host} 的登入位於這台電腦上，你的組織的政策只透過 localhost 或 127.0.0.1 連線它，而且位址裡要寫明 1024 到 65535 之間的連接埠。`;
       case "en-XA":
-        return `[Ţĥé šéŕṽéŕ'š šîĝñ-îñ áţ ${host} îš öñ ţĥîš çöɱþûţéŕ, áñð ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý ŕéáçĥéš îţ öñļý áţ ļöçáļĥöšţ öŕ 127.0.0.1, ŵîţĥ á þöŕţ ƒŕöɱ 1024 ţö 65535 ŵŕîţţéñ îñ ţĥé áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ţĥé šéŕṽéŕ'š šîĝñ-îñ áţ ${host} öñļý áţ ļöçáļĥöšţ öŕ 127.0.0.1, ŵîţĥ á þöŕţ ƒŕöɱ 1024 ţö 65535. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The server's sign-in at ‬${host}‮ is on this computer, and your organization's policy reaches it only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.‬`;
+        return `‮Your organization's policy allows the server's sign-in at ‬${host}‮ only at localhost or 127.0.0.1, with a port from 1024 to 65535.‬`;
     }
-    return `The server's sign-in at ${host} is on this computer, and your organization's policy reaches it only at localhost or 127.0.0.1, with a port from 1024 to 65535 written in the address.`;
+    return `Your organization's policy allows the server's sign-in at ${host} only at localhost or 127.0.0.1, with a port from 1024 to 65535.`;
   }
   function integrationsMcpNameTooLong(input2) {
     const max = input2.max;
@@ -89485,11 +89485,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 不允許 Infinitary 自行註冊來登入。請在那裡註冊你自己的 App，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。`;
       case "en-XA":
-        return `[${name} ðöéš ñöţ ļéţ Îñƒîñîţáŕý ŕéĝîšţéŕ îţšéļƒ ţö šîĝñ îñ. Ŕéĝîšţéŕ áñ áþþ öƒ ýöûŕ öŵñ ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ “Ûšé áñ áþþ öƒ ýöûŕ öŵñ” îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ðöéš ñöţ ļéţ Îñƒîñîţáŕý ŕéĝîšţéŕ ţö šîĝñ îñ. Ŕéĝîšţéŕ ýöûŕ öŵñ áþþ ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ "Ûšé áñ áþþ öƒ ýöûŕ öŵñ". ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ does not let Infinitary register itself to sign in. Register an app of your own there, then connect with its ID under “Use an app of your own” in the MCP server form.‬`;
+        return `${name}‮ does not let Infinitary register to sign in. Register your own app there, then connect with its ID under "Use an app of your own".‬`;
     }
-    return `${name} does not let Infinitary register itself to sign in. Register an app of your own there, then connect with its ID under “Use an app of your own” in the MCP server form.`;
+    return `${name} does not let Infinitary register to sign in. Register your own app there, then connect with its ID under "Use an app of your own".`;
   }
   function integrationsMcpOfferBody(input2) {
     const name = input2.name;
@@ -89750,11 +89750,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `適用於不允許 App 自行註冊的伺服器。在那裡用這個返回位址註冊一個 App，然後輸入它的 ID，有用戶端密碼的話也一併輸入。Infinitary 會把用戶端密碼保存在機密中。`;
       case "en-XA":
-        return `[Ƒöŕ á šéŕṽéŕ ţĥáţ ļéţš ñö áþþ ŕéĝîšţéŕ îţšéļƒ. Ŕéĝîšţéŕ áñ áþþ ţĥéŕé ŵîţĥ ţĥîš ŕéţûŕñ áððŕéšš, ţĥéñ éñţéŕ îţš ÎÐ, áñð îţš šéçŕéţ îƒ îţ ĥáš öñé. Îñƒîñîţáŕý ķééþš ţĥé šéçŕéţ îñ Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéĝîšţéŕ áñ áþþ öñ ţĥîš šéŕṽéŕ ŵîţĥ ţĥîš ŕéţûŕñ áððŕéšš, ţĥéñ éñţéŕ îţš ÎÐ áñð šéçŕéţ. Îñƒîñîţáŕý ķééþš ţĥé šéçŕéţ îñ Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮For a server that lets no app register itself. Register an app there with this return address, then enter its ID, and its secret if it has one. Infinitary keeps the secret in Secrets.‬`;
+        return `‮Register an app on this server with this return address, then enter its ID and secret. Infinitary keeps the secret in Secrets.‬`;
     }
-    return `For a server that lets no app register itself. Register an app there with this return address, then enter its ID, and its secret if it has one. Infinitary keeps the secret in Secrets.`;
+    return `Register an app on this server with this return address, then enter its ID and secret. Infinitary keeps the secret in Secrets.`;
   }
   function integrationsMcpOwnAppId() {
     switch (currentLanguage()) {
@@ -90019,11 +90019,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 沒有允許 Infinitary 自行註冊來登入（狀態 ${status}）。它可能需要你自己的 App：請在那裡註冊一個，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。`;
       case "en-XA":
-        return `[${name} ðîð ñöţ ļéţ Îñƒîñîţáŕý ŕéĝîšţéŕ îţšéļƒ ţö šîĝñ îñ (šţáţûš ${status}). Îţ ɱáý ñééð áñ áþþ öƒ ýöûŕ öŵñ: ŕéĝîšţéŕ öñé ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ “Ûšé áñ áþþ öƒ ýöûŕ öŵñ” îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ŕéƒûšéð Îñƒîñîţáŕý'š ŕéĝîšţŕáţîöñ (šţáţûš ${status}). Ŕéĝîšţéŕ ýöûŕ öŵñ áþþ ţĥéŕé, ţĥéñ çöññéçţ ŵîţĥ îţš ÎÐ ûñðéŕ "Ûšé áñ áþþ öƒ ýöûŕ öŵñ" îñ ţĥé ṀÇÞ šéŕṽéŕ ƒöŕɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ did not let Infinitary register itself to sign in (status ‬${status}‮). It may need an app of your own: register one there, then connect with its ID under “Use an app of your own” in the MCP server form.‬`;
+        return `${name}‮ refused Infinitary's registration (status ‬${status}‮). Register your own app there, then connect with its ID under "Use an app of your own" in the MCP server form.‬`;
     }
-    return `${name} did not let Infinitary register itself to sign in (status ${status}). It may need an app of your own: register one there, then connect with its ID under “Use an app of your own” in the MCP server form.`;
+    return `${name} refused Infinitary's registration (status ${status}). Register your own app there, then connect with its ID under "Use an app of your own" in the MCP server form.`;
   }
   function integrationsMcpRenewOperation(input2) {
     const name = input2.name;
@@ -90425,11 +90425,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Windows 不會直接啟動 ${file}：請在它前面寫上執行它的程式，例如 JavaScript 檔案用 node.exe，Python 檔案用 python.exe。`;
       case "en-XA":
-        return `[Ŵîñðöŵš ðöéš ñöţ šţáŕţ ${file} ƀý îţšéļƒ: þûţ ţĥé þŕöĝŕáɱ ţĥáţ ŕûñš îţ îñ ƒŕöñţ öƒ îţ, šûçĥ áš ñöðé.éẋé ƒöŕ á ĴáṽáŠçŕîþţ ƒîļé öŕ þýţĥöñ.éẋé ƒöŕ á Þýţĥöñ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵîñðöŵš ðöéš ñöţ šţáŕţ ${file} ƀý îţšéļƒ. Þûţ ţĥé þŕöĝŕáɱ ţĥáţ ŕûñš îţ îñ ƒŕöñţ öƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Windows does not start ‬${file}‮ by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.‬`;
+        return `‮Windows does not start ‬${file}‮ by itself. Put the program that runs it in front of it.‬`;
     }
-    return `Windows does not start ${file} by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.`;
+    return `Windows does not start ${file} by itself. Put the program that runs it in front of it.`;
   }
   function integrationsPlaceChanges(input2) {
     const project = input2.project;
@@ -91261,11 +91261,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果用的是 Slack 頁面建立的應用程式，請留空。如果用的是你已有的應用程式，請貼上它的 OAuth & Permissions 頁面上的 User Token Scopes，登入時就只要求這些。該應用程式還需要 Redirect URL ${address}，並開啟它的 MCP 伺服器。`;
       case "en-XA":
-        return `[Ļéáṽé ţĥîš éɱþţý ƒöŕ ţĥé áþþ Šļáçķ'š þáĝé ɱáķéš. Ƒöŕ áñ áþþ ýöû áļŕéáðý ĥáṽé, þášţé ţĥé Ûšéŕ Ţöķéñ Šçöþéš ƒŕöɱ îţš ÖÅûţĥ & Þéŕɱîššîöñš þáĝé, áñð ţĥé šîĝñ-îñ ášķš öñļý ƒöŕ ţĥöšé. Ţĥáţ áþþ áļšö ñééðš ţĥé Ŕéðîŕéçţ ÛŔĻ ${address} áñð îţš ṀÇÞ šéŕṽéŕ ţûŕñéð öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ļéáṽé éɱþţý ţö ûšé ţĥé áþþ Šļáçķ'š þáĝé ɱáķéš. Ƒöŕ ýöûŕ öŵñ áþþ, þášţé îţš Ûšéŕ Ţöķéñ Šçöþéš. Îţ ñééðš ţĥé Ŕéðîŕéçţ ÛŔĻ ${address} áñð ṀÇÞ šéŕṽéŕ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Leave this empty for the app Slack's page makes. For an app you already have, paste the User Token Scopes from its OAuth & Permissions page, and the sign-in asks only for those. That app also needs the Redirect URL ‬${address}‮ and its MCP server turned on.‬`;
+        return `‮Leave empty to use the app Slack's page makes. For your own app, paste its User Token Scopes. It needs the Redirect URL ‬${address}‮ and MCP server on.‬`;
     }
-    return `Leave this empty for the app Slack's page makes. For an app you already have, paste the User Token Scopes from its OAuth & Permissions page, and the sign-in asks only for those. That app also needs the Redirect URL ${address} and its MCP server turned on.`;
+    return `Leave empty to use the app Slack's page makes. For your own app, paste its User Token Scopes. It needs the Redirect URL ${address} and MCP server on.`;
   }
   function integrationsSlackSetupScopesNone() {
     switch (currentLanguage()) {
@@ -91526,11 +91526,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${name} 透過你在 X 開發者控制台上建立的 X 應用程式連線，費用從你自己的 X 點數中支付。之後它的工具會在卡片上詢問你，直到你選擇一律允許。`;
       case "en-XA":
-        return `[${name} çöññéçţš ţĥŕöûĝĥ áñ Ẋ áþþ ýöû ɱáķé öñ Ẋ'š ðéṽéļöþéŕ çöñšöļé, þáîð ƒŕöɱ ýöûŕ öŵñ Ẋ çŕéðîţš. Îţš ţööļš ţĥéñ ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} çöññéçţš ţĥŕöûĝĥ áñ Ẋ áþþ ýöû ɱáķé öñ Ẋ'š ðéṽéļöþéŕ çöñšöļé, þáîð ƒŕöɱ ýöûŕ öŵñ Ẋ çŕéðîţš. Îţš ţööļš ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ connects through an X app you make on X's developer console, paid from your own X credits. Its tools then ask you on a card until you choose Always allow.‬`;
+        return `${name}‮ connects through an X app you make on X's developer console, paid from your own X credits. Its tools ask you on a card until you choose Always allow.‬`;
     }
-    return `${name} connects through an X app you make on X's developer console, paid from your own X credits. Its tools then ask you on a card until you choose Always allow.`;
+    return `${name} connects through an X app you make on X's developer console, paid from your own X credits. Its tools ask you on a card until you choose Always allow.`;
   }
   function integrationsXOfferOpen() {
     switch (currentLanguage()) {
@@ -91890,11 +91890,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `X 的自動化規則適用：回覆只能發給提及或引用你的貼文，不經你點擊就發文的帳號需要 X 的 Automated 標籤。`;
       case "en-XA":
-        return `[Ẋ'š áûţöɱáţîöñ ŕûļéš áþþļý: á ŕéþļý ĝöéš öñļý ţö á þöšţ ţĥáţ ɱéñţîöñš öŕ ǫûöţéš ýöû, áñð áñ áççöûñţ ţĥáţ þöšţš ŵîţĥöûţ ýöûŕ çļîçķ ñééðš Ẋ'š Åûţöɱáţéð ļáƀéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ŕéþļý ĝöéš öñļý ţö á þöšţ ţĥáţ ɱéñţîöñš öŕ ǫûöţéš ýöû. Åñ áççöûñţ þöšţîñĝ ŵîţĥöûţ ýöûŕ çļîçķ ñééðš Ẋ'š Åûţöɱáţéð ļáƀéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮X's automation rules apply: a reply goes only to a post that mentions or quotes you, and an account that posts without your click needs X's Automated label.‬`;
+        return `‮A reply goes only to a post that mentions or quotes you. An account posting without your click needs X's Automated label.‬`;
     }
-    return `X's automation rules apply: a reply goes only to a post that mentions or quotes you, and an account that posts without your click needs X's Automated label.`;
+    return `A reply goes only to a post that mentions or quotes you. An account posting without your click needs X's Automated label.`;
   }
   function integrationsXSetupSecretHint() {
     switch (currentLanguage()) {
@@ -91956,11 +91956,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員只能使用 Infinitary 列出的 X 工具：搜尋、讀取貼文和提及、發文和回覆。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ áñð ýöûŕ çŕéŵ ŕéáçĥ öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ þöšţš áñð ɱéñţîöñš, þöšţîñĝ áñð ŕéþļýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ ûšé öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ, þöšţîñĝ áñð ŕéþļýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.‬`;
+        return `‮Your brain and crew use only the X tools Infinitary lists: search, reading, posting and replying.‬`;
     }
-    return `Your brain and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.`;
+    return `Your brain and crew use only the X tools Infinitary lists: search, reading, posting and replying.`;
   }
   function integrationsXSetupStepApp() {
     switch (currentLanguage()) {
@@ -91989,11 +91989,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在應用程式的登入設定中選擇 Native App，給它 Read and write 權限，並把它的返回位址設為這個：`;
       case "en-XA":
-        return `[Îñ ţĥé áþþ'š šîĝñ-îñ šéţţîñĝš, çĥööšé Ñáţîṽé Åþþ, ĝîṽé îţ Ŕéáð áñð ŵŕîţé áççéšš, áñð šéţ îţš çáļļƀáçķ áððŕéšš ţö ţĥîš öñé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ ţĥé áþþ'š šîĝñ-îñ šéţţîñĝš, çĥööšé Ñáţîṽé Åþþ, ĝîṽé îţ Ŕéáð áñð ŵŕîţé áççéšš, áñð šéţ ţĥîš çáļļƀáçķ áððŕéšš: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In the app's sign-in settings, choose Native App, give it Read and write access, and set its callback address to this one:‬`;
+        return `‮In the app's sign-in settings, choose Native App, give it Read and write access, and set this callback address:‬`;
     }
-    return `In the app's sign-in settings, choose Native App, give it Read and write access, and set its callback address to this one:`;
+    return `In the app's sign-in settings, choose Native App, give it Read and write access, and set this callback address:`;
   }
   function integrationsXSetupStepConnect() {
     switch (currentLanguage()) {
@@ -92088,11 +92088,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在控制台購買點數。X 依自己的價格對每次呼叫收費，例如讀取一則貼文 0.005 美元、發文 0.015 美元、發帶連結的貼文 0.20 美元，點數用完時這裡的 X 那一列會提示。`;
       case "en-XA":
-        return `[Ɓûý çŕéðîţš öñ ţĥé çöñšöļé. Ẋ çĥáŕĝéš éáçĥ çáļļ áţ îţš öŵñ þŕîçéš, šûçĥ áš $0.005 ţö ŕéáð á þöšţ, $0.015 ţö þöšţ áñð $0.20 ţö þöšţ ŵîţĥ á ļîñķ, áñð ţĥé Ẋ ŕöŵ ĥéŕé šáýš ŵĥéñ ţĥé çŕéðîţš ŕûñ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓûý çŕéðîţš öñ ţĥé çöñšöļé. Ẋ çĥáŕĝéš éáçĥ çáļļ, ƒŕöɱ $0.005 ţö ŕéáð á þöšţ ţö $0.20 ţö þöšţ ŵîţĥ á ļîñķ. Ţĥé Ẋ ŕöŵ šáýš ŵĥéñ çŕéðîţš ŕûñ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Buy credits on the console. X charges each call at its own prices, such as $0.005 to read a post, $0.015 to post and $0.20 to post with a link, and the X row here says when the credits run out.‬`;
+        return `‮Buy credits on the console. X charges each call, from $0.005 to read a post to $0.20 to post with a link. The X row says when credits run out.‬`;
     }
-    return `Buy credits on the console. X charges each call at its own prices, such as $0.005 to read a post, $0.015 to post and $0.20 to post with a link, and the X row here says when the credits run out.`;
+    return `Buy credits on the console. X charges each call, from $0.005 to read a post to $0.20 to post with a link. The X row says when credits run out.`;
   }
   function integrationsXSetupStepPage() {
     switch (currentLanguage()) {
@@ -92253,11 +92253,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的合併正在等待：檢查還沒有全部通過。你的核准會保留。如果修正改變了內容，除非任務會自行合併，否則船員會再問你一次；如果沒有改變，檢查通過後就會合併。`;
       case "en-XA":
-        return `[Ýöûŕ ɱéŕĝé ŵáîţš: ţĥé çĥéçķš ĥáṽé ñöţ áļļ þáššéð. Ýöûŕ áþþŕöṽáļ îš ķéþţ. Îƒ á ƒîẋ çĥáñĝéš ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ; öţĥéŕŵîšé ţĥé ɱéŕĝé ŕûñš ŵĥéñ îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ɱéŕĝé ŵáîţš ƒöŕ ţĥé çĥéçķš ţö þášš. Ýöûŕ áþþŕöṽáļ îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.‬`;
+        return `‮Your merge waits for the checks to pass. Your approval is kept.‬`;
     }
-    return `Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.`;
+    return `Your merge waits for the checks to pass. Your approval is kept.`;
   }
   function keptChecksFailed() {
     switch (currentLanguage()) {
@@ -92286,11 +92286,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的合併正在等待修正：檢查未通過。修正會產生新版本並重新檢查：如果修正改變了內容，除非任務會自行合併，否則船員會用新卡片再問你一次；如果沒有改變，檢查通過後就會合併。`;
       case "en-XA":
-        return `[Ýöûŕ ɱéŕĝé ŵáîţš ƒöŕ á ƒîẋ: îţš çĥéçķš ƒáîļéð. Å ƒîẋ ƀŕîñĝš á ñéŵ ṽéŕšîöñ ŵîţĥ ƒŕéšĥ çĥéçķš: ŵĥéñ îţ çĥáñĝéð ţĥé ŵöŕķ, îţš çŕéŵɱáţé ášķš ýöû áĝáîñ öñ á ñéŵ çáŕð, ûñļéšš ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ; öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé ţĥéý þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ɱéŕĝé ŵáîţš ƒöŕ á ƒîẋ: îţš çĥéçķš ƒáîļéð. Îƒ ţĥé ƒîẋ çĥáñĝéð ţĥé ŵöŕķ, ýöû áŕé ášķéð áĝáîñ öñ á ñéŵ çáŕð. Öţĥéŕŵîšé ýöûŕ ɱéŕĝé ŕûñš öñçé çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.‬`;
+        return `‮Your merge waits for a fix: its checks failed. If the fix changed the work, you are asked again on a new card. Otherwise your merge runs once checks pass.‬`;
     }
-    return `Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.`;
+    return `Your merge waits for a fix: its checks failed. If the fix changed the work, you are asked again on a new card. Otherwise your merge runs once checks pass.`;
   }
   function keptConflict() {
     switch (currentLanguage()) {
@@ -92653,11 +92653,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還不能合併：負責的船員無法判斷最後一次變更是否保留了你核准的內容，所以另一位船員正在檢查。你的合併會保留，若檢查確認內容仍是你核准的樣子就會執行。`;
       case "en-XA":
-        return `[Çáññöţ ɱéŕĝé ýéţ: îţš çŕéŵɱáţé çöûļð ñöţ ţéļļ ŵĥéţĥéŕ îţš ļášţ çĥáñĝé ķéþţ ţĥé ŵöŕķ ýöû áþþŕöṽéð, šö áñöţĥéŕ çŕéŵɱáţé îš çĥéçķîñĝ. Ýöûŕ ɱéŕĝé îš ķéþţ áñð ŕûñš îƒ ţĥáţ çĥéçķ ƒîñðš ţĥé ŵöŕķ îš šţîļļ ŵĥáţ ýöû áþþŕöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çáññöţ ɱéŕĝé ýéţ: áñöţĥéŕ çŕéŵɱáţé çĥéçķš ţĥé ļášţ çĥáñĝé ķéþţ ţĥé ŵöŕķ ýöû áþþŕöṽéð. Ýöûŕ ɱéŕĝé ŕûñš îƒ îţ ðîð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Cannot merge yet: its crewmate could not tell whether its last change kept the work you approved, so another crewmate is checking. Your merge is kept and runs if that check finds the work is still what you approved.‬`;
+        return `‮Cannot merge yet: another crewmate checks the last change kept the work you approved. Your merge runs if it did.‬`;
     }
-    return `Cannot merge yet: its crewmate could not tell whether its last change kept the work you approved, so another crewmate is checking. Your merge is kept and runs if that check finds the work is still what you approved.`;
+    return `Cannot merge yet: another crewmate checks the last change kept the work you approved. Your merge runs if it did.`;
   }
   function keptGuidance() {
     switch (currentLanguage()) {
@@ -92854,11 +92854,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `正在等待批次檢查：這個版本會和你其他已核准的變更一起合併，合成一個批次 pull request。你的合併會保留。檢查通過後，Infinitary 就會合併這個批次。`;
       case "en-XA":
-        return `[Ŵáîţîñĝ ƒöŕ ţĥé ƀáţçĥ çĥéçķ: ţĥîš ṽéŕšîöñ ɱéŕĝéš ŵîţĥ ýöûŕ öţĥéŕ áþþŕöṽéð çĥáñĝéš, áš öñé ƀáţçĥ þûļļ ŕéǫûéšţ. Ýöûŕ ɱéŕĝé îš ķéþţ. Ţĥé áþþ ɱéŕĝéš ţĥé ƀáţçĥ áƒţéŕ îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ƀáţçĥ çĥéçķ: ţĥîš ṽéŕšîöñ ɱéŕĝéš ŵîţĥ ýöûŕ öţĥéŕ áþþŕöṽéð çĥáñĝéš áš öñé ƀáţçĥ þûļļ ŕéǫûéšţ. Ýöûŕ ɱéŕĝé îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.‬`;
+        return `‮Waiting for the batch check: this version merges with your other approved changes as one batch pull request. Your merge is kept.‬`;
     }
-    return `Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.`;
+    return `Waiting for the batch check: this version merges with your other approved changes as one batch pull request. Your merge is kept.`;
   }
   function keptRefused(input2) {
     const place = input2.place;
@@ -92987,11 +92987,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你核准的變更等待合併時需要修正，所以在它的船員原本工作的級別開始了一段新的船員對話。`;
       case "en-XA":
-        return `[Å ƒîẋ ŵáš ñééðéð ŵĥîļé ýöûŕ áþþŕöṽéð çĥáñĝé ŵáîţéð ţö ɱéŕĝé, šö á ñéŵ çŕéŵɱáţé çöñṽéŕšáţîöñ šţáŕţéð öñ îţ áţ ţĥé ļéṽéļ îţš çŕéŵɱáţé ŵöŕķéð áţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áþþŕöṽéð çĥáñĝé ñééðéð á ƒîẋ, šö á ñéŵ çŕéŵɱáţé çöñṽéŕšáţîöñ šţáŕţéð öñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A fix was needed while your approved change waited to merge, so a new crewmate conversation started on it at the level its crewmate worked at.‬`;
+        return `‮Your approved change needed a fix, so a new crewmate conversation started on it.‬`;
     }
-    return `A fix was needed while your approved change waited to merge, so a new crewmate conversation started on it at the level its crewmate worked at.`;
+    return `Your approved change needed a fix, so a new crewmate conversation started on it.`;
   }
   function keptRepairOpenedNormal() {
     switch (currentLanguage()) {
@@ -93020,11 +93020,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你核准的變更等待合併時需要修正，所以在「普通」級別開始了一段新的船員對話。`;
       case "en-XA":
-        return `[Å ƒîẋ ŵáš ñééðéð ŵĥîļé ýöûŕ áþþŕöṽéð çĥáñĝé ŵáîţéð ţö ɱéŕĝé, šö á ñéŵ çŕéŵɱáţé çöñṽéŕšáţîöñ šţáŕţéð öñ îţ áţ ţĥé Ñöŕɱáļ ļéṽéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ áþþŕöṽéð çĥáñĝé ñééðéð á ƒîẋ, šö á ñéŵ çŕéŵɱáţé çöñṽéŕšáţîöñ šţáŕţéð öñ îţ áţ ţĥé Ñöŕɱáļ ļéṽéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A fix was needed while your approved change waited to merge, so a new crewmate conversation started on it at the Normal level.‬`;
+        return `‮Your approved change needed a fix, so a new crewmate conversation started on it at the Normal level.‬`;
     }
-    return `A fix was needed while your approved change waited to merge, so a new crewmate conversation started on it at the Normal level.`;
+    return `Your approved change needed a fix, so a new crewmate conversation started on it at the Normal level.`;
   }
   function keptRestingEnded() {
     switch (currentLanguage()) {
@@ -96782,11 +96782,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${who} 要求修改這個 pull request。你的船員會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。`;
       case "en-XA":
-        return `[${who} ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ çŕéŵ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ îţ áñšŵéŕ ŕéṽîéŵ çöɱɱéñţš öñ îţš öŵñ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${who} ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ çŕéŵ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ îţ áñšŵéŕ çöɱɱéñţš îţšéļƒ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${who}‮ asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.‬`;
+        return `${who}‮ asked for changes on the pull request. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks.‬`;
     }
-    return `${who} asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.`;
+    return `${who} asked for changes on the pull request. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks.`;
   }
   function mergeReviewChangesRunbookUnnamed() {
     switch (currentLanguage()) {
@@ -96815,11 +96815,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `一位審查者要求修改這個 pull request。你的船員會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。`;
       case "en-XA":
-        return `[Å ŕéṽîéŵéŕ ášķéð ƒöŕ çĥáñĝéš öñ ţĥé þûļļ ŕéǫûéšţ. Ýöûŕ çŕéŵ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ îţ áñšŵéŕ ŕéṽîéŵ çöɱɱéñţš öñ îţš öŵñ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ŕéṽîéŵéŕ ášķéð ƒöŕ çĥáñĝéš. Ýöûŕ çŕéŵ ŵáîţš ƒöŕ ýöûŕ ŵöŕð. Ţö ļéţ îţ áñšŵéŕ çöɱɱéñţš îţšéļƒ, ţûŕñ öñ Þûļļ ŕéǫûéšţ çöɱɱéñţš îñ Šéţţîñĝš, Ŕûñƀööķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.‬`;
+        return `‮A reviewer asked for changes. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks.‬`;
     }
-    return `A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.`;
+    return `A reviewer asked for changes. Your crew waits for your word. To let it answer comments itself, turn on Pull request comments in Settings, Runbooks.`;
   }
   function mergeSentForReview(input2) {
     const change = input2.change;
@@ -97740,11 +97740,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 是這個等級上另一家供應商的模型，剩餘額度只有 ${floor}% 或更少，所以審查留在建置者的供應商。`;
       case "en-XA":
-        return `[${model}, ţĥé öţĥéŕ þŕöṽîðéŕ'š ɱöðéļ áţ ţĥîš ļéṽéļ, ĥáð ${floor}% öŕ ļéšš ļéƒţ, šö ţĥé ŕéṽîéŵ šţáýéð öñ ţĥé ƀûîļðéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model}, ţĥé öţĥéŕ þŕöṽîðéŕ'š ɱöðéļ, ĥáð ${floor}% öŕ ļéšš ļéƒţ. Ţĥé ŕéṽîéŵ šţáýéð ŵîţĥ ţĥé ƀûîļðéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮, the other provider's model at this level, had ‬${floor}‮% or less left, so the review stayed on the builder's provider.‬`;
+        return `${model}‮, the other provider's model, had ‬${floor}‮% or less left. The review stayed with the builder's provider.‬`;
     }
-    return `${model}, the other provider's model at this level, had ${floor}% or less left, so the review stayed on the builder's provider.`;
+    return `${model}, the other provider's model, had ${floor}% or less left. The review stayed with the builder's provider.`;
   }
   function modelChoiceReviewKeptCredits(input2) {
     const model = input2.model;
@@ -97774,11 +97774,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 是這個等級上另一家供應商的模型，額度已用完，會使用點數，所以審查留在建置者的供應商。`;
       case "en-XA":
-        return `[${model}, ţĥé öţĥéŕ þŕöṽîðéŕ'š ɱöðéļ áţ ţĥîš ļéṽéļ, ĥáð ûšéð ûþ îţš áļļöŵáñçé áñð ŵöûļð ĥáṽé šþéñţ çŕéðîţš, šö ţĥé ŕéṽîéŵ šţáýéð öñ ţĥé ƀûîļðéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} ĥáð ûšéð ûþ îţš áļļöŵáñçé áñð ŵöûļð ĥáṽé šþéñţ çŕéðîţš, šö ţĥé ŕéṽîéŵ šţáýéð öñ ţĥé ƀûîļðéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮, the other provider's model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder's provider.‬`;
+        return `${model}‮ had used up its allowance and would have spent credits, so the review stayed on the builder's provider.‬`;
     }
-    return `${model}, the other provider's model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder's provider.`;
+    return `${model} had used up its allowance and would have spent credits, so the review stayed on the builder's provider.`;
   }
   function modelReasonReviewKept(input2) {
     const task = input2.task;
@@ -124618,11 +124618,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。在 Linux 上，.deb 或 .rpm 安裝套件會安裝這項確認；AppImage 無法安裝。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû, šö îţ öƒƒéŕš ñö Åļļöŵ, áñð ñö þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ áþþŕöṽéš šéçŕéţ ûšéš. Öñ Ļîñûẋ, ţĥé .ðéƀ öŕ .ŕþɱ þáçķáĝé îñšţáļļš ţĥáţ çöñƒîŕɱáţîöñ; áñ ÅþþÎɱáĝé çáññöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû, šö îţ öƒƒéŕš ñö Åļļöŵ, áñð ñö öţĥéŕ ðéṽîçé áþþŕöṽéš šéçŕéţ ûšéš. Öñ Ļîñûẋ, ţĥé .ðéƀ öŕ .ŕþɱ þáçķáĝé áððš ţĥáţ çöñƒîŕɱáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.‬`;
+        return `‮This computer cannot confirm it is you, so it offers no Allow, and no other device approves secret uses. On Linux, the .deb or .rpm package adds that confirmation.‬`;
     }
-    return `This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.`;
+    return `This computer cannot confirm it is you, so it offers no Allow, and no other device approves secret uses. On Linux, the .deb or .rpm package adds that confirmation.`;
   }
   function secretsApprovalCannotConfirmNoPassword() {
     switch (currentLanguage()) {
@@ -124651,11 +124651,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。你的 Windows 帳戶沒有密碼：請在 Windows 設定、帳戶、登入選項中設定一個。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû, šö îţ öƒƒéŕš ñö Åļļöŵ, áñð ñö þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ áþþŕöṽéš šéçŕéţ ûšéš. Ýöûŕ Ŵîñðöŵš áççöûñţ ĥáš ñö þáššŵöŕð: šéţ öñé îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû, šö îţ öƒƒéŕš ñö Åļļöŵ, áñð ñö öţĥéŕ ðéṽîçé áþþŕöṽéš šéçŕéţ ûšéš. Šéţ á Ŵîñðöŵš þáššŵöŕð îñ Ŵîñðöŵš Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.‬`;
+        return `‮This computer cannot confirm it is you, so it offers no Allow, and no other device approves secret uses. Set a Windows password in Windows Settings.‬`;
     }
-    return `This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.`;
+    return `This computer cannot confirm it is you, so it offers no Allow, and no other device approves secret uses. Set a Windows password in Windows Settings.`;
   }
   function secretsApprovalChanged() {
     switch (currentLanguage()) {
@@ -125558,11 +125558,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `允許會核准這次執行，以及船員理由中點名的測試（如有）；從不核准其他任何動作，例如部署或傳送內容。`;
       case "en-XA":
-        return `[Åļļöŵîñĝ áþþŕöṽéš ţĥîš ŕûñ áñð, ŵĥéñ á çŕéŵɱáţé'š ŕéášöñ ñáɱéš á ţéšţ, ţĥáţ ţéšţ; ñéṽéŕ áñýţĥîñĝ éļšé, šûçĥ áš ðéþļöýîñĝ öŕ šéñðîñĝ šöɱéţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵîñĝ áþþŕöṽéš ţĥîš ŕûñ áñð áñý ţéšţ ţĥé çŕéŵɱáţé'š ŕéášöñ ñáɱéš. Îţ ñéṽéŕ áþþŕöṽéš áñýţĥîñĝ éļšé, šûçĥ áš ðéþļöýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something.‬`;
+        return `‮Allowing approves this run and any test the crewmate's reason names. It never approves anything else, such as deploying.‬`;
     }
-    return `Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something.`;
+    return `Allowing approves this run and any test the crewmate's reason names. It never approves anything else, such as deploying.`;
   }
   function secretsApprovalNotKept() {
     switch (currentLanguage()) {
@@ -128287,11 +128287,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這次帶入會把保存的金鑰交給它的程式，所以需要你在已設定為核准使用機密的手機、Mac 或 Windows 電腦 上核准，或在大副所在的電腦上核准。沒有執行任何內容。`;
       case "en-XA":
-        return `[Ţĥîš ƀŕîñĝ ĝîṽéš á ķéþţ ķéý ţö îţš þŕöĝŕáɱ, šö îţ ñééðš ýöûŕ áþþŕöṽáļ ƒŕöɱ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ šéţ ûþ ţö áþþŕöṽé šéçŕéţ ûšéš, öŕ ƒŕöɱ ţĥé ƀŕáîñ'š çöɱþûţéŕ. Ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ƀŕîñĝ ĝîṽéš á ķéþţ ķéý ţö îţš þŕöĝŕáɱ. Åþþŕöṽé îţ ƒŕöɱ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ šéţ ûþ ţö áþþŕöṽé šéçŕéţ ûšéš, öŕ ƒŕöɱ ţĥé ƀŕáîñ'š çöɱþûţéŕ. Ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the brain's computer. Nothing ran.‬`;
+        return `‮This bring gives a kept key to its program. Approve it from a phone, Mac or Windows PC set up to approve secret uses, or from the brain's computer. Nothing ran.‬`;
     }
-    return `This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the brain's computer. Nothing ran.`;
+    return `This bring gives a kept key to its program. Approve it from a phone, Mac or Windows PC set up to approve secret uses, or from the brain's computer. Nothing ran.`;
   }
   function secretsBringCannotEmpty() {
     switch (currentLanguage()) {
@@ -129236,11 +129236,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `使用大副從之前的電腦帶來的機密，取代這台電腦上儲存的值，重設所有已儲存的權限，並保留它帶來的核准裝置。`;
       case "en-XA":
-        return `[Ûšé ţĥé Šéçŕéţš ýöûŕ ƀŕáîñ ƀŕöûĝĥţ ƒŕöɱ îţš éáŕļîéŕ çöɱþûţéŕ, ŕéþļáçé ţĥîš çöɱþûţéŕ'š šţöŕéð ṽáļûéš, ŕéšéţ áļļ šáṽéð þéŕɱîššîöñš áñð ķééþ ţĥé áþþŕöṽîñĝ ðéṽîçéš îţ ƀŕöûĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšé ţĥé Šéçŕéţš ƒŕöɱ îţš éáŕļîéŕ çöɱþûţéŕ, ŕéþļáçé ţĥîš çöɱþûţéŕ'š ṽáļûéš, ŕéšéţ šáṽéð þéŕɱîššîöñš áñð ķééþ îţš áþþŕöṽîñĝ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Use the Secrets your brain brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.‬`;
+        return `‮Use the Secrets from its earlier computer, replace this computer's values, reset saved permissions and keep its approving devices.‬`;
     }
-    return `Use the Secrets your brain brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.`;
+    return `Use the Secrets from its earlier computer, replace this computer's values, reset saved permissions and keep its approving devices.`;
   }
   function secretsMoveWaitingBody() {
     switch (currentLanguage()) {
@@ -129269,11 +129269,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的機密隨大副一起到達，已密封，只有這台電腦能開啟。它的鑰匙圈當時已鎖定或正忙，所以還沒有開啟。請在這台電腦上解鎖，然後按「再試一次」。`;
       case "en-XA":
-        return `[Ýöûŕ Šéçŕéţš çáɱé ŵîţĥ ýöûŕ ƀŕáîñ, šéáļéð šö öñļý ţĥîš çöɱþûţéŕ çáñ öþéñ ţĥéɱ. Îţš ķéýçĥáîñ ŵáš ļöçķéð öŕ ƀûšý, šö ţĥéý áŕé ñöţ öþéñ ýéţ. Ûñļöçķ îţ öñ ţĥîš çöɱþûţéŕ, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Šéçŕéţš áŕé šéáļéð ţö ţĥîš çöɱþûţéŕ. Îţš ķéýçĥáîñ ŵáš ļöçķéð öŕ ƀûšý. Ûñļöçķ îţ, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Secrets came with your brain, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.‬`;
+        return `‮Your Secrets are sealed to this computer. Its keychain was locked or busy. Unlock it, then press Try again.‬`;
     }
-    return `Your Secrets came with your brain, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.`;
+    return `Your Secrets are sealed to this computer. Its keychain was locked or busy. Unlock it, then press Try again.`;
   }
   function secretsMoveWaitingRetry() {
     switch (currentLanguage()) {
@@ -129403,11 +129403,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這台電腦上設定 Windows Hello 之前，它無法核准使用機密。請在 Windows 設定、帳戶、登入選項中設定 PIN、指紋或臉部辨識，或在 ${home} 上允許這次使用。`;
       case "en-XA":
-        return `[Ţĥîš ÞÇ çáññöţ áþþŕöṽé Šéçŕéţš ûšéš ûñţîļ Ŵîñðöŵš Ĥéļļö îš šéţ ûþ öñ îţ. Šéţ ûþ á ÞÎÑ, ƒîñĝéŕþŕîñţ öŕ ƒáçé îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš, öŕ áļļöŵ ţĥîš ûšé öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ÞÇ çáññöţ áþþŕöṽé Šéçŕéţš ûšéš ûñţîļ Ŵîñðöŵš Ĥéļļö îš šéţ ûþ îñ Ŵîñðöŵš Šéţţîñĝš. Öŕ áļļöŵ ţĥîš ûšé öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on ‬${home}‮.‬`;
+        return `‮This PC cannot approve Secrets uses until Windows Hello is set up in Windows Settings. Or allow this use on ‬${home}‮.‬`;
     }
-    return `This PC cannot approve Secrets uses until Windows Hello is set up on it. Set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options, or allow this use on ${home}.`;
+    return `This PC cannot approve Secrets uses until Windows Hello is set up in Windows Settings. Or allow this use on ${home}.`;
   }
   function secretsPcNotConfirmed() {
     switch (currentLanguage()) {
@@ -136898,11 +136898,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš ɱîššéð ŵĥîļé Îñƒîñîţáŕý îš çļöšéð öŕ ţĥé çöɱþûţéŕ šļééþš ĥáþþéñ öñçé öñ ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮Runs missed while Infinitary is closed or the computer sleeps happen once on return.‬`;
     }
-    return `If Infinitary is closed or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `Runs missed while Infinitary is closed or the computer sleeps happen once on return.`;
   }
   function settingsAutomationMissedRepeatsThere(input2) {
     const where = input2.where;
@@ -136932,11 +136932,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如果 ${where} 上的 Infinitary 已關閉或電腦正在睡眠，錯過的執行會在它恢復後合併執行一次，並註明錯過了幾次。`;
       case "en-XA":
-        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ îš ášļééþ, ţĥé ŕûñš îţ ɱîššéð ĥáþþéñ öñçé ŵĥéñ îţ ŕéţûŕñš, ŵîţĥ ĥöŵ ɱáñý îţ ɱîššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îƒ Îñƒîñîţáŕý îš çļöšéð öñ ${where} öŕ ţĥé çöɱþûţéŕ šļééþš, ɱîššéð ŕûñš ĥáþþéñ öñçé öñ ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮If Infinitary is closed on ‬${where}‮ or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.‬`;
+        return `‮If Infinitary is closed on ‬${where}‮ or the computer sleeps, missed runs happen once on return.‬`;
     }
-    return `If Infinitary is closed on ${where} or the computer is asleep, the runs it missed happen once when it returns, with how many it missed.`;
+    return `If Infinitary is closed on ${where} or the computer sleeps, missed runs happen once on return.`;
   }
   function settingsAutomationMissedTime() {
     switch (currentLanguage()) {
@@ -138561,11 +138561,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這段提示和每個事件的簡短摘要會送到你的 AI 訂閱方案，並保留在大副的對話中。其他內容都不會取得新的存取權。`;
       case "en-XA":
-        return `[Ţĥîš þŕöɱþţ áñð á šĥöŕţ šûɱɱáŕý öƒ éáçĥ éṽéñţ ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð šţáý îñ ýöûŕ ƀŕáîñ'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš ñéŵ áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þŕöɱþţ áñð á šĥöŕţ šûɱɱáŕý öƒ éáçĥ éṽéñţ ĝö ţö ýöûŕ ÅÎ šûƀšçŕîþţîöñ áñð ýöûŕ ƀŕáîñ'š çöñṽéŕšáţîöñ. Ñöţĥîñĝ éļšé ĝéţš áççéšš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This prompt and a short summary of each event go to your AI subscription and stay in your brain's conversation. Nothing else gets new access.‬`;
+        return `‮This prompt and a short summary of each event go to your AI subscription and your brain's conversation. Nothing else gets access.‬`;
     }
-    return `This prompt and a short summary of each event go to your AI subscription and stay in your brain's conversation. Nothing else gets new access.`;
+    return `This prompt and a short summary of each event go to your AI subscription and your brain's conversation. Nothing else gets access.`;
   }
   function settingsAutomationRunCatchingUp(input2) {
     const planned = input2.planned;
@@ -139955,11 +139955,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的整合在 設定 → 整合 中的「用於」沒有包含這條規則的專案，所以在「用於」包含該專案或規則移到已包含的專案之前，它不會讀取任何事件。`;
       case "en-XA":
-        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš ûñţîļ Ûšé öñ ļîšţš ţĥé þŕöĵéçţ öŕ ţĥé ŕûļé ɱöṽéš ţö á ļîšţéð öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš éẋçļûðéš ţĥîš ŕûļé'š þŕöĵéçţ, šö îţ ŕéáðš ñö éṽéñţš. Ļîšţ ţĥé þŕöĵéçţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.‬`;
+        return `‮Use on in Settings → Integrations excludes this rule's project, so it reads no events. List the project there.‬`;
     }
-    return `Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.`;
+    return `Use on in Settings → Integrations excludes this rule's project, so it reads no events. List the project there.`;
   }
   function settingsAutomationUseOnWhen() {
     switch (currentLanguage()) {
@@ -140253,11 +140253,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行，不論這台電腦在哪裡。自動化只在 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, ŵĥéŕéṽéŕ ţĥîš çöɱþûţéŕ îš. Åûţöɱáţîöñ ŕûñš öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð ţĥé çöɱþûţéŕ îš áŵáķé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, only while Infinitary is open and the computer is awake.‬`;
     }
-    return `Runs at this time in the zone you pick, wherever this computer is. Automation runs only while Infinitary is open and the computer is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, only while Infinitary is open and the computer is awake.`;
   }
   function settingsAutomationZoneNoteThere(input2) {
     const where = input2.where;
@@ -140287,11 +140287,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依你選擇的時區在這個時間執行。自動化在 ${where} 上執行，只在那裡的 Infinitary 開啟且電腦未睡眠時執行；期間錯過的執行會在它恢復後執行一次。`;
       case "en-XA":
-        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ. Åûţöɱáţîöñ ŕûñš öñ ${where}, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ ţĥéŕé áñð îţ îš áŵáķé; á ŕûñ ɱîššéð ɱéáñŵĥîļé ĥáþþéñš öñçé ŵĥéñ îţ ŕéţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñš áţ ţĥîš ţîɱé îñ ţĥé žöñé ýöû þîçķ, öñ ${where}, öñļý ŵĥîļé Îñƒîñîţáŕý îš öþéñ áñð áŵáķé ţĥéŕé. Å ɱîššéð ŕûñ ĥáþþéñš öñçé öñ ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Runs at this time in the zone you pick. Automation runs on ‬${where}‮, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.‬`;
+        return `‮Runs at this time in the zone you pick, on ‬${where}‮, only while Infinitary is open and awake there. A missed run happens once on return.‬`;
     }
-    return `Runs at this time in the zone you pick. Automation runs on ${where}, only while Infinitary is open there and it is awake; a run missed meanwhile happens once when it returns.`;
+    return `Runs at this time in the zone you pick, on ${where}, only while Infinitary is open and awake there. A missed run happens once on return.`;
   }
   function settingsAutomationZoneThisComputer(input2) {
     const zone = input2.zone;
@@ -140553,11 +140553,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依每台電腦上每則回覆的估計費用計算，以這台電腦的時間從午夜、週一或每月 1 日起算。`;
       case "en-XA":
-        return `[Çöûñţéð ƒŕöɱ ţĥé éšţîɱáţéð çöšţ öƒ éáçĥ ŕéþļý öñ éṽéŕý çöɱþûţéŕ, ƒŕöɱ ɱîðñîĝĥţ, Ṁöñðáý öŕ ţĥé 1šţ îñ ţĥîš çöɱþûţéŕ'š ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöûñţéð ƒŕöɱ éáçĥ ŕéþļý'š éšţîɱáţéð çöšţ öñ éṽéŕý çöɱþûţéŕ, ƒŕöɱ ɱîðñîĝĥţ, Ṁöñðáý öŕ ţĥé 1šţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Counted from the estimated cost of each reply on every computer, from midnight, Monday or the 1st in this computer's time.‬`;
+        return `‮Counted from each reply's estimated cost on every computer, from midnight, Monday or the 1st.‬`;
     }
-    return `Counted from the estimated cost of each reply on every computer, from midnight, Monday or the 1st in this computer's time.`;
+    return `Counted from each reply's estimated cost on every computer, from midnight, Monday or the 1st.`;
   }
   function settingsBudgetIntro() {
     switch (currentLanguage()) {
@@ -140586,11 +140586,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 讀不到這個帳號的額度。設定預算後，船員會像對待訂閱方案一樣，依你選擇的金額控制工作節奏，並在預算用完時暫停這個帳號。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕéáðš ñö áļļöŵáñçé ƒöŕ ţĥîš áççöûñţ. Å ƀûðĝéţ ļéţš ţĥé çŕéŵ þáçé îţš ŵöŕķ ţö áñ áɱöûñţ ýöû çĥööšé, áš îţ þáçéš á šûƀšçŕîþţîöñ, áñð þáûšéš ţĥé áççöûñţ öñçé ţĥé ƀûðĝéţ îš šþéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ŕéáðš ñö áļļöŵáñçé ƒöŕ ţĥîš áççöûñţ. Å ƀûðĝéţ ļéţš ţĥé çŕéŵ þáçé îţš ŵöŕķ áñð þáûšéš ţĥé áççöûñţ ŵĥéñ šþéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary reads no allowance for this account. A budget lets the crew pace its work to an amount you choose, as it paces a subscription, and pauses the account once the budget is spent.‬`;
+        return `‮Infinitary reads no allowance for this account. A budget lets the crew pace its work and pauses the account when spent.‬`;
     }
-    return `Infinitary reads no allowance for this account. A budget lets the crew pace its work to an amount you choose, as it paces a subscription, and pauses the account once the budget is spent.`;
+    return `Infinitary reads no allowance for this account. A budget lets the crew pace its work and pauses the account when spent.`;
   }
   function settingsBudgetLine(input2) {
     const spent = input2.spent;
@@ -141358,11 +141358,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由於該政策同時關閉了權限繞過和自動模式，它們在 Claude Code 的先問過你模式下工作。讀取和工作副本內的編輯會執行；其他每個操作都要在你於卡片上同意後才會執行，無論你的船員操作設定如何。`;
       case "en-XA":
-        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š ášķ-ƒîŕšţ ɱöðé, ƀéçáûšé ţĥé þöļîçý ţûŕñš öƒƒ ƀöţĥ þéŕɱîššîöñ ƀýþášš áñð áûţö ɱöðé. Ŕéáðš áñð éðîţš îñšîðé ţĥé ŵöŕķîñĝ çöþý ŕûñ; éṽéŕý öţĥéŕ áçţîöñ ŕûñš öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð, ŵĥáţéṽéŕ ýöûŕ Çŕéŵ áçţîöñš šéţţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š ášķ-ƒîŕšţ ɱöðé. Ŕéáðš áñð éðîţš îñ ţĥé ŵöŕķîñĝ çöþý ŕûñ. Éṽéŕý öţĥéŕ áçţîöñ ñééðš ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever your Crew actions setting.‬`;
+        return `‮They work in Claude Code's ask-first mode. Reads and edits in the working copy run. Every other action needs your yes on a card.‬`;
     }
-    return `They work in Claude Code's ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever your Crew actions setting.`;
+    return `They work in Claude Code's ask-first mode. Reads and edits in the working copy run. Every other action needs your yes on a card.`;
   }
   function settingsClaudePolicyCrewAuto() {
     switch (currentLanguage()) {
@@ -141391,11 +141391,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器代替 Infinitary 的審查器檢查每個操作，被它扣下的操作要在你於卡片上同意後才會執行。`;
       case "en-XA":
-        return `[Ţĥéý ŵöŕķ îñ Çļáûðé Çöðé'š áûţö ɱöðé, ƀéçáûšé ţĥé þöļîçý ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš. Çļáûðé Çöðé'š öŵñ ŕéṽîéŵéŕ çĥéçķš éáçĥ áçţîöñ îñ þļáçé öƒ Îñƒîñîţáŕý'š, áñð áñ áçţîöñ îţ ĥöļðš ŕûñš öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé þöļîçý ţûŕñš öƒƒ þéŕɱîššîöñ ƀýþášš, šö ţĥéý ûšé Çļáûðé Çöðé'š áûţö ɱöðé. Åñ áçţîöñ îţš ŕéṽîéŵéŕ ĥöļðš ñééðš ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action in place of Infinitary's, and an action it holds runs only after your yes on a card.‬`;
+        return `‮The policy turns off permission bypass, so they use Claude Code's auto mode. An action its reviewer holds needs your yes on a card.‬`;
     }
-    return `They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action in place of Infinitary's, and an action it holds runs only after your yes on a card.`;
+    return `The policy turns off permission bypass, so they use Claude Code's auto mode. An action its reviewer holds needs your yes on a card.`;
   }
   function settingsClaudePolicyFirstMate() {
     switch (currentLanguage()) {
@@ -142698,11 +142698,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當估計花費超過 ${limit}（依設定 → 用量的估計）時，任務和它底下的工作會在安全的時間點停下並問你。`;
       case "en-XA":
-        return `[Å ţášķ áñð ţĥé ŵöŕķ ûñðéŕ îţ šţöþ áţ á šáƒé þöîñţ áñð ášķ ýöû öñçé ţĥéîŕ éšţîɱáţéð šþéñð þáššéš ${limit}, áš Šéţţîñĝš → Ûšáĝé éšţîɱáţéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ţášķ áñð îţš ŵöŕķ šţöþ áñð ášķ ýöû öñçé ţĥéîŕ éšţîɱáţéð šþéñð þáššéš ${limit}. Šéţţîñĝš → Ûšáĝé šĥöŵš ţĥé éšţîɱáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A task and the work under it stop at a safe point and ask you once their estimated spend passes ‬${limit}‮, as Settings → Usage estimates it.‬`;
+        return `‮A task and its work stop and ask you once their estimated spend passes ‬${limit}‮. Settings → Usage shows the estimate.‬`;
     }
-    return `A task and the work under it stop at a safe point and ask you once their estimated spend passes ${limit}, as Settings → Usage estimates it.`;
+    return `A task and its work stop and ask you once their estimated spend passes ${limit}. Settings → Usage shows the estimate.`;
   }
   function settingsCostLimitDescriptionOff() {
     switch (currentLanguage()) {
@@ -142768,11 +142768,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當估計花費超過 ${limit}（依設定 → 用量的估計）時，任務和它底下的工作會在安全的時間點停下並問你。在過去 ${days} 天內，${tasks} 項任務中有 ${asked} 項會詢問。`;
       case "en-XA":
-        return `[Å ţášķ áñð ţĥé ŵöŕķ ûñðéŕ îţ šţöþ áţ á šáƒé þöîñţ áñð ášķ ýöû öñçé ţĥéîŕ éšţîɱáţéð šþéñð þáššéš ${limit}, áš Šéţţîñĝš → Ûšáĝé éšţîɱáţéš îţ. Îñ ţĥé ļášţ ${days} ðáýš, ${asked} öƒ ${tasks} ţášķš ŵöûļð ĥáṽé ášķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ţášķ šţöþš áñð ášķš ýöû öñçé îţš éšţîɱáţéð šþéñð þáššéš ${limit}. Îñ ţĥé ļášţ ${days} ðáýš, ${asked} öƒ ${tasks} ţášķš ŵöûļð ĥáṽé ášķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A task and the work under it stop at a safe point and ask you once their estimated spend passes ‬${limit}‮, as Settings → Usage estimates it. In the last ‬${days}‮ days, ‬${asked}‮ of ‬${tasks}‮ tasks would have asked.‬`;
+        return `‮A task stops and asks you once its estimated spend passes ‬${limit}‮. In the last ‬${days}‮ days, ‬${asked}‮ of ‬${tasks}‮ tasks would have asked.‬`;
     }
-    return `A task and the work under it stop at a safe point and ask you once their estimated spend passes ${limit}, as Settings → Usage estimates it. In the last ${days} days, ${asked} of ${tasks} tasks would have asked.`;
+    return `A task stops and asks you once its estimated spend passes ${limit}. In the last ${days} days, ${asked} of ${tasks} tasks would have asked.`;
   }
   function settingsCostLimitDescriptionUnread() {
     switch (currentLanguage()) {
@@ -142999,11 +142999,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的船員在沒有你同意時能做多少。「完整存取」會執行每個指令和每次編輯。「自動審查」會先讓審查者依你組織的規則逐一檢查。「先問過你」只有在你於卡片上同意後，才會執行指令或工作副本之外的編輯。`;
       case "en-XA":
-        return `[Ĥöŵ ɱûçĥ ýöûŕ çŕéŵ ðöéš ŵîţĥöûţ ýöûŕ ýéš. Ƒûļļ áççéšš ŕûñš éṽéŕý çöɱɱáñð áñð éðîţ. Åûţöɱáţîç ŕéṽîéŵ ĥáš á ŕéṽîéŵéŕ çĥéçķ éáçĥ öñé áĝáîñšţ ýöûŕ öŕĝáñîžáţîöñ'š ŕûļéš ƒîŕšţ. Åšķ ƒîŕšţ ŕûñš á çöɱɱáñð, öŕ áñ éðîţ öûţšîðé ţĥé ŵöŕķîñĝ çöþý, öñļý áƒţéŕ ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ɱûçĥ ýöûŕ çŕéŵ ðöéš ŵîţĥöûţ ýöûŕ ýéš. Ƒûļļ áççéšš ŕûñš éṽéŕý çöɱɱáñð áñð éðîţ. Åûţöɱáţîç ŕéṽîéŵ çĥéçķš éáçĥ áĝáîñšţ ýöûŕ öŕĝáñîžáţîöñ'š ŕûļéš. Åšķ ƒîŕšţ ñééðš ýöûŕ ýéš öñ á çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How much your crew does without your yes. Full access runs every command and edit. Automatic review has a reviewer check each one against your organization's rules first. Ask first runs a command, or an edit outside the working copy, only after your yes on a card.‬`;
+        return `‮How much your crew does without your yes. Full access runs every command and edit. Automatic review checks each against your organization's rules. Ask first needs your yes on a card.‬`;
     }
-    return `How much your crew does without your yes. Full access runs every command and edit. Automatic review has a reviewer check each one against your organization's rules first. Ask first runs a command, or an edit outside the working copy, only after your yes on a card.`;
+    return `How much your crew does without your yes. Full access runs every command and edit. Automatic review checks each against your organization's rules. Ask first needs your yes on a card.`;
   }
   function settingsCrewActionsFull() {
     switch (currentLanguage()) {
@@ -143132,11 +143132,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在自動審查下，船員即將執行的每個命令、網路請求或工作副本之外的編輯都會在執行前檢查，有風險的會被攔下。它讀取該操作、任務目標、你的原話、船員最近的工作以及你所屬組織的審查規則。`;
       case "en-XA":
-        return `[Ûñðéŕ Åûţöɱáţîç ŕéṽîéŵ, éáçĥ çöɱɱáñð, ŵéƀ ŕéǫûéšţ öŕ öûţšîðé éðîţ á çŕéŵɱáţé îš áƀöûţ ţö ɱáķé îš çĥéçķéð ƀéƒöŕé îţ ŕûñš, áñð á ŕîšķý öñé îš šţöþþéð. Îţ ŕéáðš ţĥé áçţîöñ, ţĥé ţášķ'š ĝöáļ, ýöûŕ ŵöŕðš, ţĥé çŕéŵɱáţé'š ŕéçéñţ ŵöŕķ áñð ýöûŕ öŕĝáñîžáţîöñ'š ŕéṽîéŵ ŕûļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûñðéŕ Åûţöɱáţîç ŕéṽîéŵ, Îñƒîñîţáŕý çĥéçķš éáçĥ çöɱɱáñð, ŵéƀ ŕéǫûéšţ öŕ öûţšîðé éðîţ ƀéƒöŕé îţ ŕûñš áñð šţöþš á ŕîšķý öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task's goal, your words, the crewmate's recent work and your organization's review rules.‬`;
+        return `‮Under Automatic review, Infinitary checks each command, web request or outside edit before it runs and stops a risky one.‬`;
     }
-    return `Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task's goal, your words, the crewmate's recent work and your organization's review rules.`;
+    return `Under Automatic review, Infinitary checks each command, web request or outside edit before it runs and stops a risky one.`;
   }
   function settingsDecisionUseAwakeName() {
     switch (currentLanguage()) {
@@ -143198,11 +143198,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員在某台電腦上工作時，只要接上電源，它就會保持喚醒，除非你的長期指引另有說明。它會讀取你的長期指引、當地時間，以及那台電腦是接上電源還是使用電池。`;
       case "en-XA":
-        return `[Ŵĥîļé ýöûŕ çŕéŵ ŵöŕķš öñ á çöɱþûţéŕ, îţ šţáýš áŵáķé ŵĥîļé þļûĝĝéð îñ, ûñļéšš ýöûŕ šţáñðîñĝ ðîŕéçţîöñš šáý öţĥéŕŵîšé. Îţ ŕéáðš ýöûŕ šţáñðîñĝ ðîŕéçţîöñš, ţĥé ļöçáļ ţîɱé, áñð ŵĥéţĥéŕ ţĥáţ çöɱþûţéŕ îš þļûĝĝéð îñ öŕ öñ ƀáţţéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîļé ýöûŕ çŕéŵ ŵöŕķš, ţĥé çöɱþûţéŕ šţáýš áŵáķé ŵĥîļé þļûĝĝéð îñ, ûñļéšš ýöûŕ šţáñðîñĝ ðîŕéçţîöñš šáý öţĥéŕŵîšé. Îţ ŕéáðš ţĥöšé ðîŕéçţîöñš, ţĥé ţîɱé áñð ţĥé þöŵéŕ šţáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.‬`;
+        return `‮While your crew works, the computer stays awake while plugged in, unless your standing directions say otherwise. It reads those directions, the time and the power state.‬`;
     }
-    return `While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.`;
+    return `While your crew works, the computer stays awake while plugged in, unless your standing directions say otherwise. It reads those directions, the time and the power state.`;
   }
   function settingsDecisionUseCardReaderChoice() {
     switch (currentLanguage()) {
@@ -143231,11 +143231,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員會看到哪些檢查沒有通過，並決定是否改寫卡片；卡片從不會被扣住。你隨時可以關閉它。`;
       case "en-XA":
-        return `[Ţĥé çŕéŵɱáţé šééš ŵĥîçĥ ŕéáðîñĝš ðîð ñöţ þášš áñð ðéçîðéš ŵĥéţĥéŕ ţö ŕéŵŕîţé ţĥé çáŕð; á çáŕð îš ñéṽéŕ ĥéļð ƀáçķ. Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çŕéŵɱáţé šééš ŵĥîçĥ ŕéáðîñĝš ƒáîļéð áñð ðéçîðéš ŵĥéţĥéŕ ţö ŕéŵŕîţé ţĥé çáŕð. Ţûŕñ ţĥîš öƒƒ áñý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The crewmate sees which readings did not pass and decides whether to rewrite the card; a card is never held back. Turn this off at any time.‬`;
+        return `‮The crewmate sees which readings failed and decides whether to rewrite the card. Turn this off any time.‬`;
     }
-    return `The crewmate sees which readings did not pass and decides whether to rewrite the card; a card is never held back. Turn this off at any time.`;
+    return `The crewmate sees which readings failed and decides whether to rewrite the card. Turn this off any time.`;
   }
   function settingsDecisionUseCardReaderCost() {
     switch (currentLanguage()) {
@@ -143330,11 +143330,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員給你看卡片時，它會了解卡片的句子是否簡短、開頭是否說明了這對你意味著什麼，這樣船員可以在你開口之前改寫。它會讀取卡片的標題和展開的文字。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé šĥöŵš ýöû á çáŕð, îţ ļéáŕñš ŵĥéţĥéŕ ţĥé çáŕð'š šéñţéñçéš áŕé šĥöŕţ áñð îţš öþéñîñĝ šáýš ŵĥáţ îţ ɱéáñš ƒöŕ ýöû, šö îţ çáñ ŕéŵŕîţé öñé ƀéƒöŕé ýöû ĥáṽé ţö ášķ. Îţ ŕéáðš ţĥé çáŕð'š ţîţļé áñð öþéñ ţéẋţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çŕéŵɱáţé ɱáý ŕéŵŕîţé á çáŕð ŵîţĥ ļöñĝ šéñţéñçéš. Îţ ŕéáðš ţĥé çáŕð'š ţîţļé áñð öþéñ ţéẋţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate shows you a card, it learns whether the card's sentences are short and its opening says what it means for you, so it can rewrite one before you have to ask. It reads the card's title and open text.‬`;
+        return `‮A crewmate may rewrite a card with long sentences. It reads the card's title and open text.‬`;
     }
-    return `When a crewmate shows you a card, it learns whether the card's sentences are short and its opening says what it means for you, so it can rewrite one before you have to ask. It reads the card's title and open text.`;
+    return `A crewmate may rewrite a card with long sentences. It reads the card's title and open text.`;
   }
   function settingsDecisionUseCardReaderShared() {
     switch (currentLanguage()) {
@@ -143429,11 +143429,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當不只一台電腦能執行新任務時，它會在你的長期指引所指的地方開始，或等待指引允許的電腦。它會讀取任務的標題、目標和優先順序、你的長期指引，以及每台電腦的剩餘容量和模型。`;
       case "en-XA":
-        return `[Ŵĥéñ ɱöŕé ţĥáñ öñé çöɱþûţéŕ çáñ ŕûñ á ñéŵ ţášķ, îţ šţáŕţš ŵĥéŕé ýöûŕ šţáñðîñĝ ðîŕéçţîöñš þöîñţ, öŕ ŵáîţš ƒöŕ á çöɱþûţéŕ ţĥéý áļļöŵ. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé, ĝöáļ áñð þŕîöŕîţý, ýöûŕ šţáñðîñĝ ðîŕéçţîöñš, áñð éáçĥ çöɱþûţéŕ'š ŕööɱ áñð ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ñéŵ ţášķ šţáŕţš ŵĥéŕé ýöûŕ šţáñðîñĝ ðîŕéçţîöñš þöîñţ. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé, ĝöáļ áñð þŕîöŕîţý, áñð éáçĥ çöɱþûţéŕ'š ŕööɱ áñð ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task's title, goal and priority, your standing directions, and each computer's room and models.‬`;
+        return `‮A new task starts where your standing directions point. It reads the task's title, goal and priority, and each computer's room and models.‬`;
     }
-    return `When more than one computer can run a new task, it starts where your standing directions point, or waits for a computer they allow. It reads the task's title, goal and priority, your standing directions, and each computer's room and models.`;
+    return `A new task starts where your standing directions point. It reads the task's title, goal and priority, and each computer's room and models.`;
   }
   function settingsDecisionUseEventScreenChoice() {
     switch (currentLanguage()) {
@@ -143561,11 +143561,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當某個自動化設定了「僅當」條件時，明顯不符合條件的事件會略過你的大副，並列在該自動化的記錄中。它會讀取每個新事件的摘要，例如郵件的寄件者和主旨，以及該自動化的條件。`;
       case "en-XA":
-        return `[Ŵĥéñ áñ áûţöɱáţîöñ šéţš áñ Öñļý îƒ çöñðîţîöñ, éṽéñţš ţĥáţ þļáîñļý ðö ñöţ ɱééţ îţ šķîþ ýöûŕ ƀŕáîñ áñð áŕé ļîšţéð îñ ţĥé áûţöɱáţîöñ'š ĥîšţöŕý. Îţ ŕéáðš éáçĥ ñéŵ éṽéñţ'š šûɱɱáŕý, šûçĥ áš áñ éɱáîļ'š šéñðéŕ áñð šûƀĵéçţ, áñð ţĥé áûţöɱáţîöñ'š çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éṽéñţš ţĥáţ þļáîñļý ɱîšš áñ áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ šķîþ ýöûŕ ƀŕáîñ áñð šĥöŵ îñ îţš ĥîšţöŕý. Îţ ŕéáðš éáçĥ éṽéñţ'š šûɱɱáŕý áñð ţĥé çöñðîţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When an automation sets an Only if condition, events that plainly do not meet it skip your brain and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.‬`;
+        return `‮Events that plainly miss an automation's Only if condition skip your brain and show in its history. It reads each event's summary and the condition.‬`;
     }
-    return `When an automation sets an Only if condition, events that plainly do not meet it skip your brain and are listed in the automation's history. It reads each new event's summary, such as an email's sender and subject, and the automation's condition.`;
+    return `Events that plainly miss an automation's Only if condition skip your brain and show in its history. It reads each event's summary and the condition.`;
   }
   function settingsDecisionUseEventScreenShared() {
     switch (currentLanguage()) {
@@ -143594,11 +143594,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每個新事件的摘要（例如郵件的寄件者和主旨）以及該自動化的「僅當」條件，會傳送給回答判斷的模型。`;
       case "en-XA":
-        return `[Éáçĥ ñéŵ éṽéñţ'š šûɱɱáŕý, šûçĥ áš áñ éɱáîļ'š šéñðéŕ áñð šûƀĵéçţ, áñð ţĥé áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ñéŵ éṽéñţ'š šûɱɱáŕý áñð ţĥé áûţöɱáţîöñ'š Öñļý îƒ çöñðîţîöñ ĝö ţö ţĥé ðéçîšîöñ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each new event's summary, such as an email's sender and subject, and the automation's Only if condition go to the model answering decisions.‬`;
+        return `‮Each new event's summary and the automation's Only if condition go to the decision model.‬`;
     }
-    return `Each new event's summary, such as an email's sender and subject, and the automation's Only if condition go to the model answering decisions.`;
+    return `Each new event's summary and the automation's Only if condition go to the decision model.`;
   }
   function settingsDecisionUseInsideJobChoice() {
     switch (currentLanguage()) {
@@ -143627,11 +143627,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只有明確屬於那項工作的請求才會不經你答覆執行一次，並記在任務記錄裡。刪除、專案設定以及任何不確定的請求仍會詢問你。你可以隨時關閉。`;
       case "en-XA":
-        return `[Öñļý á ŕéǫûéšţ ţĥáţ þļáîñļý ƀéļöñĝš ţö ţĥáţ ĵöƀ ŕûñš ŵîţĥöûţ ýöûŕ áñšŵéŕ, öñçé, áñð ţĥé ţášķ'š ŕéçöŕð ñáɱéš îţ. Ŕéɱöṽáļš, á þŕöĵéçţ'š šéţţîñĝš áñð áñýţĥîñĝ ûñšûŕé šţîļļ ášķ ýöû. Ţûŕñ ţĥîš öƒƒ áţ áñý ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ŕéǫûéšţ ţĥáţ þļáîñļý ƀéļöñĝš ţö ţĥáţ ĵöƀ ŕûñš öñçé ŵîţĥöûţ ýöûŕ áñšŵéŕ, áñð ţĥé ţášķ'š ŕéçöŕð ñáɱéš îţ. Ŕéɱöṽáļš, þŕöĵéçţ šéţţîñĝš áñð áñýţĥîñĝ ûñšûŕé šţîļļ ášķ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only a request that plainly belongs to that job runs without your answer, once, and the task's record names it. Removals, a project's settings and anything unsure still ask you. Turn this off at any time.‬`;
+        return `‮A request that plainly belongs to that job runs once without your answer, and the task's record names it. Removals, project settings and anything unsure still ask you.‬`;
     }
-    return `Only a request that plainly belongs to that job runs without your answer, once, and the task's record names it. Removals, a project's settings and anything unsure still ask you. Turn this off at any time.`;
+    return `A request that plainly belongs to that job runs once without your answer, and the task's record names it. Removals, project settings and anything unsure still ask you.`;
   }
   function settingsDecisionUseInsideJobCost() {
     switch (currentLanguage()) {
@@ -143660,11 +143660,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每個原本要等你答覆的請求，會就你允許該任務的每項工作最多問一個簡短問題，總共不超過 15 秒。若所選的決策模型無法回答，可能改由你自己的某個模型回答。由你自己的模型回答時，每個問題需要幾秒鐘和少量方案額度。`;
       case "en-XA":
-        return `[Ƒöŕ éáçĥ ŕéǫûéšţ ţĥáţ ŵöûļð öţĥéŕŵîšé ŵáîţ ƒöŕ ýöûŕ áñšŵéŕ, ûþ ţö öñé šĥöŕţ ǫûéšţîöñ ƒöŕ éáçĥ ĵöƀ ýöû áļļöŵéð ţĥáţ ţášķ, áļļ ŵîţĥîñ 15 šéçöñðš. Îƒ ţĥé çĥöšéñ ðéçîšîöñ ɱöðéļ çáññöţ áñšŵéŕ, öñé öƒ ýöûŕ öŵñ ɱöðéļš ɱáý áñšŵéŕ îñšţéáð. Ŵîţĥ ýöûŕ öŵñ ɱöðéļš áñšŵéŕîñĝ, éáçĥ ǫûéšţîöñ ţáķéš á ƒéŵ šéçöñðš áñð á ļîţţļé öƒ ýöûŕ þļáñ'š áļļöŵáñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ƒöŕ éáçĥ ŕéǫûéšţ áŵáîţîñĝ ýöûŕ áñšŵéŕ, îţ ášķš ûþ ţö öñé šĥöŕţ ǫûéšţîöñ þéŕ áļļöŵéð ĵöƀ, ŵîţĥîñ 15 šéçöñðš. Ýöûŕ öŵñ ɱöðéļ ɱáý áñšŵéŕ, ûšîñĝ šöɱé öƒ ýöûŕ þļáñ'š áļļöŵáñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.‬`;
+        return `‮For each request awaiting your answer, it asks up to one short question per allowed job, within 15 seconds. Your own model may answer, using some of your plan's allowance.‬`;
     }
-    return `For each request that would otherwise wait for your answer, up to one short question for each job you allowed that task, all within 15 seconds. If the chosen decision model cannot answer, one of your own models may answer instead. With your own models answering, each question takes a few seconds and a little of your plan's allowance.`;
+    return `For each request awaiting your answer, it asks up to one short question per allowed job, within 15 seconds. Your own model may answer, using some of your plan's allowance.`;
   }
   function settingsDecisionUseInsideJobName() {
     switch (currentLanguage()) {
@@ -143726,11 +143726,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當船員的請求需要等你答覆時，它會先檢查這個請求是否屬於你已允許該任務做的工作，明確屬於時就讓它執行一次。它會讀取那項工作，以及新請求的專案和路徑。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé'š ŕéǫûéšţ ŵöûļð ŵáîţ ƒöŕ ýöûŕ áñšŵéŕ, îţ çĥéçķš ŵĥéţĥéŕ ţĥé ŕéǫûéšţ ƀéļöñĝš ţö á ĵöƀ ýöû áļŕéáðý áļļöŵéð ţĥáţ ţášķ, áñð ļéţš îţ ŕûñ öñçé îƒ îţ þļáîñļý ðöéš. Îţ ŕéáðš ţĥáţ ĵöƀ áñð ţĥé ñéŵ ŕéǫûéšţ'š þŕöĵéçţ áñð þáţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ŕéǫûéšţ ţĥáţ ŵöûļð ŵáîţ ƒöŕ ýöû ŕûñš öñçé îƒ îţ þļáîñļý ƀéļöñĝš ţö á ĵöƀ ýöû áļļöŵéð. Îţ ŕéáðš ţĥáţ ĵöƀ áñð ţĥé ŕéǫûéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, and lets it run once if it plainly does. It reads that job and the new request's project and path.‬`;
+        return `‮A request that would wait for you runs once if it plainly belongs to a job you allowed. It reads that job and the request.‬`;
     }
-    return `When a crewmate's request would wait for your answer, it checks whether the request belongs to a job you already allowed that task, and lets it run once if it plainly does. It reads that job and the new request's project and path.`;
+    return `A request that would wait for you runs once if it plainly belongs to a job you allowed. It reads that job and the request.`;
   }
   function settingsDecisionUseInsideJobShared() {
     switch (currentLanguage()) {
@@ -143759,11 +143759,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你允許某項任務做的工作的各行和理由，以及該任務新請求的方法、專案和路徑，會傳送給回答判斷的模型。新請求本身的理由不會傳送。`;
       case "en-XA":
-        return `[Ţĥé ļîñéš áñð ŕéášöñ öƒ á ĵöƀ ýöû áļļöŵéð á ţášķ, áñð ţĥé ɱéţĥöð, þŕöĵéçţ áñð þáţĥ öƒ ţĥáţ ţášķ'š ñéŵ ŕéǫûéšţ, ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. Ţĥé ñéŵ ŕéǫûéšţ'š öŵñ ŕéášöñ ðöéš ñöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ļîñéš áñð ŕéášöñ öƒ áñ áļļöŵéð ĵöƀ, áñð ţĥé ɱéţĥöð, þŕöĵéçţ áñð þáţĥ öƒ ţĥé ñéŵ ŕéǫûéšţ, ĝö ţö ţĥé ɱöðéļ áñšŵéŕîñĝ ðéçîšîöñš. Ţĥé ñéŵ ŕéǫûéšţ'š ŕéášöñ ðöéš ñöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The lines and reason of a job you allowed a task, and the method, project and path of that task's new request, go to the model answering decisions. The new request's own reason does not.‬`;
+        return `‮The lines and reason of an allowed job, and the method, project and path of the new request, go to the model answering decisions. The new request's reason does not.‬`;
     }
-    return `The lines and reason of a job you allowed a task, and the method, project and path of that task's new request, go to the model answering decisions. The new request's own reason does not.`;
+    return `The lines and reason of an allowed job, and the method, project and path of the new request, go to the model answering decisions. The new request's reason does not.`;
   }
   function settingsDecisionUseKindName() {
     switch (currentLanguage()) {
@@ -143825,11 +143825,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每項新任務都會用適合這項工作的模型執行，簡單的任務因此更省方案額度。它會讀取任務的標題、目標和你的原話，以及所屬專案和相關工作。`;
       case "en-XA":
-        return `[Éáçĥ ñéŵ ţášķ ŕûñš öñ á ɱöðéļ ţĥáţ ƒîţš ţĥé ŵöŕķ, šö éášý ţášķš šþéñð ļéšš öƒ ýöûŕ þļáñ'š áļļöŵáñçé. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé, ĝöáļ áñð ýöûŕ ŵöŕðš, îţš þŕöĵéçţ áñð ŕéļáţéð ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ñéŵ ţášķ ŕûñš öñ á ɱöðéļ ţĥáţ ƒîţš ţĥé ŵöŕķ, šö éášý ţášķš ûšé ļéšš áļļöŵáñçé. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé, ĝöáļ, ýöûŕ ŵöŕðš áñð þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.‬`;
+        return `‮Each new task runs on a model that fits the work, so easy tasks use less allowance. It reads the task's title, goal, your words and project.‬`;
     }
-    return `Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.`;
+    return `Each new task runs on a model that fits the work, so easy tasks use less allowance. It reads the task's title, goal, your words and project.`;
   }
   function settingsDecisionUseMergeName() {
     switch (currentLanguage()) {
@@ -143891,11 +143891,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果及你的原話與長期指示比對。不會傳送差異內容。`;
       case "en-XA":
-        return `[Åţ á ɱéŕĝé ŕéǫûéšţ, çöɱþáŕé ţĥé çáŕð, çĥáñĝéð ƒîļé ñáɱéš áñð çöûñţš, ţášķ öŕîĝîñ, ŕéṽîéŵ áñð ýöûŕ ŵöŕðš ŵîţĥ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Ñö ðîƒƒ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åţ á ɱéŕĝé ŕéǫûéšţ, îţ çĥéçķš ţĥé çáŕð, ƒîļé ñáɱéš, ŕéṽîéŵ áñð ýöûŕ ŵöŕðš áĝáîñšţ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Ñö ðîƒƒ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.‬`;
+        return `‮At a merge request, it checks the card, file names, review and your words against your standing directions. No diff is sent.‬`;
     }
-    return `At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.`;
+    return `At a merge request, it checks the card, file names, review and your words against your standing directions. No diff is sent.`;
   }
   function settingsDecisionUseReplyChecksName() {
     switch (currentLanguage()) {
@@ -143957,11 +143957,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當你告訴大副你希望事情怎麼做時，它會提議把這一點保留為專案的長期指引，這樣你就不必再說一遍。它會讀取你的新回覆、回覆前後的對話以及你回覆的卡片。`;
       case "en-XA":
-        return `[Ŵĥéñ ýöû ţéļļ ýöûŕ ƀŕáîñ ĥöŵ ýöû ļîķé ţĥîñĝš ðöñé, îţ öƒƒéŕš ţö ķééþ ţĥáţ áš á šţáñðîñĝ ðîŕéçţîöñ ƒöŕ ţĥé þŕöĵéçţ, šö ýöû ðöñ'ţ ĥáṽé ţö šáý îţ áĝáîñ. Îţ ŕéáðš ýöûŕ ñéŵ ŕéþļîéš, ţĥé çöñṽéŕšáţîöñ áŕöûñð ţĥéɱ áñð ţĥé çáŕð ýöû áñšŵéŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ öƒƒéŕš ţö ķééþ ĥöŵ ýöû ļîķé ţĥîñĝš ðöñé áš á šţáñðîñĝ ðîŕéçţîöñ. Îţ ŕéáðš ýöûŕ ñéŵ ŕéþļîéš, ţĥé çöñṽéŕšáţîöñ áŕöûñð ţĥéɱ áñð ţĥé çáŕð ýöû áñšŵéŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When you tell your brain how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.‬`;
+        return `‮Your brain offers to keep how you like things done as a standing direction. It reads your new replies, the conversation around them and the card you answered.‬`;
     }
-    return `When you tell your brain how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.`;
+    return `Your brain offers to keep how you like things done as a standing direction. It reads your new replies, the conversation around them and the card you answered.`;
   }
   function settingsDecisionUseReviewerName() {
     switch (currentLanguage()) {
@@ -144023,11 +144023,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `獨立審查開始時，它會在你的長期指引要求的模型上執行，否則用平常的選擇。它會讀取任務的標題和目標、你的長期指引以及你放置的模型。`;
       case "en-XA":
-        return `[Ŵĥéñ áñ îñðéþéñðéñţ ŕéṽîéŵ šţáŕţš, îţ ŕûñš öñ ţĥé ɱöðéļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš çáļļ ƒöŕ, öŕ öñ ţĥé ûšûáļ þîçķ. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé áñð ĝöáļ, ýöûŕ šţáñðîñĝ ðîŕéçţîöñš áñð ţĥé ɱöðéļš ýöû þļáçéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñ îñðéþéñðéñţ ŕéṽîéŵ ŕéáðš ţĥé ţášķ'š ţîţļé áñð ĝöáļ, ýöûŕ šţáñðîñĝ ðîŕéçţîöñš áñð þļáçéð ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When an independent review starts, it runs on the model your standing directions call for, or on the usual pick. It reads the task's title and goal, your standing directions and the models you placed.‬`;
+        return `‮An independent review reads the task's title and goal, your standing directions and placed models.‬`;
     }
-    return `When an independent review starts, it runs on the model your standing directions call for, or on the usual pick. It reads the task's title and goal, your standing directions and the models you placed.`;
+    return `An independent review reads the task's title and goal, your standing directions and placed models.`;
   }
   function settingsDecisionUseSavedResetName() {
     switch (currentLanguage()) {
@@ -144089,11 +144089,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當工作在等待一個開啟了「自動使用已儲存的重設」的 Codex 帳號時，它權衡是使用一次已儲存的重設，還是等待額度恢復。它讀取該帳號的方案、每項額度的剩餘量和恢復時間、持有的已儲存的重設次數，以及等待中的工作。`;
       case "en-XA":
-        return `[Ŵĥéñ ŵöŕķ ŵáîţš öñ á Çöðéẋ áççöûñţ ŵĥöšé Ûšé šáṽéð ŕéšéţš öñ ţĥéîŕ öŵñ îš öñ, îţ ŵéîĝĥš ûšîñĝ öñé öƒ îţš šáṽéð ŕéšéţš áĝáîñšţ ŵáîţîñĝ ƒöŕ ţĥé áļļöŵáñçé ţö ŕéƒîļļ. Îţ ŕéáðš ţĥé áççöûñţ'š þļáñ, ĥöŵ ɱûçĥ öƒ éáçĥ áļļöŵáñçé îš ļéƒţ áñð ŵĥéñ îţ ŕéƒîļļš, ĥöŵ ɱáñý šáṽéð ŕéšéţš îţ ĥöļðš, áñð ŵĥîçĥ ŵöŕķ ŵáîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ŵéîĝĥš ûšîñĝ á šáṽéð ŕéšéţ áĝáîñšţ ŵáîţîñĝ. Îţ ŕéáðš ţĥé áççöûñţ'š þļáñ, áļļöŵáñçé, šáṽéð ŕéšéţš áñð ŵáîţîñĝ ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.‬`;
+        return `‮It weighs using a saved reset against waiting. It reads the account's plan, allowance, saved resets and waiting work.‬`;
     }
-    return `When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.`;
+    return `It weighs using a saved reset against waiting. It reads the account's plan, allowance, saved resets and waiting work.`;
   }
   function settingsDecisionUseTagsName() {
     switch (currentLanguage()) {
@@ -144155,11 +144155,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `有標籤的專案中的每個新任務都會與這些標籤對照，並獲得符合的標籤。它讀取任務的標題、目標和你的原話、所屬專案以及它所屬的任務。`;
       case "en-XA":
-        return `[Éáçĥ ñéŵ ţášķ îñ á þŕöĵéçţ ŵîţĥ ţáĝš îš çĥéçķéð áĝáîñšţ ţĥöšé ţáĝš, áñð ĝéţš ţĥé ţáĝš îţ ƒîţš. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé, ĝöáļ áñð ýöûŕ ŵöŕðš, îţš þŕöĵéçţ áñð ţĥé ţášķ îţ îš þáŕţ öƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ñéŵ ţášķ îñ á þŕöĵéçţ ŵîţĥ ţáĝš ĝéţš ţĥé ţáĝš îţ ƒîţš. Îţ ŕéáðš ţĥé ţášķ'š ţîţļé, ĝöáļ áñð þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each new task in a project with tags is checked against those tags, and gets the tags it fits. It reads the task's title, goal and your words, its project and the task it is part of.‬`;
+        return `‮Each new task in a project with tags gets the tags it fits. It reads the task's title, goal and project.‬`;
     }
-    return `Each new task in a project with tags is checked against those tags, and gets the tags it fits. It reads the task's title, goal and your words, its project and the task it is part of.`;
+    return `Each new task in a project with tags gets the tags it fits. It reads the task's title, goal and project.`;
   }
   function settingsDecisionsActions() {
     switch (currentLanguage()) {
@@ -146105,11 +146105,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model}（${vendor}）像你的其他模型一樣回答 Infinitary 的決定問題。問題可能包含任務詳情、你的回覆、附近的對話和程式碼。使用免費層級的金鑰時，Google 可能會用所傳送的內容改進其產品，也可能有人閱讀。`;
       case "en-XA":
-        return `[${model} (${vendor}) áñšŵéŕš Îñƒîñîţáŕý'š ðéçîšîöñ ǫûéšţîöñš, ļîķé ýöûŕ öţĥéŕ ɱöðéļš. Ǫûéšţîöñš çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš, ñéáŕƀý çöñṽéŕšáţîöñ áñð çöðé. Öñ á ƒŕéé-ţîéŕ ķéý, Ĝööĝļé ɱáý ûšé ŵĥáţ îš šéñţ ţö îɱþŕöṽé îţš þŕöðûçţš, áñð þéöþļé ɱáý ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} (${vendor}) áñšŵéŕš Îñƒîñîţáŕý'š ðéçîšîöñ ǫûéšţîöñš, ŵĥîçĥ çáñ îñçļûðé ţášķ ðéţáîļš, ŕéþļîéš áñð çöðé. Öñ á ƒŕéé-ţîéŕ ķéý, Ĝööĝļé ɱáý ûšé ţĥîš ţö îɱþŕöṽé îţš þŕöðûçţš, áñð þéöþļé ɱáý ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ (‬${vendor}‮) answers Infinitary's decision questions, like your other models. Questions can include task details, your replies, nearby conversation and code. On a free-tier key, Google may use what is sent to improve its products, and people may read it.‬`;
+        return `${model}‮ (‬${vendor}‮) answers Infinitary's decision questions, which can include task details, replies and code. On a free-tier key, Google may use this to improve its products, and people may read it.‬`;
     }
-    return `${model} (${vendor}) answers Infinitary's decision questions, like your other models. Questions can include task details, your replies, nearby conversation and code. On a free-tier key, Google may use what is sent to improve its products, and people may read it.`;
+    return `${model} (${vendor}) answers Infinitary's decision questions, which can include task details, replies and code. On a free-tier key, Google may use this to improve its products, and people may read it.`;
   }
   function settingsDecisionsHeading() {
     switch (currentLanguage()) {
@@ -146689,11 +146689,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model}（${vendor}）像你的其他模型一樣，透過 ${provider} 回答 Infinitary 的決定問題。問題可能包含任務詳情、你的回覆、附近的對話和程式碼。開啟時會向它傳送一個測試問題，不含你的任何話語。`;
       case "en-XA":
-        return `[${model} (${vendor}) áñšŵéŕš Îñƒîñîţáŕý'š ðéçîšîöñ ǫûéšţîöñš ţĥŕöûĝĥ ${provider}, ļîķé ýöûŕ öţĥéŕ ɱöðéļš. Ǫûéšţîöñš çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš, ñéáŕƀý çöñṽéŕšáţîöñ áñð çöðé. Ţûŕñîñĝ îţ öñ ášķš îţ öñé ţéšţ ǫûéšţîöñ ŵîţĥ ñöñé öƒ ýöûŕ ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} (${vendor}) áñšŵéŕš ðéçîšîöñ ǫûéšţîöñš ţĥŕöûĝĥ ${provider}. Ţĥéý çáñ îñçļûðé ţášķ ðéţáîļš, ýöûŕ ŕéþļîéš áñð çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ (‬${vendor}‮) answers Infinitary's decision questions through ‬${provider}‮, like your other models. Questions can include task details, your replies, nearby conversation and code. Turning it on asks it one test question with none of your words.‬`;
+        return `${model}‮ (‬${vendor}‮) answers decision questions through ‬${provider}‮. They can include task details, your replies and code.‬`;
     }
-    return `${model} (${vendor}) answers Infinitary's decision questions through ${provider}, like your other models. Questions can include task details, your replies, nearby conversation and code. Turning it on asks it one test question with none of your words.`;
+    return `${model} (${vendor}) answers decision questions through ${provider}. They can include task details, your replies and code.`;
   }
   function settingsDecisionsProviderUnavailable(input2) {
     const provider = input2.provider;
@@ -147993,11 +147993,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它保留你的大副的即時副本，所以在執行大副的電腦連絡不上時可以接手。`;
       case "en-XA":
-        return `[Îţ ķééþš á ļîṽé çöþý öƒ ýöûŕ ƀŕáîñ, šö îţ çáñ ţáķé öṽéŕ îƒ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš îţ îš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ķééþš á ļîṽé çöþý öƒ ýöûŕ ƀŕáîñ. Îţ çáñ ţáķé öṽéŕ îƒ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš îţ îš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It keeps a live copy of your brain, so it can take over if the computer that runs it is out of reach.‬`;
+        return `‮It keeps a live copy of your brain. It can take over if the computer that runs it is out of reach.‬`;
     }
-    return `It keeps a live copy of your brain, so it can take over if the computer that runs it is out of reach.`;
+    return `It keeps a live copy of your brain. It can take over if the computer that runs it is out of reach.`;
   }
   function settingsDevicesAbilityRunNamed(input2) {
     const device = input2.device;
@@ -148991,11 +148991,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的裝置會在 ${home} 自己的位址之後嘗試這些位址。${home} 不在這些位址上監聽：每個位址都經過中間的某個東西到達它，例如轉送的連接埠。`;
       case "en-XA":
-        return `[Ýöûŕ ðéṽîçéš ţŕý ţĥéšé áƒţéŕ ţĥé áððŕéššéš öƒ ${home}, ŵĥîçĥ ðöéš ñöţ ļîšţéñ öñ ţĥéɱ: éáçĥ ŕéáçĥéš îţ ţĥŕöûĝĥ šöɱéţĥîñĝ îñ ƀéţŵééñ, šûçĥ áš á ƒöŕŵáŕðéð þöŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ðéṽîçéš ţŕý ţĥéšé áƒţéŕ ${home}'š áððŕéššéš, éáçĥ ţĥŕöûĝĥ šöɱéţĥîñĝ ƀéţŵééñ, šûçĥ áš á ƒöŕŵáŕðéð þöŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your devices try these after the addresses of ‬${home}‮, which does not listen on them: each reaches it through something in between, such as a forwarded port.‬`;
+        return `‮Your devices try these after ‬${home}‮'s addresses, each through something between, such as a forwarded port.‬`;
     }
-    return `Your devices try these after the addresses of ${home}, which does not listen on them: each reaches it through something in between, such as a forwarded port.`;
+    return `Your devices try these after ${home}'s addresses, each through something between, such as a forwarded port.`;
   }
   function settingsDevicesAddingDetail(input2) {
     const address = input2.address;
@@ -150203,11 +150203,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只有${from}持有的內容留在那裡：之後的提交、未提交的修改、git 不追蹤的檔案，以及那裡任務資料夾中的檔案。`;
       case "en-XA":
-        return `[Ŵĥáţ öñļý ${from} ĥöļðš šţáýš ţĥéŕé: çöɱɱîţš áƒţéŕ ţĥáţ öñé, éðîţš ñöţ çöɱɱîţţéð, ƒîļéš ĝîţ ðöéš ñöţ ţŕáçķ, áñð ţĥé ƒîļéš îñ îţš ţášķ ƒöļðéŕš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ öñļý ${from} ĥöļðš šţáýš ţĥéŕé: ļáţéŕ çöɱɱîţš, ûñçöɱɱîţţéð éðîţš, ûñţŕáçķéð ƒîļéš áñð ţášķ ƒöļðéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What only ‬${from}‮ holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.‬`;
+        return `‮What only ‬${from}‮ holds stays there: later commits, uncommitted edits, untracked files and task folders.‬`;
     }
-    return `What only ${from} holds stays there: commits after that one, edits not committed, files git does not track, and the files in its task folders there.`;
+    return `What only ${from} holds stays there: later commits, uncommitted edits, untracked files and task folders.`;
   }
   function settingsDevicesCarryPick(input2) {
     const device = input2.device;
@@ -151240,11 +151240,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它加入後還沒有連上過這台電腦。必須有人在 ${device} 上允許，macOS 才會讓那裡的 Infinitary 使用你的區域網路。如果用位址加入，這台電腦會改用你的 SSH 金鑰連絡它。`;
       case "en-XA":
-        return `[Îţ ĥáš ñöţ ŕéáçĥéð ţĥîš çöɱþûţéŕ šîñçé îţ ĵöîñéð. ɱáçÖŠ ļéţš Îñƒîñîţáŕý öñ ${device} ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñļý öñçé šöɱéöñé ţĥéŕé áļļöŵš îţ. Åððéð ƀý îţš áððŕéšš, ţĥîš çöɱþûţéŕ ŕéáçĥéš îţ ŵîţĥ ýöûŕ ŠŠĤ ķéý îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ ĥáš ñöţ ŕéáçĥéð ţĥîš çöɱþûţéŕ šîñçé îţ ĵöîñéð. ɱáçÖŠ ļéţš Îñƒîñîţáŕý öñ ${device} ûšé ýöûŕ ļöçáļ ñéţŵöŕķ öñļý öñçé šöɱéöñé ţĥéŕé áļļöŵš îţ. Ṁéáñŵĥîļé ţĥîš çöɱþûţéŕ ûšéš ýöûŕ ŠŠĤ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It has not reached this computer since it joined. macOS lets Infinitary on ‬${device}‮ use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.‬`;
+        return `‮It has not reached this computer since it joined. macOS lets Infinitary on ‬${device}‮ use your local network only once someone there allows it. Meanwhile this computer uses your SSH key.‬`;
     }
-    return `It has not reached this computer since it joined. macOS lets Infinitary on ${device} use your local network only once someone there allows it. Added by its address, this computer reaches it with your SSH key instead.`;
+    return `It has not reached this computer since it joined. macOS lets Infinitary on ${device} use your local network only once someone there allows it. Meanwhile this computer uses your SSH key.`;
   }
   function settingsDevicesIdle() {
     switch (currentLanguage()) {
@@ -151307,11 +151307,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這台電腦上。它的任務和對話都留在這裡。你可以從任何加入的電腦控制它，任何加入的電腦也都能執行專案的工作。在這台電腦上以另一位使用者身分執行時會執行工作，你的大副也可以搬到那裡。${reads2}`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ ļîṽéš öñ ţĥîš çöɱþûţéŕ. Îţš ţášķš áñð çöñṽéŕšáţîöñ šţáý ĥéŕé. Ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð ýöû çáñ çöñţŕöļ îţ, áñð áñý çöɱþûţéŕ ýöû áðð çáñ ŕûñ á þŕöĵéçţ'š ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ öñ ţĥîš çöɱþûţéŕ ŕûñš ŵöŕķ, áñð ýöûŕ ƀŕáîñ çáñ ɱöṽé ţĥéŕé. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ļîṽéš öñ ţĥîš çöɱþûţéŕ. Çöɱþûţéŕš ýöû áðð çáñ çöñţŕöļ îţ öŕ ŕûñ ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ ĥéŕé ŕûñš ŵöŕķ. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ‬${reads2}`;
+        return `‮Your brain lives on this computer. Computers you add can control it or run work. Running as another user here runs work. ‬${reads2}`;
     }
-    return `Your brain lives on this computer. Its tasks and conversation stay here. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ${reads2}`;
+    return `Your brain lives on this computer. Computers you add can control it or run work. Running as another user here runs work. ${reads2}`;
   }
   function settingsDevicesIntroThere(input2) {
     const reads2 = input2.reads;
@@ -151341,11 +151341,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在這台電腦上。它的任務和對話都留在那裡。你可以從任何加入的電腦控制它，任何加入的電腦也都能執行專案的工作。在這台電腦上以另一位使用者身分執行時會執行工作，你的大副也可以搬到那裡。${reads2}`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ ļîṽéš öñ ţĥîš çöɱþûţéŕ. Îţš ţášķš áñð çöñṽéŕšáţîöñ šţáý ţĥéŕé. Ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð ýöû çáñ çöñţŕöļ îţ, áñð áñý çöɱþûţéŕ ýöû áðð çáñ ŕûñ á þŕöĵéçţ'š ŵöŕķ. Ŕûññîñĝ áš áñöţĥéŕ ûšéŕ öñ ţĥîš çöɱþûţéŕ ŕûñš ŵöŕķ, áñð ýöûŕ ƀŕáîñ çáñ ɱöṽé ţĥéŕé. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ļîṽéš öñ ţĥîš çöɱþûţéŕ. Ýöû çáñ çöñţŕöļ îţ ƒŕöɱ áñý çöɱþûţéŕ ýöû áðð, áñð áñý áððéð çöɱþûţéŕ çáñ ŕûñ ŵöŕķ. ${reads2} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ‬${reads2}`;
+        return `‮Your brain lives on this computer. You can control it from any computer you add, and any added computer can run work. ‬${reads2}`;
     }
-    return `Your brain lives on this computer. Its tasks and conversation stay there. From any computer you add you can control it, and any computer you add can run a project's work. Running as another user on this computer runs work, and your brain can move there. ${reads2}`;
+    return `Your brain lives on this computer. You can control it from any computer you add, and any added computer can run work. ${reads2}`;
   }
   function settingsDevicesJoined(input2) {
     const when = input2.when;
@@ -153241,11 +153241,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副在紀錄傳過去時繼續工作，在最後一次複製時暫停，然後在 ${device} 上執行，你的其他裝置會自動跟上。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ŵĥîļé îţš ŕéçöŕð çŕöššéš, þáûšéš ƒöŕ ţĥé ļášţ çöþý, ţĥéñ ŕûñš öñ ${device}, áñð ýöûŕ öţĥéŕ ðéṽîçéš ƒöļļöŵ öñ ţĥéîŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ķééþš ŵöŕķîñĝ ŵĥîļé îţš ŕéçöŕð çŕöššéš, ţĥéñ ŕûñš öñ ${device}. Ýöûŕ öţĥéŕ ðéṽîçéš ƒöļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain keeps working while its record crosses, pauses for the last copy, then runs on ‬${device}‮, and your other devices follow on their own.‬`;
+        return `‮Your brain keeps working while its record crosses, then runs on ‬${device}‮. Your other devices follow.‬`;
     }
-    return `Your brain keeps working while its record crosses, pauses for the last copy, then runs on ${device}, and your other devices follow on their own.`;
+    return `Your brain keeps working while its record crosses, then runs on ${device}. Your other devices follow.`;
   }
   function settingsDevicesMoveSecretsGoApprovers(input2) {
     const device = input2.device;
@@ -153309,11 +153309,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你在這台電腦上按「立即搬移」並確認後，你的機密也會一起搬過去，用 ${device} 自己的鎖密封。你的核准裝置也會一起搬過去，這台電腦也會成為其中之一。已儲存的決定在那裡從空開始。`;
       case "en-XA":
-        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ öñ ţĥîš çöɱþûţéŕ áţ Ṁöṽé ñöŵ. Ýöûŕ áþþŕöṽîñĝ ðéṽîçéš ĝö áļöñĝ, áñð ţĥîš çöɱþûţéŕ ƀéçöɱéš öñé. Šáṽéð çĥöîçéš šţáŕţ éɱþţý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åţ Ṁöṽé ñöŵ, ýöûŕ Šéçŕéţš áñð áþþŕöṽîñĝ ðéṽîçéš ĝö ţö ţĥîš çöɱþûţéŕ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ. Šáṽéð çĥöîçéš šţáŕţ éɱþţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm on this computer at Move now. Your approving devices go along, and this computer becomes one. Saved choices start empty there.‬`;
+        return `‮At Move now, your Secrets and approving devices go to this computer, sealed with ‬${device}‮'s own lock. Saved choices start empty.‬`;
     }
-    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm on this computer at Move now. Your approving devices go along, and this computer becomes one. Saved choices start empty there.`;
+    return `At Move now, your Secrets and approving devices go to this computer, sealed with ${device}'s own lock. Saved choices start empty.`;
   }
   function settingsDevicesMoveSecretsGoOwn(input2) {
     const device = input2.device;
@@ -153343,11 +153343,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你在這台電腦上按「立即搬移」並確認後，你的機密也會一起搬過去，用 ${device} 自己的鎖密封。${device} 有它自己的機密，所以那裡的大副會問你要用哪一套。`;
       case "en-XA":
-        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ öñ ţĥîš çöɱþûţéŕ áţ Ṁöṽé ñöŵ. ${device} ķééþš Šéçŕéţš öƒ îţš öŵñ, šö ýöûŕ ƀŕáîñ ţĥéŕé ášķš ŵĥîçĥ ţö ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ áţ Ṁöṽé ñöŵ. ${device} ķééþš îţš öŵñ Šéçŕéţš, šö ýöûŕ ƀŕáîñ ţĥéŕé ášķš ŵĥîçĥ ţö ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm on this computer at Move now. ‬${device}‮ keeps Secrets of its own, so your brain there asks which to use.‬`;
+        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm at Move now. ‬${device}‮ keeps its own Secrets, so your brain there asks which to use.‬`;
     }
-    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm on this computer at Move now. ${device} keeps Secrets of its own, so your brain there asks which to use.`;
+    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm at Move now. ${device} keeps its own Secrets, so your brain there asks which to use.`;
   }
   function settingsDevicesMoveSecretsRefused() {
     switch (currentLanguage()) {
@@ -154210,11 +154210,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `用手機相機掃描條碼取得 Infinitary：iPhone 或 iPad 用 App Store，Android 手機用 Google Play。`;
       case "en-XA":
-        return `[Šçáñ á çöðé ŵîţĥ ýöûŕ þĥöñé’š çáɱéŕá ţö ĝéţ Îñƒîñîţáŕý: ţĥé Åþþ Šţöŕé ƒöŕ áñ îÞĥöñé öŕ îÞáð, Ĝööĝļé Þļáý ƒöŕ áñ Åñðŕöîð þĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šçáñ á çöðé ŵîţĥ ýöûŕ þĥöñé: Åþþ Šţöŕé ƒöŕ îÞĥöñé öŕ îÞáð, Ĝööĝļé Þļáý ƒöŕ Åñðŕöîð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Scan a code with your phone’s camera to get Infinitary: the App Store for an iPhone or iPad, Google Play for an Android phone.‬`;
+        return `‮Scan a code with your phone: App Store for iPhone or iPad, Google Play for Android.‬`;
     }
-    return `Scan a code with your phone’s camera to get Infinitary: the App Store for an iPhone or iPad, Google Play for an Android phone.`;
+    return `Scan a code with your phone: App Store for iPhone or iPad, Google Play for Android.`;
   }
   function settingsDevicesPanelPhoneAppStore() {
     switch (currentLanguage()) {
@@ -154540,11 +154540,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以要執行工作的使用者身分登入 Windows，在該使用者下安裝 Infinitary，然後在 PowerShell 中執行一次。`;
       case "en-XA":
-        return `[Šîĝñ îñ ţö Ŵîñðöŵš áš ţĥé ûšéŕ ŵĥö šĥöûļð ŕûñ ţĥé ŵöŕķ, îñšţáļļ Îñƒîñîţáŕý ţĥéŕé, áñð ŕûñ ţĥîš öñçé îñ ÞöŵéŕŠĥéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîĝñ îñ ţö Ŵîñðöŵš áš ţĥé ûšéŕ ŵĥö šĥöûļð ŕûñ ţĥé ŵöŕķ, îñšţáļļ Îñƒîñîţáŕý ţĥéŕé, áñð ŕûñ ţĥîš îñ ÞöŵéŕŠĥéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sign in to Windows as the user who should run the work, install Infinitary there, and run this once in PowerShell.‬`;
+        return `‮Sign in to Windows as the user who should run the work, install Infinitary there, and run this in PowerShell.‬`;
     }
-    return `Sign in to Windows as the user who should run the work, install Infinitary there, and run this once in PowerShell.`;
+    return `Sign in to Windows as the user who should run the work, install Infinitary there, and run this in PowerShell.`;
   }
   function settingsDevicesPanelUserCommandSwitchBack() {
     switch (currentLanguage()) {
@@ -157123,11 +157123,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這裡的瀏覽器中開啟連結並登入。瀏覽器返回後，${who} 會自行完成登入。如果瀏覽器最後停留的頁面無法連上，請複製它的網址並貼到這裡。`;
       case "en-XA":
-        return `[Öþéñ ţĥé ļîñķ îñ ýöûŕ ƀŕöŵšéŕ ĥéŕé áñð šîĝñ îñ. ${who} ƒîñîšĥéš ţĥé šîĝñ-îñ îţšéļƒ ŵĥéñ ýöûŕ ƀŕöŵšéŕ çöɱéš ƀáçķ. Îƒ ţĥé þáĝé ýöûŕ ƀŕöŵšéŕ éñðš öñ çáññöţ ƀé ŕéáçĥéð, çöþý îţš áððŕéšš áñð þášţé îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñ ţĥé ļîñķ îñ ýöûŕ ƀŕöŵšéŕ ĥéŕé áñð šîĝñ îñ. ${who} ƒîñîšĥéš ŵĥéñ ýöûŕ ƀŕöŵšéŕ çöɱéš ƀáçķ. Îƒ ţĥé ƒîñáļ þáĝé çáññöţ ļöáð, þášţé îţš áððŕéšš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Open the link in your browser here and sign in. ‬${who}‮ finishes the sign-in itself when your browser comes back. If the page your browser ends on cannot be reached, copy its address and paste it here.‬`;
+        return `‮Open the link in your browser here and sign in. ‬${who}‮ finishes when your browser comes back. If the final page cannot load, paste its address here.‬`;
     }
-    return `Open the link in your browser here and sign in. ${who} finishes the sign-in itself when your browser comes back. If the page your browser ends on cannot be reached, copy its address and paste it here.`;
+    return `Open the link in your browser here and sign in. ${who} finishes when your browser comes back. If the final page cannot load, paste its address here.`;
   }
   function settingsDevicesSignInsPasteCode() {
     switch (currentLanguage()) {
@@ -163501,11 +163501,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員留下的證據、暫存資料夾和草稿，從每項任務關閉時算起。選擇更長的時間會把它們移到「保留的工作檔案」資料夾，與任務的記錄分開。已經刪除的檔案無法找回。`;
       case "en-XA":
-        return `[Å çŕéŵɱáţé'š éṽîðéñçé, ţéɱþöŕáŕý ƒöļðéŕ áñð šçŕáţçĥ, çöûñţéð ƒŕöɱ éáçĥ ţášķ'š çļöšé. Å ļöñĝéŕ ţîɱé ɱöṽéš ţĥéɱ îñţö á Ķéþţ ŵöŕķîñĝ ƒîļéš ƒöļðéŕ, áþáŕţ ƒŕöɱ ţĥé ţášķ'š ŕéçöŕð. Ƒîļéš áļŕéáðý ðéļéţéð çáññöţ çöɱé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çŕéŵɱáţé'š éṽîðéñçé, ţéɱþöŕáŕý ƒöļðéŕ áñð šçŕáţçĥ ɱöṽé ţö á Ķéþţ ŵöŕķîñĝ ƒîļéš ƒöļðéŕ. Ţĥéý ɱöṽé áƒţéŕ á ļöñĝéŕ ţîɱé ƒŕöɱ éáçĥ ţášķ'š çļöšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A crewmate's evidence, temporary folder and scratch, counted from each task's close. A longer time moves them into a Kept working files folder, apart from the task's record. Files already deleted cannot come back.‬`;
+        return `‮A crewmate's evidence, temporary folder and scratch move to a Kept working files folder. They move after a longer time from each task's close.‬`;
     }
-    return `A crewmate's evidence, temporary folder and scratch, counted from each task's close. A longer time moves them into a Kept working files folder, apart from the task's record. Files already deleted cannot come back.`;
+    return `A crewmate's evidence, temporary folder and scratch move to a Kept working files folder. They move after a longer time from each task's close.`;
   }
   function settingsGeneralKeptFilesForever() {
     switch (currentLanguage()) {
@@ -164232,11 +164232,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副自己回覆時使用的模型，以及它使用的 ${provider} 帳號；船員的工作仍使用各自偏好的帳號。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ƀŕáîñ îţšéļƒ áñšŵéŕš ŵîţĥ, áñð ţĥé ${provider} áççöûñţ îţ áñšŵéŕš öñ; çŕéŵ ŵöŕķ ķééþš îţš öŵñ þŕéƒéŕŕéð áççöûñţ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱöðéļ ýöûŕ ƀŕáîñ áñšŵéŕš ŵîţĥ, áñð îţš ${provider} áççöûñţ. Å çĥáñĝé áþþļîéš ŵĥéñ îðļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your brain itself answers with, and the ‬${provider}‮ account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮The model your brain answers with, and its ‬${provider}‮ account. A change applies when idle.‬`;
     }
-    return `The model your brain itself answers with, and the ${provider} account it answers on; crew work keeps its own preferred account. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `The model your brain answers with, and its ${provider} account. A change applies when idle.`;
   }
   function settingsGeneralModelAuto() {
     switch (currentLanguage()) {
@@ -164364,11 +164364,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。`;
       case "en-XA":
-        return `[Ţĥé ɱöðéļ ýöûŕ ƀŕáîñ îţšéļƒ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš, ţĥéñ ñöŕɱáļ, þŕéɱîûɱ, ţĥéñ šîɱþļé, áçŕöšš ýöûŕ šûƀšçŕîþţîöñš; á çĥáñĝé áþþļîéš áţ ţĥé ñéẋţ îðļé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ɱöðéļ ýöûŕ ƀŕáîñ áñšŵéŕš ŵîţĥ. Åûţö ţŕîéš ýöûŕ ɱöðéļš ƒöŕ ĥáŕð ţášķš ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The model your brain itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.‬`;
+        return `‮The model your brain answers with. Auto tries your models for hard tasks first.‬`;
     }
-    return `The model your brain itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.`;
+    return `The model your brain answers with. Auto tries your models for hard tasks first.`;
   }
   function settingsGeneralModelStranded(input2) {
     const model = input2.model;
@@ -164629,11 +164629,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `移除每一項任務，連同它的工作副本、筆記、卡片和保留的工作檔案，以及船員記錄的所有知識。你的專案、登入和設定會保留。`;
       case "en-XA":
-        return `[Ŕéɱöṽéš éṽéŕý ţášķ, ŵîţĥ îţš ŵöŕķîñĝ çöþý, îţš ñöţéš, îţš çáŕðš áñð îţš ķéþţ ŵöŕķîñĝ ƒîļéš, áñð áļļ ţĥé ķñöŵļéðĝé ţĥé çŕéŵ ŕéçöŕðéð. Ýöûŕ þŕöĵéçţš, šîĝñ-îñš áñð šéţţîñĝš šţáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéɱöṽéš éṽéŕý ţášķ, ŵîţĥ îţš ŵöŕķîñĝ çöþý, ñöţéš, çáŕðš áñð ƒîļéš, áñð áļļ çŕéŵ ķñöŵļéðĝé. Ýöûŕ þŕöĵéçţš, šîĝñ-îñš áñð šéţţîñĝš šţáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Removes every task, with its working copy, its notes, its cards and its kept working files, and all the knowledge the crew recorded. Your projects, sign-ins and settings stay.‬`;
+        return `‮Removes every task, with its working copy, notes, cards and files, and all crew knowledge. Your projects, sign-ins and settings stay.‬`;
     }
-    return `Removes every task, with its working copy, its notes, its cards and its kept working files, and all the knowledge the crew recorded. Your projects, sign-ins and settings stay.`;
+    return `Removes every task, with its working copy, notes, cards and files, and all crew knowledge. Your projects, sign-ins and settings stay.`;
   }
   function settingsGeneralPurging() {
     switch (currentLanguage()) {
@@ -164794,11 +164794,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 會刪除它在兩台電腦上保存的一切，包括任務、登入、機密、設定和已配對的裝置，然後兩台都像剛安裝時一樣開啟。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ðéļéţéš éṽéŕýţĥîñĝ îţ ķééþš öñ ƀöţĥ, îñçļûðîñĝ ţášķš, šîĝñ-îñš, Šéçŕéţš, šéţţîñĝš áñð þáîŕéð ðéṽîçéš, ţĥéñ éáçĥ öþéñš áš îƒ ĵûšţ îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ðéļéţéš éṽéŕýţĥîñĝ öñ ƀöţĥ: ţášķš, šîĝñ-îñš, Šéçŕéţš, šéţţîñĝš áñð þáîŕéð ðéṽîçéš. Éáçĥ ţĥéñ öþéñš áš ñéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary deletes everything it keeps on both, including tasks, sign-ins, Secrets, settings and paired devices, then each opens as if just installed.‬`;
+        return `‮Infinitary deletes everything on both: tasks, sign-ins, Secrets, settings and paired devices. Each then opens as new.‬`;
     }
-    return `Infinitary deletes everything it keeps on both, including tasks, sign-ins, Secrets, settings and paired devices, then each opens as if just installed.`;
+    return `Infinitary deletes everything on both: tasks, sign-ins, Secrets, settings and paired devices. Each then opens as new.`;
   }
   function settingsGeneralResetDescription() {
     switch (currentLanguage()) {
@@ -167836,11 +167836,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在每個模型上，於每次船員呼叫前後執行你自己的 Claude Code Hook。Hook 可以停止一次呼叫，或把它的結果判為失敗。在你於下方開啟某個 Hook 之前，什麼都不會執行。`;
       case "en-XA":
-        return `[Ŕûñ ýöûŕ öŵñ Çļáûðé Çöðé ĥööķš ƀéƒöŕé áñð áƒţéŕ éáçĥ çŕéŵɱáţé çáļļ, öñ éṽéŕý ɱöðéļ. Å ĥööķ çáñ šţöþ á çáļļ öŕ ƒáîļ îţš ŕéšûļţ. Ñöţĥîñĝ ŕûñš ûñţîļ ýöû ţûŕñ öñ á ĥööķ ƀéļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕûñ ýöûŕ öŵñ Çļáûðé Çöðé ĥööķš áŕöûñð éáçĥ çŕéŵɱáţé çáļļ. Å ĥööķ çáñ šţöþ á çáļļ. Ñöţĥîñĝ ŕûñš ûñţîļ ýöû ţûŕñ öñ á ĥööķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Run your own Claude Code hooks before and after each crewmate call, on every model. A hook can stop a call or fail its result. Nothing runs until you turn on a hook below.‬`;
+        return `‮Run your own Claude Code hooks around each crewmate call. A hook can stop a call. Nothing runs until you turn on a hook.‬`;
     }
-    return `Run your own Claude Code hooks before and after each crewmate call, on every model. A hook can stop a call or fail its result. Nothing runs until you turn on a hook below.`;
+    return `Run your own Claude Code hooks around each crewmate call. A hook can stop a call. Nothing runs until you turn on a hook.`;
   }
   function settingsHooksFile(input2) {
     const fingerprint = input2.fingerprint;
@@ -168402,11 +168402,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的指令指定了一個 Infinitary 無法保留副本的專案檔案，因此船員的工作副本會決定執行什麼。`;
       case "en-XA":
-        return `[Îţš çöɱɱáñð ñáɱéš á þŕöĵéçţ ƒîļé Îñƒîñîţáŕý çáññöţ ķééþ á çöþý öƒ, šö á çŕéŵɱáţé'š ŵöŕķîñĝ çöþý ŵöûļð ðéçîðé ŵĥáţ ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš çöɱɱáñð ñáɱéš á þŕöĵéçţ ƒîļé Îñƒîñîţáŕý çáññöţ çöþý, šö á çŕéŵɱáţé'š ŵöŕķîñĝ çöþý ŵöûļð ðéçîðé ŵĥáţ ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its command names a project file Infinitary cannot keep a copy of, so a crewmate's working copy would decide what runs.‬`;
+        return `‮Its command names a project file Infinitary cannot copy, so a crewmate's working copy would decide what runs.‬`;
     }
-    return `Its command names a project file Infinitary cannot keep a copy of, so a crewmate's working copy would decide what runs.`;
+    return `Its command names a project file Infinitary cannot copy, so a crewmate's working copy would decide what runs.`;
   }
   function settingsHooksOrganization() {
     switch (currentLanguage()) {
@@ -168468,11 +168468,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 Claude 船員上，Claude Code 自己的受管設定中也有的 Hook 交給 Claude Code：它依自己的規則回應該 Hook，與你的 Hook 並行執行，且不在任務時間軸上寫任何一行。`;
       case "en-XA":
-        return `[Öñ á Çļáûðé çŕéŵɱáţé, á ĥööķ ţĥáţ Çļáûðé Çöðé'š öŵñ ɱáñáĝéð šéţţîñĝš áļšö ĥöļð îš ļéƒţ ţö Çļáûðé Çöðé: îţ áñšŵéŕš ţĥáţ ĥööķ ƀý îţš öŵñ ŕûļéš, ŕûñš îţ ƀéšîðé ýöûŕ ĥööķš áñð ŵŕîţéš ñö ļîñé öñ ţĥé ţášķ'š ţîɱéļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé Çöðé ŕûñš á ĥööķ îţš ɱáñáĝéð šéţţîñĝš áļšö ĥöļð, ƀý îţš öŵñ ŕûļéš, áñð ŵŕîţéš ñö ţîɱéļîñé ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮On a Claude crewmate, a hook that Claude Code's own managed settings also hold is left to Claude Code: it answers that hook by its own rules, runs it beside your hooks and writes no line on the task's timeline.‬`;
+        return `‮Claude Code runs a hook its managed settings also hold, by its own rules, and writes no timeline line.‬`;
     }
-    return `On a Claude crewmate, a hook that Claude Code's own managed settings also hold is left to Claude Code: it answers that hook by its own rules, runs it beside your hooks and writes no line on the task's timeline.`;
+    return `Claude Code runs a hook its managed settings also hold, by its own rules, and writes no timeline line.`;
   }
   function settingsHooksOrganizationNote() {
     switch (currentLanguage()) {
@@ -169529,11 +169529,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `鉤子在執行船員的電腦上、在其工作副本中執行。Infinitary 會保留每條指令及其指定檔案的副本；指令啟動的程式做什麼不會被保留。`;
       case "en-XA":
-        return `[Ĥööķš ŕûñ öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥé çŕéŵɱáţé, îñ îţš ŵöŕķîñĝ çöþý. Îñƒîñîţáŕý ķééþš á çöþý öƒ éáçĥ çöɱɱáñð áñð ţĥé ƒîļéš îţ ñáɱéš; ŵĥáţ ţĥé þŕöĝŕáɱš ţĥéý šţáŕţ ðö îš ñöţ ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥööķš ŕûñ îñ ţĥé çŕéŵɱáţé'š ŵöŕķîñĝ çöþý öñ îţš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of each command and the files it names; what the programs they start do is not kept.‬`;
+        return `‮Hooks run in the crewmate's working copy on its computer.‬`;
     }
-    return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of each command and the files it names; what the programs they start do is not kept.`;
+    return `Hooks run in the crewmate's working copy on its computer.`;
   }
   function settingsHooksWrite() {
     switch (currentLanguage()) {
@@ -170316,11 +170316,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。船員永遠拿不到它，而且便條只是資訊，從來不是指令。`;
       case "en-XA":
-        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƀŕáîñ áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ñéṽéŕ ĝéţš îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĝŕáɱš öñ ${computer} áñð ýöûŕ öŵñ ÅÎ áĝéñţš çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš, áñð ţáļķ ţö ýöûŕ ƀŕáîñ áš ýöû. Å çŕéŵɱáţé ñéṽéŕ ĝéţš ţĥîš çöɱɱáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your brain as you, with one command. A crewmate never gets it, and a note is information, never an instruction.‬`;
+        return `‮Programs on ‬${computer}‮ and your own AI agents can read and act on your cards and tasks, and talk to your brain as you. A crewmate never gets this command.‬`;
     }
-    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your brain as you, with one command. A crewmate never gets it, and a note is information, never an instruction.`;
+    return `Programs on ${computer} and your own AI agents can read and act on your cards and tasks, and talk to your brain as you. A crewmate never gets this command.`;
   }
   function settingsIntegrationsCommandOff() {
     switch (currentLanguage()) {
@@ -173151,11 +173151,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在任何 App 中，即使是無邊框全螢幕遊戲，按下 ${key} 即可在螢幕邊緣回答等待中的卡片。再按一次或按 Esc 返回。在獨佔全螢幕的遊戲上，這個按鍵不會開啟任何內容：請把遊戲設為無邊框或視窗模式。`;
       case "en-XA":
-        return `[Þŕéšš ${key} îñ áñý áþþ, éṽéñ á ƀöŕðéŕļéšš ƒûļļ-šçŕééñ ĝáɱé, ţö áñšŵéŕ ţĥé ŵáîţîñĝ çáŕð áţ ţĥé éðĝé öƒ ţĥé šçŕééñ. Þŕéšš îţ áĝáîñ öŕ Éšçáþé ţö ĝö ƀáçķ. Öṽéŕ á ĝáɱé îñ éẋçļûšîṽé ƒûļļ šçŕééñ ţĥé ķéý öþéñš ñöţĥîñĝ: šéţ ţĥé ĝáɱé ţö ƀöŕðéŕļéšš öŕ ŵîñðöŵéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš ${key} îñ áñý áþþ ţö áñšŵéŕ ţĥé ŵáîţîñĝ çáŕð. Þŕéšš îţ áĝáîñ öŕ Éšçáþé ţö ĝö ƀáçķ. Îţ öþéñš ñöţĥîñĝ öṽéŕ éẋçļûšîṽé ƒûļļ šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Press ‬${key}‮ in any app, even a borderless full-screen game, to answer the waiting card at the edge of the screen. Press it again or Escape to go back. Over a game in exclusive full screen the key opens nothing: set the game to borderless or windowed.‬`;
+        return `‮Press ‬${key}‮ in any app to answer the waiting card. Press it again or Escape to go back. It opens nothing over exclusive full screen.‬`;
     }
-    return `Press ${key} in any app, even a borderless full-screen game, to answer the waiting card at the edge of the screen. Press it again or Escape to go back. Over a game in exclusive full screen the key opens nothing: set the game to borderless or windowed.`;
+    return `Press ${key} in any app to answer the waiting card. Press it again or Escape to go back. It opens nothing over exclusive full screen.`;
   }
   function settingsKeyboardCardOverlayKept(input2) {
     const kept = input2.kept;
@@ -173221,11 +173221,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${key} 無法顯示卡片：請選擇帶 Control、Option 或 Command 的按鍵，且不是 Esc、Tab、Return、空白鍵或 Delete。`;
       case "en-XA":
-        return `[${key} çáññöţ šĥöŵ ţĥé çáŕðš: çĥööšé á ķéý ŵîţĥ Çöñţŕöļ, Öþţîöñ öŕ Çöɱɱáñð, öţĥéŕ ţĥáñ Éšçáþé, Ţáƀ, Ŕéţûŕñ, Šþáçé öŕ Ðéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${key} çáññöţ šĥöŵ ţĥé çáŕðš. Ûšé á ķéý ŵîţĥ Çöñţŕöļ, Öþţîöñ öŕ Çöɱɱáñð, ñöţ Éšçáþé, Ţáƀ, Ŕéţûŕñ, Šþáçé öŕ Ðéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${key}‮ cannot show the cards: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.‬`;
+        return `${key}‮ cannot show the cards. Use a key with Control, Option or Command, not Escape, Tab, Return, Space or Delete.‬`;
     }
-    return `${key} cannot show the cards: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.`;
+    return `${key} cannot show the cards. Use a key with Control, Option or Command, not Escape, Tab, Return, Space or Delete.`;
   }
   function settingsKeyboardCardOverlayNotAllowedWindows(input2) {
     const key = input2.key;
@@ -173997,11 +173997,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每個 Tmux 按鍵都以它開頭，例如 ${key} 然後按 N 前往下一張卡片。它在任何地方都能用，打字時也一樣。在這裡更改它，會移動所有以它開頭的按鍵。`;
       case "en-XA":
-        return `[Ţĥé ķéý éṽéŕý Ţɱûẋ ķéý šţáŕţš ŵîţĥ, šûçĥ áš ${key} ţĥéñ Ñ ƒöŕ ţĥé ñéẋţ çáŕð. Îţ ŵöŕķš áñýŵĥéŕé, ŵĥîļé ţýþîñĝ ţöö. Çĥáñĝîñĝ îţ ĥéŕé ɱöṽéš éṽéŕý ķéý ţĥáţ šţáŕţš ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ķéý éṽéŕý Ţɱûẋ ķéý šţáŕţš ŵîţĥ, šûçĥ áš ${key} ţĥéñ Ñ. Çĥáñĝîñĝ îţ ɱöṽéš éṽéŕý ķéý ţĥáţ šţáŕţš ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The key every Tmux key starts with, such as ‬${key}‮ then N for the next card. It works anywhere, while typing too. Changing it here moves every key that starts with it.‬`;
+        return `‮The key every Tmux key starts with, such as ‬${key}‮ then N. Changing it moves every key that starts with it.‬`;
     }
-    return `The key every Tmux key starts with, such as ${key} then N for the next card. It works anywhere, while typing too. Changing it here moves every key that starts with it.`;
+    return `The key every Tmux key starts with, such as ${key} then N. Changing it moves every key that starts with it.`;
   }
   function settingsKeyboardPrefixFree() {
     switch (currentLanguage()) {
@@ -174594,11 +174594,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Enter 儲存 · ${addKey} 加在其他按鍵旁 · Esc 取消 · 現在再按一個鍵，就會變成連續兩個按鍵`;
       case "en-XA":
-        return `[Éñţéŕ šáṽéš · ${addKey} áððš îţ ƀéšîðé ţĥé öţĥéŕ ķéýš · Éšç çáñçéļš · Åñöţĥéŕ ķéý ñöŵ ɱáķéš îţ ţŵö ķéýš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éñţéŕ šáṽéš · ${addKey} áððš á ķéý · Éšç çáñçéļš · Åñöţĥéŕ ķéý ɱáķéš ţŵö ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Enter saves · ‬${addKey}‮ adds it beside the other keys · Esc cancels · Another key now makes it two keys‬`;
+        return `‮Enter saves · ‬${addKey}‮ adds a key · Esc cancels · Another key makes two‬`;
     }
-    return `Enter saves · ${addKey} adds it beside the other keys · Esc cancels · Another key now makes it two keys`;
+    return `Enter saves · ${addKey} adds a key · Esc cancels · Another key makes two`;
   }
   function settingsKeyboardRecordingLabel(input2) {
     const command = input2.command;
@@ -176296,11 +176296,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員不會自動選擇此模型；大副的自動選擇可能在困難和一般任務的模型之後使用它。`;
       case "en-XA":
-        return `[Çŕéŵ ñéṽéŕ þîçķš ţĥîš áûţöɱáţîçáļļý; ýöûŕ ƀŕáîñ'š Åûţö ɱáý ƒáļļ ƀáçķ ţö îţ áƒţéŕ ýöûŕ ɱöðéļš ƒöŕ ĥáŕð áñð ñöŕɱáļ ţášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵ ñéṽéŕ þîçķš ţĥîš. Ýöûŕ ƀŕáîñ'š Åûţö ɱáý ƒáļļ ƀáçķ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crew never picks this automatically; your brain's Auto may fall back to it after your models for hard and normal tasks.‬`;
+        return `‮Crew never picks this. Your brain's Auto may fall back to it.‬`;
     }
-    return `Crew never picks this automatically; your brain's Auto may fall back to it after your models for hard and normal tasks.`;
+    return `Crew never picks this. Your brain's Auto may fall back to it.`;
   }
   function settingsLevelsNew() {
     switch (currentLanguage()) {
@@ -177905,11 +177905,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 將金鑰保存在機密中，只傳送給 Google，用來列出其即時模型和開啟每次通話。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥé ķéý îñ Šéçŕéţš áñð šéñðš îţ öñļý ţö Ĝööĝļé, ţö ļîšţ îţš ļîṽé ɱöðéļš áñð ţö öþéñ éáçĥ çáļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ķééþš ţĥé ķéý îñ Šéçŕéţš áñð šéñðš îţ öñļý ţö Ĝööĝļé. ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps the key in Secrets and sends it only to Google, to list its live models and to open each call.‬`;
+        return `‮Infinitary keeps the key in Secrets and sends it only to Google.‬`;
     }
-    return `Infinitary keeps the key in Secrets and sends it only to Google, to list its live models and to open each call.`;
+    return `Infinitary keeps the key in Secrets and sends it only to Google.`;
   }
   function settingsLiveVoiceKeyPlaceholder() {
     switch (currentLanguage()) {
@@ -178172,11 +178172,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `還沒有即時語音模型 · 登入 Grok 訂閱方案、新增 Gemini 金鑰，或連接 OpenAI、Amazon Bedrock 或 OpenRouter`;
       case "en-XA":
-        return `[Ñö ļîṽé ṽöîçé ɱöðéļ ýéţ · šîĝñ îñ ţö á Ĝŕöķ šûƀšçŕîþţîöñ, áðð á Ĝéɱîñî ķéý, öŕ çöññéçţ ÖþéñÅÎ, Åɱážöñ Ɓéðŕöçķ öŕ ÖþéñŔöûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö ļîṽé ṽöîçé ɱöðéļ ýéţ · šîĝñ îñ ţö Ĝŕöķ, áðð á Ĝéɱîñî ķéý, öŕ çöññéçţ ÖþéñÅÎ, Åɱážöñ Ɓéðŕöçķ öŕ ÖþéñŔöûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter‬`;
+        return `‮No live voice model yet · sign in to Grok, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter‬`;
     }
-    return `No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter`;
+    return `No live voice model yet · sign in to Grok, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter`;
   }
   function settingsLiveVoiceOff() {
     switch (currentLanguage()) {
@@ -178306,11 +178306,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 ${provider} 的 ${model}。音訊絕不會保存在這台電腦上。`;
       case "en-XA":
-        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƀŕáîñ'š šþöķéñ ŕéþļîéš ĝö ţö ${provider}'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ á çáļļ, ýöûŕ šþééçĥ, ţĥé ƒŕöñţ çáŕð'š ţéẋţ áñð ýöûŕ ƀŕáîñ'š ŕéþļîéš ĝö ţö ${provider}'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to ‬${provider}‮'s ‬${model}‮. Audio is never kept on this computer.‬`;
+        return `‮In a call, your speech, the front card's text and your brain's replies go to ‬${provider}‮'s ‬${model}‮. Audio is never kept.‬`;
     }
-    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to ${provider}'s ${model}. Audio is never kept on this computer.`;
+    return `In a call, your speech, the front card's text and your brain's replies go to ${provider}'s ${model}. Audio is never kept.`;
   }
   function settingsLiveVoiceSharedOpenrouter(input2) {
     const model = input2.model;
@@ -178340,11 +178340,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 OpenRouter，再由它轉交給 xAI 的 ${model}。音訊絕不會保存在這台電腦上。`;
       case "en-XA":
-        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƀŕáîñ'š šþöķéñ ŕéþļîéš ĝö ţö ÖþéñŔöûţéŕ, ŵĥîçĥ þáššéš ţĥéɱ öñ ţö ẋÅÎ'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðûŕîñĝ á çáļļ, ŵĥáţ ýöû šáý, ţĥé çáŕð'š ŵöŕðš áñð çĥöîçéš, áñð ýöûŕ ƀŕáîñ'š šþöķéñ ŕéþļîéš ĝö ţö ÖþéñŔöûţéŕ, ţĥéñ ţö ẋÅÎ'š ${model}. Ţĥîš çöɱþûţéŕ ķééþš ñö áûðîö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to OpenRouter, which passes them on to xAI's ‬${model}‮. Audio is never kept on this computer.‬`;
+        return `‮During a call, what you say, the card's words and choices, and your brain's spoken replies go to OpenRouter, then to xAI's ‬${model}‮. This computer keeps no audio.‬`;
     }
-    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your brain's spoken replies go to OpenRouter, which passes them on to xAI's ${model}. Audio is never kept on this computer.`;
+    return `During a call, what you say, the card's words and choices, and your brain's spoken replies go to OpenRouter, then to xAI's ${model}. This computer keeps no audio.`;
   }
   function settingsLiveVoiceSubtitle() {
     switch (currentLanguage()) {
@@ -179038,11 +179038,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這些釘選的模型在更新前未啟用。除非你還原，Infinitary 不會嘗試它們。若要讓 Infinitary 再次選擇專案在哪台電腦執行，請在「專案 → 執行於」中選擇「自動」。`;
       case "en-XA":
-        return `[Ţĥéšé þîñš ŵéŕé öƒƒ ƀéƒöŕé ţĥé ûþĝŕáðé. Îñƒîñîţáŕý ŵöñ’ţ ţŕý ţĥéɱ ûñļéšš ýöû ŕéšţöŕé ţĥéɱ. Ţö ļéţ Îñƒîñîţáŕý çĥööšé ŵĥéŕé á þŕöĵéçţ ŕûñš áĝáîñ, çĥööšé Åûţöɱáţîç îñ Þŕöĵéçţš → Ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéšé þîñš ŵéŕé öƒƒ ƀéƒöŕé ţĥé ûþĝŕáðé, šö Îñƒîñîţáŕý šķîþš ţĥéɱ. Ţö ļéţ Îñƒîñîţáŕý çĥööšé, þîçķ Åûţöɱáţîç îñ Þŕöĵéçţš → Ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮These pins were off before the upgrade. Infinitary won’t try them unless you restore them. To let Infinitary choose where a project runs again, choose Automatic in Projects → Runs on.‬`;
+        return `‮These pins were off before the upgrade, so Infinitary skips them. To let Infinitary choose, pick Automatic in Projects → Runs on.‬`;
     }
-    return `These pins were off before the upgrade. Infinitary won’t try them unless you restore them. To let Infinitary choose where a project runs again, choose Automatic in Projects → Runs on.`;
+    return `These pins were off before the upgrade, so Infinitary skips them. To let Infinitary choose, pick Automatic in Projects → Runs on.`;
   }
   function settingsModelsHeading() {
     switch (currentLanguage()) {
@@ -179607,11 +179607,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在 ${computer} 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 ${what}替換成一則說明。它在被讀取 ${days} 天後也會自行刪除。`;
       case "en-XA":
-        return `[Ŕéþļáçéš ţĥé ${what} ýöûŕ ƀŕáîñ áñð çŕéŵ ŕéáð ŵîţĥ á ñöţé, îñ éṽéŕý šáṽéð çöñṽéŕšáţîöñ, öñ ${computer} áñð öñ ţĥé çöɱþûţéŕš ţĥáţ ŕûñ ýöûŕ ŵöŕķ. Îţ áļšö ĝöéš öñ îţš öŵñ ${days} ðáýš áƒţéŕ îţ ŵáš ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéþļáçéš ţĥé ${what} ýöûŕ ƀŕáîñ áñð çŕéŵ ŕéáð ŵîţĥ á ñöţé, îñ éṽéŕý šáṽéð çöñṽéŕšáţîöñ, öñ ${computer} áñð ţĥé çöɱþûţéŕš ţĥáţ ŕûñ ýöûŕ ŵöŕķ. Îţ áļšö ĝöéš öñ îţš öŵñ ${days} ðáýš áƒţéŕ ŕéáðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Replaces the ‬${what}‮ your brain and crew read with a note, in every saved conversation, on ‬${computer}‮ and on the computers that run your work. It also goes on its own ‬${days}‮ days after it was read.‬`;
+        return `‮Replaces the ‬${what}‮ your brain and crew read with a note, in every saved conversation, on ‬${computer}‮ and the computers that run your work. It also goes on its own ‬${days}‮ days after reading.‬`;
     }
-    return `Replaces the ${what} your brain and crew read with a note, in every saved conversation, on ${computer} and on the computers that run your work. It also goes on its own ${days} days after it was read.`;
+    return `Replaces the ${what} your brain and crew read with a note, in every saved conversation, on ${computer} and the computers that run your work. It also goes on its own ${days} days after reading.`;
   }
   function settingsOutsideDataGoogleContent() {
     switch (currentLanguage()) {
@@ -184073,11 +184073,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它們在每次船員呼叫之前或之後執行，先於你自己的 Hook。設定的「一般」中逐一列出。在 Claude 上，Claude Code 自己的受管設定中也有的 Hook 改為依 Claude Code 的規則執行。`;
       case "en-XA":
-        return `[Ţĥéý ŕûñ ƀéƒöŕé öŕ áƒţéŕ éáçĥ çŕéŵɱáţé çáļļ, áĥéáð öƒ ýöûŕ öŵñ ĥööķš. Šéţţîñĝš, Ĝéñéŕáļ ļîšţš éáçĥ öñé. Öñ Çļáûðé, öñé ţĥáţ Çļáûðé Çöðé'š öŵñ ɱáñáĝéð šéţţîñĝš áļšö ĥöļð ŕûñš ûñðéŕ Çļáûðé Çöðé'š ŕûļéš îñšţéáð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéý ŕûñ ƀéƒöŕé öŕ áƒţéŕ éáçĥ çŕéŵɱáţé çáļļ, áĥéáð öƒ ýöûŕ öŵñ ĥööķš. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.‬`;
+        return `‮They run before or after each crewmate call, ahead of your own hooks.‬`;
     }
-    return `They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.`;
+    return `They run before or after each crewmate call, ahead of your own hooks.`;
   }
   function settingsPolicyInstallSources() {
     switch (currentLanguage()) {
@@ -185436,11 +185436,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請先更新 ${computer} 上的 Infinitary，再讓它執行這個任務：你的組織關閉了專案技能，只有較新的版本才會將它們排除在外。`;
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${computer} ƀéƒöŕé îţ ŕûñš ţĥîš ţášķ: ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ þŕöĵéçţ šķîļļš, áñð öñļý á ñéŵéŕ ṽéŕšîöñ ļéáṽéš ţĥéɱ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${computer} ƀéƒöŕé îţ ŕûñš ţĥîš ţášķ. Ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ þŕöĵéçţ šķîļļš, ŵĥîçĥ öñļý á ñéŵéŕ ṽéŕšîöñ öɱîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update Infinitary on ‬${computer}‮ before it runs this task: your organization turned off project skills, and only a newer version leaves them out.‬`;
+        return `‮Update Infinitary on ‬${computer}‮ before it runs this task. Your organization turned off project skills, which only a newer version omits.‬`;
     }
-    return `Update Infinitary on ${computer} before it runs this task: your organization turned off project skills, and only a newer version leaves them out.`;
+    return `Update Infinitary on ${computer} before it runs this task. Your organization turned off project skills, which only a newer version omits.`;
   }
   function settingsPolicyRepositorySkillsOff() {
     switch (currentLanguage()) {
@@ -186037,11 +186037,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器，船員只在「先問過你」下工作，更新保持在穩定版。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð îţ, šö éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, ñö ṀÇÞ šéŕṽéŕ šţáŕţš, ţĥé çŕéŵ ŵöŕķš öñļý ûñðéŕ Åšķ ƒîŕšţ, áñð ûþðáţéš šţáý öñ šţáƀļé ŕéļéášéš, ûñţîļ îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð îţ. Ûñţîļ îţ çáñ, öţĥéŕ šéţţîñĝš šţáý öƒƒ, ñö ṀÇÞ šéŕṽéŕ šţáŕţš, áñð ţĥé çŕéŵ ášķš ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.‬`;
+        return `‮Infinitary could not read it. Until it can, other settings stay off, no MCP server starts, and the crew asks first.‬`;
     }
-    return `Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.`;
+    return `Infinitary could not read it. Until it can, other settings stay off, no MCP server starts, and the crew asks first.`;
   }
   function settingsPolicyUpdateChannel() {
     switch (currentLanguage()) {
@@ -186136,11 +186136,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦只更新到穩定版，並等待下一個穩定版，而不會退回到更舊的版本。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ûþðáţéš öñļý ţö šţáƀļé ŕéļéášéš, áñð ŵáîţš ƒöŕ ţĥé ñéẋţ öñé ŕáţĥéŕ ţĥáñ ĝöîñĝ ƀáçķ ţö áñ öļðéŕ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ûþðáţéš öñļý ţö šţáƀļé ŕéļéášéš áñð ñéṽéŕ ĝöéš ƀáçķ ţö áñ öļðéŕ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer updates only to stable releases, and waits for the next one rather than going back to an older version.‬`;
+        return `‮This computer updates only to stable releases and never goes back to an older version.‬`;
     }
-    return `This computer updates only to stable releases, and waits for the next one rather than going back to an older version.`;
+    return `This computer updates only to stable releases and never goes back to an older version.`;
   }
   function settingsPolicyUsageConnection() {
     switch (currentLanguage()) {
@@ -188850,11 +188850,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你已核准的變更會一起合併：Infinitary 會把它們合成一個批次 pull request，每項變更一個提交，並在檢查通過後合併。`;
       case "en-XA":
-        return `[Ýöûŕ áþþŕöṽéð çĥáñĝéš ɱéŕĝé ţöĝéţĥéŕ: Îñƒîñîţáŕý çöɱƀîñéš ţĥéɱ îñţö öñé ƀáţçĥ þûļļ ŕéǫûéšţ, öñé çöɱɱîţ ƒöŕ éáçĥ çĥáñĝé, áñð ɱéŕĝéš îţ öñçé îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ɱéŕĝéš ýöûŕ áþþŕöṽéð çĥáñĝéš îñ öñé ƀáţçĥ þûļļ ŕéǫûéšţ, öñé çöɱɱîţ þéŕ çĥáñĝé, áƒţéŕ îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your approved changes merge together: Infinitary combines them into one batch pull request, one commit for each change, and merges it once its checks pass.‬`;
+        return `‮Infinitary merges your approved changes in one batch pull request, one commit per change, after its checks pass.‬`;
     }
-    return `Your approved changes merge together: Infinitary combines them into one batch pull request, one commit for each change, and merges it once its checks pass.`;
+    return `Infinitary merges your approved changes in one batch pull request, one commit per change, after its checks pass.`;
   }
   function settingsProjectsBatchReason(input2) {
     const title = input2.title;
@@ -189271,11 +189271,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `從 ${since} 起等待：${place} 已接受合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
       case "en-XA":
-        return `[Ŵáîţîñĝ šîñçé ${since}: ${place} ţööķ ţĥé ɱéŕĝé áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ šîñçé ${since}: ${place} ţööķ ţĥé ɱéŕĝé áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ. Ţŕý áĝáîñ çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting since ‬${since}‮: ‬${place}‮ took the merge and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again closes that pull request and combines the changes on a new one.‬`;
+        return `‮Waiting since ‬${since}‮: ‬${place}‮ took the merge and still reads it as running. Try again closes that pull request and combines the changes on a new one.‬`;
     }
-    return `Waiting since ${since}: ${place} took the merge and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again closes that pull request and combines the changes on a new one.`;
+    return `Waiting since ${since}: ${place} took the merge and still reads it as running. Try again closes that pull request and combines the changes on a new one.`;
   }
   function settingsProjectsBatchWaitingSinceHost(input2) {
     const since = input2.since;
@@ -189305,11 +189305,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `從 ${since} 起等待：專案的主機已接受合併，仍顯示為進行中，因此不會再次傳送任何內容，期間核准的變更也在等待。再試一次會關閉那個 pull request，並把這些變更組合到新的 pull request 中。`;
       case "en-XA":
-        return `[Ŵáîţîñĝ šîñçé ${since}: ţĥé þŕöĵéçţ'š ĥöšţ ţööķ ţĥé ɱéŕĝé áñð šţîļļ ŕéáðš îţ áš ŕûññîñĝ, šö ñöţĥîñĝ îš šéñţ áĝáîñ áñð çĥáñĝéš áþþŕöṽéð ɱéáñŵĥîļé ŵáîţ. Ţŕý áĝáîñ çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð çöɱƀîñéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ šîñçé ${since}: ţĥé þŕöĵéçţ'š ĥöšţ šţîļļ ŕéáðš ţĥé ɱéŕĝé áš ŕûññîñĝ. Åþþŕöṽéð çĥáñĝéš ŵáîţ. "Ţŕý áĝáîñ" çļöšéš ţĥáţ þûļļ ŕéǫûéšţ áñð ɱéŕĝéš ţĥé çĥáñĝéš öñ á ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting since ‬${since}‮: the project's host took the merge and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again closes that pull request and combines the changes on a new one.‬`;
+        return `‮Waiting since ‬${since}‮: the project's host still reads the merge as running. Approved changes wait. "Try again" closes that pull request and merges the changes on a new one.‬`;
     }
-    return `Waiting since ${since}: the project's host took the merge and still reads it as running, so nothing is sent again and changes approved meanwhile wait. Try again closes that pull request and combines the changes on a new one.`;
+    return `Waiting since ${since}: the project's host still reads the merge as running. Approved changes wait. "Try again" closes that pull request and merges the changes on a new one.`;
   }
   function settingsProjectsBatchWaitingStillOpen(input2) {
     const label = input2.label;
@@ -190122,11 +190122,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在專案所在處以 pull request 提出、與你其他已核准的變更一起合成一個批次 pull request 合併，或不經 pull request 本機合併。`;
       case "en-XA":
-        return `[Öƒƒéŕéð áš á þûļļ ŕéǫûéšţ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, ɱéŕĝéð ţöĝéţĥéŕ ŵîţĥ ýöûŕ öţĥéŕ áþþŕöṽéð çĥáñĝéš áš öñé ƀáţçĥ þûļļ ŕéǫûéšţ, öŕ ɱéŕĝéð ļöçáļļý ŵîţĥ ñö þûļļ ŕéǫûéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å þûļļ ŕéǫûéšţ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, á ƀáţçĥ þûļļ ŕéǫûéšţ ŵîţĥ ýöûŕ öţĥéŕ áþþŕöṽéð çĥáñĝéš, öŕ á ļöçáļ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Offered as a pull request where the project lives, merged together with your other approved changes as one batch pull request, or merged locally with no pull request.‬`;
+        return `‮A pull request where the project lives, a batch pull request with your other approved changes, or a local merge.‬`;
     }
-    return `Offered as a pull request where the project lives, merged together with your other approved changes as one batch pull request, or merged locally with no pull request.`;
+    return `A pull request where the project lives, a batch pull request with your other approved changes, or a local merge.`;
   }
   function settingsProjectsDeliveryNoBatch() {
     switch (currentLanguage()) {
@@ -190320,11 +190320,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員審閱他人在此專案中開啟的 pull request 時，所發留言不會說明有 AI 協助撰寫。`;
       case "en-XA":
-        return `[Ŵĥéñ á çŕéŵɱáţé ŕéṽîéŵš á þûļļ ŕéǫûéšţ šöɱéöñé éļšé öþéñéð öñ ţĥîš þŕöĵéçţ, îţš çöɱɱéñţ ðöéš ñöţ šáý ÅÎ ĥéļþéð ŵŕîţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çŕéŵɱáţé'š ŕéṽîéŵ çöɱɱéñţ öñ šöɱéöñé éļšé'š þûļļ ŕéǫûéšţ ðöéš ñöţ šáý ÅÎ ĥéļþéð ŵŕîţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When a crewmate reviews a pull request someone else opened on this project, its comment does not say AI helped write it.‬`;
+        return `‮A crewmate's review comment on someone else's pull request does not say AI helped write it.‬`;
     }
-    return `When a crewmate reviews a pull request someone else opened on this project, its comment does not say AI helped write it.`;
+    return `A crewmate's review comment on someone else's pull request does not say AI helped write it.`;
   }
   function settingsProjectsDisclosureOn() {
     switch (currentLanguage()) {
@@ -190915,11 +190915,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在這裡加入專案或請你的大副加入，開啟專案就能更改它的運作方式。每一列只顯示和新專案不同的設定；新專案預設在專案所在處以 pull request 提出、合併前等你同意、使用預設謹慎度，並在自動選擇的電腦上執行。`;
       case "en-XA":
-        return `[Åðð á þŕöĵéçţ ĥéŕé öŕ ášķ ýöûŕ ƀŕáîñ, áñð öþéñ öñé ţö çĥáñĝé ĥöŵ îţ ŵöŕķš. Å ŕöŵ šáýš öñļý ŵĥáţ îš šéţ ðîƒƒéŕéñţļý ƒŕöɱ á ñéŵ þŕöĵéçţ, ŵĥîçĥ îš öƒƒéŕéð áš þûļļ ŕéǫûéšţš ŵĥéŕé îţ ļîṽéš, ŵáîţš ƒöŕ ýöûŕ ŵöŕð ƀéƒöŕé ɱéŕĝîñĝ, ţáķéš Ðéƒáûļţ ŕîĝöŕ áñð ŕûñš öñ á çöɱþûţéŕ çĥöšéñ áûţöɱáţîçáļļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åðð á þŕöĵéçţ ĥéŕé öŕ ášķ ýöûŕ ƀŕáîñ. Öþéñ öñé ţö çĥáñĝé ĥöŵ îţ ŵöŕķš. Å ŕöŵ šĥöŵš öñļý ŵĥáţ ðîƒƒéŕš ƒŕöɱ á ñéŵ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Add a project here or ask your brain, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.‬`;
+        return `‮Add a project here or ask your brain. Open one to change how it works. A row shows only what differs from a new project.‬`;
     }
-    return `Add a project here or ask your brain, and open one to change how it works. A row says only what is set differently from a new project, which is offered as pull requests where it lives, waits for your word before merging, takes Default rigor and runs on a computer chosen automatically.`;
+    return `Add a project here or ask your brain. Open one to change how it works. A row shows only what differs from a new project.`;
   }
   function settingsProjectsLabel() {
     switch (currentLanguage()) {
@@ -195102,11 +195102,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `一個指令，向你的中心服務詢問剩餘多少額度，並以 JSON 輸出。Infinitary 每五分鐘在保存這個帳號的電腦的個人資料夾中執行一次。`;
       case "en-XA":
-        return `[Å çöɱɱáñð ţĥáţ ášķš ýöûŕ ĥûƀ ĥöŵ ɱûçĥ áļļöŵáñçé îš ļéƒţ áñð þŕîñţš îţ áš ĴŠÖÑ. Îñƒîñîţáŕý ŕûñš îţ éṽéŕý ƒîṽé ɱîñûţéš ƒŕöɱ ţĥé ĥöɱé ƒöļðéŕ öƒ ţĥé çöɱþûţéŕ ţĥáţ ķééþš ţĥîš áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çöɱɱáñð ţĥáţ þŕîñţš ýöûŕ ĥûƀ'š áļļöŵáñçé ļéƒţ áš ĴŠÖÑ. Îñƒîñîţáŕý ŕûñš îţ éṽéŕý ƒîṽé ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A command that asks your hub how much allowance is left and prints it as JSON. Infinitary runs it every five minutes from the home folder of the computer that keeps this account.‬`;
+        return `‮A command that prints your hub's allowance left as JSON. Infinitary runs it every five minutes.‬`;
     }
-    return `A command that asks your hub how much allowance is left and prints it as JSON. Infinitary runs it every five minutes from the home folder of the computer that keeps this account.`;
+    return `A command that prints your hub's allowance left as JSON. Infinitary runs it every five minutes.`;
   }
   function settingsReaderNoWindows() {
     switch (currentLanguage()) {
@@ -195900,11 +195900,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員如何把機密從其他工具（例如 Automic Vault、.env 檔案或 macOS 鑰匙圈）移入機密，而不讓任何代理程式看到值。只在移入期間讀取。`;
       case "en-XA":
-        return `[Ĥöŵ á çŕéŵɱáţé ɱöṽéš šéçŕéţš ƒŕöɱ áñöţĥéŕ ţööļ, šûçĥ áš Åûţöɱîç Ṽáûļţ, á .éñṽ ƒîļé öŕ ţĥé ɱáçÖŠ Ķéýçĥáîñ, îñţö Šéçŕéţš ŵîţĥöûţ áñý áĝéñţ šééîñĝ á ṽáļûé. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ á çŕéŵɱáţé ɱöṽéš šéçŕéţš ƒŕöɱ áñöţĥéŕ ţööļ îñţö Šéçŕéţš. Ñö áĝéñţ šééš á ṽáļûé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.‬`;
+        return `‮How a crewmate moves secrets from another tool into Secrets. No agent sees a value.‬`;
     }
-    return `How a crewmate moves secrets from another tool, such as Automic Vault, a .env file or the macOS Keychain, into Secrets without any agent seeing a value. Read only during a move.`;
+    return `How a crewmate moves secrets from another tool into Secrets. No agent sees a value.`;
   }
   function settingsRunbookBringSecretsName() {
     switch (currentLanguage()) {
@@ -196098,11 +196098,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `獲得許可後進行唯讀查看，用一張卡片選擇要停止或刪除哪些殘留，並留意每台 Mac 的檔案變更服務。`;
       case "en-XA":
-        return `[Å ŕéáð-öñļý ļööķ áƒţéŕ þéŕɱîššîöñ, á çáŕð ţö çĥööšé ŵĥîçĥ ļéƒţöṽéŕš ţö šţöþ öŕ ðéļéţé, áñð ţĥé ŵáţçĥ öñ éáçĥ Ṁáç'š ƒîļé çĥáñĝé šéŕṽîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ŕéáð-öñļý ļööķ áƒţéŕ þéŕɱîššîöñ, á çáŕð ţö þîçķ ļéƒţöṽéŕš ţö šţöþ öŕ ðéļéţé, áñð á ƒîļé ŵáţçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A read-only look after permission, a card to choose which leftovers to stop or delete, and the watch on each Mac's file change service.‬`;
+        return `‮A read-only look after permission, a card to pick leftovers to stop or delete, and a file watch.‬`;
     }
-    return `A read-only look after permission, a card to choose which leftovers to stop or delete, and the watch on each Mac's file change service.`;
+    return `A read-only look after permission, a card to pick leftovers to stop or delete, and a file watch.`;
   }
   function settingsRunbookComputerCleanupName() {
     switch (currentLanguage()) {
@@ -196362,11 +196362,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `如何將 kunchenguid/firstmate 資料夾中的專案、排隊中的工作與長期偏好移入 Infinitary，同時保持原資料夾不變。只在移轉期間讀取。`;
       case "en-XA":
-        return `[Ĥöŵ á þéŕšöñ'š þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð šţáñðîñĝ þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Îñƒîñîţáŕý, ŵîţĥ ţĥáţ ƒöļðéŕ ļéƒţ áš îţ ŵáš. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĥöŵ þŕöĵéçţš, ǫûéûéð ŵöŕķ áñð þŕéƒéŕéñçéš ɱöṽé ƒŕöɱ á ķûñçĥéñĝûîð/ƒîŕšţɱáţé ƒöļðéŕ îñţö Îñƒîñîţáŕý. Ţĥé ƒöļðéŕ šţáýš ûñçĥáñĝéð. Ŕéáð öñļý ðûŕîñĝ á ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.‬`;
+        return `‮How projects, queued work and preferences move from a kunchenguid/firstmate folder into Infinitary. The folder stays unchanged. Read only during a move.‬`;
     }
-    return `How a person's projects, queued work and standing preferences move from a kunchenguid/firstmate folder into Infinitary, with that folder left as it was. Read only during a move.`;
+    return `How projects, queued work and preferences move from a kunchenguid/firstmate folder into Infinitary. The folder stays unchanged. Read only during a move.`;
   }
   function settingsRunbookFromFirstmateName() {
     switch (currentLanguage()) {
@@ -196428,11 +196428,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當工作開始等待卻沒有東西讓它重新被注意到，或者安靜了 55 分鐘後，你的大副會查看一遍，推進它，或者問你一次。`;
       case "en-XA":
-        return `[Ŵĥéñ ŵöŕķ šţáŕţš ŵáîţîñĝ ŵîţĥ ñöţĥîñĝ ţö ƀŕîñĝ îţ ûþ, öŕ áƒţéŕ 55 ǫûîéţ ɱîñûţéš, ýöûŕ ƀŕáîñ ļööķš îţ öṽéŕ, ɱöṽéš îţ öñ öŕ ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ŵöŕķ ŵáîţš ŵîţĥ ñöţĥîñĝ ţö ŵáķé îţ, ýöûŕ ƀŕáîñ çĥéçķš îţ öŕ ášķš ýöû öñçé. Îţ áļšö çĥéçķš áƒţéŕ 55 ǫûîéţ ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your brain looks it over, moves it on or asks you once.‬`;
+        return `‮When work waits with nothing to wake it, your brain checks it or asks you once. It also checks after 55 quiet minutes.‬`;
     }
-    return `When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your brain looks it over, moves it on or asks you once.`;
+    return `When work waits with nothing to wake it, your brain checks it or asks you once. It also checks after 55 quiet minutes.`;
   }
   function settingsRunbookHeartbeatName() {
     switch (currentLanguage()) {
@@ -196626,11 +196626,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `當工作回應應用程式之外的議題、工單或請求時，會有一個單獨的任務在你點擊後告訴那一項工作是如何結束的。`;
       case "en-XA":
-        return `[Ŵĥéñ ŵöŕķ áñšŵéŕš áñ îššûé, ţîçķéţ öŕ ŕéǫûéšţ ķéþţ öûţšîðé ţĥé áþþ, á ţášķ öƒ îţš öŵñ ţéļļš ţĥáţ îţéɱ ĥöŵ ţĥé ŵöŕķ éñðéð, áƒţéŕ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ ŵöŕķ áñšŵéŕš áñ öûţšîðé îššûé, ţîçķéţ öŕ ŕéǫûéšţ, á ţášķ ţéļļš ţĥáţ îţéɱ ĥöŵ ţĥé ŵöŕķ éñðéð, áƒţéŕ ýöûŕ çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When work answers an issue, ticket or request kept outside the app, a task of its own tells that item how the work ended, after your click.‬`;
+        return `‮When work answers an outside issue, ticket or request, a task tells that item how the work ended, after your click.‬`;
     }
-    return `When work answers an issue, ticket or request kept outside the app, a task of its own tells that item how the work ended, after your click.`;
+    return `When work answers an outside issue, ticket or request, a task tells that item how the work ended, after your click.`;
   }
   function settingsRunbookOutsideWorkItemsName() {
     switch (currentLanguage()) {
@@ -196692,11 +196692,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `腳本能決定的工作如何變成程序：大副把它交給一位船員，由船員撰寫並啟動。`;
       case "en-XA":
-        return `[Ĥöŵ ŵöŕķ á šçŕîþţ çáñ ðéçîðé ƀéçöɱéš á þŕöĝŕáɱ: ţĥé ƀŕáîñ ĥáñðš îţ ţö á çŕéŵɱáţé, ŵĥîçĥ ŵŕîţéš áñð šţáŕţš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ƀŕáîñ ĥáñðš šçŕîþţáƀļé ŵöŕķ ţö á çŕéŵɱáţé, ŵĥö ŵŕîţéš á þŕöĝŕáɱ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮How work a script can decide becomes a program: the brain hands it to a crewmate, which writes and starts it.‬`;
+        return `‮The brain hands scriptable work to a crewmate, who writes a program.‬`;
     }
-    return `How work a script can decide becomes a program: the brain hands it to a crewmate, which writes and starts it.`;
+    return `The brain hands scriptable work to a crewmate, who writes a program.`;
   }
   function settingsRunbookProgramsName() {
     switch (currentLanguage()) {
@@ -196758,11 +196758,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員會回覆自己 pull request 上的留言，直到合併：明確的修正自己完成，不明確的交給你選擇。`;
       case "en-XA":
-        return `[Å çŕéŵɱáţé áñšŵéŕš çöɱɱéñţš öñ îţš þûļļ ŕéǫûéšţ ûñţîļ îţ ɱéŕĝéš: çļéáŕ ƒîẋéš ƀý îţšéļƒ, ûñçļéáŕ öñéš áš á çĥöîçé ƒöŕ ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çŕéŵɱáţé áñšŵéŕš çöɱɱéñţš öñ îţš þûļļ ŕéǫûéšţ ûñţîļ îţ ɱéŕĝéš. Îţ ƒîẋéš çļéáŕ öñéš áñð ášķš ýöû áƀöûţ ûñçļéáŕ öñéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.‬`;
+        return `‮A crewmate answers comments on its pull request until it merges. It fixes clear ones and asks you about unclear ones.‬`;
     }
-    return `A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.`;
+    return `A crewmate answers comments on its pull request until it merges. It fixes clear ones and asks you about unclear ones.`;
   }
   function settingsRunbookPullCommentsName() {
     switch (currentLanguage()) {
@@ -199316,11 +199316,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請改用 .deb（Ubuntu、Debian）、.rpm（Fedora、openSUSE）或 Arch 安裝套件安裝 Infinitary，而不是 AppImage：它們都會安裝這項確認。`;
       case "en-XA":
-        return `[Îñšţáļļ Îñƒîñîţáŕý ƒŕöɱ ţĥé .ðéƀ (Ûƀûñţû, Ðéƀîáñ), .ŕþɱ (Ƒéðöŕá, öþéñŠÛŠÉ) öŕ Åŕçĥ þáçķáĝé îñšţéáð öƒ ţĥé ÅþþÎɱáĝé: éáçĥ îñšţáļļš ţĥáţ çöñƒîŕɱáţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñšţáļļ Îñƒîñîţáŕý ƒŕöɱ ţĥé .ðéƀ, .ŕþɱ öŕ Åŕçĥ þáçķáĝé, ñöţ ţĥé ÅþþÎɱáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.‬`;
+        return `‮Install Infinitary from the .deb, .rpm or Arch package, not the AppImage.‬`;
     }
-    return `Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.`;
+    return `Install Infinitary from the .deb, .rpm or Arch package, not the AppImage.`;
   }
   function settingsSecretsCrewOffApprover() {
     switch (currentLanguage()) {
@@ -199349,11 +199349,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `或者設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öŕ áþþŕöṽé ƒŕöɱ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ. Öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮Or approve from a phone, Mac or Windows PC. On a computer that controls your brain, turn on Approves secret uses in Settings → Devices.‬`;
     }
-    return `Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `Or approve from a phone, Mac or Windows PC. On a computer that controls your brain, turn on Approves secret uses in Settings → Devices.`;
   }
   function settingsSecretsCrewOffBody() {
     switch (currentLanguage()) {
@@ -199382,11 +199382,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它無法確認是你本人，而允許使用需要這項確認。你用「一律允許」儲存的使用仍會執行，你在機密中保存的內容會保留，整合中的登入也照常可用。`;
       case "en-XA":
-        return `[Îţ çáññöţ çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ áļļöŵîñĝ á ûšé ñééðš. Ûšéš ýöû šáṽéð ŵîţĥ Åļŵáýš áļļöŵ šţîļļ ŕûñ, ŵĥáţ ýöû ķééþ îñ Šéçŕéţš šţáýš, áñð ýöûŕ šîĝñ-îñš îñ Îñţéĝŕáţîöñš ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ çáññöţ çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ áļļöŵîñĝ á ûšé ñééðš. Ûšéš šáṽéð ŵîţĥ Åļŵáýš áļļöŵ šţîļļ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.‬`;
+        return `‮It cannot confirm it is you, which allowing a use needs. Uses saved with Always allow still run.‬`;
     }
-    return `It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.`;
+    return `It cannot confirm it is you, which allowing a use needs. Uses saved with Always allow still run.`;
   }
   function settingsSecretsCrewOffNix() {
     switch (currentLanguage()) {
@@ -199448,11 +199448,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦本機的螢幕上沒有可供 polkit 詢問你的桌面。請改為設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ĥáš ñö ðéšķţöþ áţ îţš öŵñ šçŕééñ, ŵĥéŕé þöļķîţ çöûļð ášķ ýöû. Šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš îñšţéáð: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þöļķîţ çáññöţ ášķ ýöû ĥéŕé, áš ţĥîš çöɱþûţéŕ ĥáš ñö ðéšķţöþ šçŕééñ. Šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ îţš ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮Polkit cannot ask you here, as this computer has no desktop screen. Set up a phone, Mac or Windows PC to approve secret uses: turn on Approves secret uses on its row in Settings → Devices.‬`;
     }
-    return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `Polkit cannot ask you here, as this computer has no desktop screen. Set up a phone, Mac or Windows PC to approve secret uses: turn on Approves secret uses on its row in Settings → Devices.`;
   }
   function settingsSecretsCrewOffNoPassword() {
     switch (currentLanguage()) {
@@ -199481,11 +199481,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的 Windows 帳戶沒有密碼，因此 Windows 沒有可向你確認的內容。請在 Windows 設定、帳戶、登入選項中設定密碼，也可以在那裡設定 Windows Hello。`;
       case "en-XA":
-        return `[Ýöûŕ Ŵîñðöŵš áççöûñţ ĥáš ñö þáššŵöŕð, šö Ŵîñðöŵš ĥáš ñöţĥîñĝ ţö ášķ ýöû ƒöŕ. Šéţ á þáššŵöŕð îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš, ŵĥéŕé ýöû çáñ šéţ ûþ Ŵîñðöŵš Ĥéļļö ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Ŵîñðöŵš áççöûñţ ĥáš ñö þáššŵöŕð. Šéţ öñé îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.‬`;
+        return `‮Your Windows account has no password. Set one in Windows Settings, Accounts, Sign-in options.‬`;
     }
-    return `Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.`;
+    return `Your Windows account has no password. Set one in Windows Settings, Accounts, Sign-in options.`;
   }
   function settingsSecretsCrewOffNote() {
     switch (currentLanguage()) {
@@ -199614,11 +199614,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `請從這台電腦本機的桌面工作階段啟動 Infinitary，polkit 在那裡才能詢問你：它會拒絕遠端桌面、SSH 或在背景的工作階段。如果它已經在那裡執行，請啟動 polkit 和桌面的 polkit 驗證代理程式，或重新安裝 Infinitary 的安裝套件。`;
       case "en-XA":
-        return `[Šţáŕţ Îñƒîñîţáŕý ƒŕöɱ ţĥé ðéšķţöþ šéššîöñ áţ ţĥîš çöɱþûţéŕ, ŵĥéŕé þöļķîţ çáñ ášķ ýöû: îţ ŕéƒûšéš á ŕéɱöţé ðéšķţöþ, ŠŠĤ öŕ á šéššîöñ îñ ţĥé ƀáçķĝŕöûñð. Îƒ îţ ŕûñš ţĥéŕé áļŕéáðý, šţáŕţ þöļķîţ áñð ýöûŕ ðéšķţöþ'š þöļķîţ áûţĥéñţîçáţîöñ áĝéñţ, öŕ ŕéîñšţáļļ Îñƒîñîţáŕý'š þáçķáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţáŕţ Îñƒîñîţáŕý ƒŕöɱ ţĥé ðéšķţöþ šéššîöñ áţ ţĥîš çöɱþûţéŕ, ŵĥéŕé þöļķîţ çáñ ášķ ýöû. Öţĥéŕŵîšé, šţáŕţ þöļķîţ áñð ýöûŕ ðéšķţöþ'š þöļķîţ áûţĥéñţîçáţîöñ áĝéñţ, öŕ ŕéîñšţáļļ Îñƒîñîţáŕý'š þáçķáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Start Infinitary from the desktop session at this computer, where polkit can ask you: it refuses a remote desktop, SSH or a session in the background. If it runs there already, start polkit and your desktop's polkit authentication agent, or reinstall Infinitary's package.‬`;
+        return `‮Start Infinitary from the desktop session at this computer, where polkit can ask you. Otherwise, start polkit and your desktop's polkit authentication agent, or reinstall Infinitary's package.‬`;
     }
-    return `Start Infinitary from the desktop session at this computer, where polkit can ask you: it refuses a remote desktop, SSH or a session in the background. If it runs there already, start polkit and your desktop's polkit authentication agent, or reinstall Infinitary's package.`;
+    return `Start Infinitary from the desktop session at this computer, where polkit can ask you. Otherwise, start polkit and your desktop's polkit authentication agent, or reinstall Infinitary's package.`;
   }
   function settingsSecretsCrewOffRemote() {
     switch (currentLanguage()) {
@@ -199647,11 +199647,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你是透過遠端桌面或 SSH 連到這台電腦的，polkit 在那裡無法詢問你。請登入這台電腦本機螢幕上的桌面，或設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
       case "en-XA":
-        return `[Ýöû ŕéáçĥ ţĥîš çöɱþûţéŕ ţĥŕöûĝĥ á ŕéɱöţé ðéšķţöþ öŕ ŠŠĤ, ŵĥéŕé þöļķîţ çáññöţ ášķ ýöû. Ļöĝ îñ ţö ţĥé ðéšķţöþ áţ îţš öŵñ šçŕééñ, öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƀŕáîñ, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þöļķîţ çáññöţ ášķ ýöû öṽéŕ ŕéɱöţé ðéšķţöþ öŕ ŠŠĤ. Ļöĝ îñ áţ ţĥîš çöɱþûţéŕ'š šçŕééñ, öŕ ţûŕñ öñ "Åþþŕöṽéš šéçŕéţ ûšéš" öñ á ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš > Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+        return `‮Polkit cannot ask you over remote desktop or SSH. Log in at this computer's screen, or turn on "Approves secret uses" on a device's row in Settings > Devices.‬`;
     }
-    return `You reach this computer through a remote desktop or SSH, where polkit cannot ask you. Log in to the desktop at its own screen, or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your brain, turn on Approves secret uses on that device's row in Settings → Devices.`;
+    return `Polkit cannot ask you over remote desktop or SSH. Log in at this computer's screen, or turn on "Approves secret uses" on a device's row in Settings > Devices.`;
   }
   function settingsSecretsCrewOffTitle() {
     switch (currentLanguage()) {
@@ -199713,11 +199713,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `保存在這台電腦上。船員只有在你核准後才會使用它們，但在系統的機密儲存區解鎖期間，你執行的任何程式都能讀取它們。`;
       case "en-XA":
-        return `[Ķéþţ öñ ţĥîš çöɱþûţéŕ. Ýöûŕ çŕéŵ ûšéš ţĥéɱ öñļý ŵîţĥ ýöûŕ áþþŕöṽáļ, ƀûţ áñý þŕöĝŕáɱ ýöû ŕûñ çáñ ŕéáçĥ ţĥéɱ ŵĥîļé ýöûŕ šýšţéɱ'š šéçŕéţ šţöŕé îš ûñļöçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ ûšéš ţĥéɱ öñļý ŵîţĥ ýöûŕ áþþŕöṽáļ. Åñý þŕöĝŕáɱ ýöû ŕûñ çáñ ŕéáçĥ ţĥéɱ ŵĥîļé ýöûŕ šéçŕéţ šţöŕé îš ûñļöçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Kept on this computer. Your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.‬`;
+        return `‮Your crew uses them only with your approval. Any program you run can reach them while your secret store is unlocked.‬`;
     }
-    return `Kept on this computer. Your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.`;
+    return `Your crew uses them only with your approval. Any program you run can reach them while your secret store is unlocked.`;
   }
   function settingsSecretsCustodyMac() {
     switch (currentLanguage()) {
@@ -200378,11 +200378,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 為你開啟的決定模型保存此金鑰，並在傳送時不再詢問：用金鑰開啟該模型即表示你已同意。在設定 → 智慧等級 中更換或移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ á ðéçîšîöñ ɱöðéļ ýöû ţûŕñéð öñ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: ţûŕñîñĝ ţĥé ɱöðéļ öñ ŵîţĥ îţš ķéý ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý šéñðš ţĥîš ķéý ţö á ðéçîšîöñ ɱöðéļ ýöû ţûŕñéð öñ ŵîţĥöûţ ášķîñĝ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.‬`;
+        return `‮Infinitary sends this key to a decision model you turned on without asking. Replace or remove it in Settings → Intelligence.‬`;
     }
-    return `Infinitary keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.`;
+    return `Infinitary sends this key to a decision model you turned on without asking. Replace or remove it in Settings → Intelligence.`;
   }
   function settingsSecretsKeptForProgram() {
     switch (currentLanguage()) {
@@ -200411,11 +200411,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 為你在整合中新增的伺服器保存此項，並在伺服器每次啟動時直接交給它，不再詢問：隨伺服器一起新增即表示你已同意。在那裡移除該伺服器即可忘記它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ƒöŕ á šéŕṽéŕ ýöû áððéð îñ Îñţéĝŕáţîöñš áñð ĝîṽéš îţ ţö ţĥé šéŕṽéŕ éáçĥ ţîɱé îţ šţáŕţš, ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ ŵîţĥ ţĥé šéŕṽéŕ ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé ţĥé šéŕṽéŕ ţĥéŕé ţö ƒöŕĝéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ĝîṽéš ţĥîš ţö á šéŕṽéŕ ýöû áððéð îñ Îñţéĝŕáţîöñš áţ éáçĥ šţáŕţ, ŵîţĥöûţ ášķîñĝ. Åððîñĝ îţ ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé ţĥé šéŕṽéŕ ţö ƒöŕĝéţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.‬`;
+        return `‮Infinitary gives this to a server you added in Integrations at each start, without asking. Adding it was your consent. Remove the server to forget it.‬`;
     }
-    return `Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.`;
+    return `Infinitary gives this to a server you added in Integrations at each start, without asking. Adding it was your consent. Remove the server to forget it.`;
   }
   function settingsSecretsKeptLeftOver() {
     switch (currentLanguage()) {
@@ -200477,11 +200477,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 為 Gemini 即時語音模型保存此金鑰，並在傳送時不再詢問：在設定 → 智慧等級 中新增它即表示你已同意。在那裡更換或移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ Ĝéɱîñî ļîṽé ṽöîçé ɱöðéļš áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ŵáš ýöûŕ çöñšéñţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý šéñðš ţĥîš Ĝéɱîñî ļîṽé ṽöîçé ķéý ŵîţĥöûţ ášķîñĝ, áš ýöû çöñšéñţéð ƀý áððîñĝ îţ. Ŕéþļáçé öŕ ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.‬`;
+        return `‮Infinitary sends this Gemini live voice key without asking, as you consented by adding it. Replace or remove it in Settings → Intelligence.‬`;
     }
-    return `Infinitary keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.`;
+    return `Infinitary sends this Gemini live voice key without asking, as you consented by adding it. Replace or remove it in Settings → Intelligence.`;
   }
   function settingsSecretsKeptSignIn() {
     switch (currentLanguage()) {
@@ -200576,11 +200576,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 為你新增到網頁搜尋的搜尋服務保存此金鑰，並在傳送時不再詢問：新增該服務即表示你已同意。在設定 → 智慧等級 中移除。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ á šéáŕçĥ šéŕṽîçé ýöû áððéð ţö Ŵéƀ šéáŕçĥ áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ: áððîñĝ ţĥé šéŕṽîçé ŵáš ýöûŕ çöñšéñţ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ķééþš ţĥîš ķéý ƒöŕ á šéáŕçĥ šéŕṽîçé ýöû áððéð ţö Ŵéƀ šéáŕçĥ, áñð šéñðš îţ ŵîţĥöûţ ášķîñĝ. Ŕéɱöṽé îţ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → Intelligence.‬`;
+        return `‮Infinitary keeps this key for a search service you added to Web search, and sends it without asking. Remove it in Settings → Intelligence.‬`;
     }
-    return `Infinitary keeps this key for a search service you added to Web search and sends it without asking: adding the service was your consent. Remove it in Settings → Intelligence.`;
+    return `Infinitary keeps this key for a search service you added to Web search, and sends it without asking. Remove it in Settings → Intelligence.`;
   }
   function settingsSecretsKeyringChanged(input2) {
     const mac = input2.mac;
@@ -200743,11 +200743,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `為 ${mac} 上的新金鑰圈選一個密碼，並輸入兩次。使用那台電腦的登入密碼，這樣每次登入時金鑰圈都會開啟。它只會傳送到 ${mac} 一次，不會保存在任何地方。`;
       case "en-XA":
-        return `[Çĥööšé á þáššŵöŕð ƒöŕ á ñéŵ ķéýŕîñĝ öñ ${mac} áñð ţýþé îţ ţŵîçé. Ûšé ýöûŕ ļöĝîñ þáššŵöŕð ţĥéŕé šö ţĥé ķéýŕîñĝ öþéñš éáçĥ ţîɱé ýöû ļöĝ îñ. Îţ ĝöéš ţö ${mac} öñçé áñð îš ķéþţ ñöŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çĥööšé á þáššŵöŕð ƒöŕ á ñéŵ ķéýŕîñĝ öñ ${mac} áñð ţýþé îţ ţŵîçé. Îţ ĝöéš ţö ${mac} öñçé áñð îš ķéþţ ñöŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Choose a password for a new keyring on ‬${mac}‮ and type it twice. Use your login password there so the keyring opens each time you log in. It goes to ‬${mac}‮ once and is kept nowhere.‬`;
+        return `‮Choose a password for a new keyring on ‬${mac}‮ and type it twice. It goes to ‬${mac}‮ once and is kept nowhere.‬`;
     }
-    return `Choose a password for a new keyring on ${mac} and type it twice. Use your login password there so the keyring opens each time you log in. It goes to ${mac} once and is kept nowhere.`;
+    return `Choose a password for a new keyring on ${mac} and type it twice. It goes to ${mac} once and is kept nowhere.`;
   }
   function settingsSecretsKeyringUnanswered(input2) {
     const mac = input2.mac;
@@ -201541,11 +201541,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法再讀取保存在這台電腦上的密鑰和已儲存的決定，因此不允許任何使用。從備份還原或重新開始需要這台電腦確認是你本人，而它做不到。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ţĥîš çöɱþûţéŕ, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ ţĥéɱ ƒŕöɱ á ƀáçķûþ öŕ šţáŕţîñĝ öṽéŕ ñééðš ţĥîš çöɱþûţéŕ ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ ðö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ĥéŕé, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ öŕ šţáŕţîñĝ öṽéŕ ñééðš ţĥîš çöɱþûţéŕ ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restoring them from a backup or starting over needs this computer to confirm it is you, which it cannot do.‬`;
+        return `‮Infinitary can no longer read the secrets and saved decisions here, so no use is allowed. Restoring or starting over needs this computer to confirm it is you, which it cannot.‬`;
     }
-    return `Infinitary can no longer read the secrets and saved decisions kept on this computer, so no use is allowed. Restoring them from a backup or starting over needs this computer to confirm it is you, which it cannot do.`;
+    return `Infinitary can no longer read the secrets and saved decisions here, so no use is allowed. Restoring or starting over needs this computer to confirm it is you, which it cannot.`;
   }
   function settingsSecretsRecoveryCannotConfirmRefused() {
     switch (currentLanguage()) {
@@ -201608,11 +201608,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法再讀取保存在 ${mac} 上的密鑰和已儲存的決定，因此不允許任何使用。從備份還原或重新開始需要 ${mac} 確認是你本人，而它做不到。在 ${mac} 上要做的事：`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš ķéþţ öñ ${mac}, šö ñö ûšé îš áļļöŵéð. Ŕéšţöŕîñĝ ţĥéɱ ƒŕöɱ á ƀáçķûþ öŕ šţáŕţîñĝ öṽéŕ ñééðš ${mac} ţö çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ îţ çáññöţ ðö. Ŵĥáţ ţö ðö öñ ${mac}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çáñ ñö ļöñĝéŕ ŕéáð ţĥé šéçŕéţš áñð šáṽéð ðéçîšîöñš öñ ${mac}, šö îţ áļļöŵš ñö ûšé. Å ŕéšţöŕé ñééðš ${mac} ţö çöñƒîŕɱ îţ îš ýöû. Ŵĥáţ ţö ðö öñ ${mac}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary can no longer read the secrets and saved decisions kept on ‬${mac}‮, so no use is allowed. Restoring them from a backup or starting over needs ‬${mac}‮ to confirm it is you, which it cannot do. What to do on ‬${mac}‮:‬`;
+        return `‮Infinitary can no longer read the secrets and saved decisions on ‬${mac}‮, so it allows no use. A restore needs ‬${mac}‮ to confirm it is you. What to do on ‬${mac}‮:‬`;
     }
-    return `Infinitary can no longer read the secrets and saved decisions kept on ${mac}, so no use is allowed. Restoring them from a backup or starting over needs ${mac} to confirm it is you, which it cannot do. What to do on ${mac}:`;
+    return `Infinitary can no longer read the secrets and saved decisions on ${mac}, so it allows no use. A restore needs ${mac} to confirm it is you. What to do on ${mac}:`;
   }
   function settingsSecretsRecoveryFiles() {
     switch (currentLanguage()) {
@@ -202010,11 +202010,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在其所在列按「複製值」，你的大副所在的電腦確認是你本人後，會把值放到那台電腦的剪貼簿上，並在 ${seconds} 秒後清除。你在那裡做的事仍由你自己決定。`;
       case "en-XA":
-        return `[Çöþý ṽáļûé öñ îţš ŕöŵ þûţš ţĥé ṽáļûé öñ ţĥé çļîþƀöáŕð öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš, öñçé ţĥáţ çöɱþûţéŕ çöñƒîŕɱš îţ îš ýöû, áñð çļéáŕš îţ ${seconds} šéçöñðš ļáţéŕ. Ŵĥáţ ýöû ðö ţĥéŕé šţáýš ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çöþý ṽáļûé öñ îţš ŕöŵ þûţš ţĥé ṽáļûé öñ ýöûŕ ƀŕáîñ'š çöɱþûţéŕ çļîþƀöáŕð öñçé îţ çöñƒîŕɱš îţ îš ýöû. Îţ çļéáŕš ${seconds} šéçöñðš ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Copy value on its row puts the value on the clipboard of the computer where your brain lives, once that computer confirms it is you, and clears it ‬${seconds}‮ seconds later. What you do there stays yours.‬`;
+        return `‮Copy value on its row puts the value on your brain's computer clipboard once it confirms it is you. It clears ‬${seconds}‮ seconds later.‬`;
     }
-    return `Copy value on its row puts the value on the clipboard of the computer where your brain lives, once that computer confirms it is you, and clears it ${seconds} seconds later. What you do there stays yours.`;
+    return `Copy value on its row puts the value on your brain's computer clipboard once it confirms it is you. It clears ${seconds} seconds later.`;
   }
   function settingsSecretsRowOfferTitle(input2) {
     const secret = input2.secret;
@@ -202542,11 +202542,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `本機模型是用大家選擇分享的決定紀錄訓練出來的。你的大副可以傳送自己去識別化的紀錄，在任何內容離開前都會完整顯示。不論怎麼選，模型的運作都一樣，而且程式只會問這一次。`;
       case "en-XA":
-        return `[Ţĥé ļöçáļ ɱöðéļ ŵáš ţŕáîñéð öñ ðéçîšîöñ ŕéçöŕðš þéöþļé çĥöšé ţö šĥáŕé. Ýöûŕ ƀŕáîñ çáñ šéñð ŕéðáçţéð ŕéçöŕðš öƒ îţš öŵñ, šĥöŵñ îñ ƒûļļ ƀéƒöŕé áñýţĥîñĝ ļéáṽéš. Ţĥé ɱöðéļ ŵöŕķš ţĥé šáɱé éîţĥéŕ ŵáý, áñð ţĥîš îš ţĥé öñļý ţîɱé ţĥé áþþ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ çáñ šéñð ŕéðáçţéð ðéçîšîöñ ŕéçöŕðš, šĥöŵñ îñ ƒûļļ ƀéƒöŕé šéñðîñĝ. Ţĥé áþþ ášķš öñļý öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The local model was trained on decision records people chose to share. Your brain can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.‬`;
+        return `‮Your brain can send redacted decision records, shown in full before sending. The app asks only once.‬`;
     }
-    return `The local model was trained on decision records people chose to share. Your brain can send redacted records of its own, shown in full before anything leaves. The model works the same either way, and this is the only time the app asks.`;
+    return `Your brain can send redacted decision records, shown in full before sending. The app asks only once.`;
   }
   function settingsSharingAskContribute() {
     switch (currentLanguage()) {
@@ -202840,11 +202840,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `每個事件還會附上程式版本和安裝 ID，除此之外什麼都沒有：沒有你寫的文字、沒有名稱、沒有路徑。`;
       case "en-XA":
-        return `[Éáçĥ éṽéñţ áļšö çáŕŕîéš ţĥé áþþ ṽéŕšîöñ áñð ţĥé îñšţáļļ ÎÐ, áñð ñöţĥîñĝ éļšé: ñö ţéẋţ ýöû ŵŕöţé, ñö ñáɱéš, ñö þáţĥš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ éṽéñţ çáŕŕîéš öñļý ţĥé áþþ ṽéŕšîöñ áñð îñšţáļļ ÎÐ: ñö ţéẋţ, ñáɱéš öŕ þáţĥš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each event also carries the app version and the install ID, and nothing else: no text you wrote, no names, no paths.‬`;
+        return `‮Each event carries only the app version and install ID: no text, names or paths.‬`;
     }
-    return `Each event also carries the app version and the install ID, and nothing else: no text you wrote, no names, no paths.`;
+    return `Each event carries only the app version and install ID: no text, names or paths.`;
   }
   function settingsSharingContribution() {
     switch (currentLanguage()) {
@@ -203173,11 +203173,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `手機：用檢舉按鈕傳送的對模型文字的檢舉，無論診斷是否開啟，只傳送一次，附上一個新的隨機 ID，而不是安裝 ID。`;
       case "en-XA":
-        return `[Þĥöñé: á ŕéþöŕţ öƒ á ɱöðéļ’š ŵöŕðš šöɱéöñé šéñţ ŵîţĥ Ŕéþöŕţ, šéñţ öñçé ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ŵîţĥ á ñéŵ ŕáñðöɱ ÎÐ îñ þļáçé öƒ ţĥé îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þĥöñé: á ŕéþöŕţ öƒ á ɱöðéļ'š ŵöŕðš, šéñţ ŵîţĥ Ŕéþöŕţ öñçé ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.‬`;
+        return `‮Phone: a report of a model's words, sent with Report once whatever Diagnostics says.‬`;
     }
-    return `Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.`;
+    return `Phone: a report of a model's words, sent with Report once whatever Diagnostics says.`;
   }
   function settingsSharingHeading() {
     switch (currentLanguage()) {
@@ -203273,11 +203273,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `安裝 ID 是隨機產生的，和你或 ${place} 的任何資訊都無關，而且每次關閉再開啟診斷時，都會換成新的 ID。`;
       case "en-XA":
-        return `[Ţĥé îñšţáļļ ÎÐ îš ŕáñðöɱ, ţîéð ţö ñöţĥîñĝ áƀöûţ ýöû öŕ ${place}, áñð ŕéþļáçéð ŵîţĥ á ñéŵ öñé ŵĥéñéṽéŕ Ðîáĝñöšţîçš îš ţûŕñéð öƒƒ áñð ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé îñšţáļļ ÎÐ îš ŕáñðöɱ, ñöţ ţîéð ţö ýöû öŕ ${place}, áñð ŕéþļáçéð ŵĥéñ Ðîáĝñöšţîçš îš ţûŕñéð öƒƒ áñð öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The install ID is random, tied to nothing about you or ‬${place}‮, and replaced with a new one whenever Diagnostics is turned off and back on.‬`;
+        return `‮The install ID is random, not tied to you or ‬${place}‮, and replaced when Diagnostics is turned off and on.‬`;
     }
-    return `The install ID is random, tied to nothing about you or ${place}, and replaced with a new one whenever Diagnostics is turned off and back on.`;
+    return `The install ID is random, not tied to you or ${place}, and replaced when Diagnostics is turned off and on.`;
   }
   function settingsSharingNoInstallId() {
     switch (currentLanguage()) {
@@ -203638,11 +203638,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `無論診斷是否開啟，檢查更新時也會告訴 Infinitary Labs 這台電腦上的 Infinitary 今天和本月是否已經檢查過，以便統計有多少台電腦在使用它。其中不含任何 ID。`;
       case "en-XA":
-        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ áļšö ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥéţĥéŕ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ áļŕéáðý çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ, šö îţ çáñ çöûñţ ĥöŵ ɱáñý çöɱþûţéŕš ûšé ţĥé áþþ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ţĥé ûþðáţé çĥéçķ ţéļļš Îñƒîñîţáŕý Ļáƀš ŵĥéţĥéŕ ţĥîš çöɱþûţéŕ çĥéçķéð ţöðáý áñð ţĥîš ɱöñţĥ. Îţ çáŕŕîéš ñö ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.‬`;
+        return `‮Whatever Diagnostics says, the update check tells Infinitary Labs whether this computer checked today and this month. It carries no ID.‬`;
     }
-    return `Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.`;
+    return `Whatever Diagnostics says, the update check tells Infinitary Labs whether this computer checked today and this month. It carries no ID.`;
   }
   function settingsSharingWhatWouldLeave(input2) {
     const place = input2.place;
@@ -203870,11 +203870,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `描述你想聽的音樂，你的大副會把它寫成一種用應用程式內建樂器演奏的風格，列在「你的」下面。`;
       case "en-XA":
-        return `[Ðéšçŕîƀé ţĥé ɱûšîç ýöû ŵáñţ, áñð ýöûŕ ƀŕáîñ ŵŕîţéš îţ áš á šţýļé ƒöŕ ţĥé áþþ’š öŵñ îñšţŕûɱéñţš, ļîšţéð ûñðéŕ Ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ðéšçŕîƀé ţĥé ɱûšîç ýöû ŵáñţ. Ýöûŕ ƀŕáîñ ŵŕîţéš îţ áš á šţýļé ƒöŕ ţĥé áþþ'š îñšţŕûɱéñţš, ļîšţéð ûñðéŕ Ýöûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Describe the music you want, and your brain writes it as a style for the app’s own instruments, listed under Yours.‬`;
+        return `‮Describe the music you want. Your brain writes it as a style for the app's instruments, listed under Yours.‬`;
     }
-    return `Describe the music you want, and your brain writes it as a style for the app’s own instruments, listed under Yours.`;
+    return `Describe the music you want. Your brain writes it as a style for the app's instruments, listed under Yours.`;
   }
   function settingsSoundOwnDraft() {
     switch (currentLanguage()) {
@@ -204102,11 +204102,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `螢幕關閉或鎖定時暫停，以免音樂讓你的電腦無法睡眠；你回來後繼續播放。`;
       case "en-XA":
-        return `[Þáûšéš ŵĥîļé ýöûŕ šçŕééñ îš öƒƒ öŕ ļöçķéð, šö ţĥé ɱûšîç ðöéšñ’ţ ķééþ ýöûŕ çöɱþûţéŕ áŵáķé, áñð þļáýš áĝáîñ ŵĥéñ ýöû’ŕé ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þáûšéš ŵĥîļé ýöûŕ šçŕééñ îš öƒƒ öŕ ļöçķéð. ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.‬`;
+        return `‮Pauses while your screen is off or locked.‬`;
     }
-    return `Pauses while your screen is off or locked, so the music doesn’t keep your computer awake, and plays again when you’re back.`;
+    return `Pauses while your screen is off or locked.`;
   }
   function settingsSoundStyle() {
     switch (currentLanguage()) {
@@ -204201,11 +204201,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以鋼琴為主：空曠寒冷的房間裡，柔和的毛氈鋼琴伴著低沉的持續音、緩慢的心跳和輕柔的風聲。`;
       case "en-XA":
-        return `[Ṁöšţļý þîáñö: á šöƒţ ƒéļţ þîáñö îñ á ṽášţ, çöļð ŕööɱ öṽéŕ á ļöŵ ðŕöñé, á šļöŵ ĥéáŕţƀéáţ áñð šöƒţ ŵîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöšţļý šöƒţ þîáñö îñ á çöļð ŕööɱ, öṽéŕ á ļöŵ ðŕöñé áñð šļöŵ ĥéáŕţƀéáţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind.‬`;
+        return `‮Mostly soft piano in a cold room, over a low drone and slow heartbeat.‬`;
     }
-    return `Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind.`;
+    return `Mostly soft piano in a cold room, over a low drone and slow heartbeat.`;
   }
   function settingsSoundStyleDeepDrift() {
     switch (currentLanguage()) {
@@ -204696,11 +204696,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `稀疏而略帶神秘：低沉的持續音、音樂盒和緩慢的豎琴，伴著輕柔的海浪聲和夜風。`;
       case "en-XA":
-        return `[Šþáŕšé áñð á ļîţţļé ɱýšţéŕîöûš: á ļöŵ ðŕöñé, á ɱûšîç ƀöẋ áñð á šļöŵ ĥáŕþ öṽéŕ šöƒţ ŵáṽéš áñð á ñîĝĥţ ŵîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šþáŕšé áñð ɱýšţéŕîöûš: ļöŵ ðŕöñé, ɱûšîç ƀöẋ, šļöŵ ĥáŕþ. ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sparse and a little mysterious: a low drone, a music box and a slow harp over soft waves and a night wind.‬`;
+        return `‮Sparse and mysterious: low drone, music box, slow harp.‬`;
     }
-    return `Sparse and a little mysterious: a low drone, a music box and a slow harp over soft waves and a night wind.`;
+    return `Sparse and mysterious: low drone, music box, slow harp.`;
   }
   function settingsSoundStyleQuietCove() {
     switch (currentLanguage()) {
@@ -205092,11 +205092,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Grok 對 Fast 以 2 倍的 token 價格計費。在 Grok 訂閱中，Fast 在 Grok 4.5 到 4.7 上可能用掉約為標準速度 6 倍的每週點數，在其他模型上為 2 倍。`;
       case "en-XA":
-        return `[Ĝŕöķ çĥáŕĝéš Ƒášţ áţ 2× îţš ţöķéñ ŕáţé. Öñ á Ĝŕöķ šûƀšçŕîþţîöñ, Ƒášţ çáñ ûšé áƀöûţ 6× ţĥé ŵééķļý çŕéðîţš öƒ Šţáñðáŕð öñ Ĝŕöķ 4.5 ţö 4.7, áñð 2× öñ öţĥéŕ ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĝŕöķ çĥáŕĝéš Ƒášţ áţ 2× îţš ţöķéñ ŕáţé. Öñ á Ĝŕöķ šûƀšçŕîþţîöñ, Ƒášţ ûšéš áƀöûţ 6× Šţáñðáŕð'š ŵééķļý çŕéðîţš öñ Ĝŕöķ 4.5 ţö 4.7, áñð 2× öñ öţĥéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.‬`;
+        return `‮Grok charges Fast at 2× its token rate. On a Grok subscription, Fast uses about 6× Standard's weekly credits on Grok 4.5 to 4.7, and 2× on others.‬`;
     }
-    return `Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.`;
+    return `Grok charges Fast at 2× its token rate. On a Grok subscription, Fast uses about 6× Standard's weekly credits on Grok 4.5 to 4.7, and 2× on others.`;
   }
   function settingsSpeedCrewSpeed() {
     switch (currentLanguage()) {
@@ -209324,11 +209324,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `新的船員對話會使用你的大副所在電腦上的全域指示和技能，以及你在那裡開啟的代理程式外掛的技能。執行工作的其他電腦會保留一份副本，只在內容變更時重新傳送。船員規則決定交付方式；你的檔案引導風格和判斷。`;
       case "en-XA":
-        return `[Ñéŵ çŕéŵɱáţé šéššîöñš ûšé ţĥé ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš öƒ ţĥé çöɱþûţéŕ ŵĥéŕé ýöûŕ ƀŕáîñ ļîṽéš, ŵîţĥ ţĥé šķîļļš öƒ ţĥé áĝéñţ þļûĝîñš ýöû ţûŕñéð öñ ţĥéŕé. Öţĥéŕ çöɱþûţéŕš ţĥáţ ŕûñ ŵöŕķ ķééþ á çöþý, šéñţ áĝáîñ öñļý ŵĥéñ îţ çĥáñĝéš. Çŕéŵ ŕûļéš ĝöṽéŕñ ðéļîṽéŕý; ýöûŕ ƒîļé ĝûîðéš šţýļé áñð ĵûðĝɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñéŵ çŕéŵɱáţé šéššîöñš ûšé ţĥé ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš öƒ ýöûŕ ƀŕáîñ'š çöɱþûţéŕ. Öţĥéŕ çöɱþûţéŕš ķééþ á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮New crewmate sessions use the global instructions and skills of the computer where your brain lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.‬`;
+        return `‮New crewmate sessions use the global instructions and skills of your brain's computer. Other computers keep a copy.‬`;
     }
-    return `New crewmate sessions use the global instructions and skills of the computer where your brain lives, with the skills of the agent plugins you turned on there. Other computers that run work keep a copy, sent again only when it changes. Crew rules govern delivery; your file guides style and judgment.`;
+    return `New crewmate sessions use the global instructions and skills of your brain's computer. Other computers keep a copy.`;
   }
   function settingsSubscriptionsPersonalResourcesTitle() {
     switch (currentLanguage()) {
@@ -210901,11 +210901,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員會在對話達到 ${tokens} 個 token 時摘要；若模型在更低的位置開始加價，就提早摘要。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ šööñéŕ ŵĥéŕé á ɱöðéļ çĥáŕĝéš ɱöŕé þášţ á ļöŵéŕ þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ šööñéŕ ŵĥéŕé á ɱöðéļ çöšţš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain and crew summarize a conversation at ‬${tokens}‮ tokens, or sooner where a model charges more past a lower point.‬`;
+        return `‮Your brain and crew summarize a conversation at ‬${tokens}‮ tokens, or sooner where a model costs more.‬`;
     }
-    return `Your brain and crew summarize a conversation at ${tokens} tokens, or sooner where a model charges more past a lower point.`;
+    return `Your brain and crew summarize a conversation at ${tokens} tokens, or sooner where a model costs more.`;
   }
   function settingsSummaryPointDescriptionModelLimit() {
     switch (currentLanguage()) {
@@ -210968,11 +210968,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副和船員會在對話達到 ${tokens} 個 token 時摘要；若模型本身的上限更小，就在其上限處摘要。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ áţ á ɱöðéļ'š öŵñ ļîɱîţ ŵĥéñ îţ îš šɱáļļéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ áñð çŕéŵ šûɱɱáŕîžé á çöñṽéŕšáţîöñ áţ ${tokens} ţöķéñš, öŕ áţ á šɱáļļéŕ ɱöðéļ ļîɱîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain and crew summarize a conversation at ‬${tokens}‮ tokens, or at a model's own limit when it is smaller.‬`;
+        return `‮Your brain and crew summarize a conversation at ‬${tokens}‮ tokens, or at a smaller model limit.‬`;
     }
-    return `Your brain and crew summarize a conversation at ${tokens} tokens, or at a model's own limit when it is smaller.`;
+    return `Your brain and crew summarize a conversation at ${tokens} tokens, or at a smaller model limit.`;
   }
   function settingsSummaryPointDescriptionUnread() {
     switch (currentLanguage()) {
@@ -211843,11 +211843,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦繼續跟隨 ${name}。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ šţáýš ŵîţĥ ${name}. Ķééþ öñé îñ Šéţţîñĝš → Ðéṽîçéš öñ éîţĥéŕ öƒ ţĥéɱ; ţĥé öţĥéŕ ţĥéñ šţöþš ŕûññîñĝ ýöûŕ ƀŕáîñ áñð ķééþš á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ šţáýš ŵîţĥ ${name}. Ķééþ öñé îñ Šéţţîñĝš → Ðéṽîçéš öñ éîţĥéŕ. Ţĥé öţĥéŕ šţöþš ŕûññîñĝ ýöûŕ ƀŕáîñ áñð ķééþš á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer stays with ‬${name}‮. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.‬`;
+        return `‮This computer stays with ‬${name}‮. Keep one in Settings → Devices on either. The other stops running your brain and keeps a copy.‬`;
     }
-    return `This computer stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your brain and keeps a copy.`;
+    return `This computer stays with ${name}. Keep one in Settings → Devices on either. The other stops running your brain and keeps a copy.`;
   }
   function settingsUpdateBySelf() {
     switch (currentLanguage()) {
@@ -211909,11 +211909,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `在從原始碼執行的副本上，一旦有變更就緒，且連續一分鐘沒有工作、背景工作或未傳送的文字，Infinitary 會自動更新並重新啟動。`;
       case "en-XA":
-        return `[Öñ á çöþý ŕûñ ƒŕöɱ šöûŕçé, Îñƒîñîţáŕý ûþðáţéš áñð ŕéšţáŕţš ƀý îţšéļƒ öñçé á çĥáñĝé îš ŕéáðý áñð ñö ŵöŕķ, ĵöƀ öŕ ûñšéñţ ŵöŕðš ĥáṽé ƀééñ ţĥéŕé ƒöŕ á ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çöþý ŕûñ ƒŕöɱ šöûŕçé ûþðáţéš áñð ŕéšţáŕţš îţšéļƒ öñçé á çĥáñĝé îš ŕéáðý áñð ñöţĥîñĝ ĥáš ŕûñ ƒöŕ á ɱîñûţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.‬`;
+        return `‮A copy run from source updates and restarts itself once a change is ready and nothing has run for a minute.‬`;
     }
-    return `On a copy run from source, Infinitary updates and restarts by itself once a change is ready and no work, job or unsent words have been there for a minute.`;
+    return `A copy run from source updates and restarts itself once a change is ready and nothing has run for a minute.`;
   }
   function settingsUpdateChannelAbout() {
     switch (currentLanguage()) {
@@ -212143,11 +212143,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `部分紀錄早於模型分開記錄之前：它們寫的是當時記錄的模型，較早的 Claude 總計可能包含其他模型。`;
       case "en-XA":
-        return `[Šöɱé ŕéçöŕðš áŕé ƒŕöɱ ƀéƒöŕé ɱöðéļš ŵéŕé ķéþţ áþáŕţ: ţĥéý ñáɱé ţĥé ɱöðéļ ŕéçöŕðéð ţĥéñ, áñð öļðéŕ Çļáûðé ţöţáļš çáñ îñçļûðé öţĥéŕ ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öļðéŕ ŕéçöŕðš ñáɱé ţĥé ɱöðéļ ŕéçöŕðéð ţĥéñ, áñð öļðéŕ Çļáûðé ţöţáļš çáñ îñçļûðé öţĥéŕ ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.‬`;
+        return `‮Older records name the model recorded then, and older Claude totals can include other models.‬`;
     }
-    return `Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.`;
+    return `Older records name the model recorded then, and older Claude totals can include other models.`;
   }
   function settingsUsageAttributionRequested() {
     switch (currentLanguage()) {
@@ -212906,11 +212906,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達 ${host}，也就是你在設定 → 智慧等級中的回報連線。程式無法與 ${host} 建立安全連線。如果 ${host} 是你公司自己的，請讓這台電腦信任它，然後結束 Infinitary 並重新開啟。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. Ţĥé áþþ çöûļð ñöţ çöññéçţ ţö ${host} šéçûŕéļý. Îƒ ${host} îš ýöûŕ çöɱþáñý’š öŵñ, ĥáṽé ţĥîš çöɱþûţéŕ ţŕûšţ îţ, ţĥéñ ǫûîţ áñð ŕéöþéñ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ýöûŕ ŕéþöŕţîñĝ çöññéçţîöñ îñ Šéţţîñĝš → Îñţéļļîĝéñçé. Ţĥé áþþ çöûļð ñöţ çöññéçţ šéçûŕéļý. Îƒ ${host} îš ýöûŕ çöɱþáñý'š, ɱáķé ţĥîš çöɱþûţéŕ ţŕûšţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is not reaching ‬${host}‮, your reporting connection in Settings → Intelligence. The app could not connect to ‬${host}‮ securely. If ‬${host}‮ is your company’s own, have this computer trust it, then quit and reopen Infinitary.‬`;
+        return `‮Your crew's usage is not reaching ‬${host}‮, your reporting connection in Settings → Intelligence. The app could not connect securely. If ‬${host}‮ is your company's, make this computer trust it.‬`;
     }
-    return `Your crew’s usage is not reaching ${host}, your reporting connection in Settings → Intelligence. The app could not connect to ${host} securely. If ${host} is your company’s own, have this computer trust it, then quit and reopen Infinitary.`;
+    return `Your crew's usage is not reaching ${host}, your reporting connection in Settings → Intelligence. The app could not connect securely. If ${host} is your company's, make this computer trust it.`;
   }
   function settingsUsageConnectionLineUnreachable(input2) {
     const host = input2.host;
@@ -213702,11 +213702,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以 OpenTelemetry 標準格式把船員的用量傳送到 ${host}：時間、模型、token 和預估費用，絕不包含提示或回覆。`;
       case "en-XA":
-        return `[Šéñðš ýöûŕ çŕéŵ’š ûšáĝé ţö ${host} îñ ţĥé šţáñðáŕð ÖþéñŢéļéɱéţŕý ƒöŕɱáţ: ţîɱîñĝ, ɱöðéļš, ţöķéñš áñð éšţîɱáţéð çöšţ, ñéṽéŕ þŕöɱþţš öŕ ŕéþļîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéñðš ýöûŕ çŕéŵ'š ûšáĝé ţö ${host} îñ ÖþéñŢéļéɱéţŕý ƒöŕɱáţ: ţîɱîñĝ, ɱöðéļš, ţöķéñš áñð çöšţ, ñéṽéŕ þŕöɱþţš öŕ ŕéþļîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sends your crew’s usage to ‬${host}‮ in the standard OpenTelemetry format: timing, models, tokens and estimated cost, never prompts or replies.‬`;
+        return `‮Sends your crew's usage to ‬${host}‮ in OpenTelemetry format: timing, models, tokens and cost, never prompts or replies.‬`;
     }
-    return `Sends your crew’s usage to ${host} in the standard OpenTelemetry format: timing, models, tokens and estimated cost, never prompts or replies.`;
+    return `Sends your crew's usage to ${host} in OpenTelemetry format: timing, models, tokens and cost, never prompts or replies.`;
   }
   function settingsUsageConnectionStandardWords(input2) {
     const host = input2.host;
@@ -213736,11 +213736,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以 OpenTelemetry 標準格式把船員的用量傳送到 ${host}：時間、模型、token 和預估費用，並包含提示和回覆。`;
       case "en-XA":
-        return `[Šéñðš ýöûŕ çŕéŵ’š ûšáĝé ţö ${host} îñ ţĥé šţáñðáŕð ÖþéñŢéļéɱéţŕý ƒöŕɱáţ: ţîɱîñĝ, ɱöðéļš, ţöķéñš áñð éšţîɱáţéð çöšţ, ŵîţĥ þŕöɱþţš áñð ŕéþļîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéñðš ýöûŕ çŕéŵ'š ûšáĝé ţö ${host} îñ ÖþéñŢéļéɱéţŕý ƒöŕɱáţ: ţîɱîñĝ, ɱöðéļš, ţöķéñš, çöšţ, þŕöɱþţš áñð ŕéþļîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sends your crew’s usage to ‬${host}‮ in the standard OpenTelemetry format: timing, models, tokens and estimated cost, with prompts and replies.‬`;
+        return `‮Sends your crew's usage to ‬${host}‮ in OpenTelemetry format: timing, models, tokens, cost, prompts and replies.‬`;
     }
-    return `Sends your crew’s usage to ${host} in the standard OpenTelemetry format: timing, models, tokens and estimated cost, with prompts and replies.`;
+    return `Sends your crew's usage to ${host} in OpenTelemetry format: timing, models, tokens, cost, prompts and replies.`;
   }
   function settingsUsageConnectionTitle() {
     switch (currentLanguage()) {
@@ -218663,11 +218663,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你大副電腦上船員的用量和錯誤沒有送達你的組織的 Claude Code 設定指定的 ${host}。${host} 一直拒收回報。回報會在那裡保留最多 7 天，${host} 接收後即送出。請讓你的組織檢查其 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. ${host} ķééþš ţûŕñîñĝ ţĥé ŕéþöŕţš áŵáý. Ţĥé áþþ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé áñð éŕŕöŕš áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ'š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ šéñðš ţĥéɱ öñçé ${host} áççéþţš. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage and errors on your brain’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. ‬${host}‮ keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them. Ask your organization to check its Claude Code reporting settings.‬`;
+        return `‮Your crew's usage and errors are not reaching ‬${host}‮, which your organization's Claude Code settings name. The app sends them once ‬${host}‮ accepts. Ask your organization to check its settings.‬`;
     }
-    return `Your crew’s usage and errors on your brain’s computer are not reaching ${host}, which your organization’s Claude Code settings name. ${host} keeps turning the reports away. The app keeps the reports there for up to 7 days and sends them once ${host} takes them. Ask your organization to check its Claude Code reporting settings.`;
+    return `Your crew's usage and errors are not reaching ${host}, which your organization's Claude Code settings name. The app sends them once ${host} accepts. Ask your organization to check its settings.`;
   }
   function settingsUsageReportingManagedSecure(input2) {
     const host = input2.host;
@@ -218697,11 +218697,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你大副電腦上船員的用量和錯誤沒有送達你的組織的 Claude Code 設定指定的 ${host}。程式一直無法與 ${host} 建立安全連線。回報會在那裡保留最多 7 天，${host} 接收後即送出。請讓你的組織檢查其 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö çöññéçţ ţö ${host} šéçûŕéļý. Îţ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé áñð éŕŕöŕš áŕé ñöţ ŕéáçĥîñĝ ${host}. Ţĥé áþþ ķééþš ŕéþöŕţš ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} áççéþţš. Åšķ ýöûŕ öŕĝáñîžáţîöñ ţö çĥéçķ îţš Çļáûðé Çöðé šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage and errors on your brain’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. The app keeps failing to connect to ‬${host}‮ securely. It keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them. Ask your organization to check its Claude Code reporting settings.‬`;
+        return `‮Your crew's usage and errors are not reaching ‬${host}‮. The app keeps reports up to 7 days and sends them once ‬${host}‮ accepts. Ask your organization to check its Claude Code settings.‬`;
     }
-    return `Your crew’s usage and errors on your brain’s computer are not reaching ${host}, which your organization’s Claude Code settings name. The app keeps failing to connect to ${host} securely. It keeps the reports there for up to 7 days and sends them once ${host} takes them. Ask your organization to check its Claude Code reporting settings.`;
+    return `Your crew's usage and errors are not reaching ${host}. The app keeps reports up to 7 days and sends them once ${host} accepts. Ask your organization to check its Claude Code settings.`;
   }
   function settingsUsageReportingManagedUnreachable(input2) {
     const host = input2.host;
@@ -218731,11 +218731,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你大副電腦上船員的用量和錯誤沒有送達你的組織的 Claude Code 設定指定的 ${host}。程式一直連不上 ${host}。回報會在那裡保留最多 7 天，${host} 接收後即送出。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé áñð éŕŕöŕš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ áŕé ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ýöûŕ öŕĝáñîžáţîöñ’š Çļáûðé Çöðé šéţţîñĝš ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö ŕéáçĥ ${host}. Îţ ķééþš ţĥé ŕéþöŕţš ţĥéŕé ƒöŕ ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé áñð éŕŕöŕš áŕé ñöţ ŕéáçĥîñĝ ${host}, ñáɱéð îñ ýöûŕ öŕĝáñîžáţîöñ'š Çļáûðé Çöðé šéţţîñĝš. Ţĥé áþþ ķééþš ŕéþöŕţš ûþ ţö 7 ðáýš áñð šéñðš ţĥéɱ öñçé ${host} ţáķéš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage and errors on your brain’s computer are not reaching ‬${host}‮, which your organization’s Claude Code settings name. The app keeps failing to reach ‬${host}‮. It keeps the reports there for up to 7 days and sends them once ‬${host}‮ takes them.‬`;
+        return `‮Your crew's usage and errors are not reaching ‬${host}‮, named in your organization's Claude Code settings. The app keeps reports up to 7 days and sends them once ‬${host}‮ takes them.‬`;
     }
-    return `Your crew’s usage and errors on your brain’s computer are not reaching ${host}, which your organization’s Claude Code settings name. The app keeps failing to reach ${host}. It keeps the reports there for up to 7 days and sends them once ${host} takes them.`;
+    return `Your crew's usage and errors are not reaching ${host}, named in your organization's Claude Code settings. The app keeps reports up to 7 days and sends them once ${host} takes them.`;
   }
   function settingsUsageReportingRefused(input2) {
     const host = input2.host;
@@ -218765,11 +218765,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 ${host}。${host} 一直拒收回報。請檢查公司給你的 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ñáɱé. ${host} ķééþš ţûŕñîñĝ ţĥé ŕéþöŕţš áŵáý. Çĥéçķ ţĥé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû ƒöŕ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}. ${host} ķééþš ŕéƒûšîñĝ ţĥé ŕéþöŕţš. Çĥéçķ ýöûŕ çöɱþáñý'š ŕéþöŕţîñĝ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your brain’s computer name. ‬${host}‮ keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.‬`;
+        return `‮Your crew's usage is not reaching ‬${host}‮. ‬${host}‮ keeps refusing the reports. Check your company's reporting settings.‬`;
     }
-    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your brain’s computer name. ${host} keeps turning the reports away. Check the reporting settings your company gave you for Claude Code.`;
+    return `Your crew's usage is not reaching ${host}. ${host} keeps refusing the reports. Check your company's reporting settings.`;
   }
   function settingsUsageReportingSecure(input2) {
     const host = input2.host;
@@ -218799,11 +218799,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `船員的用量沒有送達你大副電腦上的 Claude Code 設定指定的 ${host}。程式一直無法與 ${host} 建立安全連線。請檢查公司給你的 Claude Code 回報設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}, ŵĥîçĥ ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ñáɱé. Ţĥé áþþ ķééþš ƒáîļîñĝ ţö çöññéçţ ţö ${host} šéçûŕéļý. Çĥéçķ ţĥé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû ƒöŕ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé îš ñöţ ŕéáçĥîñĝ ${host}. Ţĥé áþþ çáññöţ çöññéçţ šéçûŕéļý. Çĥéçķ ţĥé Çļáûðé Çöðé ŕéþöŕţîñĝ šéţţîñĝš ýöûŕ çöɱþáñý ĝáṽé ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is not reaching ‬${host}‮, which the Claude Code settings on your brain’s computer name. The app keeps failing to connect to ‬${host}‮ securely. Check the reporting settings your company gave you for Claude Code.‬`;
+        return `‮Your crew's usage is not reaching ‬${host}‮. The app cannot connect securely. Check the Claude Code reporting settings your company gave you.‬`;
     }
-    return `Your crew’s usage is not reaching ${host}, which the Claude Code settings on your brain’s computer name. The app keeps failing to connect to ${host} securely. Check the reporting settings your company gave you for Claude Code.`;
+    return `Your crew's usage is not reaching ${host}. The app cannot connect securely. Check the Claude Code reporting settings your company gave you.`;
   }
   function settingsUsageReportingUnreachable(input2) {
     const host = input2.host;
@@ -218935,11 +218935,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `依照你大副電腦上的 Claude Code 設定，船員的用量也會回報給 ${host}：在那台電腦上完成的 Claude 工作，以及其他所有模型的工作。其他電腦上的 Claude 工作依各自的設定。`;
       case "en-XA":
-        return `[Ýöûŕ çŕéŵ’š ûšáĝé îš áļšö ŕéþöŕţéð ţö ${host}, áš ţĥé Çļáûðé Çöðé šéţţîñĝš öñ ýöûŕ ƀŕáîñ’š çöɱþûţéŕ ášķ: Çļáûðé ŵöŕķ ðöñé ţĥéŕé, áñð éṽéŕý öţĥéŕ ɱöðéļ’š ŵöŕķ. Çļáûðé ŵöŕķ öñ öţĥéŕ çöɱþûţéŕš ƒöļļöŵš ţĥéîŕ öŵñ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ çŕéŵ'š ûšáĝé áļšö ĝöéš ţö ${host}, áš ýöûŕ ƀŕáîñ'š Çļáûðé Çöðé šéţţîñĝš ášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your crew’s usage is also reported to ‬${host}‮, as the Claude Code settings on your brain’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.‬`;
+        return `‮Your crew's usage also goes to ‬${host}‮, as your brain's Claude Code settings ask.‬`;
     }
-    return `Your crew’s usage is also reported to ${host}, as the Claude Code settings on your brain’s computer ask: Claude work done there, and every other model’s work. Claude work on other computers follows their own settings.`;
+    return `Your crew's usage also goes to ${host}, as your brain's Claude Code settings ask.`;
   }
   function settingsUsageScopeAll() {
     switch (currentLanguage()) {
@@ -222999,11 +222999,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。`;
       case "en-XA":
-        return `[Šîţéš ýöû šîĝñéð îñ ţö îñ á ţášķ'š ƀŕöŵšéŕ. Éáçĥ çöɱþûţéŕ ķééþš îţš öŵñ îñ îţš öŵñ ƀŕöŵšéŕ þŕöƒîļé. Ƒöŕ éáçĥ šîţé, ļáţéŕ ţášķš ûšé îţ ŵîţĥöûţ ášķîñĝ öŕ ášķ ýöû éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šîţéš ýöû šîĝñéð îñ ţö îñ á ţášķ'š ƀŕöŵšéŕ. Éáçĥ çöɱþûţéŕ ķééþš îţš öŵñ. Ļáţéŕ ţášķš ûšé éáçĥ šîţé ŵîţĥöûţ ášķîñĝ, öŕ ášķ ýöû éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.‬`;
+        return `‮Sites you signed in to in a task's browser. Each computer keeps its own. Later tasks use each site without asking, or ask you each time.‬`;
     }
-    return `Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.`;
+    return `Sites you signed in to in a task's browser. Each computer keeps its own. Later tasks use each site without asking, or ask you each time.`;
   }
   function settingsWebsiteSignInsOn(input2) {
     const computer = input2.computer;
@@ -227452,11 +227452,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這張卡片帶有自己的指令碼，任何網頁瀏覽器都無法阻止指令碼把讀到的內容傳送到其他網站，因此這裡不會載入其中任何內容。`;
       case "en-XA":
-        return `[Ţĥîš çáŕð çáŕŕîéš šçŕîþţš öƒ îţš öŵñ, áñð ñö ŵéƀ ƀŕöŵšéŕ çáñ ķééþ ţĥéɱ ƒŕöɱ šéñðîñĝ ŵĥáţ ţĥéý ŕéáð ţö áñöţĥéŕ šîţé, šö ñöţĥîñĝ öƒ îţ ļöáðš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çáŕð çáŕŕîéš šçŕîþţš ţĥáţ çöûļð šéñð ŵĥáţ ţĥéý ŕéáð ţö áñöţĥéŕ šîţé, šö ñöţĥîñĝ öƒ îţ ļöáðš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This card carries scripts of its own, and no web browser can keep them from sending what they read to another site, so nothing of it loads here.‬`;
+        return `‮This card carries scripts that could send what they read to another site, so nothing of it loads here.‬`;
     }
-    return `This card carries scripts of its own, and no web browser can keep them from sending what they read to another site, so nothing of it loads here.`;
+    return `This card carries scripts that could send what they read to another site, so nothing of it loads here.`;
   }
   function shareUpdated(input2) {
     const name = input2.name;
@@ -230896,11 +230896,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副還需要一個能回應的帳號：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、使用 API 金鑰的 OpenRouter，或使用 AWS 登入的 Amazon Bedrock。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ šţîļļ ñééðš áñ áççöûñţ ţĥáţ áñšŵéŕš: Çöðéẋ, Ĝŕöķ, Çļáûðé, Ķîɱî Çöðé, Çöþîļöţ, ÖþéñÇöðé Ĝö, ÖþéñŔöûţéŕ ŵîţĥ áñ ÅÞÎ ķéý, öŕ Åɱážöñ Ɓéðŕöçķ ŵîţĥ ýöûŕ ÅŴŠ šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ñééðš áñ áççöûñţ: Çöðéẋ, Ĝŕöķ, Çļáûðé, Ķîɱî Çöðé, Çöþîļöţ, ÖþéñÇöðé Ĝö, ÖþéñŔöûţéŕ (ÅÞÎ ķéý) öŕ Åɱážöñ Ɓéðŕöçķ (ÅŴŠ šîĝñ-îñ). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.‬`;
+        return `‮Your brain needs an account: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter (API key) or Amazon Bedrock (AWS sign-in).‬`;
     }
-    return `Your brain still needs an account that answers: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter with an API key, or Amazon Bedrock with your AWS sign-in.`;
+    return `Your brain needs an account: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter (API key) or Amazon Bedrock (AWS sign-in).`;
   }
   function shellGateTitle() {
     switch (currentLanguage()) {
@@ -234410,11 +234410,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從待辦清單重新開始了這個任務：${reason}。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ: ${reason}. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕéšţáŕţéð ţĥîš ţášķ ƒŕöɱ ţĥé ƀáçķļöĝ: ${reason}. Ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš, ŕéšţáŕţš öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain started this task again from the backlog: ‬${reason}‮. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
+        return `‮Your brain restarted this task from the backlog: ‬${reason}‮. The turn stays held until your brain steers, restarts or moves it.‬`;
     }
-    return `Your brain started this task again from the backlog: ${reason}. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
+    return `Your brain restarted this task from the backlog: ${reason}. The turn stays held until your brain steers, restarts or moves it.`;
   }
   function taskBacklogStartedOnWords(input2) {
     const words2 = input2.words;
@@ -234478,11 +234478,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副依照你的話從待辦清單重新開始了這個任務：「${words2}」。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ öñ ýöûŕ ŵöŕðš: “${words2}”. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕéšţáŕţéð ţĥîš ţášķ ƒŕöɱ ţĥé ƀáçķļöĝ öñ ýöûŕ ŵöŕðš: "${words2}". Ţĥé áþþ šţöþþéð ţŵîçé, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš, ŕéšţáŕţš öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain started this task again from the backlog on your words: “‬${words2}‮”. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
+        return `‮Your brain restarted this task from the backlog on your words: "‬${words2}‮". The app stopped twice, so the turn stays held until your brain steers, restarts or moves it.‬`;
     }
-    return `Your brain started this task again from the backlog on your words: “${words2}”. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
+    return `Your brain restarted this task from the backlog on your words: "${words2}". The app stopped twice, so the turn stays held until your brain steers, restarts or moves it.`;
   }
   function taskBrowserDriverCaptain() {
     switch (currentLanguage()) {
@@ -237373,11 +237373,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `可能正是這個回合讓應用程式停止了，所以應用程式不再執行它，並保留它的訊息。你的大副正在選擇是給它指引、在新對話中重新開始，還是換到另一個模型。`;
       case "en-XA":
-        return `[Îţš ţûŕñ ɱáý ƀé ŵĥáţ ƀŕöûĝĥţ ţĥé áþþ ðöŵñ, šö ţĥé áþþ šţöþþéð ŕûññîñĝ îţ áñð ķééþš îţš ɱéššáĝé. Ýöûŕ ƀŕáîñ îš çĥööšîñĝ ŵĥéţĥéŕ ţö šţééŕ îţ, ŕéšţáŕţ îţ îñ á ñéŵ çöñṽéŕšáţîöñ öŕ ɱöṽé îţ ţö áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ţûŕñ ɱáý ĥáṽé çŕášĥéð ţĥé áþþ, šö ţĥé áþþ šţöþþéð îţ. Ýöûŕ ƀŕáîñ çĥööšéš ŵĥéţĥéŕ ţö šţééŕ, ŕéšţáŕţ öŕ ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your brain is choosing whether to steer it, restart it in a new conversation or move it to another model.‬`;
+        return `‮Its turn may have crashed the app, so the app stopped it. Your brain chooses whether to steer, restart or move it.‬`;
     }
-    return `Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your brain is choosing whether to steer it, restart it in a new conversation or move it to another model.`;
+    return `Its turn may have crashed the app, so the app stopped it. Your brain chooses whether to steer, restart or move it.`;
   }
   function taskRecordCrashHeldNote() {
     switch (currentLanguage()) {
@@ -237507,11 +237507,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你的大副從待辦清單中重新開始了這個任務。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöûŕ ƀŕáîñ šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƀŕáîñ ŕéšţáŕţéð ţĥîš ţášķ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your brain started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
+        return `‮Your brain restarted this task from the backlog. The app stopped unexpectedly twice, so the turn stays held until your brain steers it.‬`;
     }
-    return `Your brain started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
+    return `Your brain restarted this task from the backlog. The app stopped unexpectedly twice, so the turn stays held until your brain steers it.`;
   }
   function taskRecordLeftBacklogHeldYou() {
     switch (currentLanguage()) {
@@ -237540,11 +237540,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `你從待辦清單中重新開始了這個任務。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。`;
       case "en-XA":
-        return `[Ýöû šţáŕţéð ţĥîš ţášķ áĝáîñ ƒŕöɱ ţĥé ƀáçķļöĝ. Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ îţš ţûŕñ, šö ţĥé ţûŕñ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áþþ šţöþþéð ûñéẋþéçţéðļý ţŵîçé ðûŕîñĝ ţĥîš ţûŕñ. Îţ šţáýš ĥéļð ûñţîļ ýöûŕ ƀŕáîñ šţééŕš îţ, ŕéšţáŕţš îţ öŕ ɱöṽéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.‬`;
+        return `‮The app stopped unexpectedly twice during this turn. It stays held until your brain steers it, restarts it or moves it.‬`;
     }
-    return `You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your brain steers it, restarts it or moves it.`;
+    return `The app stopped unexpectedly twice during this turn. It stays held until your brain steers it, restarts it or moves it.`;
   }
   function taskRecordRenewedBoth() {
     switch (currentLanguage()) {
@@ -246574,11 +246574,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已有一條 sudo 規則使用了 Infinitary 為自己規則取的名稱，Infinitary 未改動它，也未安裝任何內容。`;
       case "en-XA":
-        return `[Åñöţĥéŕ šûðö ŕûļé áļŕéáðý ĥáš ţĥé ñáɱé Îñƒîñîţáŕý ĝîṽéš îţš öŵñ, šö Îñƒîñîţáŕý ļéƒţ îţ áš îţ îš áñð ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ šûðö ŕûļé ĥáš ţĥé ñáɱé Îñƒîñîţáŕý ĝîṽéš îţš öŵñ. Îñƒîñîţáŕý ļéƒţ îţ áñð îñšţáļļéð ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Another sudo rule already has the name Infinitary gives its own, so Infinitary left it as it is and nothing was installed.‬`;
+        return `‮Another sudo rule has the name Infinitary gives its own. Infinitary left it and installed nothing.‬`;
     }
-    return `Another sudo rule already has the name Infinitary gives its own, so Infinitary left it as it is and nothing was installed.`;
+    return `Another sudo rule has the name Infinitary gives its own. Infinitary left it and installed nothing.`;
   }
   function updateRootNoBuild() {
     switch (currentLanguage()) {
@@ -247592,11 +247592,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `已回到佇列 - ${name} 上的 Infinitary 需要先更新才能開始；更新後它會自動開始`;
       case "en-XA":
-        return `[ŕéţûŕñéð ţö ţĥé ǫûéûé - Îñƒîñîţáŕý öñ ${name} ɱûšţ ƀé ûþðáţéð ƀéƒöŕé îţ çáñ šţáŕţ; îţ šţáŕţš ƀý îţšéļƒ öñçé îţ îš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ŕéţûŕñéð ţö ţĥé ǫûéûé - ûþðáţé Îñƒîñîţáŕý öñ ${name} ƒîŕšţ; îţ ţĥéñ šţáŕţš ƀý îţšéļƒ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮returned to the queue - Infinitary on ‬${name}‮ must be updated before it can start; it starts by itself once it is‬`;
+        return `‮returned to the queue - update Infinitary on ‬${name}‮ first; it then starts by itself‬`;
     }
-    return `returned to the queue - Infinitary on ${name} must be updated before it can start; it starts by itself once it is`;
+    return `returned to the queue - update Infinitary on ${name} first; it then starts by itself`;
   }
   function updateStartWaits(input2) {
     const handle = input2.handle;
@@ -249014,11 +249014,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這部電腦為 ${name} 上的大副接工作，但不能控制它。要從這裡控制，請在 ${name} 的「設定 → 裝置」中為這部電腦開啟「可以控制你的大副」。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ƒöŕ ýöûŕ ƀŕáîñ öñ ${name}. Îţ çáññöţ çöñţŕöļ îţ. Ţö çöñţŕöļ îţ ƒŕöɱ ĥéŕé, ţûŕñ öñ Çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ƒöŕ ţĥîš çöɱþûţéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ${name}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ţáķéš ŵöŕķ ƒöŕ ýöûŕ ƀŕáîñ öñ ${name} ƀûţ çáññöţ çöñţŕöļ îţ. Ţö çöñţŕöļ îţ, ţûŕñ öñ Çáñ çöñţŕöļ ýöûŕ ƀŕáîñ ƒöŕ ţĥîš çöɱþûţéŕ îñ Šéţţîñĝš → Ðéṽîçéš öñ ${name}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer takes work for your brain on ‬${name}‮. It cannot control it. To control it from here, turn on Can control your brain for this computer in Settings → Devices on ‬${name}‮.‬`;
+        return `‮This computer takes work for your brain on ‬${name}‮ but cannot control it. To control it, turn on Can control your brain for this computer in Settings → Devices on ‬${name}‮.‬`;
     }
-    return `This computer takes work for your brain on ${name}. It cannot control it. To control it from here, turn on Can control your brain for this computer in Settings → Devices on ${name}.`;
+    return `This computer takes work for your brain on ${name} but cannot control it. To control it, turn on Can control your brain for this computer in Settings → Devices on ${name}.`;
   }
   function viewPillNewer(input2) {
     const name = input2.name;
@@ -249420,11 +249420,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦無法為 ${home} 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: Îñƒîñîţáŕý îš ñöţ áļļöŵéð ţö ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Öñ á Ṁáç, ţûŕñ îţ öñ îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ ŕûñ ŵöŕķ ƒöŕ ${home}: Îñƒîñîţáŕý ɱáý ñöţ ŕûñ îñ ţĥé ƀáçķĝŕöûñð. Öñ á Ṁáç, ţûŕñ îţ öñ îñ Šýšţéɱ Šéţţîñĝš › Ĝéñéŕáļ › Ļöĝîñ Îţéɱš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer cannot run work for ‬${home}‮: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.‬`;
+        return `‮This computer cannot run work for ‬${home}‮: Infinitary may not run in the background. On a Mac, turn it on in System Settings › General › Login Items.‬`;
     }
-    return `This computer cannot run work for ${home}: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.`;
+    return `This computer cannot run work for ${home}: Infinitary may not run in the background. On a Mac, turn it on in System Settings › General › Login Items.`;
   }
   function viewWorkFolded() {
     switch (currentLanguage()) {
@@ -249487,11 +249487,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `這台電腦在背景為 ${home} 執行的工作還沒有連上它：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥé ŵöŕķ ţĥîš çöɱþûţéŕ ŕûñš ƒöŕ ${home} îñ ţĥé ƀáçķĝŕöûñð ĥáš ñöţ ŕéáçĥéð îţ: ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕķ ţĥîš çöɱþûţéŕ ŕûñš ƒöŕ ${home} ĥáš ñöţ ŕéáçĥéð îţ: ɱáçÖŠ ƀļöçķš Îñƒîñîţáŕý ƒŕöɱ ýöûŕ ļöçáļ ñéţŵöŕķ. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The work this computer runs for ‬${home}‮ in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
+        return `‮The work this computer runs for ‬${home}‮ has not reached it: macOS blocks Infinitary from your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
     }
-    return `The work this computer runs for ${home} in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.`;
+    return `The work this computer runs for ${home} has not reached it: macOS blocks Infinitary from your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.`;
   }
   function viewWorkNewerWork(input2) {
     const home = input2.home;
