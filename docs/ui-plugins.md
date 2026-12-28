@@ -262,6 +262,8 @@ Focus the captain's own click had put there goes back through the frame's window
 ### A frame's links
 
 A link in a frame opens only through the host: the bridge turns a click or Enter on an `a[href]` into the one-way `link` message, and a card frame's host opens it in the browser (`openFrameLink` in `src/renderer/src/plugins/frames/frameLink.ts`).
+A panel's page and its cards' pages open a link the same way on the desktop (`framePanelActions` in `src/renderer/src/plugins/panelActions.ts`): only an address a card may open, and only while the page's frame holds the window's focus (`frameHoldsFocus`), so a draft's page opens none; a refusal there leaves its console line and no notice.
+A template panel on a rail and a panel's frame on the phone open no link.
 Every step that stops it leaves one quiet line on the console, `[infinitary] link <address>: <what happened>`.
 When the captain's own press on the shown card (or a past card or task record) hits an address the card gate (`isSafeCardHref`) or the main-process gate (`inf:app:open-external`) refuses, the card also shows a short notice in its attachment strip (`CardRefusedLink`) naming the refused address in mono with Copy and Dismiss, rather than failing silently to the console; an unadmitted or unfocused frame never raises that notice, and opening an allowed link or switching cards clears it.
 The window says it heard the frame (`FrameController.receive`), or why it dropped the message first: outside the envelope, from a document the frame no longer shows, or after the frame was gone.
@@ -270,7 +272,7 @@ The main process says when `inf:app:open-external` refuses an address (answering
 An address longer than the frame's `link` message can carry stays words, including one the author already wrote as a link, so that press never becomes a message the window drops.
 A click that leaves no line at all never became a `link` message in its frame.
 The window's lines are on its developer console, and on the Terminal for an app started from it with `ELECTRON_ENABLE_LOGGING=1`; the main process's are on the Terminal it was started from.
-`frameLink.test.ts` and `frameController.test.ts` pin each line and refusal callback, `tests/browser/card-refused-link.test.tsx` proves the card notice and Copy/Dismiss in the window, and `tests/e2e/card-facts-link.spec.ts` presses a fact strip's pull request link while the host refreshes the strip.
+`frameLink.test.ts` and `frameController.test.ts` pin each line and refusal callback, `panelActions.test.ts` a panel page's link, `tests/browser/card-refused-link.test.tsx` proves the card notice and Copy/Dismiss in the window, `tests/e2e/card-facts-link.spec.ts` presses a fact strip's pull request link while the host refreshes the strip, and `tests/e2e/panel-links.spec.ts` presses a panel's link.
 On the phone, a body's link still checks `isSafeCardHref` before leaving the frame (`docs/ios.md`, "Cards on the phone"); surfacing a refused-link notice there waits for a follow-up.
 
 ### Frame scripts are their own compilation

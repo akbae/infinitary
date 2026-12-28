@@ -15,6 +15,7 @@ import { PANEL_KEY_CLICK_ACTION } from "@shared/plugins/panelActionIds";
 import { z } from "zod";
 import { remindOfPanelClick } from "../app/keyReminderState";
 import { frameHoldsFocus } from "./frames/frameFocus";
+import { describeFocus, openFrameLink } from "./frames/frameLink";
 import { framePanelCardAction, PANEL_CARD_ACTIONS, PANEL_CARD_VIEW_ACTIONS } from "./panelCards";
 import {
   framePointAction,
@@ -118,6 +119,7 @@ const never = async () => false;
 export function framePanelActions(page: FramePanelPage): {
   actions: readonly string[];
   onAction: (id: string, value: unknown) => Promise<unknown>;
+  onLink: (href: string) => void;
 } {
   const { panel, frame, card, draft } = page;
   // The captain's own click or key holds this page only while its frame holds the window's focus.
@@ -188,5 +190,12 @@ export function framePanelActions(page: FramePanelPage): {
       if (id.startsWith("rail.")) return rail(id, value);
       return cardActions(id, value);
     },
+    onLink: (href) =>
+      openFrameLink(href, {
+        admitted: () => true,
+        whenFocused: (then, otherwise) => void gate().then((held) => (held ? then() : otherwise())),
+        focusedOn: () => describeFocus(document.activeElement),
+        open: (address) => window.infinitary.app.openExternal(address),
+      }),
   };
 }

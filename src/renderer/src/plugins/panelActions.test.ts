@@ -198,3 +198,45 @@ describe("a mouse click on a panel page's control with a key", () => {
     }
   });
 });
+
+describe("a link pressed in a panel page", () => {
+  const MR = "https://gitlab.com/octo/meterlab/-/merge_requests/58";
+  let openExternal: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    openExternal = vi.fn(async () => ({ ok: true }));
+    vi.stubGlobal("window", { infinitary: { app: { openExternal } } });
+    vi.stubGlobal("document", { activeElement: null });
+    vi.spyOn(console, "info").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  const pressed = async (href: string, overrides: Partial<FramePanelPage> = {}) => {
+    framePanelActions(page(overrides)).onLink(href);
+    await new Promise((done) => setTimeout(done));
+  };
+
+  it("opens in the browser while its frame holds the window's focus, on its page and its cards", async () => {
+    focus.held = true;
+    await pressed(MR);
+    await pressed(MR, { card: "notes-1" });
+    expect(openExternal.mock.calls).toEqual([[MR], [MR]]);
+  });
+
+  it("opens nothing when its frame does not hold the window's focus, or for a draft", async () => {
+    await pressed(MR);
+    focus.held = true;
+    await pressed(MR, { draft: { id: "notes.draft" } });
+    expect(openExternal).not.toHaveBeenCalled();
+  });
+
+  it("opens nothing for an address a card may not open", async () => {
+    focus.held = true;
+    await pressed("file:///etc/hosts");
+    expect(openExternal).not.toHaveBeenCalled();
+  });
+});

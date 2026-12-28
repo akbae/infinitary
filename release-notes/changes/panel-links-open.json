@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "panel-links-open",
+      "kind": "fix",
+      "area": "other",
+      "title": "A link in a panel opens in your browser on the desktop",
+      "body": "When you click a link in one of your panels, or press Enter on it, the desktop app now opens it in your browser, as a link on a card already does. Before, the press did nothing. This holds for a panel on a rail and for the cards it puts up. A link in a panel on the phone still opens nothing.",
+      "noPicture": "No view changes: the press on a panel's link now opens the browser.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
