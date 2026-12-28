@@ -55,8 +55,8 @@ import {
   sameAroundPresentation,
   standsOnce,
   storyAlone,
-  withProjectText,
   type WhichChange,
+  withProjectText,
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
 import type { StagedChangePresentation } from "../pi/changePresentation";
@@ -651,9 +651,7 @@ export class ChangePresentations {
       const replaced =
         current && previousRegion !== undefined
           ? replacePresentationRegion(current.body ?? "", previousRegion, region, taskId, findable)
-          : [current?.body?.trim(), ...withProjectText(story, region)]
-              .filter(Boolean)
-              .join("\n\n");
+          : [current?.body?.trim(), ...withProjectText(story, region)].filter(Boolean).join("\n\n");
       const changed = around
         ? replaceAroundPresentation(
             replaced,
