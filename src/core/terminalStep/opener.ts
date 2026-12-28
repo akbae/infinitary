@@ -7,8 +7,8 @@ import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
-import { endWindowsTree } from "../tasks/windowsTree";
 import { withoutModulePath } from "../storage/ownerOnly";
+import { endWindowsTree } from "../tasks/windowsTree";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */

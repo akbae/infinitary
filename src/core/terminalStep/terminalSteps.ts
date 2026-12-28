@@ -6,9 +6,9 @@ import {
   type TerminalStepResult,
   type TerminalStepRun,
   type TerminalStepRunPress,
+  type TerminalStepStopPress,
   terminalStepPressSchema,
   terminalStepRunPressSchema,
-  type TerminalStepStopPress,
   terminalStepStopPressSchema,
 } from "@shared/terminalStep";
 import type { TypedWake } from "../orchestrator/wakes";
