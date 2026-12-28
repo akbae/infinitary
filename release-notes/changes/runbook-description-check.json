@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "runbook-description-check",
+      "kind": "feature",
+      "area": "cards",
+      "title": "A runbook can hold your pull request descriptions to limits",
+      "body": "A runbook that supplies the layout of your pull request descriptions can now also say what each one must hold before the app sends it: a limit on its prose and its length, the project text standing exactly once, and rules for a generated block. A description that fails is not sent, and the crew is told what to change. Projects whose runbook declares no check publish as before.",
+      "noPicture": "The check runs before the description reaches the host; no screen of the app changes.",
+      "noDocsSite": "No docs site page covers writing runbooks; the repository's runbook notes hold the new section.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

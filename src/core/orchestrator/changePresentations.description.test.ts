@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { DescriptionCheck } from "@shared/descriptionCheck";
 import { describe, expect, it } from "vitest";
 import { arrange, BRANCH, HEAD, TASK } from "../../../tests/helpers/changePresentationsHarness";
 import { descriptionRunbooks } from "../../../tests/helpers/descriptionRunbook";
@@ -22,9 +23,9 @@ function edit(root: string, text: string) {
 }
 
 describe.each(["github", "gitlab"] as const)("publishing a runbook's description on %s", (host) => {
-  async function published(template?: string) {
+  async function published(template?: string, check?: DescriptionCheck) {
     const at = await arrange({ host });
-    const { books, personal } = descriptionRunbooks(template);
+    const { books, personal } = descriptionRunbooks(template, check);
     at.setTemplate(() => books.descriptionTemplate());
     return { at, personal };
   }
@@ -51,6 +52,69 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
     );
     const merged = await at.service.assertPublished(TASK, opened, at.forge);
     expect(merged.squashMessage).toBe(at.draft.whatChanged.join("\n\n"));
+  });
+
+  // INFI-43, the captain's choice "Yes, check the final text in Infinitary": the description about
+  // to be sent is held to the check its runbook declares, before a file or a word leaves.
+  it("sends nothing when the description is over the runbook's prose limit", async () => {
+    // The template's one sentence, with its escaped full stop, is 63 characters.
+    const { at } = await published(HOUSE, { prose: 62 });
+    await at.prepare();
+    await expect(at.publish()).rejects.toThrow(
+      "63 characters of prose outside the story's project text, over the limit of 62",
+    );
+    expect(at.upload).not.toHaveBeenCalled();
+    expect(at.open).not.toHaveBeenCalled();
+    const fits = await published(HOUSE, { prose: 63 });
+    await fits.at.prepare();
+    await fits.at.publish();
+    expect(fits.at.change?.body).toBe(HOUSE_BODY);
+  });
+
+  it("holds a later story to its project text standing once, which an around edit puts there", async () => {
+    const { at } = await published(HOUSE, { projectText: {} });
+    await at.prepare();
+    await at.publish();
+    const staged = await stageChangePresentation(
+      { ...at.draft, projectText: "Closes #25" },
+      { taskId: TASK, worktree: at.worktree, dir: at.media },
+    );
+    const revision = await at.service.prepare(TASK, staged, at.forge);
+    await expect(at.publish(revision)).rejects.toThrow(
+      "The story's project text would not stand in it.",
+    );
+    expect(at.update).not.toHaveBeenCalled();
+    await at.publish(revision, undefined, { from: "Closes #24", to: "Closes #25" });
+    expect(at.change?.body).toBe(HOUSE_BODY.replace("Closes #24", "Closes #25"));
+  });
+
+  it("checks an ordinary refresh and not an accepted repair's approved words", async () => {
+    const tighter = () => descriptionRunbooks(HOUSE, { prose: 62 }).books.descriptionTemplate();
+    const repaired = await published(HOUSE, { prose: 63 });
+    await repaired.at.prepare();
+    const first = await repaired.at.publish();
+    repaired.at.setTemplate(tighter);
+    repaired.at.change = { ...first, headSha: PUSHED };
+    repaired.at.setHead(PUSHED);
+    await repaired.at.service.refreshConflictOnly(
+      TASK,
+      HEAD,
+      PUSHED,
+      repaired.at.forge,
+      BRANCH,
+      "feat: share the change story",
+    );
+    expect(repaired.at.change?.body).toBe(HOUSE_BODY);
+
+    const ordinary = await published(HOUSE, { prose: 63 });
+    await ordinary.at.prepare();
+    const change = await ordinary.at.publish();
+    ordinary.at.setTemplate(tighter);
+    ordinary.at.change = { ...change, headSha: PUSHED };
+    ordinary.at.setHead(PUSHED);
+    await expect(
+      ordinary.at.service.atPushedVersion(TASK, 1, ordinary.at.change, ordinary.at.forge),
+    ).rejects.toThrow("over the limit of 62");
   });
 
   it("opens with the app's own layout, byte for byte, when no runbook supplies one", async () => {

@@ -59,6 +59,7 @@ export type {
 } from "./attachments";
 export { AttachmentUploadError, sameAttachmentDestination } from "./attachments";
 export { CONTRIBUTION_DELIVERY_WORDS } from "./contributions";
+export { checkDescription } from "./descriptionCheck";
 export type {
   Forge,
   ForgeBypass,
