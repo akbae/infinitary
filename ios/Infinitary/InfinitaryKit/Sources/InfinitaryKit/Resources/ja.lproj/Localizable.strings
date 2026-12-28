@@ -839,6 +839,13 @@
 "cardHeadingBefore" = "変更前";
 "cardHeadingWhatChanged" = "変更内容";
 "cardHeadingWhy" = "理由";
+"cardHookTurnOnAgainTitle" = "Turn on this changed hook?";
+"cardHookTurnOnBody" = "Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.";
+"cardHookTurnOnCommand" = "Command";
+"cardHookTurnOnFiles" = "Files";
+"cardHookTurnOnFingerprint" = "Fingerprint: %1$@";
+"cardHookTurnOnNotNow" = "Not now";
+"cardHookTurnOnTitle" = "Turn on this hook?";
 "cardIntegrationAskAccount" = "%1$@としてサインイン済みです。";
 "cardKnowledgeConceptRef" = "概念 %1$@：%2$@";
 "cardKnowledgeFindingRef" = "知見 %1$@：%2$@";

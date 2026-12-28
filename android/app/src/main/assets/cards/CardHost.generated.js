@@ -33742,6 +33742,238 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why`;
   }
+  function cardHookTurnOnAgainTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on this changed hook?`;
+      case "de":
+        return `Turn on this changed hook?`;
+      case "es":
+        return `Turn on this changed hook?`;
+      case "fr":
+        return `Turn on this changed hook?`;
+      case "ja":
+        return `Turn on this changed hook?`;
+      case "ko":
+        return `Turn on this changed hook?`;
+      case "pl":
+        return `Turn on this changed hook?`;
+      case "pt-BR":
+        return `Turn on this changed hook?`;
+      case "ru":
+        return `Turn on this changed hook?`;
+      case "vi":
+        return `Turn on this changed hook?`;
+      case "zh-Hans":
+        return `Turn on this changed hook?`;
+      case "zh-Hant":
+        return `Turn on this changed hook?`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ţĥîš çĥáñĝéð ĥööķ? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on this changed hook?‬`;
+    }
+    return `Turn on this changed hook?`;
+  }
+  function cardHookTurnOnBody() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "de":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "es":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "fr":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "ja":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "ko":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "pl":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "pt-BR":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "ru":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "vi":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "zh-Hans":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "zh-Hant":
+        return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+      case "en-XA":
+        return `[Ĥööķš ŕûñ öñ ţĥé çöɱþûţéŕ ţĥáţ ŕûñš ţĥé çŕéŵɱáţé, îñ îţš ŵöŕķîñĝ çöþý. Îñƒîñîţáŕý ķééþš á çöþý öƒ ţĥîš çöɱɱáñð áñð ţĥé ƒîļéš îţ ñáɱéš, áñð öñļý ţĥáţ çöþý ŕûñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.‬`;
+    }
+    return `Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.`;
+  }
+  function cardHookTurnOnCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Command`;
+      case "de":
+        return `Command`;
+      case "es":
+        return `Command`;
+      case "fr":
+        return `Command`;
+      case "ja":
+        return `Command`;
+      case "ko":
+        return `Command`;
+      case "pl":
+        return `Command`;
+      case "pt-BR":
+        return `Command`;
+      case "ru":
+        return `Command`;
+      case "vi":
+        return `Command`;
+      case "zh-Hans":
+        return `Command`;
+      case "zh-Hant":
+        return `Command`;
+      case "en-XA":
+        return `[Çöɱɱáñð ~~~]`;
+      case "ar-XB":
+        return `‮Command‬`;
+    }
+    return `Command`;
+  }
+  function cardHookTurnOnFiles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Files`;
+      case "de":
+        return `Files`;
+      case "es":
+        return `Files`;
+      case "fr":
+        return `Files`;
+      case "ja":
+        return `Files`;
+      case "ko":
+        return `Files`;
+      case "pl":
+        return `Files`;
+      case "pt-BR":
+        return `Files`;
+      case "ru":
+        return `Files`;
+      case "vi":
+        return `Files`;
+      case "zh-Hans":
+        return `Files`;
+      case "zh-Hant":
+        return `Files`;
+      case "en-XA":
+        return `[Ƒîļéš ~~]`;
+      case "ar-XB":
+        return `‮Files‬`;
+    }
+    return `Files`;
+  }
+  function cardHookTurnOnFingerprint(input2) {
+    const fingerprint = input2.fingerprint;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Fingerprint: ${fingerprint}`;
+      case "de":
+        return `Fingerprint: ${fingerprint}`;
+      case "es":
+        return `Fingerprint: ${fingerprint}`;
+      case "fr":
+        return `Fingerprint: ${fingerprint}`;
+      case "ja":
+        return `Fingerprint: ${fingerprint}`;
+      case "ko":
+        return `Fingerprint: ${fingerprint}`;
+      case "pl":
+        return `Fingerprint: ${fingerprint}`;
+      case "pt-BR":
+        return `Fingerprint: ${fingerprint}`;
+      case "ru":
+        return `Fingerprint: ${fingerprint}`;
+      case "vi":
+        return `Fingerprint: ${fingerprint}`;
+      case "zh-Hans":
+        return `Fingerprint: ${fingerprint}`;
+      case "zh-Hant":
+        return `Fingerprint: ${fingerprint}`;
+      case "en-XA":
+        return `[Ƒîñĝéŕþŕîñţ: ${fingerprint} ~~~~~]`;
+      case "ar-XB":
+        return `‮Fingerprint: ‬${fingerprint}`;
+    }
+    return `Fingerprint: ${fingerprint}`;
+  }
+  function cardHookTurnOnNotNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Not now`;
+      case "de":
+        return `Not now`;
+      case "es":
+        return `Not now`;
+      case "fr":
+        return `Not now`;
+      case "ja":
+        return `Not now`;
+      case "ko":
+        return `Not now`;
+      case "pl":
+        return `Not now`;
+      case "pt-BR":
+        return `Not now`;
+      case "ru":
+        return `Not now`;
+      case "vi":
+        return `Not now`;
+      case "zh-Hans":
+        return `Not now`;
+      case "zh-Hant":
+        return `Not now`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function cardHookTurnOnTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on this hook?`;
+      case "de":
+        return `Turn on this hook?`;
+      case "es":
+        return `Turn on this hook?`;
+      case "fr":
+        return `Turn on this hook?`;
+      case "ja":
+        return `Turn on this hook?`;
+      case "ko":
+        return `Turn on this hook?`;
+      case "pl":
+        return `Turn on this hook?`;
+      case "pt-BR":
+        return `Turn on this hook?`;
+      case "ru":
+        return `Turn on this hook?`;
+      case "vi":
+        return `Turn on this hook?`;
+      case "zh-Hans":
+        return `Turn on this hook?`;
+      case "zh-Hant":
+        return `Turn on this hook?`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ţĥîš ĥööķ? ~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on this hook?‬`;
+    }
+    return `Turn on this hook?`;
+  }
   function cardIntegrationAskAccount(input2) {
     const account = input2.account;
     switch (currentLanguage()) {
@@ -253838,6 +254070,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardHeadingBefore,
     cardHeadingWhatChanged,
     cardHeadingWhy,
+    cardHookTurnOnAgainTitle,
+    cardHookTurnOnBody,
+    cardHookTurnOnCommand,
+    cardHookTurnOnFiles,
+    cardHookTurnOnFingerprint,
+    cardHookTurnOnNotNow,
+    cardHookTurnOnTitle,
     cardIntegrationAskAccount,
     cardKnowledgeConceptRef,
     cardKnowledgeFindingRef,
@@ -260692,6 +260931,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardHeadingBefore": [],
     "cardHeadingWhatChanged": [],
     "cardHeadingWhy": [],
+    "cardHookTurnOnAgainTitle": [],
+    "cardHookTurnOnBody": [],
+    "cardHookTurnOnCommand": [],
+    "cardHookTurnOnFiles": [],
+    "cardHookTurnOnFingerprint": ["fingerprint"],
+    "cardHookTurnOnNotNow": [],
+    "cardHookTurnOnTitle": [],
     "cardIntegrationAskAccount": ["account"],
     "cardKnowledgeConceptRef": ["id", "title"],
     "cardKnowledgeFindingRef": ["id", "title"],
@@ -267128,6 +267374,162 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     strictObject({ ok: literal(false), refused: abilityRefusalSchema })
   ]);
   const deviceMakeSchema = _enum(["link", "command", "user-command"]);
+  const HOOK_EVENTS = ["PreToolUse", "PostToolUse"];
+  const hookEventSchema = _enum(HOOK_EVENTS);
+  const HOOK_SOURCES = ["user", "project", "project-local", "settings"];
+  const hookSourceSchema = _enum(HOOK_SOURCES);
+  const HOOK_TIMEOUT_MAX_SECONDS = 600;
+  const HOOK_FILE_MAX_BYTES = 1024 * 1024;
+  const HOOK_COMMAND_MAX = 8192;
+  const hookFileSchema = object({
+    /** The file's absolute path where it was found. */
+    path: string().min(1).max(4096),
+    /** The SHA-256 of its bytes, in hex. */
+    sha256: string().regex(/^[0-9a-f]{64}$/),
+    size: number().int().nonnegative(),
+    exec: boolean()
+  });
+  const hookPartSchema = union([
+    string().max(HOOK_COMMAND_MAX),
+    object({ file: number().int().nonnegative() })
+  ]);
+  const HOOK_NOT_RUN = [
+    "event",
+    "type",
+    "matcher",
+    "no-command",
+    "long-command",
+    "large-file",
+    "working-copy-file",
+    "timeout",
+    "too-many"
+  ];
+  const hookNotRunSchema = _enum(HOOK_NOT_RUN);
+  const foundHookSchema = object({
+    /** Stable while the hook keeps its source, project, moment, matcher and place among its matcher's hooks. */
+    id: string().min(1).max(128),
+    source: hookSourceSchema,
+    /** The project whose tasks it applies to, for a project's hook. */
+    project: object({ id: string(), name: string() }).optional(),
+    /** The settings file it was read from; absent for one written in Settings. */
+    origin: string().optional(),
+    event: string().max(64),
+    matcher: string().max(1024),
+    type: string().max(64),
+    command: string().max(HOOK_COMMAND_MAX),
+    /** Its time limit in seconds, its own or the default. */
+    timeout: number().int().positive(),
+    files: array(hookFileSchema),
+    parts: array(hookPartSchema),
+    /** Absent when it runs; otherwise why it does not. */
+    notRun: hookNotRunSchema.optional(),
+    /** What it holds now, which Turn on names, so the home refuses one that changed since it was shown. */
+    fingerprint: string().min(1).max(128)
+  });
+  const approvedHookSchema = foundHookSchema.omit({ notRun: true }).extend({ event: hookEventSchema, approvedAt: number() });
+  const writtenHookSchema = object({
+    id: string().min(1).max(64),
+    event: hookEventSchema,
+    matcher: string().max(1024),
+    command: string().min(1).max(HOOK_COMMAND_MAX),
+    timeout: number().int().positive().max(HOOK_TIMEOUT_MAX_SECONDS).optional()
+  });
+  object({
+    id: string().min(1).max(128),
+    /** How the crewmate's words and the record name it: its source and command. */
+    name: string().max(512),
+    /**
+     * An organization's hook from the administrator's policy, which runs
+     * ahead of the person's, whether or not Hooks is on, as written: the
+     * administrator installed what it runs (`organization-hooks.md`).
+     */
+    organization: literal(true).optional(),
+    /**
+     * Why an organization's hook cannot run as written: it stops every call
+     * it covers before a call, and fails every result after one, with these
+     * words, as a hook that cannot start does.
+     */
+    refuse: string().max(512).optional(),
+    event: hookEventSchema,
+    matcher: string().max(1024),
+    timeout: number().int().positive().max(HOOK_TIMEOUT_MAX_SECONDS),
+    parts: array(hookPartSchema),
+    files: array(
+      object({
+        sha256: string().regex(/^[0-9a-f]{64}$/),
+        name: string().min(1).max(255),
+        exec: boolean()
+      })
+    )
+  });
+  const ORGANIZATION_HOOK_PROBLEMS = [
+    "no-command",
+    "not-absolute",
+    "working-copy",
+    "matcher",
+    "timeout",
+    "args"
+  ];
+  const organizationHookProblemSchema = _enum(ORGANIZATION_HOOK_PROBLEMS);
+  const organizationHookRowSchema = object({
+    id: string().min(1).max(128),
+    event: string().max(64),
+    matcher: string().max(1024),
+    type: string().max(64),
+    command: string().max(HOOK_COMMAND_MAX),
+    timeout: number().int().positive(),
+    /** Each policy source that names it, as Settings names a source. */
+    sources: array(object({ kind: string().max(64), location: string().max(4096) })),
+    /** Another event or hook type, which Infinitary does not run. */
+    notRun: _enum(["event", "type"]).optional(),
+    /** Why it stops every call it covers. */
+    problem: organizationHookProblemSchema.optional(),
+    /** Claude Code's `if` rule as the policy writes it, which Infinitary does not read. */
+    if: string().max(HOOK_COMMAND_MAX).optional()
+  });
+  const HOOK_STATES = ["off", "on", "changed", "removed"];
+  const hookRowSchema = object({
+    hook: foundHookSchema,
+    state: _enum(HOOK_STATES),
+    /** The copy that runs, when it differs from what the source holds now. */
+    approved: approvedHookSchema.optional()
+  });
+  object({
+    enabled: boolean(),
+    rows: array(hookRowSchema),
+    /** Hooks written in Settings, as written. */
+    written: array(writtenHookSchema),
+    /**
+     * The administrator's hooks on the home, which run ahead of the person's
+     * whatever the switch says; an older home lists none.
+     */
+    organization: array(organizationHookRowSchema).default([]),
+    /**
+     * The sources of the administrator's `allowManagedHooksOnly` when it
+     * holds: the person's and projects' hooks run nowhere and the row cannot
+     * change them. Absent when it does not hold.
+     */
+    managedOnly: array(object({ kind: string().max(64), location: string().max(4096) })).optional()
+  });
+  object({ text: string().max(HOOK_FILE_MAX_BYTES), binary: boolean() }).nullable();
+  discriminatedUnion("kind", [
+    object({ kind: literal("enabled"), enabled: boolean() }),
+    /** Turn on the hook as the person saw it: refused when its source changed since (`fingerprint`). */
+    object({ kind: literal("on"), id: string().min(1), fingerprint: string().min(1) }),
+    object({ kind: literal("off"), id: string().min(1) }),
+    object({ kind: literal("write"), hook: writtenHookSchema.omit({ id: true }) }),
+    object({ kind: literal("unwrite"), id: string().min(1) })
+  ]);
+  const HOOK_TURN_ON_OP = "turn-on-hook";
+  object({
+    id: string().min(1).max(128),
+    fingerprint: string().min(1).max(128)
+  });
+  object({
+    enabled: boolean(),
+    approved: array(unknown()),
+    written: array(unknown())
+  });
   const TERMINAL_OUTPUT_CHARS = 16e3;
   const INVISIBLE = new RegExp("^\\p{Default_Ignorable_Code_Point}$", "u");
   function refusedCharacter(code, allowLines) {
@@ -267284,7 +267686,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secrets-bring",
     "answer-run-card",
     // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
-    TERMINAL_STEP_OP
+    TERMINAL_STEP_OP,
+    // Turn on on a changed or new hook's card (`arg` = `HookTurnOnArg` as JSON; docs/hooks.md).
+    HOOK_TURN_ON_OP
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),

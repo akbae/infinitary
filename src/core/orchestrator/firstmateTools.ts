@@ -1024,8 +1024,11 @@ export function buildFirstmateTools(
       // the turn did.
       ...(host.options.proposeProject
         ? {
-            propose: async (_action, value) => {
-              const proposed = await host.options.proposeProject?.(value);
+            propose: async (action, value) => {
+              const proposed =
+                action === "hooks"
+                  ? await host.options.proposeHook?.(value)
+                  : await host.options.proposeProject?.(value);
               if (!proposed) return "";
               if (proposed.cardId) {
                 const row = host.options.tasks.capture.openCardTaskFor(proposed.cardId);

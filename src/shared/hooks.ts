@@ -242,6 +242,21 @@ export const hooksChangeSchema = z.discriminatedUnion("kind", [
 export type HooksChange = z.infer<typeof hooksChangeSchema>;
 
 /**
+ * The host op on a Turn on card (`hookTurnOnCard`, docs/hooks.md, "Turn on
+ * from a card"): its `arg` is the row's id and the fingerprint the card drew,
+ * as JSON, so a source changed since is refused like Settings' Turn on.
+ */
+export const HOOK_TURN_ON_OP = "turn-on-hook" as const;
+export const hookTurnOnArgSchema = z.object({
+  id: z.string().min(1).max(128),
+  fingerprint: z.string().min(1).max(128),
+});
+export type HookTurnOnArg = z.infer<typeof hookTurnOnArgSchema>;
+export function encodeHookTurnOn(arg: HookTurnOnArg): string {
+  return JSON.stringify(arg);
+}
+
+/**
  * What the home keeps of the Hooks row: the switch, the copy of each hook
  * turned on as it was approved, and the hooks written in Settings. An
  * approved hook absent from a newer build's shape is dropped, never run.

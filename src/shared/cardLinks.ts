@@ -215,6 +215,7 @@ const UNSHAREABLE_HOST_OPS: ReadonlySet<string> = new Set([
   "add-project",
   "apply-project-change",
   "turn-on-event-screen",
+  "turn-on-hook",
   "confirm-required-action",
   "answer-run-card",
 ]);

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "hook-turn-on-card",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "Turn on a changed hook from a card, on your iPhone too",
+      "body": "When a hook's file changes after it merges, your first mate can now put up a card for that hook. It shows the exact command, the files with their fingerprints and the time limit, and its Turn on button works from your iPhone. If a file changed after the card was drawn, the hook stays off and the card redraws with what it holds now. Before, Turn on lived only in Settings, which a phone does not have.",
+      "noPicture": "The card is raised on request and its look is the standard host card; there is no fixed view to photograph.",
+      "noDocsSite": "The Settings page already says no hook runs until you press Turn on; the card is the same press from another place and adds no setting.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

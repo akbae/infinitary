@@ -10,10 +10,6 @@ import {
   type HooksView,
   type OrganizationHookRow,
 } from "@shared/hooks";
-import * as m from "@shared/i18n/messages.generated";
-import { useCallback, useEffect, useId, useState } from "react";
-import { Badge, type BadgeTone, Button, Input, Switch } from "../design";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import {
   hookCallsWords,
   hookNotRunWords,
@@ -21,7 +17,11 @@ import {
   hookStateWords,
   hookWhenWords,
   organizationProblemWords,
-} from "./hooksWords";
+} from "@shared/hooksWords";
+import * as m from "@shared/i18n/messages.generated";
+import { useCallback, useEffect, useId, useState } from "react";
+import { Badge, type BadgeTone, Button, Input, Switch } from "../design";
+import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { PolicyLockedValue, PolicySourcesLine } from "./policyLock";
 import { SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 

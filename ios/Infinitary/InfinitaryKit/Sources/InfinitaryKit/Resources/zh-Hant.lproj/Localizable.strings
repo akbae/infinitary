@@ -839,6 +839,13 @@
 "cardHeadingBefore" = "變更前";
 "cardHeadingWhatChanged" = "變更內容";
 "cardHeadingWhy" = "原因";
+"cardHookTurnOnAgainTitle" = "Turn on this changed hook?";
+"cardHookTurnOnBody" = "Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.";
+"cardHookTurnOnCommand" = "Command";
+"cardHookTurnOnFiles" = "Files";
+"cardHookTurnOnFingerprint" = "Fingerprint: %1$@";
+"cardHookTurnOnNotNow" = "Not now";
+"cardHookTurnOnTitle" = "Turn on this hook?";
 "cardIntegrationAskAccount" = "已作為 %1$@ 登入。";
 "cardKnowledgeConceptRef" = "概念 %1$@：%2$@";
 "cardKnowledgeFindingRef" = "發現 %1$@：%2$@";

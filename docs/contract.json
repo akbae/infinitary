@@ -34653,7 +34653,8 @@
                               "turn-on-event-screen",
                               "secrets-bring",
                               "answer-run-card",
-                              "run-terminal-step"
+                              "run-terminal-step",
+                              "turn-on-hook"
                             ]
                           },
                           "arg": {
@@ -36618,7 +36619,8 @@
                                 "turn-on-event-screen",
                                 "secrets-bring",
                                 "answer-run-card",
-                                "run-terminal-step"
+                                "run-terminal-step",
+                                "turn-on-hook"
                               ]
                             },
                             "arg": {
@@ -147548,7 +147550,8 @@
                                     "turn-on-event-screen",
                                     "secrets-bring",
                                     "answer-run-card",
-                                    "run-terminal-step"
+                                    "run-terminal-step",
+                                    "turn-on-hook"
                                   ]
                                 },
                                 "arg": {
@@ -170252,7 +170255,8 @@
                               "turn-on-event-screen",
                               "secrets-bring",
                               "answer-run-card",
-                              "run-terminal-step"
+                              "run-terminal-step",
+                              "turn-on-hook"
                             ]
                           },
                           "arg": {

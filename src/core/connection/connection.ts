@@ -1048,6 +1048,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           keepGoing: false,
           secretKeep: false,
           eventScreen: false,
+          hookTurnOn: false,
           secretBring: false,
           savedReset: false,
           autoSavedResets: false,
