@@ -721,8 +721,44 @@ function androidMessageFiles(english: Catalog, catalogs: Map<string, Catalog>): 
 export const renamed = (english: string): string =>
   english.replace(/\b([Ff])irst [Mm]ate/g, (_, first: string) => (first === "F" ? "Brain" : "brain"));
 
+/** One fork wording: the upstream English a message had and the fork's shorter English (docs/i18n.md, "Shorter wording"). */
+export type ForkWording = Record<string, { was: string; now: string }>;
+
+const FORK_WORDING_FILE = "src/shared/i18n/fork-wording/en.json";
+
+export function readForkWording(root = "."): ForkWording {
+  const path = join(root, FORK_WORDING_FILE);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as ForkWording) : {};
+}
+
+const blanksIn = (text: string): string => [...new Set(text.match(/\{\w+/g) ?? [])].sort().join(",");
+
+/**
+ * Puts the fork's shorter English in place of upstream's, in the English source as the compiler reads it. The catalog
+ * files stay as upstream wrote them, so an update from upstream never clashes with a wording. Refuses a name English
+ * lacks, a `was` that no longer matches the catalog, and a `now` that fills other placeholders.
+ */
+export function applyForkWording(englishSource: string, wording: ForkWording, problems: string[]): string {
+  if (!Object.keys(wording).length) return englishSource;
+  const english = JSON.parse(englishSource) as Record<string, unknown>;
+  for (const [id, { was, now }] of Object.entries(wording)) {
+    const where = `${FORK_WORDING_FILE}: ${id}`;
+    const have = english[id];
+    if (have === undefined) problems.push(`${where} is not in the English catalog; remove it`);
+    else if (have !== was) problems.push(`${where}: "was" differs from the English catalog; update it to the catalog's words and reword again`);
+    else if (blanksIn(was) !== blanksIn(now)) problems.push(`${where}: "now" fills {${blanksIn(now)}} where the catalog fills {${blanksIn(was)}}`);
+    else english[id] = now;
+  }
+  return JSON.stringify(english);
+}
+
 /** Every catalog checked and compiled: the compiled file's text, the panels' and the phone's files by path, and each problem found. */
-export function compileCatalogs(sources: Record<string, string>, infoPlist?: string, shortcutsSwift?: string): {
+export function compileCatalogs(
+  sources: Record<string, string>,
+  infoPlist?: string,
+  shortcutsSwift?: string,
+  wording: ForkWording = {},
+): {
   output: string;
   inline: string;
   translations: Record<string, string>;
@@ -732,7 +768,8 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
   facts: Fact[];
 } {
   const problems: string[] = [];
-  const englishSource = sources[SOURCE_LANGUAGE] === undefined ? undefined : renamed(sources[SOURCE_LANGUAGE]);
+  const englishSource =
+    sources[SOURCE_LANGUAGE] === undefined ? undefined : renamed(applyForkWording(sources[SOURCE_LANGUAGE], wording, problems));
   if (englishSource === undefined)
     return {
       output: "",
@@ -1187,7 +1224,7 @@ function writeIfChanged(path: string, text: string): void {
  * (docs/i18n.md, "The catalog").
  */
 export function writeCompiledMessages(root = "."): void {
-  writeCompiled(root, compileCatalogs(readCatalogs(root)));
+  writeCompiled(root, compileCatalogs(readCatalogs(root), undefined, undefined, readForkWording(root)));
 }
 
 /**
@@ -1205,7 +1242,7 @@ export function inlineCatalogPlugin(root: string): { name: string; enforce: "pre
     enforce: "pre",
     load(id) {
       if (id.split("?")[0] !== compiled) return undefined;
-      inline ??= compileCatalogs(readCatalogs(root)).inline;
+      inline ??= compileCatalogs(readCatalogs(root), undefined, undefined, readForkWording(root)).inline;
       return inline;
     },
   };
@@ -1321,6 +1358,7 @@ async function main(): Promise<void> {
       readCatalogs(),
       readFileSync(PHONE_INFO_PLIST, "utf8"),
       readFileSync(PHONE_SHORTCUTS_SWIFT, "utf8"),
+      readForkWording(),
     );
     const problems = [...layoutProblems(files, strays), ...glossaryProblems(glossaries), ...compiled.problems];
     // The desktop's modules are built, never committed: written in every mode, before the fixture words facts with them.
