@@ -340,7 +340,7 @@ describe("Run it on a computer", () => {
     const f = setup({ on: ["dev-1"], front: [], mayPress: false });
     expect(f.steps.checkHere(f.here, "task-1")).toEqual({
       refused: "words",
-      words: "Only Infinitary's own window or one of your paired windows can start this step.",
+      words: "Only Infinitary's own window or one of your paired windows can do this.",
     });
   });
 
@@ -438,6 +438,21 @@ describe("Run it on a computer", () => {
     finish({ status: "ran", exit: 0, output: "" });
     await started;
     expect(f.completed).toEqual([]);
+    expect(f.said.filter((line) => line.startsWith("You stopped"))).toHaveLength(1);
+  });
+
+  it("stays silent about the run's own unknown result while Stop is out, then says only that it stopped", async () => {
+    let reply: (confirmed: boolean) => void = () => {};
+    const f = setup({ on: ["dev-1"], front: [] });
+    f.host.open = async () => ({ status: "unknown" });
+    f.host.stop = () => new Promise((resolve) => (reply = resolve));
+    f.steps.checkHere(f.here, "task-1");
+    const started = f.steps.startHere(f.here);
+    const stopped = f.steps.stop(f.stopOf(f.step.opened?.runId));
+    await started;
+    reply(true);
+    await stopped;
+    expect(f.said.filter((line) => line.startsWith("The result did not come back"))).toEqual([]);
     expect(f.said.filter((line) => line.startsWith("You stopped"))).toHaveLength(1);
   });
 

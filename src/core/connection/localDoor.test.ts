@@ -288,6 +288,24 @@ describe("the local door's yes at this computer", () => {
     expect(at.seen[0]?.serverPort).toBeGreaterThan(0);
   });
 
+  it("passes a card press on as the app's own window unless a program the crew started pressed it", async () => {
+    const own = await withCaller(undefined);
+    await own.local
+      .invoke("inf:cards:act", ["card-1", "run-it-on-1-0-dev-1", "chrome"])
+      .catch(() => undefined);
+    expect(own.asked.find((each) => each.channel === "inf:cards:act")?.actor).toEqual({
+      kind: "captain",
+      homeWindow: true,
+    });
+    const crew = await withCaller("A program Infinitary started asked.");
+    await crew.local
+      .invoke("inf:cards:act", ["card-1", "run-it-on-1-0-dev-1", "chrome"])
+      .catch(() => undefined);
+    expect(crew.asked.find((each) => each.channel === "inf:cards:act")?.actor).toEqual({
+      kind: "captain",
+    });
+  });
+
   it("passes the person's own answer on, and reads nothing for a channel that is not theirs", async () => {
     const at = await withCaller(undefined);
     await at.local

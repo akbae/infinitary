@@ -167,7 +167,7 @@ export type TerminalStepPress = z.infer<typeof terminalStepPressSchema>;
 
 /** The host op Run it on a computer carries (`TerminalStepRunPress` as JSON): the same step, run with no terminal. */
 export const TERMINAL_RUN_HERE_OP = "run-terminal-step-here" as const;
-/** The host op Stop carries (`TerminalStepPress` as JSON), drawn while a run with no terminal is out. */
+/** The host op Stop carries (`TerminalStepStopPress` as JSON), drawn while a run with no terminal is out. */
 export const TERMINAL_STOP_OP = "stop-terminal-step" as const;
 export const terminalStepRunPressSchema = terminalStepPressSchema.extend({
   computer: computerId,

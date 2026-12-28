@@ -266,7 +266,7 @@ export function requiredActionCard(
 
 export const REQUIRED_ACTION_CREW_BROWSER = "crew-browser";
 export const REQUIRED_ACTION_TERMINAL = "run-in-terminal";
-/** The id's start of each Run it on a computer, followed by the computer's place in `terminal.on`. */
+/** The id's start of each Run it on a computer, followed by the generation, the count of runs that ended and the computer. */
 export const REQUIRED_ACTION_RUN_HERE = "run-it-on-";
 export const REQUIRED_ACTION_STOP = "stop-run-";
 

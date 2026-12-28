@@ -360,8 +360,9 @@ test("Stop ends a run that is out, and a second run of the step is refused meanw
  * The captain's "let me run terminal commands from mobile", across a real boundary: the home, a
  * work computer joined to it (the helper as the work mode composes it, in this test's process),
  * and clients that dial the home. A paired desktop view presses Run it on and Stop for the work
- * computer, which runs and ends the command; a view that may only read, and a second program of
- * the home's account on the local door, are refused both.
+ * computer, which runs the command; a program on the local door that no worker started, as the
+ * Mac's own window is beside a first mate started by a command, ends it; a view that may only
+ * read is refused both.
  */
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const helpers: HelperRun[] = [];
@@ -369,7 +370,7 @@ test.afterEach(async () => {
   await Promise.all(helpers.splice(0).map((run) => run.stop()));
 });
 
-test("a paired desktop view runs and stops a step on a work computer, and a read-only view and another local program cannot", async () => {
+test("a paired desktop view runs a step on a work computer and the Mac's own window stops it, and a read-only view can do neither", async () => {
   process.env.PI_OFFLINE = "1";
   const userDataDir = scratchDir("infinitary-terminal-step-");
   const marker = join(scratchDir("infinitary-terminal-marker-"), "pid");
@@ -443,11 +444,9 @@ test("a paired desktop view runs and stops a step on a work computer, and a read
         (value) => value,
         (error: unknown) => ({ thrown: String(error) }),
       );
-    // A view that may only read, and a second local program, start nothing.
-    for (const client of [readOnly, local]) {
-      expect(await attempt(client, runId)).toHaveProperty("thrown");
-      expect(existsSync(marker)).toBe(false);
-    }
+    // A view that may only read starts nothing.
+    expect(await attempt(readOnly, runId)).toHaveProperty("thrown");
+    expect(existsSync(marker)).toBe(false);
     expect(await thread(launched.page, row.id)).not.toEqual(
       expect.arrayContaining([expect.stringMatching(/^Running on Mac mini/)]),
     );
@@ -458,10 +457,12 @@ test("a paired desktop view runs and stops a step on a work computer, and a read
     const pid = Number(readFileSync(marker, "utf8"));
     await expect.poll(async () => idOf(await actionsOf(view), "stop-run-")).not.toBe("");
     const stopId = idOf(await actionsOf(view), "stop-run-");
-    // Neither refused client ends it.
-    for (const client of [readOnly, local]) await attempt(client, stopId);
+    // A view that may only read ends nothing.
+    await attempt(readOnly, stopId);
     expect(() => process.kill(pid, 0)).not.toThrow();
-    await view.invoke("inf:cards:act", [stepCard(row.id), stopId, "chrome"]);
+    // A program that dials the local door and is no worker's, as a window beside a first mate
+    // started by a command does, stops the run that the paired view started.
+    await local.invoke("inf:cards:act", [stepCard(row.id), stopId, "chrome"]);
     await expect
       .poll(() => thread(launched.page, row.id))
       .toEqual(

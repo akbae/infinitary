@@ -40250,11 +40250,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。`;
       case "en-XA":
-        return `[Å Ŕûñ îţ ƀûţţöñ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéŕé á Ŕûñ îţ ƀûţţöñ šĥöŵš, îñ á ṽîéŵ ñöţ îñ ƒŕöñţ öƒ ţĥé çöɱþûţéŕ, îţ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.‬`;
+        return `‮Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.‬`;
     }
-    return `A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.`;
+    return `Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.`;
   }
   function cardRequiredActionTerminalRunning(input2) {
     const computer = input2.computer;
@@ -40519,11 +40519,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `只有 Infinitary 自己的視窗或你已配對的視窗才能啟動此步驟。`;
       case "en-XA":
-        return `[Öñļý Îñƒîñîţáŕý'š öŵñ ŵîñðöŵ öŕ öñé öƒ ýöûŕ þáîŕéð ŵîñðöŵš çáñ šţáŕţ ţĥîš šţéþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öñļý Îñƒîñîţáŕý'š öŵñ ŵîñðöŵ öŕ öñé öƒ ýöûŕ þáîŕéð ŵîñðöŵš çáñ ðö ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Only Infinitary's own window or one of your paired windows can start this step.‬`;
+        return `‮Only Infinitary's own window or one of your paired windows can do this.‬`;
     }
-    return `Only Infinitary's own window or one of your paired windows can start this step.`;
+    return `Only Infinitary's own window or one of your paired windows can do this.`;
   }
   function cardRequiredActionWaits(input2) {
     const task = input2.task;
@@ -270558,7 +270558,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     TERMINAL_STEP_OP,
     // Turn on on a changed or new hook's card (`arg` = `HookTurnOnArg` as JSON; docs/hooks.md).
     HOOK_TURN_ON_OP,
-    // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepPress` as JSON).
+    // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepStopPress` as JSON).
     TERMINAL_RUN_HERE_OP,
     TERMINAL_STOP_OP
   ];

@@ -41,6 +41,9 @@ import { webSearchServicesFor } from "./webSearchServicesCompatibility";
 // i18n-exempt: an error for a program, never shown.
 const CREW_AT_DOOR_UNREAD = "Infinitary could not tell which program asked, so nothing changed.";
 
+/** The card press that carries Run it on and Stop. */
+const CARD_ACT_CHANNEL = "inf:cards:act";
+
 const CORE_CHANNELS = new Set<string>(CORE_INVOKE_CHANNELS);
 
 /** What answering a device's request reaches of the connection's run. */
@@ -119,6 +122,12 @@ export async function answerRequest(
   };
   if (refused) return reply({ ok: false, error: refused });
   const channel = frame.channel as CoreInvokeChannel;
+  // A press on a card from the local door counts as the app's own window when the door's caller
+  // is read and is no program a worker started; any other program of the account passes the same.
+  const doorCaller =
+    client.local && channel === CARD_ACT_CHANNEL ? doorEnds.get(client.ws) : undefined;
+  const homeWindow =
+    doorCaller && options.crewAtDoor ? !(await options.crewAtDoor(doorCaller)) : false;
   const actor = client.role
     ? askerOf(
         client.device,
@@ -127,7 +136,7 @@ export async function answerRequest(
         client.changes,
         client.speaks,
         client.phone,
-        client.homeWindow,
+        homeWindow,
       )
     : null;
   if (!actor) {

@@ -2,6 +2,7 @@ import { FILE_ORDER_CHANNELS } from "@shared/files";
 import { LEFT_BEHIND_ORDER } from "@shared/leftoverPrograms";
 import { LOAD_ORDER } from "@shared/load";
 import { LOCAL_NOT_NOW_MS, LOCAL_YES_MS, type LocalYesVersions } from "@shared/localYes";
+import { TERMINAL_STEP_ORDER, TERMINAL_STEP_STOP_ORDER } from "@shared/terminalStep";
 import { WORK_ORDER_CHANNELS } from "@shared/work";
 import {
   WORK_DOWNLOAD_ORDER,
@@ -166,9 +167,9 @@ function expected(channel: string, state: YesState, required: boolean): boolean 
   return true;
 }
 
-function runs(yes: LocalYes, channel: string): boolean {
+function runs(yes: LocalYes, channel: string, args?: unknown): boolean {
   try {
-    gateHomeOrder(yes, channel, { ...HOME, versions: VERSIONS });
+    gateHomeOrder(yes, channel, { ...HOME, versions: VERSIONS }, args);
     return true;
   } catch (caught) {
     if (!localYesRefusalOf(caught)) throw caught;
@@ -194,6 +195,16 @@ describe("no order that drives a computer runs there without its person's yes", 
         }
     expect(wrong).toEqual([]);
     expect(cases).toBe(2 * STATES.length * EVERY_ORDER.length);
+  });
+
+  it("holds a step run with no terminal for the yes, as a session, and never a terminal's opening or Stop", () => {
+    const unattended = [{ runId: "run-1", unattended: true }];
+    const terminal = [{ runId: "run-1" }];
+    expect(runs(reach("none", true), TERMINAL_STEP_ORDER, unattended)).toBe(false);
+    expect(runs(reach("yes", true), TERMINAL_STEP_ORDER, unattended)).toBe(true);
+    expect(runs(reach("none", false), TERMINAL_STEP_ORDER, unattended)).toBe(true);
+    expect(runs(reach("none", true), TERMINAL_STEP_ORDER, terminal)).toBe(true);
+    expect(runs(reach("none", true), TERMINAL_STEP_STOP_ORDER, ["run-1"])).toBe(true);
   });
 
   it("knows every file order a home can send", () => {

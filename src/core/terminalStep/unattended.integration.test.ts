@@ -71,13 +71,48 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     const { tmpdir } = await import("node:os");
     const { join } = await import("node:path");
     const dir = mkdtempSync(join(tmpdir(), "infinitary-step-"));
-    const child = spawn("sleep", ["30"], { detached: true, stdio: "ignore" });
+    const child = spawn("sh", ["-c", "sleep 30; :", join(dir, "step.command")], {
+      detached: true,
+      stdio: "ignore",
+    });
     child.unref();
     writeFileSync(join(dir, "run"), "run-orphan");
     writeFileSync(join(dir, "pid"), String(child.pid));
     expect(await stopUnattended("run-orphan")).toBe(true);
     expect(() => process.kill(child.pid ?? 0, 0)).toThrow();
     expect(existsSync(dir)).toBe(false);
+  });
+
+  it("leaves a number a restart left behind alone when it is not this run's wrapper", async () => {
+    const { spawn } = await import("node:child_process");
+    const { mkdtempSync, writeFileSync, existsSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const dir = mkdtempSync(join(tmpdir(), "infinitary-step-"));
+    const stranger = spawn("sleep", ["30"], { detached: true, stdio: "ignore" });
+    stranger.unref();
+    writeFileSync(join(dir, "run"), "run-reused");
+    writeFileSync(join(dir, "pid"), String(stranger.pid));
+    try {
+      expect(await stopUnattended("run-reused")).toBe(true);
+      expect(() => process.kill(stranger.pid ?? 0, 0)).not.toThrow();
+      expect(existsSync(dir)).toBe(false);
+    } finally {
+      process.kill(-(stranger.pid ?? 0), "SIGKILL");
+    }
+  });
+
+  it("keeps a live run's folder when the wait runs out, so a later Stop still ends it", async () => {
+    const marker = `${scratchDir("infinitary-unattended-")}/pid`;
+    const step = run(`sh -c 'echo $$ > ${marker}; sleep 30'`);
+    const result = await runUnattended(step, { ...options, waitMs: 300 });
+    expect(result).toEqual({ status: "unknown" });
+    const { readFileSync } = await import("node:fs");
+    const pid = Number(readFileSync(marker, "utf8"));
+    expect(() => process.kill(pid, 0)).not.toThrow();
+    expect(await stopUnattended(step.runId)).toBe(true);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(() => process.kill(pid, 0)).toThrow();
   });
 });
 

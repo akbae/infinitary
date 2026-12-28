@@ -100,7 +100,7 @@ export const HOST_OPS = [
   TERMINAL_STEP_OP,
   // Turn on on a changed or new hook's card (`arg` = `HookTurnOnArg` as JSON; docs/hooks.md).
   HOOK_TURN_ON_OP,
-  // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepPress` as JSON).
+  // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepStopPress` as JSON).
   TERMINAL_RUN_HERE_OP,
   TERMINAL_STOP_OP,
 ] as const;

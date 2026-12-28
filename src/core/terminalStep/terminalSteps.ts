@@ -339,8 +339,12 @@ export class TerminalSteps {
     const action = press && this.host.task(press.task)?.action;
     const open = action?.opened;
     if (!press || !action || !open?.unattended || open.runId !== press.runId) return;
+    // Marked before the wait, so the run's own unknown result stays silent while Stop is out.
+    const live = this.running.get(press.task)?.runId === open.runId;
+    if (live) this.finalized.add(open.runId);
     const confirmed = await this.host.stop(open.computer, open.runId).catch(() => false);
     if (!confirmed) {
+      this.finalized.delete(open.runId);
       this.host.say(
         action.cardId,
         m.cardRequiredActionTerminalUnknown({ computer: this.name(open.computer) }),
@@ -349,7 +353,6 @@ export class TerminalSteps {
       return;
     }
     this.stopped.add(open.runId);
-    if (this.running.has(press.task)) this.finalized.add(open.runId);
     this.heard(
       press.task,
       action,

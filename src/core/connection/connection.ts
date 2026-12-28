@@ -21,7 +21,6 @@ import {
   FETCH_APP_PATH,
   FETCH_SOURCE_PATH,
   invokeArgs,
-  LOCAL_WINDOW_KEY_HEADER,
   listedChanges,
   PAIR_PATH,
   REMOVAL_NOTICE,
@@ -107,7 +106,6 @@ import { beat, newHeartbeat } from "./heartbeat";
 import { heldAsks } from "./heldAsks";
 import { answerApp } from "./homeApp";
 import { answerSource } from "./homeSource";
-import { admitsHomeWindow } from "./homeWindowKey";
 import {
   DEFAULT_JOURNAL_LIMITS,
   EventJournal,
@@ -1022,7 +1020,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       viaDoor: boolean,
       remote?: string,
       reached: RemoteRoute = "here",
-      homeWindow = false,
     ) => {
       const client: Client = {
         ws,
@@ -1031,7 +1028,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         reached,
         device,
         local: viaDoor,
-        homeWindow,
         welcomed: false,
         role: null,
         speaks: "",
@@ -1225,15 +1221,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             clientPort: Number(request.socket.remotePort),
             serverPort: Number(request.socket.localPort),
           });
-          attach(
-            ws,
-            request.socket,
-            LOCAL_DEVICE,
-            true,
-            undefined,
-            "here",
-            admitsHomeWindow(request.headers[LOCAL_WINDOW_KEY_HEADER]),
-          );
+          attach(ws, request.socket, LOCAL_DEVICE, true);
         });
         return;
       }

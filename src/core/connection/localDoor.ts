@@ -7,7 +7,6 @@ import {
   CONNECTION_PATH,
   LOCAL_DOOR_FILES,
   LOCAL_DOOR_KEY_HEADER,
-  LOCAL_WINDOW_KEY_HEADER,
 } from "@shared/connection";
 import { WebSocket } from "ws";
 import { homeSocketUrl, pinnedSocket } from "../devices/dial";
@@ -166,11 +165,7 @@ export function readLocalDoor(dir: string): LocalDoorAddress | null {
  * the upgrade on `CONNECTION_PATH` carrying the key. The client shows no key
  * of its own: the door's key is what admits it.
  */
-export async function dialLocalDoor(
-  dir: string,
-  timeoutMs?: number,
-  windowKey?: string,
-): Promise<WebSocket> {
+export async function dialLocalDoor(dir: string, timeoutMs?: number): Promise<WebSocket> {
   const door = readLocalDoor(dir);
   if (!door) throw new Error("The first mate on this computer is not open.");
   const socket = await pinnedSocket({ address: door.address }, door.pin, null, {
@@ -181,10 +176,7 @@ export async function dialLocalDoor(
     createConnection: () => socket,
     perMessageDeflate: false,
     maxPayload: CONNECTION_MAX_FRAME_BYTES,
-    headers: {
-      [LOCAL_DOOR_KEY_HEADER]: door.key,
-      ...(windowKey ? { [LOCAL_WINDOW_KEY_HEADER]: windowKey } : {}),
-    },
+    headers: { [LOCAL_DOOR_KEY_HEADER]: door.key },
   });
   // Only the door that wrote this key admits it, so the run it named is the one reached.
   if (door.run) runsReached.set(reached, door.run);

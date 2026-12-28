@@ -966,14 +966,19 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       // Only the move's own orders, asked again, are answered once the work went to the first mate.
       if (handedOver && !isHomeMoveOrderChannel(channel)) throw new Error(HANDED_OVER_WORDS);
       // An order that drives this computer waits for its person's yes while its policy asks.
-      gateHomeOrder(localYes, channel, {
-        deviceId: joined.grant.homeKey,
-        name: link.state().name ?? name ?? COMPUTER.One,
-        versions: {
-          from: options.appVersion ?? UNKNOWN_VERSION,
-          to: link.state().homeAppVersion ?? UNKNOWN_VERSION,
+      gateHomeOrder(
+        localYes,
+        channel,
+        {
+          deviceId: joined.grant.homeKey,
+          name: link.state().name ?? name ?? COMPUTER.One,
+          versions: {
+            from: options.appVersion ?? UNKNOWN_VERSION,
+            to: link.state().homeAppVersion ?? UNKNOWN_VERSION,
+          },
         },
-      });
+        args,
+      );
       // Its home is still there: a saved update's wait for it starts over.
       void conversations?.then((held) => held.host.homeAsked()).catch(() => undefined);
       if (channel === WORK_PACKAGE_COPY_CHECK) {

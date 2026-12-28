@@ -1,4 +1,4 @@
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { chmod, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -230,11 +230,14 @@ export async function runUnattended(
     started.once("exit", () => {
       exited = true;
     });
-    return await waitForResult(dir, {
+    const result = await waitForResult(dir, {
       ...options,
       signal: stop.signal,
       exited: () => exited,
     });
+    // The wait ran out on a wrapper still alive: its folder stays so a later Stop finds and ends it.
+    if (result.status === "unknown" && !exited && !stop.signal.aborted) ended = false;
+    return result;
   } finally {
     // Only a stop ends the group: a command that left something running on purpose keeps it.
     if (child?.pid && stop.signal.aborted) ended = await endGroup(child.pid, windows);
@@ -273,6 +276,20 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
   return !alive();
 }
 
+/** Whether the process now at `pid` is still the wrapper that started from `dir`: a number a restart left behind may belong to another program. */
+function isWrapperOf(pid: number, dir: string, windows: boolean): Promise<boolean> {
+  // i18n-exempt: PowerShell arguments, not words
+  const query = `(Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}').CommandLine`;
+  const [program, args] = windows
+    ? ["powershell.exe", ["-NoProfile", "-Command", query]]
+    : ["ps", ["-p", String(pid), "-o", "command="]];
+  return new Promise((resolve) => {
+    execFile(program as string, args as string[], { windowsHide: true }, (error, out) =>
+      resolve(!error && out.includes(dir)),
+    );
+  });
+}
+
 /**
  * Ends a run with no terminal this computer holds, and says whether no live
  * run remains: true once its group is gone, or when no folder of this run is
@@ -290,8 +307,12 @@ export async function stopUnattended(runId: string): Promise<boolean> {
     const dir = join(root, name);
     if ((await readFile(join(dir, "run"), "utf8").catch(() => undefined)) !== runId) continue;
     const pid = Number((await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim());
+    const windows = hostPlatform() === "win32";
     const ended =
-      !Number.isInteger(pid) || pid <= 0 || (await endGroup(pid, hostPlatform() === "win32"));
+      !Number.isInteger(pid) ||
+      pid <= 0 ||
+      !(await isWrapperOf(pid, dir, windows)) ||
+      (await endGroup(pid, windows));
     if (ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     return ended;
   }

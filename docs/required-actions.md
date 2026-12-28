@@ -217,7 +217,8 @@ A window from before `terminal-step-here.md` gets neither Run it on nor Stop.
 The press runs the step on that computer through the same function Run in Terminal uses (`TerminalSteps.startHere`), with these differences:
 
 - The home accepts it only from its own window or a paired view, never the command line or another program of the account (`TerminalSteps.checkHere`).
-  The window proves itself with a key held in the app's memory and sent on its local-door dial (`src/core/connection/homeWindowKey.ts`); the door's key on disk alone does not.
+  The window is told by who is at the local door, as for a yes at a computer (`crewAtDoor`, `loopbackCaller`): a caller no worker started, whether the window shares the first mate's process or opens beside a first mate started by a command.
+  Another program of the account that is no worker's passes that check too, as it could pair a view of its own through the same door.
   A paired view that may only read cannot send it.
 - The wrapper (`src/core/terminalStep/wrapper.ts`) runs as a program of its own in the person's environment (`personEnv`), with no terminal and the Return fed on its standard input (`runUnattended`, `src/core/terminalStep/opener.ts`).
   The folder and version checks, the `pid`, `status` and `output` files, and the 200 lines and 16,000 characters the thread keeps are the same.
@@ -228,9 +229,11 @@ The press runs the step on that computer through the same function Run in Termin
   Exit 0 completes a step with completion `terminal`, and the task record reads "Ran at your press, with no terminal" (`ran.unattended`).
   Any other outcome offers the step again, as a run in a terminal does.
 - While the run is out, the step's card is drawn again with Stop and no second Run it on, and a second press is refused (`opened.unattended`).
-  Each Run it on id names its generation and computer, and Stop's id and press name the run, so a tap on an older card never starts or ends a different offer or run.
-  Stop ends the wrapper's whole process group (on Windows its whole tree, `endWindowsTree`), on the home or through the `inf:computer:terminal-step-stop` order, and the thread says the captain stopped it only once the run's end is heard; the step stays open, offered again, and wakes no one.
+  Each Run it on id names its generation, the count of runs that ended on the step (its offer) and its computer, and Stop's id and press name the run, so a tap on an older card never starts or ends a different offer or run.
+  Stop ends the wrapper's whole process group (on Windows its whole tree, `endWindowsTreeAndWait`), on the home or through the `inf:computer:terminal-step-stop` order, and the thread says the captain stopped it only once the run's end is heard; the step stays open, offered again, and wakes no one.
   A computer that cannot confirm the Stop leaves the run on the step, and the thread says the result did not come back.
+  After a restart, Stop signals the number in the run's `pid` file only while that process still runs this run's wrapper, and a wait that ran out on a live wrapper keeps the run's folder so Stop can still end it.
+  A computer whose own policy asks for a yes at it holds the start of a run with no terminal for that yes, as for a session (`docs/managed-policy.md`); Stop waits for nothing.
 - A run whose result never came back, or one a restart found still out, stays on the step with Stop and no second Run it on until Stop reaches its computer: a computer that holds no such run lets the step be offered again.
 
 ## Confirmation and deferral

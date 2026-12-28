@@ -1231,7 +1231,7 @@
     <string name="cardRequiredActionTerminalRanHere">It ran on %1$s at your press, with no terminal, and exited with status %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Run in Terminal</string>
     <string name="cardRequiredActionTerminalRunHere">Run it on %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">A Run it button starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer\'s own screen stays out of reach.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer\'s own screen stays out of reach.</string>
     <string name="cardRequiredActionTerminalRunning">Running on %1$s at your press, with no terminal. Stop ends it.</string>
     <string name="cardRequiredActionTerminalRunningNote">The command runs with no terminal. Stop ends it.</string>
     <string name="cardRequiredActionTerminalStop">Stop</string>
@@ -1239,7 +1239,7 @@
     <string name="cardRequiredActionTerminalUnknown">The result did not come back from %1$s, so the step still waits.</string>
     <string name="cardRequiredActionTerminalVersion">At version %1$s, with nothing uncommitted</string>
     <string name="cardRequiredActionTerminalWhere">Press Run in Terminal in Infinitary\'s window on %1$s. Your terminal shows this command again and runs it only when you press Return.</string>
-    <string name="cardRequiredActionTerminalWho">Only Infinitary\'s own window or one of your paired windows can start this step.</string>
+    <string name="cardRequiredActionTerminalWho">Only Infinitary\'s own window or one of your paired windows can do this.</string>
     <string name="cardRequiredActionWaits">%1$s waits on this step.</string>
     <string name="cardRequiredActionsLead">After merging, you need to…</string>
     <string name="cardReviewFinding">Review finding</string>
