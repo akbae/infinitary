@@ -103,7 +103,7 @@ describe("the waiting line's words", () => {
       },
     });
     expect(line).toBe(
-      "Saved, not sent yet: this task's model needs extra usage on your Claude plan, and it is used up. It goes to crewmate 7 on its own once extra usage has room again or the plan resets. To go on sooner, ask your brain to move the work to another model.",
+      "Saved, not sent: this model needs extra usage on your Claude plan, and it is used up. It goes to crewmate 7 once extra usage has room. To go on sooner, ask your brain to move the work to another model.",
     );
   });
 

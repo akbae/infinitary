@@ -238,7 +238,7 @@ describe("a refused destination says what DNS answered", () => {
       ],
     });
     expect(placed.text).toBe(
-      "Infinitary can't send to this address. DNS answered 104.20.32.17 (public internet), 10.0.0.5 (your organization's network) and 127.0.0.1 (on Mac mini). They point to more than one kind of network. Infinitary makes no exception for an answer that points to Mac mini, a link-local or a cloud metadata address.",
+      "Infinitary cannot send to this address: DNS answered 104.20.32.17 (public internet), 10.0.0.5 (your organization's network) and 127.0.0.1 (on Mac mini), mixing network kinds. It never sends to Mac mini, a link-local or a cloud metadata address.",
     );
   });
 

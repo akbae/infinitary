@@ -129,7 +129,7 @@ describe("a rule's notes", () => {
     await f.report(late, [latePage]);
     expect(f.scheduler.notes(f.rule.id)).toMatchObject({ version: 2, text: winner });
     expect(f.tasks.timeline(late).map((entry) => entry.text)).toContain(
-      'The notes of the automation "Nightly session audit" changed after this task was handed them; the lines it added that the newer notes lack go to the next task serving it',
+      'The notes of the automation "Nightly session audit" changed. Lines the newer notes lack go to the next task.',
     );
 
     const reader = f.tasks.fileFollowup({

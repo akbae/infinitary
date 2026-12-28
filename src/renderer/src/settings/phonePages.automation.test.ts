@@ -122,7 +122,7 @@ describe("the phone's Automation page for a waiting event rule", () => {
 
   it("says the same on the computer's Settings note", () => {
     expect(automationStoppedNote(limited)).toBe(
-      "Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.",
+      "Use on in Settings → Integrations excludes this rule's project, so it reads no events. List the project there.",
     );
     expect(automationStoppedNote(lost)).toBe(
       "Its integration was removed or replaced, so it waits until its integration is picked again. Saving it listens to the one picked under When.",

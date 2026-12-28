@@ -243,7 +243,11 @@ describe("the fork's shorter wording", () => {
   const wording = readForkWording();
   const compile = (edit: Record<string, { was: string; now: string }>) =>
     compileCatalogs(readCatalogs(), undefined, undefined, edit).problems;
-  const [name, entry] = Object.entries(wording)[0] ?? ["", { was: "", now: "" }];
+  // A message with no blanks, so its words reach the compiled file as written.
+  const [name, entry] = Object.entries(wording).find(([, { now }]) => !now.includes("{")) ?? [
+    "",
+    { was: "", now: "" },
+  ];
 
   it("compiles the real wording with no problem", () => {
     expect(compile(wording)).toEqual([]);

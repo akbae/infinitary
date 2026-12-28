@@ -50,7 +50,7 @@ const OTHER = { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5" };
 /** A pairing the app never runs (INF-9508): Antigravity's own settings choose its parts. */
 const ORCH = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
 const ORCH_REFUSED =
-  "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.";
+  "Infinitary does not run Orchestrator (Neon): Antigravity's own settings choose its thinking levels, and Infinitary cannot show them.";
 const ACCOUNT = { accountId: "antigravity", providerId: ANTIGRAVITY_PROVIDER_ID };
 
 const open: ModelSession[] = [];
@@ -890,7 +890,7 @@ describe("an Antigravity crewmate", () => {
     const refused = run.factory.open({ ...run.spec, noRepositorySkills: true });
     await expect(refused).rejects.toBeInstanceOf(PolicyLocked);
     await expect(refused).rejects.toThrow(
-      "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on this computer. Claude models and the other providers' models still run.",
+      "Your organization turned off project skills, so Antigravity starts no crewmate on this computer.",
     );
     expect(run.launches).toEqual([]);
   });

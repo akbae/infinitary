@@ -188,7 +188,7 @@ describe("a repair's declared impact (INF-493)", () => {
 describe("kept merge check words", () => {
   it("names the batch a kept merge waits in", () => {
     expect(keptFeedLine("queue", "GitHub")).toBe(
-      "Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.",
+      "Waiting for the batch check: this version merges with your other approved changes as one batch pull request. Your merge is kept.",
     );
     expect(keptNote("captain", "queue", "feedbeef", "GitHub")).toContain(
       "feedbeef is in line for one batch pull request, as one commit of its own, and the host merges that pull request once its checks pass",
@@ -198,7 +198,7 @@ describe("kept merge check words", () => {
   // Captain F20/F27: a failed check waits for a fix, not merely another passing read.
   it("names the fix and its fresh-check consequences after failed checks", () => {
     expect(keptFeedLine("checks", "GitHub", "red")).toBe(
-      "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.",
+      "Your merge waits for a fix: its checks failed. If the fix changed the work, you are asked again on a new card. Otherwise your merge runs once checks pass.",
     );
     expect(keptNote("captain", "checks", "feedbeef", "GitHub", "red")).toContain(
       "the checks failed and the merge waits for a fix",
@@ -220,7 +220,7 @@ describe("kept merge check words", () => {
 
   it("keeps approval for passing checks, preserving the changed-work exception", () => {
     expect(keptFeedLine("checks", "GitHub")).toBe(
-      "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.",
+      "Your merge waits for the checks to pass. Your approval is kept.",
     );
     const note = keptNote("captain", "checks", "feedbeef", "GitHub");
     expect(note).toContain("the host merges by itself once the gates pass");

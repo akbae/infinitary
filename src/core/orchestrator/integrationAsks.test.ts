@@ -536,7 +536,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     const still = (card: { body?: string }) =>
       /<p class="inf-grants-note" data-inf-ask-still>([^<]*)<\/p>/.exec(card.body ?? "")?.[1];
     const screened =
-      "With Screen approval requests on, a decision model may also run an add or change in another project when it plainly belongs to a job you allowed this task.";
+      "With Screen approval requests on, a decision model may run a change in another project, only for a job you allowed.";
     expect(still(integrationApprovalCard(ask(1), task))).toBe(
       `Deleting anything in it still asks. ${screened}`,
     );
