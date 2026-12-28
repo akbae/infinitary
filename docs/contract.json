@@ -34654,7 +34654,9 @@
                               "secrets-bring",
                               "answer-run-card",
                               "run-terminal-step",
-                              "turn-on-hook"
+                              "turn-on-hook",
+                              "run-terminal-step-here",
+                              "stop-terminal-step"
                             ]
                           },
                           "arg": {
@@ -36620,7 +36622,9 @@
                                 "secrets-bring",
                                 "answer-run-card",
                                 "run-terminal-step",
-                                "turn-on-hook"
+                                "turn-on-hook",
+                                "run-terminal-step-here",
+                                "stop-terminal-step"
                               ]
                             },
                             "arg": {
@@ -82664,6 +82668,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -82679,6 +82686,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -85090,6 +85100,9 @@
                           },
                           "computer": {
                             "type": "string"
+                          },
+                          "unattended": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -85105,6 +85118,9 @@
                           },
                           "computer": {
                             "type": "string"
+                          },
+                          "unattended": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -87420,6 +87436,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -87435,6 +87454,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -89726,6 +89748,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -89741,6 +89766,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -97407,6 +97435,9 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "unattended": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -97422,6 +97453,9 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "unattended": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -99735,6 +99769,9 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "unattended": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -99750,6 +99787,9 @@
                             },
                             "computer": {
                               "type": "string"
+                            },
+                            "unattended": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -147581,7 +147621,9 @@
                                     "secrets-bring",
                                     "answer-run-card",
                                     "run-terminal-step",
-                                    "turn-on-hook"
+                                    "turn-on-hook",
+                                    "run-terminal-step-here",
+                                    "stop-terminal-step"
                                   ]
                                 },
                                 "arg": {
@@ -170284,7 +170326,9 @@
                               "secrets-bring",
                               "answer-run-card",
                               "run-terminal-step",
-                              "turn-on-hook"
+                              "turn-on-hook",
+                              "run-terminal-step-here",
+                              "stop-terminal-step"
                             ]
                           },
                           "arg": {
@@ -173783,6 +173827,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -173798,6 +173845,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -176160,6 +176210,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -176175,6 +176228,9 @@
                                 },
                                 "computer": {
                                   "type": "string"
+                                },
+                                "unattended": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -206080,6 +206136,9 @@
                 },
                 "version": {
                   "type": "string"
+                },
+                "unattended": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -206172,6 +206231,30 @@
               ]
             }
           ]
+        }
+      }
+    }
+  },
+  "terminalStepHereOrders": {
+    "change": "terminal-step-here",
+    "requests": {
+      "inf:computer:terminal-step-stop": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "boolean"
         }
       }
     }

@@ -40121,6 +40121,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It ran in your terminal on ${computer} and exited with status ${exit}.`;
   }
+  function cardRequiredActionTerminalRanHere(input2) {
+    const computer = input2.computer;
+    const exit = input2.exit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمل الأمر على ${computer} عند ضغطتك، دون طرفية، وانتهى بالحالة ${exit}.`;
+      case "de":
+        return `Er lief auf ${computer} auf deinen Druck hin, ohne Terminal, und endete mit Status ${exit}.`;
+      case "es":
+        return `Se ejecutó en ${computer} al pulsar tú, sin terminal, y terminó con estado ${exit}.`;
+      case "fr":
+        return `Elle s’est exécutée sur ${computer} à votre demande, sans terminal, et s’est terminée avec le statut ${exit}.`;
+      case "ja":
+        return `${computer} であなたの操作で、ターミナルなしで実行され、終了ステータス ${exit} で終わりました。`;
+      case "ko":
+        return `${computer}에서 누른 즉시 터미널 없이 실행됐고 상태 ${exit}(으)로 끝났어요.`;
+      case "pl":
+        return `Polecenie uruchomiło się na komputerze ${computer} po twoim naciśnięciu, bez terminala, i zakończyło ze statusem ${exit}.`;
+      case "pt-BR":
+        return `Foi executado em ${computer} quando você tocou, sem terminal, e terminou com status ${exit}.`;
+      case "ru":
+        return `Команда выполнилась на компьютере ${computer} по вашему нажатию, без терминала, и завершилась с кодом ${exit}.`;
+      case "vi":
+        return `Lệnh đã chạy trên ${computer} khi bạn nhấn, không có terminal, và kết thúc với mã trạng thái ${exit}.`;
+      case "zh-Hans":
+        return `已在 ${computer} 上按你的操作运行，没有终端，退出状态为 ${exit}。`;
+      case "zh-Hant":
+        return `已在 ${computer} 上依你的操作執行，沒有終端機，結束狀態為 ${exit}。`;
+      case "en-XA":
+        return `[Îţ ŕáñ öñ ${computer} áţ ýöûŕ þŕéšš, ŵîţĥ ñö ţéŕɱîñáļ, áñð éẋîţéð ŵîţĥ šţáţûš ${exit}. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It ran on ‬${computer}‮ at your press, with no terminal, and exited with status ‬${exit}‮.‬`;
+    }
+    return `It ran on ${computer} at your press, with no terminal, and exited with status ${exit}.`;
+  }
   function cardRequiredActionTerminalRun() {
     switch (currentLanguage()) {
       case "ar":
@@ -40154,8 +40189,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Run in Terminal`;
   }
-<<<<<<< HEAD
-=======
   function cardRequiredActionTerminalRunHere(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -40357,7 +40390,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You stopped the run on ${computer}. The step still waits.`;
   }
->>>>>>> 2128e3132 (Bind Run it on and Stop to their offer and run, and confirm Stop before saying so)
   function cardRequiredActionTerminalUnknown(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -40459,6 +40491,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Press Run in Terminal in Infinitary's window on ‬${computers}‮. Your terminal shows this command again and runs it only when you press Return.‬`;
     }
     return `Press Run in Terminal in Infinitary's window on ${computers}. Your terminal shows this command again and runs it only when you press Return.`;
+  }
+  function cardRequiredActionTerminalWho() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نافذة Infinitary نفسها أو إحدى نوافذك المقترنة فقط تستطيع بدء هذه الخطوة.`;
+      case "de":
+        return `Nur das eigene Infinitary-Fenster oder eines deiner gekoppelten Fenster kann diesen Schritt starten.`;
+      case "es":
+        return `Solo la ventana de Infinitary de este equipo o una de tus ventanas vinculadas puede iniciar este paso.`;
+      case "fr":
+        return `Seule la fenêtre d’Infinitary de cet ordinateur ou l’une de vos fenêtres associées peut lancer cette étape.`;
+      case "ja":
+        return `このステップを開始できるのは、Infinitary 自身のウインドウか、ペアリング済みのウインドウだけです。`;
+      case "ko":
+        return `Infinitary 자체 창이나 페어링된 창에서만 이 단계를 시작할 수 있어요.`;
+      case "pl":
+        return `Ten krok może uruchomić tylko własne okno Infinitary albo jedno z twoich sparowanych okien.`;
+      case "pt-BR":
+        return `Só a janela do próprio Infinitary ou uma das suas janelas pareadas pode iniciar esta etapa.`;
+      case "ru":
+        return `Запустить этот шаг может только само окно Infinitary или одно из ваших связанных окон.`;
+      case "vi":
+        return `Chỉ cửa sổ Infinitary của chính nó hoặc một cửa sổ đã ghép nối của bạn mới bắt đầu được bước này.`;
+      case "zh-Hans":
+        return `只有 Infinitary 自己的窗口或你已配对的窗口才能启动此步骤。`;
+      case "zh-Hant":
+        return `只有 Infinitary 自己的視窗或你已配對的視窗才能啟動此步驟。`;
+      case "en-XA":
+        return `[Öñļý Îñƒîñîţáŕý'š öŵñ ŵîñðöŵ öŕ öñé öƒ ýöûŕ þáîŕéð ŵîñðöŵš çáñ šţáŕţ ţĥîš šţéþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only Infinitary's own window or one of your paired windows can start this step.‬`;
+    }
+    return `Only Infinitary's own window or one of your paired windows can start this step.`;
   }
   function cardRequiredActionWaits(input2) {
     const task = input2.task;
@@ -254685,10 +254750,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRequiredActionTerminalOpen,
     cardRequiredActionTerminalOpened,
     cardRequiredActionTerminalRan,
+    cardRequiredActionTerminalRanHere,
     cardRequiredActionTerminalRun,
+    cardRequiredActionTerminalRunHere,
+    cardRequiredActionTerminalRunHereNote,
+    cardRequiredActionTerminalRunning,
+    cardRequiredActionTerminalRunningNote,
+    cardRequiredActionTerminalStop,
+    cardRequiredActionTerminalStopped,
     cardRequiredActionTerminalUnknown,
     cardRequiredActionTerminalVersion,
     cardRequiredActionTerminalWhere,
+    cardRequiredActionTerminalWho,
     cardRequiredActionWaits,
     cardRequiredActionsLead,
     cardReviewFinding,
@@ -261546,10 +261619,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRequiredActionTerminalOpen": ["computer"],
     "cardRequiredActionTerminalOpened": ["computer"],
     "cardRequiredActionTerminalRan": ["computer", "exit"],
+    "cardRequiredActionTerminalRanHere": ["computer", "exit"],
     "cardRequiredActionTerminalRun": [],
+    "cardRequiredActionTerminalRunHere": ["computer"],
+    "cardRequiredActionTerminalRunHereNote": [],
+    "cardRequiredActionTerminalRunning": ["computer"],
+    "cardRequiredActionTerminalRunningNote": [],
+    "cardRequiredActionTerminalStop": [],
+    "cardRequiredActionTerminalStopped": ["computer"],
     "cardRequiredActionTerminalUnknown": ["computer"],
     "cardRequiredActionTerminalVersion": ["version"],
     "cardRequiredActionTerminalWhere": ["computers"],
+    "cardRequiredActionTerminalWho": [],
     "cardRequiredActionWaits": ["task"],
     "cardRequiredActionsLead": [],
     "cardReviewFinding": [],
@@ -270377,14 +270458,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return /^\//.test(folder) || /^[A-Za-z]:[\\/]/.test(folder) || /^\\\\[^\\]/.test(folder);
   }
   const TERMINAL_STEP_OP = "run-terminal-step";
-  object({
+  const terminalStepPressSchema = object({
     task: string().min(1),
     generation: number().int().positive(),
     /** The computers the button may show on, so each window can drop it elsewhere. */
     on: array(computerId).min(1)
   });
-<<<<<<< HEAD
-=======
   const TERMINAL_RUN_HERE_OP = "run-terminal-step-here";
   const TERMINAL_STOP_OP = "stop-terminal-step";
   terminalStepPressSchema.extend({
@@ -270395,7 +270474,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   terminalStepPressSchema.extend({
     runId: string().min(1).max(64)
   });
->>>>>>> 2128e3132 (Bind Run it on and Stop to their offer and run, and confirm Stop before saying so)
   const TERMINAL_STEP_ORDER = "inf:computer:terminal-step";
   const terminalStepRunSchema = object({
     runId: string().min(1).max(64),
@@ -270404,7 +270482,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     title: string().min(1).max(200),
     command: string().min(1),
     folder: string().min(1).max(1024).optional(),
-    version: string().optional()
+    version: string().optional(),
+    /** Run with no terminal, the Return fed by the app (`runUnattended`). */
+    unattended: boolean().optional()
   });
   discriminatedUnion("status", [
     object({
@@ -270421,6 +270501,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     object({ status: literal("no-terminal") }),
     object({ status: literal("unknown") })
   ]);
+  const TERMINAL_STEP_STOP_ORDER = "inf:computer:terminal-step-stop";
+  ({
+    [TERMINAL_STEP_STOP_ORDER]: {
+      request: tuple([string().min(1).max(64)])
+    }
+  });
   ({
     [TERMINAL_STEP_ORDER]: {
       request: tuple([terminalStepRunSchema])
@@ -270471,7 +270557,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
     TERMINAL_STEP_OP,
     // Turn on on a changed or new hook's card (`arg` = `HookTurnOnArg` as JSON; docs/hooks.md).
-    HOOK_TURN_ON_OP
+    HOOK_TURN_ON_OP,
+    // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepPress` as JSON).
+    TERMINAL_RUN_HERE_OP,
+    TERMINAL_STOP_OP
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),
@@ -271022,18 +271111,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     tag: object({ name: string(), inputs: string() }).optional(),
     /** A terminal step the captain ran: which run exited 0, and on which computer. */
-    ran: object({ runId: string(), computer: string() }).optional(),
+    ran: object({ runId: string(), computer: string(), unattended: boolean().optional() }).optional(),
     /**
      * A Run in Terminal whose result the home still waits for. One left at a
      * start can no longer arrive, so that start offers the step again.
      */
-<<<<<<< HEAD
-    opened: object({ runId: string(), computer: string() }).optional()
-=======
     opened: object({ runId: string(), computer: string(), unattended: boolean().optional() }).optional(),
     /** Runs of this offer that ended with the step still open; it names the offer a Run it on press belongs to. */
     ended: number().int().positive().optional()
->>>>>>> 4667b6349 (Accept Run it on only from the app's own window, proved by an in-memory key, and cover the work computer path)
   });
   const stepWayBackSchema = discriminatedUnion("kind", [
     object({ kind: literal("event"), event: string() }),
