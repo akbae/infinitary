@@ -34,6 +34,7 @@ import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
 import {
   changeTitle,
+  checkDescription,
   type Forge,
   type ForgeChange,
   ForgeWriteError,
@@ -599,12 +600,13 @@ export class ChangePresentations {
       recovery?.replaceRegion ?? ledger.reconciled?.region ?? ledger.published?.region;
     // An accepted repair, and a story whose region is kept, keep the layout approved, the app's own included.
     const keptTemplate = ledger.published?.descriptionTemplate;
+    const runbook = inherited?.repair ? undefined : this.options.descriptionTemplate?.(taskId);
     const description =
       inherited?.repair || kept
         ? keptTemplate
           ? descriptionTemplateFromSource(keptTemplate)
           : null
-        : this.options.descriptionTemplate?.(taskId);
+        : runbook;
     const lookup = this.records(taskId, description);
     if (opening?.record && !ledger.pipelineRecord) {
       this.options.tasks.delivery.updateChangePresentation(
@@ -678,6 +680,7 @@ export class ChangePresentations {
         throw new Error(
           `The complete ${words.change} description exceeds ${words.place}'s ${servedNumber(limit)}-character limit. Shorten the story or surrounding text before publishing.`,
         );
+      checkDescription(runbook?.check, body, story.projectText, words.change);
       return body;
     };
     // Render the actual layout, escaping, links and recovery-preserved words before sending files.

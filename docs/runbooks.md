@@ -172,6 +172,23 @@ A line of the drawn region that starts with a slash is escaped on a host that ru
 The template a publication drew from, or the app's own layout when it drew none, is kept with it, and a batch's confirmation keeps its own: an accepted repair republishes that layout, however the runbook was edited, switched on or switched off since, while an ordinary push republishes from the runbook as it is then.
 A template whose output also stands elsewhere in the description, such as a line identical to the project text, is refused, since the app could not find its own words on the next push.
 
+## Description check
+
+A runbook that names a description template may also say what the description sent must hold: `descriptionTemplate.check` (`descriptionCheckSchema`, `src/shared/descriptionCheck.ts`).
+The home reads it against the exact text it is about to send, after the story's region and any `around` edit are in place, on the first publication and on every ordinary one after it (`checkDescription`, `src/core/forge/descriptionCheck.ts`).
+A description that fails sends nothing, before any picture is uploaded, and the refusal gives each reason with what passes.
+An accepted repair republishes approved words, so it is not checked.
+The limits `prose` and `body` count characters outside the story's project text.
+Prose is every line that is not code, inside a fold, a table row, a heading or one link alone; `body` is all of it.
+`projectText` asks that the story's project text stands in the description exactly once, so a later story whose project text changed publishes only with the `around` edit that replaces the earlier text.
+Its `marks` are passages that text holds, each of which must stand as often in the description as in the project text, which finds an earlier project text left behind by an edit that replaced only part of it.
+`blocks` names up to four generated blocks, each between a `start` and an `end` marker line.
+A block whose lines all start with one of its `shapes`, or are blank, is left out of both limits; one that holds any other line is counted whole.
+A block may not hold a phrase of its `refuses`, read as whole words in any case.
+Its `counts` is what its line of counts starts with: the numbers after that line's last colon say what changed, a block with no such line is refused, and a number above zero needs a table row under a header.
+Its `excludes` are headings that may not stand anywhere in the description while the block does, whatever marks surround the word.
+A description with no such block is held to none of the block's rules: the project text carries a block the project requires, and `projectText` holds it there.
+
 ## Reader offers
 
 A runbook declares the work an unsafe data reader may propose on an open issue of its project, so how a reader's row reads and what each of its choices does are the runbook's words, not the app's (`docs/agents-reach.md`, "A reader's offer rows").

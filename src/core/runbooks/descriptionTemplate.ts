@@ -1,4 +1,5 @@
 import type { DescriptionTemplateSource } from "@shared/changePresentation";
+import type { DescriptionCheck } from "@shared/descriptionCheck";
 import type { RunbookManifest } from "@shared/runbooks";
 import { checkPartials, parseSectionTemplate, type SectionTemplate } from "@shared/sectionFill";
 import { folderFiles } from "./cardSections";
@@ -9,6 +10,8 @@ export type DescriptionTemplateDefinition = {
   partials: ReadonlyMap<string, SectionTemplate>;
   /** The files' text as read, kept with each publication so an accepted repair republishes the words it approved. */
   source: DescriptionTemplateSource;
+  /** What the runbook says the description sent must hold; none from a publication's kept text. */
+  check?: DescriptionCheck;
 };
 
 /** Raw tags draw only what the host has already escaped: the story's pictures. */
@@ -75,6 +78,7 @@ export function readDescriptionTemplate(
       ]),
     ),
     source: { template: main, partials },
+    ...(declared.check ? { check: declared.check } : {}),
   };
   try {
     checkPartials([definition.template], definition.partials);

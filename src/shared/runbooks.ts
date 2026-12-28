@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { cardSectionAskSchema, cardSectionDeclarationSchema } from "./cardSections";
+import { descriptionCheckSchema } from "./descriptionCheck";
 import { RUNBOOK_WAKES } from "./pullComments";
 import { readerOfferDeclarationSchema } from "./readerOffers";
 
@@ -119,6 +120,8 @@ export const runbookManifestSchema = z.strictObject({
     .strictObject({
       template: z.string().min(1),
       partials: z.record(z.string().regex(/^[A-Za-z0-9_-]+$/), z.string().min(1)).optional(),
+      /** What the description sent must hold (docs/runbooks.md, "Description check"). */
+      check: descriptionCheckSchema.optional(),
     })
     .optional(),
   /**
