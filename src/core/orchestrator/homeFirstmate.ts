@@ -8,6 +8,7 @@ import type { startCorrections } from "../decisions/startCorrections";
 import type { Computers } from "../devices/computers";
 import type { HomeForges } from "../forge/homeForges";
 import type { StepRunner } from "../freeze/passSteps";
+import { HookTurnOnCards, type HookTurnOnCardsOptions } from "../hooks/hookTurnOnCard";
 import type { HostCapabilities } from "../host";
 import type { IntegrationsService } from "../integrations/service";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
@@ -112,6 +113,7 @@ export function startHomeFirstmate({
   pluginInstaller,
   panelMounts,
   projectSetups,
+  hooks,
   projectChanges,
 }: {
   corrections: Pick<ReturnType<typeof startCorrections>, "cases">;
@@ -177,11 +179,18 @@ export function startHomeFirstmate({
   pluginInstaller: Pick<PluginInstaller, "uninstallPanel" | "install">;
   panelMounts: HomePersonal["panelMounts"];
   projectSetups: Pick<ProjectSetups, "propose">;
+  hooks: HookTurnOnCardsOptions["hooks"];
   projectChanges: Pick<ProjectChanges, "request">;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
   skillCommands: FirstmateAgentOptions["skillCommands"];
 }): FirstmateAgent {
+  const hookCards = new HookTurnOnCards({
+    hooks,
+    cards: supervisor.cards.hostCards,
+    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+  });
+  supervisor.hostOps.setHookTurnOn((arg) => hookCards.turnOn(arg));
   const firstmate = new FirstmateAgent({
     step,
     skillCommands,
@@ -312,6 +321,7 @@ export function startHomeFirstmate({
     },
     installPlugin: (request) => pluginInstaller.install(request),
     proposeProject: (value) => projectSetups.propose(value),
+    proposeHook: (value) => hookCards.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });
   askToConfirmDirections({ knowledge, inbox, notify: (wake) => firstmate.notifyOp(wake, "agent") });

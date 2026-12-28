@@ -839,6 +839,13 @@
 "cardHeadingBefore" = "Before";
 "cardHeadingWhatChanged" = "What changed";
 "cardHeadingWhy" = "Why";
+"cardHookTurnOnAgainTitle" = "Turn on this changed hook?";
+"cardHookTurnOnBody" = "Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.";
+"cardHookTurnOnCommand" = "Command";
+"cardHookTurnOnFiles" = "Files";
+"cardHookTurnOnFingerprint" = "Fingerprint: %1$@";
+"cardHookTurnOnNotNow" = "Not now";
+"cardHookTurnOnTitle" = "Turn on this hook?";
 "cardIntegrationAskAccount" = "Signed in as %1$@.";
 "cardKnowledgeConceptRef" = "Concept %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Finding %1$@: %2$@";

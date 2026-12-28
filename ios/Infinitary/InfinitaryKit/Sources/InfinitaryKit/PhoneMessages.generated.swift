@@ -894,6 +894,13 @@ public enum PhoneMessages {
     public static func `cardHeadingBefore`() -> String { PhoneWords.format("cardHeadingBefore", []) }
     public static func `cardHeadingWhatChanged`() -> String { PhoneWords.format("cardHeadingWhatChanged", []) }
     public static func `cardHeadingWhy`() -> String { PhoneWords.format("cardHeadingWhy", []) }
+    public static func `cardHookTurnOnAgainTitle`() -> String { PhoneWords.format("cardHookTurnOnAgainTitle", []) }
+    public static func `cardHookTurnOnBody`() -> String { PhoneWords.format("cardHookTurnOnBody", []) }
+    public static func `cardHookTurnOnCommand`() -> String { PhoneWords.format("cardHookTurnOnCommand", []) }
+    public static func `cardHookTurnOnFiles`() -> String { PhoneWords.format("cardHookTurnOnFiles", []) }
+    public static func `cardHookTurnOnFingerprint`(`fingerprint`: String) -> String { PhoneWords.format("cardHookTurnOnFingerprint", [`fingerprint`]) }
+    public static func `cardHookTurnOnNotNow`() -> String { PhoneWords.format("cardHookTurnOnNotNow", []) }
+    public static func `cardHookTurnOnTitle`() -> String { PhoneWords.format("cardHookTurnOnTitle", []) }
     public static func `cardIntegrationAskAccount`(`account`: String) -> String { PhoneWords.format("cardIntegrationAskAccount", [`account`]) }
     public static func `cardKnowledgeConceptRef`(`id`: String, `title`: String) -> String { PhoneWords.format("cardKnowledgeConceptRef", [`id`, `title`]) }
     public static func `cardKnowledgeFindingRef`(`id`: String, `title`: String) -> String { PhoneWords.format("cardKnowledgeFindingRef", [`id`, `title`]) }
@@ -9132,6 +9139,13 @@ extension PhoneWords {
         "cardHeadingBefore": [],
         "cardHeadingWhatChanged": [],
         "cardHeadingWhy": [],
+        "cardHookTurnOnAgainTitle": [],
+        "cardHookTurnOnBody": [],
+        "cardHookTurnOnCommand": [],
+        "cardHookTurnOnFiles": [],
+        "cardHookTurnOnFingerprint": ["fingerprint"],
+        "cardHookTurnOnNotNow": [],
+        "cardHookTurnOnTitle": [],
         "cardIntegrationAskAccount": ["account"],
         "cardKnowledgeConceptRef": ["id", "title"],
         "cardKnowledgeFindingRef": ["id", "title"],

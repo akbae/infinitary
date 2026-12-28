@@ -17,6 +17,9 @@ const AUTO_SAVED_RESETS = contractChange("auto-saved-resets");
 /** The event screen's offer card's Turn on (`event-screen-offer.md`). */
 const EVENT_SCREEN_OFFER = contractChange("event-screen-offer");
 
+/** A hook's Turn on card (`hook-turn-on-card.md`). */
+const HOOK_TURN_ON_CARD = contractChange("hook-turn-on-card");
+
 /** A rule's run card's Send my picks and Not now (`run-card.md`). */
 const RUN_CARD = contractChange("run-card");
 
@@ -65,6 +68,15 @@ export function readsSecretKeep(changes?: readonly string[]): boolean {
  */
 export function readsEventScreenOffer(changes?: readonly string[], system?: string): boolean {
   return isPhoneSystem(system) || listsChange(changes, EVENT_SCREEN_OFFER);
+}
+
+/**
+ * Whether a view reads a hook Turn on card's button (`hook-turn-on-card.md`):
+ * a desktop view that lists the change; the phone reads a host effect's
+ * operation as text. One without it gets the card with Not now alone.
+ */
+export function readsHookTurnOnCard(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, HOOK_TURN_ON_CARD);
 }
 
 /**
@@ -148,6 +160,8 @@ export interface ActionReads {
   savedReset?: boolean;
   /** Use saved resets on their own on a run-out card (`readsAutoSavedResets`); absent reads as true. */
   autoSavedResets?: boolean;
+  /** Turn on on a hook's card (`readsHookTurnOnCard`); absent reads as true. */
+  hookTurnOn?: boolean;
   /** Send my picks and Not now on a run card (`readsRunCard`); absent reads as true. */
   runCard?: boolean;
   /** Open Wrapped, an open effect on the Wrapped view (`readsOpenWrapped`); absent reads as true. */
@@ -172,6 +186,7 @@ export function actionReadsFor(hello: {
     secretBring: readsSecretBring(hello.changes),
     savedReset: readsSavedReset(hello.changes),
     autoSavedResets: readsAutoSavedResets(hello.changes),
+    hookTurnOn: readsHookTurnOnCard(hello.changes, hello.system),
     runCard: readsRunCard(hello.changes, hello.system),
     openWrapped: readsOpenWrapped(hello.changes),
     moveBackStay: readsMoveBackStay(hello.changes, hello.system),
@@ -187,6 +202,7 @@ const EVENT_SCREEN_MARK = '"op":"turn-on-event-screen"';
 const SECRET_BRING_MARK = '"op":"secrets-bring"';
 const SAVED_RESET_MARK = '"op":"use-saved-reset"';
 const AUTO_SAVED_RESETS_MARK = '"op":"use-saved-resets"';
+const HOOK_TURN_ON_MARK = '"op":"turn-on-hook"';
 const RUN_CARD_MARK = '"op":"answer-run-card"';
 const OPEN_WRAPPED_MARK = '"target":"wrapped"';
 const MOVE_BACK_STAY_MARK = '"op":"decline-move-back"';
@@ -208,6 +224,8 @@ function unread(action: unknown, reads: ActionReads): boolean {
   if (reads.secretKeep === false && effect.kind === "host" && effect.op === "secrets-keep")
     return true;
   if (reads.eventScreen === false && effect.kind === "host" && effect.op === "turn-on-event-screen")
+    return true;
+  if (reads.hookTurnOn === false && effect.kind === "host" && effect.op === "turn-on-hook")
     return true;
   if (reads.secretBring === false && effect.kind === "host" && effect.op === "secrets-bring")
     return true;
@@ -240,6 +258,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.keepGoing &&
     reads.secretKeep !== false &&
     reads.eventScreen !== false &&
+    reads.hookTurnOn !== false &&
     reads.secretBring !== false &&
     reads.savedReset !== false &&
     reads.autoSavedResets !== false &&
@@ -279,6 +298,7 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (!reads.keepGoing && text.includes(KEEP_GOING_MARK)) ||
     (reads.secretKeep === false && text.includes(SECRET_KEEP_MARK)) ||
     (reads.eventScreen === false && text.includes(EVENT_SCREEN_MARK)) ||
+    (reads.hookTurnOn === false && text.includes(HOOK_TURN_ON_MARK)) ||
     (reads.secretBring === false && text.includes(SECRET_BRING_MARK)) ||
     (reads.savedReset === false && text.includes(SAVED_RESET_MARK)) ||
     (reads.autoSavedResets === false && text.includes(AUTO_SAVED_RESETS_MARK)) ||

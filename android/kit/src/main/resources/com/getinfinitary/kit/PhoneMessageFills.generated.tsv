@@ -888,6 +888,13 @@ cardHeadingAfter
 cardHeadingBefore		
 cardHeadingWhatChanged		
 cardHeadingWhy		
+cardHookTurnOnAgainTitle		
+cardHookTurnOnBody		
+cardHookTurnOnCommand		
+cardHookTurnOnFiles		
+cardHookTurnOnFingerprint	fingerprint	
+cardHookTurnOnNotNow		
+cardHookTurnOnTitle		
 cardIntegrationAskAccount	account	
 cardKnowledgeConceptRef	id,title	
 cardKnowledgeFindingRef	id,title	

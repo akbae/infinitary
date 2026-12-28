@@ -1,3 +1,4 @@
+import { HOOK_TURN_ON_OP } from "./hooks.ts";
 import { TERMINAL_STEP_OP } from "./terminalStep.ts";
 
 /**
@@ -97,4 +98,6 @@ export const HOST_OPS = [
   "answer-run-card",
   // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
   TERMINAL_STEP_OP,
+  // Turn on on a changed or new hook's card (`arg` = `HookTurnOnArg` as JSON; docs/hooks.md).
+  HOOK_TURN_ON_OP,
 ] as const;

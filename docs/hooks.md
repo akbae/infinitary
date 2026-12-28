@@ -31,7 +31,7 @@ An organization's hooks list above the person's under Set by your organization, 
 - Hooks written in the row's Add a hook form, kept in Settings.
 
 A crewmate cannot add, change or turn on a hook: it writes only in its working copy, which is never a source.
-The first mate reads the list through the `hooks` catalog line and says which hooks are on; its offer opens Settings, General, and it never turns one on.
+The first mate reads the list through the `hooks` catalog line and says which hooks are on; it may ask the host for one row's Turn on card ("Turn on from a card"), and it never turns one on.
 Plugin hooks never reach a crewmate.
 
 ## Kept copies
@@ -43,6 +43,20 @@ Only kept copies run.
 A source that changed since, in its command, matcher, time limit or any file's bytes, shows Changed beside the approved copy, which keeps running until the person presses Turn on again; a hook no longer found shows Removed and keeps running until turned off.
 Turn on names the fingerprint of what the person saw, and the home refuses it when the source changed since.
 The kept copies cross with the record in a home move and stream to each computer that keeps a copy of it (`RECORD_ROOTS`, [devices](devices.md)).
+
+## Turn on from a card
+
+A phone has no Hooks page, so the host draws one card per hook row (`hookTurnOnCard`, `src/core/hooks/hookTurnOnCard.ts`).
+The first mate asks for it through `app_change` on the `hooks` line with the row's `id`, which the line's value lists; a crewmate asks the first mate with `report`'s `needs_firstmate`.
+Neither sets its words, and neither turns a hook on (`inf:settings:hooks:change` in `src/shared/actionCoverage.ts`).
+The card shows what Settings shows before Turn on: when it runs and which calls it covers, where it was found, the exact command, each file with the first 16 hex characters of its SHA-256, the time limit, and the first 16 characters of the hook's own fingerprint.
+Only a row that Settings would give Turn on or Turn on again gets a card; one that is on, removed or not run gets none.
+Its Turn on is the host op `turn-on-hook` (`HOOK_TURN_ON_OP`), whose argument is the row's id and the fingerprint the card drew.
+It calls the same `HomeHooks.change` as Settings, so a source that changed after the card was drawn is refused as it is there; the home then says why in one feed line and draws the card again from the row as it stands, with the reason above its words.
+A hook turned on takes the card down.
+Turn on is marked danger, which the iPhone app reads as a choice a swipe never presses, so only a tap sends it; the released app draws and sends it as any card action, with no phone change.
+A desktop view whose hello does not list `hook-turn-on-card` is sent the card with Not now alone (`taskAllow.ts`); the phone reads the operation as text.
+The card has no Share (`UNSHAREABLE_HOST_OPS`).
 
 ## An organization's hooks
 

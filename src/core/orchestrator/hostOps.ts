@@ -8,6 +8,7 @@ import type {
   TaskMoveFrom,
 } from "@shared/cards";
 import { softHoldWords } from "@shared/holds";
+import { HOOK_TURN_ON_OP } from "@shared/hooks";
 import {
   FSEVENTSD_AUTO_OFF_OP,
   FSEVENTSD_AUTO_RESTART_OP,
@@ -143,6 +144,12 @@ export class HostOps {
     | undefined;
   private eventScreen: ((arg: string | undefined) => void) | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
+  private hookTurnOn: ((arg: string | undefined) => Promise<void>) | undefined;
+
+  /** A hook's Turn on card calls the home's own hooks change (docs/hooks.md, "Turn on from a card"). */
+  setHookTurnOn(turnOn: (arg: string | undefined) => Promise<void>): void {
+    this.hookTurnOn = turnOn;
+  }
 
   /** The event screen's offer card turns the screen on (docs/automation.md, "Offering the screen"). */
   setEventScreen(turnOn: (arg: string | undefined) => void): void {
@@ -287,6 +294,9 @@ export class HostOps {
         return {};
       case "turn-on-event-screen":
         this.eventScreen?.(effect.arg);
+        return {};
+      case HOOK_TURN_ON_OP:
+        void this.hookTurnOn?.(effect.arg);
         return {};
       case "answer-run-card":
         // Answered in `CardActions`, which holds the clicked card's offer.

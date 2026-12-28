@@ -1092,6 +1092,13 @@
     <string name="cardHeadingBefore">Antes</string>
     <string name="cardHeadingWhatChanged">Qué cambió</string>
     <string name="cardHeadingWhy">Por qué</string>
+    <string name="cardHookTurnOnAgainTitle">Turn on this changed hook?</string>
+    <string name="cardHookTurnOnBody">Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.</string>
+    <string name="cardHookTurnOnCommand">Command</string>
+    <string name="cardHookTurnOnFiles">Files</string>
+    <string name="cardHookTurnOnFingerprint">Fingerprint: %1$s</string>
+    <string name="cardHookTurnOnNotNow">Not now</string>
+    <string name="cardHookTurnOnTitle">Turn on this hook?</string>
     <string name="cardIntegrationAskAccount">Sesión iniciada como %1$s.</string>
     <string name="cardKnowledgeConceptRef">Concepto %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Hallazgo %1$s: %2$s</string>

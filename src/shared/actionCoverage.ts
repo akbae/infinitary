@@ -77,7 +77,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:settings:hooks:change": [
     "consent",
-    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the first mate never turns one on",
+    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, in Settings or on the card the host draws for one row, and neither the first mate nor a crewmate ever turns one on",
   ],
   "inf:accounts:allowance-reader-check": [
     "consent",

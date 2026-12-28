@@ -992,6 +992,13 @@
     <string name="cardHeadingBefore">変更前</string>
     <string name="cardHeadingWhatChanged">変更内容</string>
     <string name="cardHeadingWhy">理由</string>
+    <string name="cardHookTurnOnAgainTitle">Turn on this changed hook?</string>
+    <string name="cardHookTurnOnBody">Hooks run on the computer that runs the crewmate, in its working copy. Infinitary keeps a copy of this command and the files it names, and only that copy runs.</string>
+    <string name="cardHookTurnOnCommand">Command</string>
+    <string name="cardHookTurnOnFiles">Files</string>
+    <string name="cardHookTurnOnFingerprint">Fingerprint: %1$s</string>
+    <string name="cardHookTurnOnNotNow">Not now</string>
+    <string name="cardHookTurnOnTitle">Turn on this hook?</string>
     <string name="cardIntegrationAskAccount">%1$sとしてサインイン済みです。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">知見 %1$s：%2$s</string>

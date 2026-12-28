@@ -268,6 +268,8 @@ export type FirstmateAgentOptions = {
    * id. Absent = app_change answers with the line alone.
    */
   proposeProject?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
+  /** The host's own Turn on card for a hook row (`app_change hooks`, docs/hooks.md). */
+  proposeHook?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
   changeProject?: (
     action: ActionName,
     value: unknown,
