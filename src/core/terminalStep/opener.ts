@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -138,18 +138,7 @@ export async function runInTerminal(
   const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
   try {
     await chmod(dir, 0o700);
-    const windows = options.platform === "win32";
-    const file = join(dir, windows ? "step.ps1" : "step.command");
-    const input = {
-      dir,
-      command: run.command,
-      ...(run.folder ? { folder: run.folder } : {}),
-      ...(run.version ? { version: run.version } : {}),
-      words: wrapperWords(run),
-    };
-    await writeFile(file, windows ? powershellWrapper(input) : posixWrapper(input), {
-      mode: 0o700,
-    });
+    const file = await writeWrapper(dir, run, options.platform);
     const open = options.standIn
       ? { program: options.standIn, args: [file] }
       : openCommand(file, options.platform, env, onPath(env));
@@ -159,6 +148,102 @@ export async function runInTerminal(
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
+}
+
+async function writeWrapper(
+  dir: string,
+  run: TerminalStepRun,
+  platform: NodeJS.Platform,
+): Promise<string> {
+  const windows = platform === "win32";
+  const file = join(dir, windows ? "step.ps1" : "step.command");
+  const input = {
+    dir,
+    command: run.command,
+    ...(run.folder ? { folder: run.folder } : {}),
+    ...(run.version ? { version: run.version } : {}),
+    words: wrapperWords(run),
+  };
+  await writeFile(file, windows ? powershellWrapper(input) : posixWrapper(input), { mode: 0o700 });
+  return file;
+}
+
+const unattended = new Map<string, AbortController>();
+
+/**
+ * Runs one step with no terminal, at the captain's press from a view that is
+ * not in front of this computer (docs/required-actions.md, "Run it on a
+ * computer"): the same wrapper, folder and version checks and result files
+ * as `runInTerminal`, started as a program of its own in the person's
+ * environment with the Return fed on its standard input. Its input ends
+ * after that line and no terminal is there, so a command that prompts reads
+ * the end of input and fails at once.
+ */
+export async function runUnattended(
+  run: TerminalStepRun,
+  options: Pick<OpenerOptions, "platform" | "pollMs" | "waitMs">,
+): Promise<TerminalStepResult> {
+  const windows = options.platform === "win32";
+  const env = windows ? withoutModulePath(personEnv()) : personEnv();
+  const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
+  const stop = new AbortController();
+  unattended.set(run.runId, stop);
+  let child: ChildProcess | undefined;
+  try {
+    await chmod(dir, 0o700);
+    const file = await writeWrapper(dir, run, options.platform);
+    child = windows
+      ? spawn(
+          onPath(env)("powershell.exe") ?? "powershell.exe",
+          ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file], // i18n-exempt: PowerShell arguments, not words
+          { env, stdio: ["pipe", "ignore", "ignore"], windowsHide: true },
+        )
+      : spawn("/bin/sh", [file], {
+          env,
+          stdio: ["pipe", "ignore", "ignore"],
+          // Its own process group, so Stop ends the command with the wrapper.
+          detached: true,
+        });
+    const started = child;
+    started.stdin?.on("error", () => undefined);
+    started.stdin?.end("\n");
+    started.once("error", () => stop.abort());
+    return await waitForResult(dir, { ...options, signal: stop.signal });
+  } finally {
+    unattended.delete(run.runId);
+    // Only a stop ends the group: a command that left something running on purpose keeps it.
+    if (child?.pid && stop.signal.aborted) await endGroup(child.pid, windows);
+    await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+  }
+}
+
+/**
+ * Ends the wrapper's process group and waits until it is gone, so that nothing
+ * the command started outlives the run and its folder; a group that ignores
+ * the first signal gets the second after a second.
+ */
+async function endGroup(pid: number, windows: boolean): Promise<void> {
+  const target = windows ? pid : -pid;
+  const alive = () => {
+    try {
+      process.kill(target, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  for (let waited = 0; alive() && waited <= 3_000; waited += 20) {
+    if (waited === 0) process.kill(target, "SIGTERM");
+    else if (waited === 1_000) process.kill(target, "SIGKILL");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+}
+
+/** Ends a run with no terminal this computer holds; false when it holds none. */
+export function stopUnattended(runId: string): boolean {
+  const run = unattended.get(runId);
+  run?.abort();
+  return run !== undefined;
 }
 
 /**

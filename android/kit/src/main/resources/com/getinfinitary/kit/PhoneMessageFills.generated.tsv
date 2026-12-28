@@ -1056,10 +1056,18 @@ cardRequiredActionTerminalOlder	computer
 cardRequiredActionTerminalOpen	computer	
 cardRequiredActionTerminalOpened	computer	
 cardRequiredActionTerminalRan	computer,exit	
+cardRequiredActionTerminalRanHere	computer,exit	
 cardRequiredActionTerminalRun		
+cardRequiredActionTerminalRunHere	computer	
+cardRequiredActionTerminalRunHereNote		
+cardRequiredActionTerminalRunning	computer	
+cardRequiredActionTerminalRunningNote		
+cardRequiredActionTerminalStop		
+cardRequiredActionTerminalStopped	computer	
 cardRequiredActionTerminalUnknown	computer	
 cardRequiredActionTerminalVersion	version	
 cardRequiredActionTerminalWhere	computers	
+cardRequiredActionTerminalWho		
 cardRequiredActionWaits	task	
 cardRequiredActionsLead		
 cardReviewFinding		

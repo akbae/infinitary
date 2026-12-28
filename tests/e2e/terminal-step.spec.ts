@@ -1,10 +1,12 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import type { RequiredAction } from "../../src/shared/requiredActions";
+import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
@@ -221,6 +223,110 @@ test("I ran it myself finishes the step from a window in front of none of its co
       )
       .toBe(false);
   } finally {
+    await launched.close();
+  }
+});
+
+/**
+ * The captain's "let me run terminal commands from mobile" (docs/required-actions.md, "Run it on a
+ * computer"): a stand-in iPhone, a paired view that reads no contract change and is in front of no
+ * computer, gets Run it on the home's computer in place of Run in Terminal, presses it through
+ * inf:cards:act, and the home runs the command with no terminal. The window on the home keeps Run in
+ * Terminal and draws no Run it.
+ */
+async function withPhone(command: string) {
+  const opened = await open(command, ["this-mac"]);
+  const { link } = await opened.page.evaluate(() =>
+    window.infinitary.devices.invite({ kind: "mac" }),
+  );
+  const phone = await connectClient(
+    await claimLink(link, { kind: "mac", name: "A phone", system: "ios" }),
+  );
+  const phoneCard = async () =>
+    (await phone.invoke("inf:cards:list", [])).find((card) => card.id === stepCard(opened.row.id));
+  const phoneActions = async () => (await phoneCard())?.actions.map((action) => action.id);
+  return { ...opened, phone, phoneCard, phoneActions };
+}
+
+test("a phone's Run it on the home's computer runs the step with no terminal and completes it on exit 0", async () => {
+  const { launched, page, card, row, phone, phoneCard, phoneActions } =
+    await withPhone("printf 'switched\\n'");
+  try {
+    await expect.poll(phoneActions).toContain("run-it-on-0");
+    expect(await phoneActions()).not.toContain("run-in-terminal");
+    const here = (await phoneCard())?.actions.find((action) => action.id === "run-it-on-0");
+    expect(here?.label).toMatch(/^Run it on .+/);
+    expect(here?.default).not.toBe(true);
+    // The window in front of the home keeps Run in Terminal and never draws Run it on.
+    await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toBeVisible();
+    await expect(card.getByRole("button", { name: /^Run it on/ })).toHaveCount(0);
+    await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]);
+    await expect
+      .poll(() => thread(page, row.id))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(/^Running on .+ at your press, with no terminal\. Stop ends it\.$/),
+          expect.stringMatching(
+            /^It ran on .+ at your press, with no terminal, and exited with status 0\.\n\nswitched$/,
+          ),
+        ]),
+      );
+    await expect
+      .poll(async () => {
+        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          (entry) => entry.key === row.key,
+        );
+        return [task?.status, task?.requiredAction?.result];
+      })
+      .toEqual(["done", "Ran at your press, with no terminal"]);
+  } finally {
+    await phone.close();
+    await launched.close();
+  }
+});
+
+test("a command that prompts fails at once with no terminal, and the step is offered again", async () => {
+  const { launched, page, row, phone, phoneActions } = await withPhone("read -r answer");
+  try {
+    await expect.poll(phoneActions).toContain("run-it-on-0");
+    await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]);
+    await expect
+      .poll(() => thread(page, row.id))
+      .toEqual(expect.arrayContaining([expect.stringMatching(/exited with status 1\.$/)]));
+    await expect.poll(phoneActions).toContain("run-it-on-0");
+    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
+  } finally {
+    await phone.close();
+    await launched.close();
+  }
+});
+
+test("Stop ends a run that is out, and a second run of the step is refused meanwhile", async () => {
+  const { launched, page, row, phone, phoneActions } = await withPhone("sleep 60");
+  try {
+    await expect.poll(phoneActions).toContain("run-it-on-0");
+    await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]);
+    // The card comes back with Stop on it and no second Run it on.
+    await expect.poll(phoneActions).toContain("stop-run");
+    expect(await phoneActions()).not.toContain("run-it-on-0");
+    expect(
+      await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]),
+    ).toMatchObject({ refusal: expect.stringContaining("not offered") });
+    await phone.invoke("inf:cards:act", [stepCard(row.id), "stop-run", "chrome"]);
+    await expect
+      .poll(() => thread(page, row.id))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(/^You stopped the run on .+\. The step still waits\.$/),
+        ]),
+      );
+    await expect.poll(phoneActions).toContain("run-it-on-0");
+    expect(await phoneActions()).not.toContain("stop-run");
+    const board = await page.evaluate(() => window.infinitary.tasks.board());
+    expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
+  } finally {
+    await phone.close();
     await launched.close();
   }
 });

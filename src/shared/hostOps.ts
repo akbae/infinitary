@@ -1,5 +1,5 @@
 import { HOOK_TURN_ON_OP } from "./hooks.ts";
-import { TERMINAL_STEP_OP } from "./terminalStep.ts";
+import { TERMINAL_RUN_HERE_OP, TERMINAL_STEP_OP, TERMINAL_STOP_OP } from "./terminalStep.ts";
 
 /**
  * The host's own operations, carried only by the cards it authors (the
@@ -100,4 +100,7 @@ export const HOST_OPS = [
   TERMINAL_STEP_OP,
   // Turn on on a changed or new hook's card (`arg` = `HookTurnOnArg` as JSON; docs/hooks.md).
   HOOK_TURN_ON_OP,
+  // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepPress` as JSON).
+  TERMINAL_RUN_HERE_OP,
+  TERMINAL_STOP_OP,
 ] as const;

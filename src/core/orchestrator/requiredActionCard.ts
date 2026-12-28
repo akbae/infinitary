@@ -5,8 +5,11 @@ import { said, saidMark } from "@shared/i18n/said";
 import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
 import {
   type RequiredActionTerminal,
+  TERMINAL_RUN_HERE_OP,
   TERMINAL_STEP_OP,
+  TERMINAL_STOP_OP,
   type TerminalStepPress,
+  type TerminalStepRunPress,
 } from "@shared/terminalStep";
 import type { CardStore } from "../storage/cardStore";
 import { stepWaits } from "../tasks/stepWaits";
@@ -143,6 +146,16 @@ export function requiredActionCard(
         .map((title) => `<p>${saidMark(said("cardRequiredActionWaits", { task: title }))}</p>`)
         .join("") +
       "<p>If this fails, paste the output below and choose It failed.</p>" +
+      (terminal
+        ? saidMark(
+            said(
+              action.opened?.unattended
+                ? "cardRequiredActionTerminalRunningNote"
+                : "cardRequiredActionTerminalRunHereNote",
+            ),
+            "p",
+          )
+        : "") +
       (ranCompletes
         ? saidMark(said("cardRequiredActionTerminalCompletes"), "p")
         : byHand
@@ -175,6 +188,43 @@ export function requiredActionCard(
       ...(ranCompletes ? [confirm] : []),
       // Each window drops it unless it stands in front of one of `on`
       // (`terminalStepPress`); the step's own press, not a confirmation.
+      ...(terminal && action.opened?.unattended
+        ? [
+            {
+              id: REQUIRED_ACTION_STOP,
+              label: m.cardRequiredActionTerminalStop(),
+              variant: "secondary" as const,
+              effect: {
+                kind: "host" as const,
+                op: TERMINAL_STOP_OP,
+                arg: JSON.stringify({
+                  task: taskId,
+                  generation: action.generation,
+                  on: terminal.on,
+                } satisfies TerminalStepPress),
+              },
+            },
+          ]
+        : []),
+      // Drawn only where Run in Terminal is not (`terminalStepFor`), and never the default, so
+      // no swipe on a phone presses it.
+      ...(terminal && !action.opened
+        ? terminal.on.map((computer, index) => ({
+            id: `${REQUIRED_ACTION_RUN_HERE}${index}`,
+            label: m.cardRequiredActionTerminalRunHere({ computer: name(computer) }),
+            variant: "secondary" as const,
+            effect: {
+              kind: "host" as const,
+              op: TERMINAL_RUN_HERE_OP,
+              arg: JSON.stringify({
+                task: taskId,
+                generation: action.generation,
+                on: terminal.on,
+                computer,
+              } satisfies TerminalStepRunPress),
+            },
+          }))
+        : []),
       ...(terminal
         ? [
             {
@@ -213,6 +263,9 @@ export function requiredActionCard(
 
 export const REQUIRED_ACTION_CREW_BROWSER = "crew-browser";
 export const REQUIRED_ACTION_TERMINAL = "run-in-terminal";
+/** The id's start of each Run it on a computer, followed by the computer's place in `terminal.on`. */
+export const REQUIRED_ACTION_RUN_HERE = "run-it-on-";
+export const REQUIRED_ACTION_STOP = "stop-run";
 
 /** The step's terminal command: shared requirements of one step declare the same one. */
 export function terminalOf(action: CaptainAction | undefined): RequiredActionTerminal | undefined {

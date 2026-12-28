@@ -124,6 +124,7 @@ import { readBody } from "./requestBody";
 import {
   carriesTerminalStep,
   TERMINAL_STEP,
+  TERMINAL_STEP_HERE,
   type TerminalStepReads,
   terminalStepFor,
 } from "./terminalStepCompatibility";
@@ -208,7 +209,12 @@ function terminalReadsOf(client: {
     : local || client.device.onThisMac
       ? [TERMINAL_HOME_ID, ...(local ? [] : [client.device.id])]
       : [client.device.id];
-  return { reads: local || listsChange(client.changes, TERMINAL_STEP), here };
+  return {
+    reads: local || listsChange(client.changes, TERMINAL_STEP),
+    here,
+    // A phone draws any ordinary host action and sends it through inf:cards:act.
+    runs: local || !!client.phone || listsChange(client.changes, TERMINAL_STEP_HERE),
+  };
 }
 
 /** A pushed frame with its terminal steps as this window reads them. */

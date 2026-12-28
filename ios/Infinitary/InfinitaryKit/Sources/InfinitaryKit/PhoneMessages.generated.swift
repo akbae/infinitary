@@ -1062,10 +1062,18 @@ public enum PhoneMessages {
     public static func `cardRequiredActionTerminalOpen`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalOpen", [`computer`]) }
     public static func `cardRequiredActionTerminalOpened`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalOpened", [`computer`]) }
     public static func `cardRequiredActionTerminalRan`(`computer`: String, `exit`: String) -> String { PhoneWords.format("cardRequiredActionTerminalRan", [`computer`, `exit`]) }
+    public static func `cardRequiredActionTerminalRanHere`(`computer`: String, `exit`: String) -> String { PhoneWords.format("cardRequiredActionTerminalRanHere", [`computer`, `exit`]) }
     public static func `cardRequiredActionTerminalRun`() -> String { PhoneWords.format("cardRequiredActionTerminalRun", []) }
+    public static func `cardRequiredActionTerminalRunHere`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalRunHere", [`computer`]) }
+    public static func `cardRequiredActionTerminalRunHereNote`() -> String { PhoneWords.format("cardRequiredActionTerminalRunHereNote", []) }
+    public static func `cardRequiredActionTerminalRunning`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalRunning", [`computer`]) }
+    public static func `cardRequiredActionTerminalRunningNote`() -> String { PhoneWords.format("cardRequiredActionTerminalRunningNote", []) }
+    public static func `cardRequiredActionTerminalStop`() -> String { PhoneWords.format("cardRequiredActionTerminalStop", []) }
+    public static func `cardRequiredActionTerminalStopped`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalStopped", [`computer`]) }
     public static func `cardRequiredActionTerminalUnknown`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalUnknown", [`computer`]) }
     public static func `cardRequiredActionTerminalVersion`(`version`: String) -> String { PhoneWords.format("cardRequiredActionTerminalVersion", [`version`]) }
     public static func `cardRequiredActionTerminalWhere`(`computers`: String) -> String { PhoneWords.format("cardRequiredActionTerminalWhere", [`computers`]) }
+    public static func `cardRequiredActionTerminalWho`() -> String { PhoneWords.format("cardRequiredActionTerminalWho", []) }
     public static func `cardRequiredActionWaits`(`task`: String) -> String { PhoneWords.format("cardRequiredActionWaits", [`task`]) }
     public static func `cardRequiredActionsLead`() -> String { PhoneWords.format("cardRequiredActionsLead", []) }
     public static func `cardReviewFinding`() -> String { PhoneWords.format("cardReviewFinding", []) }
@@ -9307,10 +9315,18 @@ extension PhoneWords {
         "cardRequiredActionTerminalOpen": ["computer"],
         "cardRequiredActionTerminalOpened": ["computer"],
         "cardRequiredActionTerminalRan": ["computer", "exit"],
+        "cardRequiredActionTerminalRanHere": ["computer", "exit"],
         "cardRequiredActionTerminalRun": [],
+        "cardRequiredActionTerminalRunHere": ["computer"],
+        "cardRequiredActionTerminalRunHereNote": [],
+        "cardRequiredActionTerminalRunning": ["computer"],
+        "cardRequiredActionTerminalRunningNote": [],
+        "cardRequiredActionTerminalStop": [],
+        "cardRequiredActionTerminalStopped": ["computer"],
         "cardRequiredActionTerminalUnknown": ["computer"],
         "cardRequiredActionTerminalVersion": ["version"],
         "cardRequiredActionTerminalWhere": ["computers"],
+        "cardRequiredActionTerminalWho": [],
         "cardRequiredActionWaits": ["task"],
         "cardRequiredActionsLead": [],
         "cardReviewFinding": [],

@@ -5,7 +5,9 @@ import {
   type TerminalStepPress,
   type TerminalStepResult,
   type TerminalStepRun,
+  type TerminalStepRunPress,
   terminalStepPressSchema,
+  terminalStepRunPressSchema,
 } from "@shared/terminalStep";
 import type { TypedWake } from "../orchestrator/wakes";
 
@@ -18,6 +20,8 @@ export type TerminalStepComputer = {
   name: string;
   /** False for a computer that runs work on an Infinitary from before terminal steps. */
   opens: boolean;
+  /** False for a computer that runs work on an Infinitary from before Run it on a computer. */
+  opensHere: boolean;
 };
 
 export type TerminalStepsHost = {
@@ -26,9 +30,16 @@ export type TerminalStepsHost = {
     id: string,
   ) => { key: string; status: string; action: CaptainAction | undefined } | undefined;
   ready: (id: string) => boolean;
-  complete: (id: string, generation: number, ran: { runId: string; computer: string }) => boolean;
+  complete: (
+    id: string,
+    generation: number,
+    ran: { runId: string; computer: string; unattended?: boolean },
+  ) => boolean;
   /** Keeps the run still out on the step, or drops it once heard (`CaptainAction.opened`). */
-  opened: (id: string, run: { runId: string; computer: string } | undefined) => void;
+  opened: (
+    id: string,
+    run: { runId: string; computer: string; unattended?: boolean } | undefined,
+  ) => void;
   /** Offers the step's card again, as It failed does. */
   offerAgain: (id: string) => void;
   /** A host line in the card's thread. */
@@ -36,8 +47,12 @@ export type TerminalStepsHost = {
   computers: () => readonly TerminalStepComputer[];
   /** Whether the window that pressed stands in front of a computer, by id. */
   inFrontOf: (computerId: string) => boolean;
+  /** Whether the press comes from the home's own window or a paired view, never the command line. */
+  mayPress: () => boolean;
   /** Opens the step on the home, or sends the order to a computer that runs work. */
   open: (computerId: string, run: TerminalStepRun) => Promise<TerminalStepResult>;
+  /** Ends a run with no terminal on the home, or sends the order to the computer that holds it. */
+  stop: (computerId: string, runId: string) => Promise<void>;
   /** Tells the first mate a run that did not complete the step. */
   tell: (wake: TypedWake) => void;
 };
@@ -52,8 +67,13 @@ export type TerminalStepsHost = {
 export class TerminalSteps {
   /** The computer each pressed step opens on, from its click's check to its start. */
   private readonly chosen = new Map<string, string>();
-  /** Steps open in a terminal now, by task, with the computer. */
-  private readonly running = new Map<string, string>();
+  /** Steps open in a terminal or running with no terminal now, by task. */
+  private readonly running = new Map<
+    string,
+    { computer: string; runId?: string; unattended: boolean }
+  >();
+  /** Runs with no terminal the captain pressed Stop on, whose end is then theirs. */
+  private readonly stopped = new Set<string>();
 
   constructor(private readonly host: TerminalStepsHost) {}
 
@@ -66,6 +86,30 @@ export class TerminalSteps {
     }
     const parsed = terminalStepPressSchema.safeParse(raw);
     return parsed.success ? parsed.data : undefined;
+  }
+
+  private runPress(arg: string | undefined): TerminalStepRunPress | undefined {
+    try {
+      const parsed = terminalStepRunPressSchema.safeParse(JSON.parse(arg ?? ""));
+      return parsed.success ? parsed.data : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  /** The step's terminal when the press is the step the card shows now, else undefined. */
+  private shown(press: TerminalStepPress, cardTaskId: string | undefined) {
+    const action = this.host.task(press.task)?.action;
+    const terminal = action?.requirements.find((entry) => entry.action.terminal)?.action.terminal;
+    return press.task === cardTaskId &&
+      action &&
+      terminal &&
+      action.generation === press.generation &&
+      action.presentedGeneration === press.generation &&
+      this.host.ready(press.task) &&
+      terminal.on.join("\n") === press.on.join("\n")
+      ? { action, terminal }
+      : undefined;
   }
 
   private name(id: string): string {
@@ -98,7 +142,7 @@ export class TerminalSteps {
     if (open)
       return {
         refused: "words",
-        words: m.cardRequiredActionTerminalOpen({ computer: this.name(open) }),
+        words: m.cardRequiredActionTerminalOpen({ computer: this.name(open.computer) }),
       };
     const here = terminal.on.find((id) => this.host.inFrontOf(id));
     if (!here)
@@ -140,7 +184,7 @@ export class TerminalSteps {
       ...(terminal.version ? { version: terminal.version } : {}),
     };
     const computer = this.name(computerId);
-    this.running.set(press.task, computerId);
+    this.running.set(press.task, { computer: computerId, unattended: false });
     this.host.opened(press.task, { runId: run.runId, computer: computerId });
     this.host.say(action.cardId, m.cardRequiredActionTerminalOpened({ computer }));
     let result: TerminalStepResult;
@@ -155,14 +199,106 @@ export class TerminalSteps {
   }
 
   /**
+   * Refuses a press of Run it on a computer before its card closes, as `check`
+   * does for Run in Terminal, with the one difference that a view anywhere may
+   * press it: the home's own window or a paired view, never the command line.
+   */
+  checkHere(
+    arg: string | undefined,
+    cardTaskId: string | undefined,
+  ): TerminalStepRefusal | undefined {
+    const press = this.runPress(arg);
+    const shown = press && this.shown(press, cardTaskId);
+    if (!press || !shown?.terminal.on.includes(press.computer)) return { refused: "changed" };
+    if (!this.host.mayPress())
+      return { refused: "words", words: m.cardRequiredActionTerminalWho() };
+    const open = this.running.get(press.task) ?? shown.action.opened;
+    if (open)
+      return {
+        refused: "words",
+        words: m.cardRequiredActionTerminalOpen({ computer: this.name(open.computer) }),
+      };
+    const computer = this.host.computers().find((entry) => entry.id === press.computer);
+    if (!computer) return { refused: "changed" };
+    if (!computer.opensHere)
+      return {
+        refused: "words",
+        words: m.cardRequiredActionTerminalOlder({ computer: computer.name }),
+      };
+    this.chosen.set(press.task, press.computer);
+    return undefined;
+  }
+
+  /** Runs the checked press with no terminal and hears how it ended. */
+  async startHere(arg: string | undefined): Promise<void> {
+    const press = this.runPress(arg);
+    if (!press) return;
+    const computerId = this.chosen.get(press.task);
+    this.chosen.delete(press.task);
+    const task = this.host.task(press.task);
+    const action = task?.action;
+    const terminal = action?.requirements.find((entry) => entry.action.terminal)?.action.terminal;
+    if (!computerId || !task || !action || !terminal || action.generation !== press.generation)
+      return;
+    const run: TerminalStepRun = {
+      runId: randomUUID(),
+      task: press.task,
+      generation: press.generation,
+      title: action.requirements[0]?.action.title ?? task.key,
+      command: terminal.command,
+      ...(terminal.folder ? { folder: terminal.folder } : {}),
+      ...(terminal.version ? { version: terminal.version } : {}),
+      unattended: true,
+    };
+    this.running.set(press.task, { computer: computerId, runId: run.runId, unattended: true });
+    this.host.opened(press.task, { runId: run.runId, computer: computerId, unattended: true });
+    this.host.say(
+      action.cardId,
+      m.cardRequiredActionTerminalRunning({ computer: this.name(computerId) }),
+    );
+    // The card the press closed comes back with Stop on it while the run is out.
+    this.host.offerAgain(press.task);
+    let result: TerminalStepResult;
+    try {
+      result = await this.host.open(computerId, run);
+    } catch {
+      result = { status: "unknown" };
+    } finally {
+      this.running.delete(press.task);
+    }
+    this.heard(press.task, action, run, computerId, result);
+  }
+
+  /** Refuses a Stop that is not for the run with no terminal the card shows. */
+  checkStop(
+    arg: string | undefined,
+    cardTaskId: string | undefined,
+  ): TerminalStepRefusal | undefined {
+    const press = this.press(arg);
+    if (!press || !this.shown(press, cardTaskId)) return { refused: "changed" };
+    if (!this.host.mayPress())
+      return { refused: "words", words: m.cardRequiredActionTerminalWho() };
+    return this.running.get(press.task)?.unattended ? undefined : { refused: "changed" };
+  }
+
+  /** Ends the run with no terminal; its end then reaches the thread as the captain's own. */
+  async stop(arg: string | undefined): Promise<void> {
+    const press = this.press(arg);
+    const open = press && this.running.get(press.task);
+    if (!press || !open?.unattended || !open.runId) return;
+    this.stopped.add(open.runId);
+    await this.host.stop(open.computer, open.runId).catch(() => undefined);
+  }
+
+  /**
    * A run a start found still out: the app that waited for it is gone, so its
    * result can no longer arrive, and the step is offered again as unknown.
    */
   lost(taskId: string): void {
     const action = this.host.task(taskId)?.action;
     if (!action?.opened) return;
-    const { runId, computer } = action.opened;
-    this.heard(taskId, action, { runId, generation: action.generation }, computer, {
+    const { runId, computer, unattended } = action.opened;
+    this.heard(taskId, action, { runId, generation: action.generation, unattended }, computer, {
       status: "unknown",
     });
   }
@@ -170,7 +306,7 @@ export class TerminalSteps {
   private heard(
     taskId: string,
     action: CaptainAction,
-    run: Pick<TerminalStepRun, "runId" | "generation">,
+    run: Pick<TerminalStepRun, "runId" | "generation" | "unattended">,
     computerId: string,
     result: TerminalStepResult,
   ): void {
@@ -185,14 +321,26 @@ export class TerminalSteps {
     // and neither completes, offers again nor wakes anyone.
     const state = this.host.task(taskId)?.action?.state;
     const finished = state === "confirmed" || state === "checked";
+    // Stop is the captain's own word: the run's end says so, never that it failed.
+    if (this.stopped.delete(run.runId)) {
+      say(m.cardRequiredActionTerminalStopped({ computer }));
+      if (!finished) this.host.offerAgain(taskId);
+      return;
+    }
     if (result.status === "ran") {
-      const line = m.cardRequiredActionTerminalRan({ computer, exit: String(result.exit) });
+      const line = (
+        run.unattended ? m.cardRequiredActionTerminalRanHere : m.cardRequiredActionTerminalRan
+      )({ computer, exit: String(result.exit) });
       say(result.output ? `${line}\n\n${result.output}` : line);
       if (finished) return;
       if (
         result.exit === 0 &&
         completes &&
-        this.host.complete(taskId, run.generation, { runId: run.runId, computer: computerId })
+        this.host.complete(taskId, run.generation, {
+          runId: run.runId,
+          computer: computerId,
+          ...(run.unattended ? { unattended: true } : {}),
+        })
       )
         return;
       this.host.offerAgain(taskId);

@@ -215,12 +215,16 @@ export const captainActionSchema = z.object({
    */
   tag: z.object({ name: z.string(), inputs: z.string() }).optional(),
   /** A terminal step the captain ran: which run exited 0, and on which computer. */
-  ran: z.object({ runId: z.string(), computer: z.string() }).optional(),
+  ran: z
+    .object({ runId: z.string(), computer: z.string(), unattended: z.boolean().optional() })
+    .optional(),
   /**
    * A Run in Terminal whose result the home still waits for. One left at a
    * start can no longer arrive, so that start offers the step again.
    */
-  opened: z.object({ runId: z.string(), computer: z.string() }).optional(),
+  opened: z
+    .object({ runId: z.string(), computer: z.string(), unattended: z.boolean().optional() })
+    .optional(),
 });
 export type CaptainAction = z.infer<typeof captainActionSchema>;
 export type RequiredActionOffer = {
@@ -236,7 +240,9 @@ export function captainActionResult(action: CaptainAction): string {
   return action.state === "confirmed"
     ? action.ran
       ? // i18n-exempt: the task record's result line, as the other states' are
-        "Ran in your terminal"
+        action.ran.unattended
+        ? "Ran at your press, with no terminal"
+        : "Ran in your terminal"
       : "Confirmed by you"
     : action.state === "checked"
       ? "Checked by your brain"

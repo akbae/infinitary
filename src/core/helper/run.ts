@@ -44,7 +44,12 @@ import {
   tailscaleOrders,
   tailscaleTargetsOf,
 } from "@shared/tailscale";
-import { TERMINAL_STEP_ORDER, terminalStepOrders } from "@shared/terminalStep";
+import {
+  TERMINAL_STEP_ORDER,
+  TERMINAL_STEP_STOP_ORDER,
+  terminalStepHereOrders,
+  terminalStepOrders,
+} from "@shared/terminalStep";
 import { worktreesDirOf } from "@shared/work";
 import { browserOrders, isBrowserOrderChannel } from "@shared/workBrowsers";
 import {
@@ -116,7 +121,7 @@ import {
 import { runKeptJobHere } from "../tasks/keptRunning";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
 import { keptRoot } from "../tasks/taskStops";
-import { runInTerminal } from "../terminalStep/opener";
+import { runInTerminal, runUnattended, stopUnattended } from "../terminalStep/opener";
 import { readAutomaticStartup, retireStrays, separateMac } from "./background";
 import { type CleanUpResult, LEFT_CLAUDE_ACCOUNTS, signOutLeftClaude } from "./cleanUp";
 import type { Conversations } from "./conversations";
@@ -1018,10 +1023,15 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       // A step the captain pressed Run in Terminal for, in a window in front of this computer.
       if (channel === TERMINAL_STEP_ORDER) {
         const [run] = terminalStepOrders[TERMINAL_STEP_ORDER].request.parse(args);
+        if (run.unattended) return runUnattended(run, { platform: hostPlatform() });
         return runInTerminal(run, {
           platform: hostPlatform(),
           ...(terminalOpener ? { standIn: terminalOpener } : {}),
         });
+      }
+      if (channel === TERMINAL_STEP_STOP_ORDER) {
+        const [runId] = terminalStepHereOrders[TERMINAL_STEP_STOP_ORDER].request.parse(args);
+        return stopUnattended(runId);
       }
       if (channel === FSEVENTSD_AUTO_OFF_ORDER) {
         resourceOrders[FSEVENTSD_AUTO_OFF_ORDER].request.parse(args);
