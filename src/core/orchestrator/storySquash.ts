@@ -11,6 +11,7 @@ import {
   type ForgeChange,
   presentationCommitMessage,
   presentationLines,
+  withProjectText,
 } from "../forge";
 
 /** Binds a reconciliation to the public reading, including the request and code it describes. */
@@ -39,7 +40,7 @@ export function publishedSquash(
 ): ForgeChange {
   const reading = squashReading(change, publicTitle);
   const approved = record.reconciledSquash;
-  const expected = [story.projectText, region].filter(Boolean).join("\n\n");
+  const expected = withProjectText(story, region).filter(Boolean).join("\n\n");
   const expectedTitle =
     record.published?.observedTitle ??
     (inComment ? undefined : (record.published?.title ?? story.title));

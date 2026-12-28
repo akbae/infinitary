@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "story-project-text-below",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "A pull request description can open with its summary",
+      "body": "The text a project asks for beside each description, such as its template or an issue reference, can now follow the description the app writes instead of leading it. A project whose layout opens with a one-sentence summary can have that sentence first. Descriptions stay as they are unless the change asks for the new order.",
+      "noPicture": "The order of the description on the host changes; no screen of the app does.",
+      "noDocsSite": "No docs site page covers the order of a pull request description; the repository's delivery notes hold the new sentence.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

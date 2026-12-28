@@ -192,6 +192,8 @@ export const changePresentationDraftSchema = z
     unfinished: z.array(words).max(20),
     /** Public project-required fields, issue references or template text, outside the owned region. */
     projectText: z.string().max(12000).optional(),
+    /** Places `projectText` under the owned region on the first publication, not above it. */
+    projectTextBelow: z.boolean().optional(),
   })
   .superRefine(evidenceRelations)
   .superRefine(ownFaults);
@@ -276,6 +278,7 @@ const savedPresentationShape = z.strictObject({
   afterMerge: afterMergeStepsSchema.optional(),
   unfinished: z.array(words),
   projectText: z.string(),
+  projectTextBelow: z.boolean().optional(),
   assets: z.array(presentationAssetSchema),
   pictures: z.array(cardPictureSchema),
 });

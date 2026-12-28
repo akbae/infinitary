@@ -151737,6 +151737,9 @@
                   "projectText": {
                     "type": "string"
                   },
+                  "projectTextBelow": {
+                    "type": "boolean"
+                  },
                   "assets": {
                     "type": "array",
                     "items": {
@@ -153193,6 +153196,9 @@
                       },
                       "projectText": {
                         "type": "string"
+                      },
+                      "projectTextBelow": {
+                        "type": "boolean"
                       },
                       "assets": {
                         "type": "array",

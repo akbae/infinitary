@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { arrange, BRANCH, HEAD, TASK } from "../../../tests/helpers/changePresentationsHarness";
 import { descriptionRunbooks } from "../../../tests/helpers/descriptionRunbook";
 import { NO_MISTAKES_ATTESTATION_PREFIX } from "../forge";
+import { stageChangePresentation } from "../pi/changePresentation";
 
 /**
  * SCR-446's approved plan, part description-template: the description a project's runbook
@@ -33,6 +34,23 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
     await at.prepare();
     await at.publish();
     expect(at.change?.body).toBe(HOUSE_BODY);
+  });
+
+  // INFI-42, the captain's choice "Yes, change Infinitary so the summary leads": a story that
+  // places its project text below opens with the template's sentence first, and merges unasked.
+  it("opens with the template's words above the project text when the story places it below", async () => {
+    const { at } = await published("{{#why}}{{.}}{{/why}}");
+    const staged = await stageChangePresentation(
+      { ...at.draft, projectTextBelow: true },
+      { taskId: TASK, worktree: at.worktree, dir: at.media },
+    );
+    await at.service.prepare(TASK, staged, at.forge);
+    const opened = await at.publish();
+    expect(opened.body).toBe(
+      "The pull request should tell the same story as the merge card\\.\n\nCloses #24",
+    );
+    const merged = await at.service.assertPublished(TASK, opened, at.forge);
+    expect(merged.squashMessage).toBe(at.draft.whatChanged.join("\n\n"));
   });
 
   it("opens with the app's own layout, byte for byte, when no runbook supplies one", async () => {

@@ -127,6 +127,7 @@ export {
   sameAroundPresentation,
   standsOnce,
   storyAlone,
+  withProjectText,
 } from "./presentation";
 export type { RemoteHost } from "./projects";
 export { remoteProjectsText } from "./projects";

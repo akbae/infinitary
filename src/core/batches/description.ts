@@ -157,19 +157,26 @@ export function batchDescription(
 
 /**
  * A batch of one's description, as its change's own pull request reads: the
- * words around its story, the batch's notes, then the story. A story the
+ * words around its story, the batch's notes, then the story, or the notes,
+ * the story, then those words when the story places them below. A story the
  * host's description limit cannot hold there is left out whole, never cut,
  * and `tooLong` says so; the words around it stay, since a story keeps at
  * most 12,000 characters of them (`changePresentationDraftSchema`'s
  * `projectText`), which every host's limit holds.
  */
 export function batchOfOneDescription(
-  story: { region: string; projectText: string } | undefined,
+  story: { region: string; projectText: string; projectTextBelow?: boolean } | undefined,
   notes: readonly string[],
   limit: number,
 ): { body: string; tooLong: boolean } {
-  const around = [story?.projectText, ...notes];
-  const whole = [...around, story?.region].filter(Boolean).join(SEPARATOR);
+  const body = (region: string | undefined) =>
+    (story?.projectTextBelow
+      ? [...notes, region, story.projectText]
+      : [story?.projectText, ...notes, region]
+    )
+      .filter(Boolean)
+      .join(SEPARATOR);
+  const whole = body(story?.region);
   if (!story || length(whole) <= limit) return { body: whole, tooLong: false };
-  return { body: around.filter(Boolean).join(SEPARATOR), tooLong: true };
+  return { body: body(undefined), tooLong: true };
 }
