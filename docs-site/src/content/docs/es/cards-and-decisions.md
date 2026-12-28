@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "ad10259ea803e191"
+    "49a8f44958dedbe6"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones
@@ -336,7 +336,9 @@ Un paso que necesita permisos de administrador, como reconstruir el sistema de u
 En la ventana de Infinitary en un ordenador que nombra el paso, **Ejecutar en Terminal** abre el comando en tu propia terminal allí.
 Tu terminal vuelve a mostrar el comando y solo lo ejecuta cuando pulsas Return; cerrar la ventana no ejecuta nada.
 Cómo terminó vuelve al hilo de la tarjeta con el final de su salida, y un paso que se completa cuando su comando tiene éxito se completa solo.
-En una ventana en otro ordenador, o en tu teléfono, la tarjeta dice dónde pulsar **Ejecutar en Terminal**.
+En una ventana de otro ordenador, o en el teléfono, **Ejecutar en** un ordenador que nombra el paso ejecuta allí el comando con su pulsación, sin terminal y sin que pulse Retorno; el paso se completa cuando el comando termina con estado 0.
+La ejecución no puede responder a una pregunta de la terminal, y una pregunta que aparece en la pantalla de ese ordenador queda fuera de su alcance, así que un comando que la necesite no terminará.
+Mientras una ejecución sigue en curso, **Detener** la termina; un segundo **Ejecutar en** espera a que acabe.
 Si ejecutaste el comando por tu cuenta, elige **Lo ejecuté por mi cuenta** en la tarjeta, en cualquier ventana o en tu teléfono, y el paso se completa con tu palabra.
 Cuando un tripulante necesita un paso así antes de que se apruebe nada, como un informe del disco que solo un administrador puede ejecutar, la propia tarjeta del paso aparece enseguida, y la tarjeta del tripulante dice que ya está a la vista.
 

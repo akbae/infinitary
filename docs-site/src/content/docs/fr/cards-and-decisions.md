@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "ad10259ea803e191"
+    "49a8f44958dedbe6"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartes et décisions
@@ -336,7 +336,9 @@ Une étape qui demande des droits d’administrateur, comme reconstruire le syst
 Dans la fenêtre d’Infinitary sur un ordinateur que l’étape nomme, **Exécuter dans Terminal** ouvre la commande dans votre propre terminal sur place.
 Votre terminal affiche à nouveau la commande et ne l’exécute que lorsque vous appuyez sur Retour ; fermer la fenêtre n’exécute rien.
 Son issue revient dans le fil de la carte avec la fin de sa sortie, et une étape terminée par la réussite de sa commande se termine d’elle-même.
-Dans une fenêtre sur un autre ordinateur, ou sur votre téléphone, la carte indique où appuyer sur **Exécuter dans Terminal**.
+Dans une fenêtre sur un autre ordinateur, ou sur votre téléphone, **Exécuter sur** un ordinateur que l’étape nomme y lance la commande à votre appui, sans terminal et sans Retour de votre part ; l’étape se termine quand la commande sort avec le statut 0.
+L’exécution ne peut pas répondre à une invite de terminal, et une invite affichée sur l’écran de cet ordinateur reste hors d’atteinte ; une commande qui en a besoin ne se terminera pas.
+Tant qu’une exécution est en cours, **Arrêter** y met fin ; un second **Exécuter sur** attend qu’elle se termine.
 Si vous avez exécuté la commande vous-même, choisissez **Je l’ai exécutée moi-même** sur la carte, dans n’importe quelle fenêtre ou sur votre téléphone, et l’étape se termine sur votre parole.
 Quand un équipier a besoin d’une telle étape avant toute approbation, comme un rapport du disque que seul un administrateur peut lancer, la carte propre à l’étape s’affiche aussitôt, et la carte de l’équipier indique qu’elle est affichée.
 

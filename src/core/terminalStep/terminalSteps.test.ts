@@ -240,7 +240,7 @@ describe("Run in Terminal", () => {
       inFrontOf: () => true,
       mayPress: () => true,
       open: () => new Promise((resolve) => (finish = resolve)),
-      stop: async () => {},
+      stop: async () => true,
       tell: () => {},
     });
     steps.check(f.press, "task-1");

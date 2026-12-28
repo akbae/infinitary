@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "ad10259ea803e191"
+    "49a8f44958dedbe6"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Thẻ và quyết định
@@ -336,7 +336,9 @@ Một bước cần quyền quản trị, chẳng hạn dựng lại hệ thốn
 Trong cửa sổ Infinitary trên một máy tính mà bước đó nêu, **Chạy trong Terminal** mở lệnh trong terminal của chính bạn ở đó.
 Terminal hiện lại lệnh và chỉ chạy khi bạn nhấn Return; đóng cửa sổ thì không có gì chạy.
 Kết quả quay về luồng của thẻ cùng phần cuối đầu ra, và một bước hoàn tất khi lệnh thành công sẽ tự hoàn tất.
-Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, thẻ cho biết nơi nhấn **Chạy trong Terminal**.
+Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, **Chạy trên** một máy tính mà bước nêu tên sẽ chạy lệnh ở đó khi bạn bấm, không cần terminal và không cần bạn nhấn Return; bước hoàn tất khi lệnh kết thúc với trạng thái 0.
+Lần chạy không thể trả lời một lời nhắc trong terminal, và lời nhắc hiện trên màn hình của máy đó nằm ngoài tầm với, nên lệnh cần đến nó sẽ không kết thúc.
+Khi một lần chạy đang diễn ra, **Dừng** sẽ kết thúc nó; **Chạy trên** lần thứ hai phải đợi đến khi nó xong.
 Nếu bạn đã tự chạy lệnh, hãy chọn **Tôi đã tự chạy** trên thẻ, ở bất kỳ cửa sổ nào hoặc trên điện thoại, và bước đó hoàn tất theo lời bạn.
 Khi một thủy thủ cần một bước như vậy trước khi có gì được phê duyệt, chẳng hạn một báo cáo ổ đĩa mà chỉ quản trị viên mới chạy được, thẻ riêng của bước đó hiện ra ngay, và thẻ của thủy thủ cho biết thẻ đó đang hiển thị.
 
