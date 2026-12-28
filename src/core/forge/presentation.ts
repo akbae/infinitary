@@ -318,6 +318,13 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
     .join("\n");
 }
 
+/** A story's region and project text in the order its first publication writes them. */
+export const withProjectText = (
+  story: Pick<ChangePresentation, "projectText" | "projectTextBelow">,
+  region: string | undefined,
+): (string | undefined)[] =>
+  story.projectTextBelow ? [region, story.projectText] : [story.projectText, region];
+
 /** A host's web editor changes line endings, not the person's words. */
 export const presentationLines = (text: string): string => text.replaceAll("\r\n", "\n");
 

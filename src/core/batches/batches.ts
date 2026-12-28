@@ -211,7 +211,7 @@ export type BatchesOptions = {
   story: (
     member: BatchChange,
     forge: Forge,
-  ) => Promise<{ region: string; projectText: string } | undefined>;
+  ) => Promise<{ region: string; projectText: string; projectTextBelow?: boolean } | undefined>;
   /**
    * These tasks' standing changed (merged, left out, sent back, the only
    * change of a failed batch): each one's kept merge runs again and reads it.

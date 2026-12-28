@@ -55,6 +55,7 @@ import {
   sameAroundPresentation,
   standsOnce,
   storyAlone,
+  withProjectText,
   type WhichChange,
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
@@ -650,7 +651,9 @@ export class ChangePresentations {
       const replaced =
         current && previousRegion !== undefined
           ? replacePresentationRegion(current.body ?? "", previousRegion, region, taskId, findable)
-          : [current?.body?.trim(), story.projectText, region].filter(Boolean).join("\n\n");
+          : [current?.body?.trim(), ...withProjectText(story, region)]
+              .filter(Boolean)
+              .join("\n\n");
       const changed = around
         ? replaceAroundPresentation(
             replaced,
@@ -1073,7 +1076,7 @@ export class ChangePresentations {
       "pending",
       this.records(taskId, layout),
     );
-    const size = Array.from([story.projectText, region].filter(Boolean).join("\n\n")).length;
+    const size = Array.from(withProjectText(story, region).filter(Boolean).join("\n\n")).length;
     if (size <= limit) return;
     const words = hostWords(forge);
     // i18n-exempt: a tool refusal served to the crewmate

@@ -179,3 +179,18 @@ describe("formal verification: a batch's stories within its host's limits", () =
     }
   });
 });
+
+// Intent: INFI-42, the captain's choice "Yes, change Infinitary so the summary leads": a batch of
+// one reads as its change's own pull request, so project text a story places below follows it.
+describe("a batch of one whose story places its project text below", () => {
+  it("carries the notes, the story, then the project text", () => {
+    const story = { region: "The summary.", projectText: "Closes #24", projectTextBelow: true };
+    expect(batchOfOneDescription(story, ["A note."], 100).body).toBe(
+      "A note.\n\nThe summary.\n\nCloses #24",
+    );
+    expect(batchOfOneDescription(story, ["A note."], 20)).toEqual({
+      body: "A note.\n\nCloses #24",
+      tooLong: true,
+    });
+  });
+});

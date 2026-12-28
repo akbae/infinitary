@@ -2436,6 +2436,7 @@ Version-1 stories retain the author's optional adjacent grouping within each sta
 The author judges relevance, safe publication and continued applicability; the host checks the typed relationships and byte identity, never natural-language intent.
 Meaningful drawn figures need inspected raster exports; arbitrary card HTML, interactive controls, host chrome and private threads are not exported.
 Public project-template text and issue references are supplied as `projectText` outside the generated region on the first publication; after it, `around` changes those words (below).
+The project text stands above the region, or below it when the story sets `projectTextBelow`, so a layout whose first sentence is the summary can lead the description; a batch of one and the squash comparison read the same order (`withProjectText`, `changePresentations.description.test.ts`).
 A saved story carries its own squash subject and body, independent of the public description.
 The author supplies intended footers in `squash`; omitting it at preparation chooses the title and `whatChanged` paragraphs.
 When a public title or description differs from the prepared one, or an older saved story has no squash text, delivery waits for the agent to reconcile the message against the current reading.

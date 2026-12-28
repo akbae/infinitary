@@ -237,7 +237,11 @@ export function createOwnBatches(owners: {
         // An outside pull request's story is kept by its number, its branch being its author's.
         member.fork !== undefined ? member.number : undefined,
       );
-      return { region, projectText: story.projectText ?? "" };
+      return {
+        region,
+        projectText: story.projectText ?? "",
+        projectTextBelow: story.projectTextBelow,
+      };
     },
     settle: (taskIds) => {
       void settleBatchMembers(taskIds, (taskId) =>
