@@ -370,11 +370,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:update:install": [
     "consent",
-    "The captain's own update-and-restart consent in the update panel; a model cannot grant it",
-  ],
-  "inf:update:by-itself": [
-    "consent",
-    "The captain's own switch for a copy run from source to update itself when no work is running; a model cannot grant it",
+    "The captain's own update-and-restart click in the update panel; typed words start the same update through the update-install line, never this request",
   ],
   "inf:update:password-free-off": [
     "consent",
@@ -384,13 +380,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain's own Update later in the update panel, which lets an update go; a model cannot choose it",
   ],
-  "inf:home-update:install": [
-    "consent",
-    "The captain's own Update of the first mate's computer from a paired phone or Mac, after its confirmation; a model cannot grant it",
-  ],
   "inf:home-update:later": [
     "consent",
-    "The captain's own Update later of the first mate's computer from a paired phone or Mac; a model cannot choose it",
+    "The captain's own Update later of the first mate's computer from a paired phone or Mac; typed words only start an update (update-install), a model cannot choose to let one go",
   ],
   "inf:home-update:check": [
     "consent",

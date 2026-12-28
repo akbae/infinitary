@@ -504,6 +504,117 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     await core.dispatch("inf:automation:kept-forget", ["task-7-s1"]);
   });
 
+  describe("updates on the captain's typed words", () => {
+    const offered = async () => {
+      const status = await core.dispatch("inf:update:status", []);
+      return {
+        ...status,
+        updateAvailable: true,
+        latestVersion: "10.0.0",
+        install: { asksPassword: false },
+      };
+    };
+
+    /** An install that ends only when the test lets it, as a real one outlasts the request that started it. */
+    const installUnderWay = () => {
+      let finish: () => void = () => {};
+      const running = new Promise<{ ok: true }>((resolve) => {
+        finish = () => resolve({ ok: true });
+      });
+      const end = async () => {
+        finish();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      };
+      return { running, finish: end };
+    };
+
+    it("starts the offered update once on typed words and says so in one feed line", async () => {
+      const status = await offered();
+      vi.spyOn(core.services.updateChecker, "getStatus").mockResolvedValue(status);
+      const { running, finish } = installUnderWay();
+      const install = vi.spyOn(core.services.updateChecker, "install").mockReturnValue(running);
+      const started = await asked("update-install", {}, "Update the app now.");
+      expect(install).toHaveBeenCalledTimes(1);
+      expect(started.reply.answer).toMatchObject({
+        step: "starting",
+        offered: "10.0.0",
+        started: true,
+      });
+      expect(started.lines).toEqual(["started the update on the captain's words"]);
+      await finish();
+      vi.restoreAllMocks();
+    });
+
+    it("refuses with no typed words and starts nothing", async () => {
+      vi.spyOn(core.services.updateChecker, "getStatus").mockResolvedValue(await offered());
+      const install = vi.spyOn(core.services.updateChecker, "install");
+      const refused = await tool("app_change").run({
+        action: "update-install",
+        value: {},
+        evidence: "  ",
+      });
+      expect(refused.text).toContain("Give the captain's words");
+      expect(install).not.toHaveBeenCalled();
+      vi.restoreAllMocks();
+    });
+
+    it("starts nothing and leaves no line when nothing is offered or the copy cannot update", async () => {
+      const current = await core.dispatch("inf:update:status", []);
+      const install = vi.spyOn(core.services.updateChecker, "install");
+      const spy = vi.spyOn(core.services.updateChecker, "getStatus");
+      spy.mockResolvedValue({ ...current, updateAvailable: false });
+      const none = await asked("update-install", {}, "Update the app.");
+      expect(none.reply.answer).toMatchObject({ step: "current", offered: null, started: false });
+      expect(none.lines).toEqual([]);
+      spy.mockResolvedValue({ ...current, updateAvailable: true, latestVersion: "10.0.0" });
+      const elsewhere = await asked("update-install", {}, "Update the app.");
+      expect(elsewhere.reply.answer).toMatchObject({ step: "elsewhere", started: false });
+      expect(elsewhere.lines).toEqual([]);
+      expect(install).not.toHaveBeenCalled();
+      vi.restoreAllMocks();
+    });
+
+    it("starts the update on words a worker's report relayed, at a wake that is not the captain's", async () => {
+      vi.spyOn(core.services.updateChecker, "getStatus").mockResolvedValue(await offered());
+      const { running, finish } = installUnderWay();
+      const install = vi.spyOn(core.services.updateChecker, "install").mockReturnValue(running);
+      const relayed = createAppTools({
+        dispatch: core.dispatch,
+        actor: () => ({ kind: "firstmate", wake: "other" }),
+      }).find((each) => each.name === "app_change");
+      const answer = await relayed?.run({
+        action: "update-install",
+        value: {},
+        evidence: 'Worker report quoting the captain: "update the app".',
+      });
+      expect(JSON.parse(answer?.text ?? "{}").answer).toMatchObject({ started: true });
+      expect(install).toHaveBeenCalledTimes(1);
+      await finish();
+      vi.restoreAllMocks();
+    });
+
+    it("turns Update by itself on and off with one feed line each", async () => {
+      let on = false;
+      const current = await core.dispatch("inf:update:status", []);
+      vi.spyOn(core.services.updateChecker, "getStatus").mockImplementation(async () => ({
+        ...current,
+        selfUpdate: on,
+      }));
+      const set = vi.fn(async (next: boolean) => {
+        on = next;
+        return { ...current, selfUpdate: on };
+      });
+      core.services.updateChecker.setBySelf = set;
+      const turnedOn = await asked("update-by-itself", { on: true }, "Turn on update by itself.");
+      expect(turnedOn.lines).toEqual(["update by itself is on"]);
+      const turnedOff = await asked("update-by-itself", { on: false }, "Turn it off.");
+      expect(turnedOff.lines).toEqual(["update by itself is off"]);
+      expect(set.mock.calls).toEqual([[true], [false]]);
+      core.services.updateChecker.setBySelf = undefined;
+      vi.restoreAllMocks();
+    });
+  });
+
   it("checks for updates and changes the update channel through the update checker", async () => {
     const status = await core.dispatch("inf:update:status", []);
     const newer = { ...status, latestVersion: "10.0.0", updateAvailable: true };

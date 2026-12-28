@@ -6,6 +6,7 @@ import { offersRestart, restartRoute } from "./deviceActs";
 import { HERE } from "./deviceNames";
 import type { DeviceRestartResult, DeviceRestartRoute } from "./deviceRestart";
 import { type DeviceView, deviceRunsWork, deviceWords, wordedDeviceLabel } from "./devices";
+import type { HomeUpdate } from "./homeUpdate";
 import * as m from "./i18n/messages.generated";
 import type { IntegrationsView } from "./integrations";
 import type { KeptJobsView, KeptJobView } from "./keptJobs";
@@ -16,6 +17,8 @@ import type { SecretsView } from "./secrets";
 import { runsForAnotherFirstmate } from "./sshConnection";
 import type { StandbyViews } from "./standby";
 import { type UpdateStatus, updateChannelSchema } from "./update";
+
+const UPDATE_STARTED_STEPS: readonly string[] = ["starting", "downloading", "saving", "restarting"];
 
 /**
  * Settings' one-off acts and undos the first mate runs too
@@ -108,6 +111,40 @@ export const settingsActs = {
         : v.available
           ? `checked for updates: ${v.latest} is ready`
           : "checked for updates: up to date",
+  },
+  "update-install": {
+    area: "general",
+    tier: "own-words",
+    change: "inf:home-update:install",
+    current: "inf:home-update:status",
+    value: z.strictObject({}),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Install the update this computer offers now and start Infinitary again, as the Version row's Update does, only on the captain's typed words that ask for it. Run update-check first. When it finds nothing offered, or this copy cannot update itself (step elsewhere, or a problem), say so and start nothing. Answer the captain before the restart: work pauses for up to two and a half minutes, then carries on. Never start it on a merge, a schedule or your own judgment.",
+    toRequest: () => [],
+    readValue: (current) => {
+      const { step, offered, problem } = current as HomeUpdate;
+      return { step, offered, problem };
+    },
+    trailOf: (_args, result) =>
+      UPDATE_STARTED_STEPS.includes((result as HomeUpdate).step) ? {} : null,
+    answers: (result) => {
+      const { step, offered, problem } = result as HomeUpdate;
+      return { step, offered, problem, started: UPDATE_STARTED_STEPS.includes(step) };
+    },
+    // i18n-exempt: an operation's saved title, written in English like every catalog line's done
+    done: () => "started the update on the captain's words",
+  },
+  "update-by-itself": {
+    area: "general",
+    tier: "own-words",
+    change: "inf:update:by-itself",
+    current: "inf:update:status",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Turn Update by itself when no work is running on or off, on the captain's typed words.",
+    toRequest: (v) => [v.on],
+    readValue: (current) => ({ on: (current as UpdateStatus).selfUpdate === true }),
+    done: (v) => `update by itself is ${v.on ? "on" : "off"}`,
   },
   "models-check": {
     area: "intelligence",

@@ -197,6 +197,8 @@ export const PANEL_CHANGES = {
   "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,
   "update-check": true,
+  "update-install": ["consent", "Starting an update is the captain's own ask"],
+  "update-by-itself": ["consent", "The switch stands in for the captain's click"],
   "models-check": true,
   "inbox-link": true,
   "panel-retry": [

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "update-on-typed-words",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Ask the first mate to update the app or to turn on Update by itself",
+      "body": "Type it to the first mate, or to a worker whose report passes your words on, and it checks for updates first. If one is offered, it installs it on your computer and answers before the app restarts; with nothing offered it says so and starts nothing. It can also turn Update by itself on or off. Only your own typed words start an update.",
+      "noPicture": "The result is the first mate's answer and one line in the activity feed, with no new screen.",
+      "noDocsSite": "The Settings pages already describe Update and Update by itself; this adds a way to ask for them in words, which the pages on asking the first mate cover.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
