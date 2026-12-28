@@ -7587,7 +7587,7 @@
     <string name="settingsSoundPauseWhenAwayDescription">Pauses while your screen is off or locked.</string>
     <string name="settingsSoundStyle">Style</string>
     <string name="settingsSoundStyleColdSleep">Infinitary</string>
-    <string name="settingsSoundStyleColdSleepDescription">Mostly soft piano in a cold room, over a low drone and slow heartbeat.</string>
+    <string name="settingsSoundStyleColdSleepDescription">Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind.</string>
     <string name="settingsSoundStyleDeepDrift">Deep drift</string>
     <string name="settingsSoundStyleDeepDriftDescription">No drums: slow, wide chords and a few high pings with long echoes.</string>
     <string name="settingsSoundStyleFairWinds">Fair winds</string>

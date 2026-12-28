@@ -5975,7 +5975,7 @@
   {"said":{"m":"settingsSoundPauseWhenAwayDescription"},"words":"Pauses while your screen is off or locked."},
   {"said":{"m":"settingsSoundStyle"},"words":"Style"},
   {"said":{"m":"settingsSoundStyleColdSleep"},"words":"Infinitary"},
-  {"said":{"m":"settingsSoundStyleColdSleepDescription"},"words":"Mostly soft piano in a cold room, over a low drone and slow heartbeat."},
+  {"said":{"m":"settingsSoundStyleColdSleepDescription"},"words":"Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind."},
   {"said":{"m":"settingsSoundStyleDeepDrift"},"words":"Deep drift"},
   {"said":{"m":"settingsSoundStyleDeepDriftDescription"},"words":"No drums: slow, wide chords and a few high pings with long echoes."},
   {"said":{"m":"settingsSoundStyleFairWinds"},"words":"Fair winds"},

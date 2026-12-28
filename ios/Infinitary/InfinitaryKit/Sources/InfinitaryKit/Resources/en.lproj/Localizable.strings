@@ -6604,7 +6604,7 @@
 "settingsSoundPauseWhenAwayDescription" = "Pauses while your screen is off or locked.";
 "settingsSoundStyle" = "Style";
 "settingsSoundStyleColdSleep" = "Infinitary";
-"settingsSoundStyleColdSleepDescription" = "Mostly soft piano in a cold room, over a low drone and slow heartbeat.";
+"settingsSoundStyleColdSleepDescription" = "Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind.";
 "settingsSoundStyleDeepDrift" = "Deep drift";
 "settingsSoundStyleDeepDriftDescription" = "No drums: slow, wide chords and a few high pings with long echoes.";
 "settingsSoundStyleFairWinds" = "Fair winds";

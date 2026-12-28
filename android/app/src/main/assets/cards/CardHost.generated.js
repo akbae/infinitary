@@ -204201,11 +204201,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `以鋼琴為主：空曠寒冷的房間裡，柔和的毛氈鋼琴伴著低沉的持續音、緩慢的心跳和輕柔的風聲。`;
       case "en-XA":
-        return `[Ṁöšţļý šöƒţ þîáñö îñ á çöļð ŕööɱ, öṽéŕ á ļöŵ ðŕöñé áñð šļöŵ ĥéáŕţƀéáţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöšţļý þîáñö: á šöƒţ ƒéļţ þîáñö îñ á ṽášţ, çöļð ŕööɱ öṽéŕ á ļöŵ ðŕöñé, á šļöŵ ĥéáŕţƀéáţ áñð šöƒţ ŵîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Mostly soft piano in a cold room, over a low drone and slow heartbeat.‬`;
+        return `‮Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind.‬`;
     }
-    return `Mostly soft piano in a cold room, over a low drone and slow heartbeat.`;
+    return `Mostly piano: a soft felt piano in a vast, cold room over a low drone, a slow heartbeat and soft wind.`;
   }
   function settingsSoundStyleDeepDrift() {
     switch (currentLanguage()) {
