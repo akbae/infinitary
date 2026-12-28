@@ -22,7 +22,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 - **A test runs on the Mac only when it needs a Mac.**
 - **Integrations reach every surface the same way** (`docs/integrations.md`).
 - **Cover every setup or name the reason for excluding it; write rules about what every computer keeps once** (`docs/principles.md`, `docs/helper.md`, "A new feature").
-- **Only a click updates the home first; other computers and apps only catch up** (`docs/principles.md`).
+- **Only a click or the captain's typed words update the home first; other computers and apps only catch up** (`docs/principles.md`).
 - **The captain decides and the fleet does the work** (`docs/required-actions.md`).
 
 ## Rules no check will stop you from breaking

@@ -92,9 +92,27 @@ describe("updates on the captain's typed words, driven through the whole core", 
     expect(started.reply.answer).toMatchObject({
       step: "starting",
       offered: "10.0.0",
-      started: true,
+      underWay: true,
     });
-    expect(started.lines).toEqual(["started the update on the captain's words"]);
+    expect(started.lines).toEqual([
+      'started the update on the captain\'s words: "Update the app now."',
+    ]);
+    const again = await asked("update-install", {}, "Update the app now, I said.");
+    expect(again.reply.answer).toMatchObject({ underWay: true });
+    expect(again.lines).toEqual([]);
+    expect(install).toHaveBeenCalledTimes(1);
+    await finish();
+    vi.restoreAllMocks();
+  });
+
+  it("leaves no line when the captain presses Update themselves", async () => {
+    vi.spyOn(core.services.updateChecker, "getStatus").mockResolvedValue(await offered());
+    const { running, finish } = installUnderWay();
+    const install = vi.spyOn(core.services.updateChecker, "install").mockReturnValue(running);
+    const before = operations().length;
+    await core.dispatch("inf:home-update:install", []);
+    expect(install).toHaveBeenCalledTimes(1);
+    expect(operations().length).toBe(before);
     await finish();
     vi.restoreAllMocks();
   });
@@ -118,11 +136,11 @@ describe("updates on the captain's typed words, driven through the whole core", 
     const spy = vi.spyOn(core.services.updateChecker, "getStatus");
     spy.mockResolvedValue({ ...current, updateAvailable: false });
     const none = await asked("update-install", {}, "Update the app.");
-    expect(none.reply.answer).toMatchObject({ step: "current", offered: null, started: false });
+    expect(none.reply.answer).toMatchObject({ step: "current", offered: null, underWay: false });
     expect(none.lines).toEqual([]);
     spy.mockResolvedValue({ ...current, updateAvailable: true, latestVersion: "10.0.0" });
     const elsewhere = await asked("update-install", {}, "Update the app.");
-    expect(elsewhere.reply.answer).toMatchObject({ step: "elsewhere", started: false });
+    expect(elsewhere.reply.answer).toMatchObject({ step: "elsewhere", underWay: false });
     expect(elsewhere.lines).toEqual([]);
     expect(install).not.toHaveBeenCalled();
     vi.restoreAllMocks();
@@ -141,7 +159,7 @@ describe("updates on the captain's typed words, driven through the whole core", 
       value: {},
       evidence: 'Worker report quoting the captain: "update the app".',
     });
-    expect(JSON.parse(answer?.text ?? "{}").answer).toMatchObject({ started: true });
+    expect(JSON.parse(answer?.text ?? "{}").answer).toMatchObject({ underWay: true });
     expect(install).toHaveBeenCalledTimes(1);
     await finish();
     vi.restoreAllMocks();
@@ -165,6 +183,18 @@ describe("updates on the captain's typed words, driven through the whole core", 
     expect(turnedOff.lines).toEqual(["update by itself is off"]);
     expect(set.mock.calls).toEqual([[true], [false]]);
     core.services.updateChecker.setBySelf = undefined;
+  });
+
+  it("says the switch is missing on a copy that has none", async () => {
+    const current = await core.dispatch("inf:update:status", []);
+    vi.spyOn(core.services.updateChecker, "getStatus").mockResolvedValue({
+      ...current,
+      selfUpdate: undefined,
+    });
+    const refused = await asked("update-by-itself", { on: true }, "Turn on update by itself.");
+    expect(refused.reply.answer).toEqual({ available: false });
+    expect(refused.lines).toEqual([]);
+    vi.restoreAllMocks();
     vi.restoreAllMocks();
   });
 });

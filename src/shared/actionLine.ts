@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { ActionActor } from "./actions";
 import type { DeviceMake } from "./deviceArrival";
 import type { Said, SaidPart } from "./i18n/said";
 import type { CoreInvokeChannel } from "./ipc";
@@ -106,6 +107,7 @@ type ActionLineBase = {
     args: readonly unknown[],
     result: unknown,
     before: unknown,
+    actor: ActionActor,
   ) => Record<string, unknown> | null;
   /**
    * A `trailOf` line whose act changes one setting of several (an

@@ -119,20 +119,26 @@ export const settingsActs = {
     current: "inf:home-update:status",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Install the update this computer offers now and start Infinitary again, as the Version row's Update does, only on the captain's typed words that ask for it. Run update-check first. When it finds nothing offered, or this copy cannot update itself (step elsewhere, or a problem), say so and start nothing. Answer the captain before the restart: work pauses for up to two and a half minutes, then carries on. Never start it on a merge, a schedule or your own judgment.",
+    line: "Install the update this computer offers now and start Infinitary again, as the Version row's Update does, only on the captain's typed words that ask for it. Run update-check first. When it finds nothing offered, or this copy cannot update itself (step elsewhere, or a problem), say so and start nothing. The feed line is filed only when your request began the update; underWay true with no line means one was already running. Answer the captain before the restart: work pauses for about two minutes, then carries on. Never start it on a merge, a schedule or your own judgment.",
     toRequest: () => [],
     readValue: (current) => {
       const { step, offered, problem } = current as HomeUpdate;
       return { step, offered, problem };
     },
-    trailOf: (_args, result) =>
-      UPDATE_STARTED_STEPS.includes((result as HomeUpdate).step) ? {} : null,
+    trailOf: (_args, result, before, actor) => {
+      const { step } = before as HomeUpdate;
+      return actor.kind === "firstmate" &&
+        (step === "offered" || step === "failed") &&
+        UPDATE_STARTED_STEPS.includes((result as HomeUpdate).step)
+        ? { words: (actor.evidence ?? "").trim().slice(0, 200) }
+        : null;
+    },
     answers: (result) => {
       const { step, offered, problem } = result as HomeUpdate;
-      return { step, offered, problem, started: UPDATE_STARTED_STEPS.includes(step) };
+      return { step, offered, problem, underWay: UPDATE_STARTED_STEPS.includes(step) };
     },
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done
-    done: () => "started the update on the captain's words",
+    done: (v) => `started the update on the captain's words: "${v.words}"`,
   },
   "update-by-itself": {
     area: "general",
@@ -141,9 +147,13 @@ export const settingsActs = {
     current: "inf:update:status",
     value: z.strictObject({ on: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn Update by itself when no work is running on or off, on the captain's typed words.",
+    line: "Turn Update by itself when no work is running on or off, on the captain's typed words. The switch exists only on a copy run from source: available false means this copy has none, so nothing changed; say so.",
     toRequest: (v) => [v.on],
-    readValue: (current) => ({ on: (current as UpdateStatus).selfUpdate === true }),
+    readValue: (current) => ({
+      on: (current as UpdateStatus).selfUpdate === true,
+      available: (current as UpdateStatus).selfUpdate !== undefined,
+    }),
+    answers: (result) => ({ available: (result as UpdateStatus).selfUpdate !== undefined }),
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done
     done: (v) => `update by itself is ${v.on ? "on" : "off"}`,
   },

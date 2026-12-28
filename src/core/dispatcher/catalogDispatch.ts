@@ -352,7 +352,7 @@ export function createCatalogDispatch({
       // An act's trail is what it did, read from its request and answer.
       const trailOf = ACTIONS[name].trailOf;
       if (trailOf) {
-        const said = trailOf(args, result, before.get(name));
+        const said = trailOf(args, result, before.get(name), actor);
         if (said) trail(name, said, actor, ACTIONS[name].settlesAs?.(said));
         continue;
       }
