@@ -101,7 +101,8 @@ type ActionLineBase = {
    * (own ambient styles, read by name): the value its feed line says, from
    * the request, the handler's answer and the line's value read before, or
    * null when this request was not the line's act (a secret action other
-   * than ending a read), so it leaves no line of this one's.
+   * than ending a read), so it leaves no line of this one's. It also gets
+   * who asked, so a line can be written for one actor only.
    */
   trailOf?: (
     args: readonly unknown[],

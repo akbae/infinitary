@@ -11,8 +11,6 @@ vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The captain's ask (INF-57, update-on-words): typed words to the first mate, or to a worker
-// whose report quotes them, install an app update on the home Mac and set Update by itself.
 describe("updates on the captain's typed words, driven through the whole core", () => {
   let userDataDir: string;
   let core: Core;
@@ -183,6 +181,7 @@ describe("updates on the captain's typed words, driven through the whole core", 
     expect(turnedOff.lines).toEqual(["update by itself is off"]);
     expect(set.mock.calls).toEqual([[true], [false]]);
     core.services.updateChecker.setBySelf = undefined;
+    vi.restoreAllMocks();
   });
 
   it("says the switch is missing on a copy that has none", async () => {
@@ -194,7 +193,6 @@ describe("updates on the captain's typed words, driven through the whole core", 
     const refused = await asked("update-by-itself", { on: true }, "Turn on update by itself.");
     expect(refused.reply.answer).toEqual({ available: false });
     expect(refused.lines).toEqual([]);
-    vi.restoreAllMocks();
     vi.restoreAllMocks();
   });
 });

@@ -119,7 +119,7 @@ export const settingsActs = {
     current: "inf:home-update:status",
     value: z.strictObject({}),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Install the update this computer offers now and start Infinitary again, as the Version row's Update does, only on the captain's typed words that ask for it. Run update-check first. When it finds nothing offered, or this copy cannot update itself (step elsewhere, or a problem), say so and start nothing. The feed line is filed only when your request began the update; underWay true with no line means one was already running. Answer the captain before the restart: work pauses for about two minutes, then carries on. Never start it on a merge, a schedule or your own judgment.",
+    line: "Install the update this computer offers now and start Infinitary again, as the Version row's Update does, only on the captain's typed words that ask for it. Run update-check first. When it finds nothing offered, or this copy cannot update itself (step elsewhere, or a problem), say so and start nothing. The feed line is filed only when your request began the update; underWay true with a step that was already starting, downloading, saving or restarting when you read it means your request started nothing. Answer the captain before the restart: work pauses for about two minutes, then carries on. Never start it on a merge, a schedule or your own judgment.",
     toRequest: () => [],
     readValue: (current) => {
       const { step, offered, problem } = current as HomeUpdate;
