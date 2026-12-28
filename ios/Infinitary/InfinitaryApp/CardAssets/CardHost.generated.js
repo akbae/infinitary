@@ -12392,11 +12392,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `為 ${host} 設定例外：不論 DNS 回應什麼都傳送過去，但 ${who} 本身、鏈路本機位址和雲端中繼資料位址除外。只有在你知道 DNS 為何這樣回應時（例如使用代理程式）才這麼做。`;
       case "en-XA":
-        return `[Šéñð ${host} ŵĥáţéṽéŕ ÐÑŠ áñšŵéŕš, éẋçéþţ ${who} îţšéļƒ, ļîñķ-ļöçáļ áñð çļöûð ɱéţáðáţá áððŕéššéš. Ðö ţĥîš öñļý îƒ ýöû ķñöŵ ŵĥý ÐÑŠ áñšŵéŕš ţĥîš ŵáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁáķé áñ éẋçéþţîöñ ƒöŕ ${host}: šéñð îţ ŵĥáţéṽéŕ ÐÑŠ áñšŵéŕš, éẋçéþţ ${who} îţšéļƒ, ļîñķ-ļöçáļ áñð çļöûð ɱéţáðáţá áððŕéššéš. Ðö ţĥîš öñļý îƒ ýöû ķñöŵ ŵĥý ÐÑŠ áñšŵéŕš ţĥîš ŵáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Send ‬${host}‮ whatever DNS answers, except ‬${who}‮ itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.‬`;
+        return `‮Make an exception for ‬${host}‮: send it whatever DNS answers, except ‬${who}‮ itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.‬`;
     }
-    return `Send ${host} whatever DNS answers, except ${who} itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.`;
+    return `Make an exception for ${host}: send it whatever DNS answers, except ${who} itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.`;
   }
   function accountsCustomApiExceptionLine() {
     switch (currentLanguage()) {

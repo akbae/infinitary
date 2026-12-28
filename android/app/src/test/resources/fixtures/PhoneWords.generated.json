@@ -175,7 +175,7 @@
   {"said":{"m":"accountsCustomApiEdit"},"words":"Edit"},
   {"said":{"m":"accountsCustomApiEditTitle","a":{"name":"‹name›"}},"words":"Edit ‹name›"},
   {"said":{"m":"accountsCustomApiEnterValue"},"words":"Enter the value"},
-  {"said":{"m":"accountsCustomApiException","a":{"host":"‹host›","who":"‹who›"}},"words":"Send ‹host› whatever DNS answers, except ‹who› itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way."},
+  {"said":{"m":"accountsCustomApiException","a":{"host":"‹host›","who":"‹who›"}},"words":"Make an exception for ‹host›: send it whatever DNS answers, except ‹who› itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way."},
   {"said":{"m":"accountsCustomApiExceptionLine"},"words":"Exception made for this address"},
   {"said":{"m":"accountsCustomApiExceptionTag"},"words":"Address exception"},
   {"said":{"m":"accountsCustomApiFetch"},"words":"Fetch from server"},

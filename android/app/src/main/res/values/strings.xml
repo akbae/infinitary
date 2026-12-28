@@ -178,7 +178,7 @@
     <string name="accountsCustomApiEdit">Edit</string>
     <string name="accountsCustomApiEditTitle">Edit %1$s</string>
     <string name="accountsCustomApiEnterValue">Enter the value</string>
-    <string name="accountsCustomApiException">Send %1$s whatever DNS answers, except %2$s itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.</string>
+    <string name="accountsCustomApiException">Make an exception for %1$s: send it whatever DNS answers, except %2$s itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.</string>
     <string name="accountsCustomApiExceptionLine">Exception made for this address</string>
     <string name="accountsCustomApiExceptionTag">Address exception</string>
     <string name="accountsCustomApiFetch">Fetch from server</string>

@@ -171,7 +171,7 @@
 "accountsCustomApiEdit" = "Edit";
 "accountsCustomApiEditTitle" = "Edit %1$@";
 "accountsCustomApiEnterValue" = "Enter the value";
-"accountsCustomApiException" = "Send %1$@ whatever DNS answers, except %2$@ itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.";
+"accountsCustomApiException" = "Make an exception for %1$@: send it whatever DNS answers, except %2$@ itself, link-local and cloud metadata addresses. Do this only if you know why DNS answers this way.";
 "accountsCustomApiExceptionLine" = "Exception made for this address";
 "accountsCustomApiExceptionTag" = "Address exception";
 "accountsCustomApiFetch" = "Fetch from server";
