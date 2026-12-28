@@ -103,10 +103,10 @@ export function startTerminalSteps({
         await workDevices.ask(computerId, TERMINAL_STEP_ORDER, [run]),
       );
     },
-    stop: async (computerId, runId) => {
-      if (computerId === TERMINAL_HOME_ID) stopUnattended(runId);
-      else await workDevices.ask(computerId, TERMINAL_STEP_STOP_ORDER, [runId]);
-    },
+    stop: async (computerId, runId) =>
+      computerId === TERMINAL_HOME_ID
+        ? stopUnattended(runId)
+        : (await workDevices.ask(computerId, TERMINAL_STEP_STOP_ORDER, [runId])) === true,
     tell,
   });
   supervisor.hostOps.setTerminalSteps(steps);

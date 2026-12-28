@@ -98,8 +98,8 @@ describe("a terminal step's card", () => {
       "defer",
       "failed",
       "confirm",
-      `${REQUIRED_ACTION_RUN_HERE}0`,
-      `${REQUIRED_ACTION_RUN_HERE}1`,
+      `${REQUIRED_ACTION_RUN_HERE}3-this-mac`,
+      `${REQUIRED_ACTION_RUN_HERE}3-dev-1`,
       REQUIRED_ACTION_TERMINAL,
     ]);
   });
@@ -121,7 +121,7 @@ describe("a terminal step's card", () => {
         computer: "dev-1",
       }),
     });
-    expect(body).toContain("A command that asks for input fails at once.");
+    expect(body).toContain("It cannot answer a terminal prompt");
   });
 
   it("draws Stop, and no Run it on, while a run with no terminal is out", () => {
@@ -137,11 +137,12 @@ describe("a terminal step's card", () => {
       "defer",
       "failed",
       "confirm",
-      REQUIRED_ACTION_STOP,
+      `${REQUIRED_ACTION_STOP}run-1`,
       REQUIRED_ACTION_TERMINAL,
     ]);
-    expect(out.actions.find((entry) => entry.id === REQUIRED_ACTION_STOP)?.effect).toMatchObject({
+    expect(out.actions.find((entry) => entry.id === "stop-run-run-1")?.effect).toMatchObject({
       op: TERMINAL_STOP_OP,
+      arg: expect.stringContaining('"runId":"run-1"'),
     });
   });
 
@@ -171,9 +172,13 @@ describe("a terminal step's card as each window and phone reads it", () => {
     [
       "a window on another computer",
       { reads: true, here: ["dev-9"], runs: true },
-      ["confirm", "run-it-on-0", "run-it-on-1"],
+      ["confirm", "run-it-on-3-this-mac", "run-it-on-3-dev-1"],
     ],
-    ["a phone", { reads: false, here: [], runs: true }, ["confirm", "run-it-on-0", "run-it-on-1"]],
+    [
+      "a phone",
+      { reads: false, here: [], runs: true },
+      ["confirm", "run-it-on-3-this-mac", "run-it-on-3-dev-1"],
+    ],
     [
       "a window from before Run it on a computer",
       { reads: true, here: ["dev-9"], runs: false },

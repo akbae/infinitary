@@ -171,6 +171,11 @@ export const TERMINAL_RUN_HERE_OP = "run-terminal-step-here" as const;
 export const TERMINAL_STOP_OP = "stop-terminal-step" as const;
 export const terminalStepRunPressSchema = terminalStepPressSchema.extend({ computer: computerId });
 export type TerminalStepRunPress = z.infer<typeof terminalStepRunPressSchema>;
+/** Stop names the very run its card showed, so a tap on an older card never ends a newer run. */
+export const terminalStepStopPressSchema = terminalStepPressSchema.extend({
+  runId: z.string().min(1).max(64),
+});
+export type TerminalStepStopPress = z.infer<typeof terminalStepStopPressSchema>;
 
 /** The order the home sends a computer that runs work to open a step there. */
 export const TERMINAL_STEP_ORDER = "inf:computer:terminal-step";

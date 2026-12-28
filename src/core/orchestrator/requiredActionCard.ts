@@ -10,6 +10,7 @@ import {
   TERMINAL_STOP_OP,
   type TerminalStepPress,
   type TerminalStepRunPress,
+  type TerminalStepStopPress,
 } from "@shared/terminalStep";
 import type { CardStore } from "../storage/cardStore";
 import { stepWaits } from "../tasks/stepWaits";
@@ -191,7 +192,7 @@ export function requiredActionCard(
       ...(terminal && action.opened?.unattended
         ? [
             {
-              id: REQUIRED_ACTION_STOP,
+              id: `${REQUIRED_ACTION_STOP}${action.opened.runId}`,
               label: m.cardRequiredActionTerminalStop(),
               variant: "secondary" as const,
               effect: {
@@ -201,7 +202,8 @@ export function requiredActionCard(
                   task: taskId,
                   generation: action.generation,
                   on: terminal.on,
-                } satisfies TerminalStepPress),
+                  runId: action.opened.runId,
+                } satisfies TerminalStepStopPress),
               },
             },
           ]
@@ -209,8 +211,8 @@ export function requiredActionCard(
       // Drawn only where Run in Terminal is not (`terminalStepFor`), and never the default, so
       // no swipe on a phone presses it.
       ...(terminal && !action.opened
-        ? terminal.on.map((computer, index) => ({
-            id: `${REQUIRED_ACTION_RUN_HERE}${index}`,
+        ? terminal.on.map((computer) => ({
+            id: `${REQUIRED_ACTION_RUN_HERE}${action.generation}-${computer}`,
             label: m.cardRequiredActionTerminalRunHere({ computer: name(computer) }),
             variant: "secondary" as const,
             effect: {
@@ -265,7 +267,7 @@ export const REQUIRED_ACTION_CREW_BROWSER = "crew-browser";
 export const REQUIRED_ACTION_TERMINAL = "run-in-terminal";
 /** The id's start of each Run it on a computer, followed by the computer's place in `terminal.on`. */
 export const REQUIRED_ACTION_RUN_HERE = "run-it-on-";
-export const REQUIRED_ACTION_STOP = "stop-run";
+export const REQUIRED_ACTION_STOP = "stop-run-";
 
 /** The step's terminal command: shared requirements of one step declare the same one. */
 export function terminalOf(action: CaptainAction | undefined): RequiredActionTerminal | undefined {

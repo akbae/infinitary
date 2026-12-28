@@ -98,6 +98,9 @@ async function open(command: string, on: string[]) {
 /** The step's own card, which the host draws for the task the step filed. */
 const stepCard = (taskId: string) => `card-fm-required-action-${taskId}`;
 
+const idOf = (actions: string[] | undefined, prefix: string) =>
+  actions?.find((id) => id.startsWith(prefix)) ?? "";
+
 const thread = (page: import("@playwright/test").Page, taskId: string) =>
   page.evaluate(
     async (id) => (await window.infinitary.cards.thread(id)).messages.map((line) => line.text),
@@ -252,15 +255,16 @@ test("a phone's Run it on the home's computer runs the step with no terminal and
   const { launched, page, card, row, phone, phoneCard, phoneActions } =
     await withPhone("printf 'switched\\n'");
   try {
-    await expect.poll(phoneActions).toContain("run-it-on-0");
+    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).not.toBe("");
+    const runId = idOf(await phoneActions(), "run-it-on-");
     expect(await phoneActions()).not.toContain("run-in-terminal");
-    const here = (await phoneCard())?.actions.find((action) => action.id === "run-it-on-0");
+    const here = (await phoneCard())?.actions.find((action) => action.id === runId);
     expect(here?.label).toMatch(/^Run it on .+/);
     expect(here?.default).not.toBe(true);
     // The window in front of the home keeps Run in Terminal and never draws Run it on.
     await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toBeVisible();
     await expect(card.getByRole("button", { name: /^Run it on/ })).toHaveCount(0);
-    await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]);
+    await phone.invoke("inf:cards:act", [stepCard(row.id), runId, "chrome"]);
     await expect
       .poll(() => thread(page, row.id))
       .toEqual(
@@ -288,12 +292,16 @@ test("a phone's Run it on the home's computer runs the step with no terminal and
 test("a command that prompts fails at once with no terminal, and the step is offered again", async () => {
   const { launched, page, row, phone, phoneActions } = await withPhone("read -r answer");
   try {
-    await expect.poll(phoneActions).toContain("run-it-on-0");
-    await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]);
+    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).not.toBe("");
+    await phone.invoke("inf:cards:act", [
+      stepCard(row.id),
+      idOf(await phoneActions(), "run-it-on-"),
+      "chrome",
+    ]);
     await expect
       .poll(() => thread(page, row.id))
       .toEqual(expect.arrayContaining([expect.stringMatching(/exited with status 1\.$/)]));
-    await expect.poll(phoneActions).toContain("run-it-on-0");
+    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).not.toBe("");
     const board = await page.evaluate(() => window.infinitary.tasks.board());
     expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
   } finally {
@@ -305,15 +313,17 @@ test("a command that prompts fails at once with no terminal, and the step is off
 test("Stop ends a run that is out, and a second run of the step is refused meanwhile", async () => {
   const { launched, page, row, phone, phoneActions } = await withPhone("sleep 60");
   try {
-    await expect.poll(phoneActions).toContain("run-it-on-0");
-    await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]);
+    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).not.toBe("");
+    const runId = idOf(await phoneActions(), "run-it-on-");
+    await phone.invoke("inf:cards:act", [stepCard(row.id), runId, "chrome"]);
     // The card comes back with Stop on it and no second Run it on.
-    await expect.poll(phoneActions).toContain("stop-run");
-    expect(await phoneActions()).not.toContain("run-it-on-0");
-    expect(
-      await phone.invoke("inf:cards:act", [stepCard(row.id), "run-it-on-0", "chrome"]),
-    ).toMatchObject({ refusal: expect.stringContaining("not offered") });
-    await phone.invoke("inf:cards:act", [stepCard(row.id), "stop-run", "chrome"]);
+    await expect.poll(async () => idOf(await phoneActions(), "stop-run-")).not.toBe("");
+    const stopId = idOf(await phoneActions(), "stop-run-");
+    expect(await phoneActions()).not.toContain(runId);
+    expect(await phone.invoke("inf:cards:act", [stepCard(row.id), runId, "chrome"])).toMatchObject({
+      refusal: expect.stringContaining("not offered"),
+    });
+    await phone.invoke("inf:cards:act", [stepCard(row.id), stopId, "chrome"]);
     await expect
       .poll(() => thread(page, row.id))
       .toEqual(
@@ -321,8 +331,12 @@ test("Stop ends a run that is out, and a second run of the step is refused meanw
           expect.stringMatching(/^You stopped the run on .+\. The step still waits\.$/),
         ]),
       );
-    await expect.poll(phoneActions).toContain("run-it-on-0");
-    expect(await phoneActions()).not.toContain("stop-run");
+    await expect.poll(async () => idOf(await phoneActions(), "run-it-on-")).toBe(runId);
+    expect(await phoneActions()).not.toContain(stopId);
+    // A tap on the old Stop reaches no later run.
+    expect(await phone.invoke("inf:cards:act", [stepCard(row.id), stopId, "chrome"])).toMatchObject(
+      { refusal: expect.stringContaining("not offered") },
+    );
     const board = await page.evaluate(() => window.infinitary.tasks.board());
     expect(board.tasks.find((task) => task.key === row.key)?.status).toBe("open");
   } finally {

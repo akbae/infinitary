@@ -51,6 +51,8 @@ function setup(options: {
   completion?: "terminal" | "manual";
   /** False for the command line, or a view the home does not know. */
   mayPress?: boolean;
+  /** What the computer says to Stop: "none" holds no such run, "fails" sends no reply. */
+  stopHeld?: "none" | "fails";
 }) {
   const step = action(options.on, options.completion);
   const said: string[] = [];
@@ -82,6 +84,8 @@ function setup(options: {
     mayPress: () => options.mayPress ?? true,
     stop: async (computer, runId) => {
       stops.push({ computer, runId });
+      if (options.stopHeld === "fails") throw new Error("no reply");
+      return options.stopHeld !== "none";
     },
     open: async (computer, run) => {
       opened.push({ computer, run });
@@ -99,7 +103,9 @@ function setup(options: {
     on: options.on,
     computer: options.on[options.on.length - 1],
   });
-  return { steps, host, step, press, here, said, offered, told, completed, opened, stops };
+  const stopOf = (runId: string | undefined) =>
+    JSON.stringify({ task: "task-1", generation: 2, on: options.on, runId });
+  return { steps, host, step, press, here, stopOf, said, offered, told, completed, opened, stops };
 }
 
 describe("Run in Terminal", () => {
@@ -365,7 +371,7 @@ describe("Run it on a computer", () => {
     };
     expect(f.steps.checkHere(f.here, "task-1")).toBeUndefined();
     const started = f.steps.startHere(f.here);
-    const stop = f.press;
+    const stop = f.stopOf(f.opened[0]?.run.runId);
     expect(f.steps.checkStop(stop, "task-1")).toBeUndefined();
     await f.steps.stop(stop);
     expect(f.stops).toEqual([{ computer: "dev-1", runId: f.opened[0]?.run.runId }]);
@@ -379,6 +385,58 @@ describe("Run it on a computer", () => {
 
   it("refuses Stop when no run with no terminal is out", () => {
     const f = setup({ on: ["dev-1"], front: [] });
-    expect(f.steps.checkStop(f.press, "task-1")).toEqual({ refused: "changed" });
+    expect(f.steps.checkStop(f.stopOf("run-1"), "task-1")).toEqual({ refused: "changed" });
+  });
+
+  it("refuses a Stop meant for another run than the one out", () => {
+    const f = setup({ on: ["dev-1"], front: [], result: "out" });
+    f.steps.checkHere(f.here, "task-1");
+    void f.steps.startHere(f.here);
+    expect(f.steps.checkStop(f.stopOf("older-run"), "task-1")).toEqual({ refused: "changed" });
+  });
+
+  it("keeps a run whose Stop the computer did not confirm, and says so", async () => {
+    let finish: (result: TerminalStepResult) => void = () => {};
+    const f = setup({ on: ["dev-1"], front: [], stopHeld: "fails" });
+    f.host.open = () => new Promise((resolve) => (finish = resolve));
+    f.steps.checkHere(f.here, "task-1");
+    void f.steps.startHere(f.here);
+    await f.steps.stop(f.stopOf(f.step.opened?.runId));
+    expect(f.said.at(-1)).toBe(
+      "The result did not come back from Build box, so the step still waits.",
+    );
+    expect(f.step.opened).toBeDefined();
+    expect(f.steps.checkHere(f.here, "task-1")?.refused).toBe("words");
+    finish({ status: "ran", exit: 0, output: "" });
+  });
+
+  it("keeps a run whose result never came back, so no second run starts beside it", async () => {
+    const f = setup({ on: ["dev-1"], front: [], result: { status: "unknown" } });
+    f.steps.checkHere(f.here, "task-1");
+    await f.steps.startHere(f.here);
+    expect(f.step.opened).toMatchObject({ unattended: true });
+    expect(f.steps.checkHere(f.here, "task-1")?.refused).toBe("words");
+    expect(f.offered).toHaveLength(2);
+  });
+
+  it("lets Stop end a kept run after a restart, and offers the step again", async () => {
+    const f = setup({ on: ["dev-1"], front: [] });
+    f.step.opened = { runId: "run-9", computer: "dev-1", unattended: true };
+    f.steps.lost("task-1");
+    expect(f.step.opened).toBeDefined();
+    expect(f.steps.checkStop(f.stopOf("run-9"), "task-1")).toBeUndefined();
+    await f.steps.stop(f.stopOf("run-9"));
+    expect(f.stops).toEqual([{ computer: "dev-1", runId: "run-9" }]);
+    expect(f.said.at(-1)).toBe("You stopped the run on Build box. The step still waits.");
+    expect(f.step.opened).toBeUndefined();
+  });
+
+  it("offers the step again when the computer holds no run to stop", async () => {
+    const f = setup({ on: ["dev-1"], front: [], stopHeld: "none" });
+    f.step.opened = { runId: "run-9", computer: "dev-1", unattended: true };
+    f.steps.lost("task-1");
+    await f.steps.stop(f.stopOf("run-9"));
+    expect(f.step.opened).toBeUndefined();
+    expect(f.said.at(-1)).toContain("did not come back");
   });
 });

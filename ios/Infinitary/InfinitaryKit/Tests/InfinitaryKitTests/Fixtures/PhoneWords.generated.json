@@ -1014,7 +1014,7 @@
   {"said":{"m":"cardRequiredActionTerminalRanHere","a":{"computer":"‹computer›","exit":"‹exit›"}},"words":"It ran on ‹computer› at your press, with no terminal, and exited with status ‹exit›."},
   {"said":{"m":"cardRequiredActionTerminalRun"},"words":"Run in Terminal"},
   {"said":{"m":"cardRequiredActionTerminalRunHere","a":{"computer":"‹computer›"}},"words":"Run it on ‹computer›"},
-  {"said":{"m":"cardRequiredActionTerminalRunHereNote"},"words":"A Run it button starts the command at once, with no terminal and no Return from you. A command that asks for input fails at once."},
+  {"said":{"m":"cardRequiredActionTerminalRunHereNote"},"words":"A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer's own screen stays out of reach."},
   {"said":{"m":"cardRequiredActionTerminalRunning","a":{"computer":"‹computer›"}},"words":"Running on ‹computer› at your press, with no terminal. Stop ends it."},
   {"said":{"m":"cardRequiredActionTerminalRunningNote"},"words":"The command runs with no terminal. Stop ends it."},
   {"said":{"m":"cardRequiredActionTerminalStop"},"words":"Stop"},

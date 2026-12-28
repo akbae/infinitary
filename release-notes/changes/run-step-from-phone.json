@@ -5,9 +5,9 @@
       "kind": "feature",
       "area": "cards",
       "title": "Run a terminal step from your phone or another computer",
-      "body": "A step that gives you a command to run now has a Run it on button wherever Run in Terminal is not shown, such as your iPhone or a window on another computer. It runs the command on that computer at once, with no terminal and no Return from you, and the step completes when the command exits with status 0. A command that asks for input fails at once. Stop ends a run that is still going.",
+      "body": "A step that gives you a command to run now has a Run it on button wherever Run in Terminal is not shown, such as your iPhone or a window on another computer. It runs the command on that computer at once, with no terminal and no Return from you, and the step completes when the command exits with status 0. It cannot answer a terminal prompt, and a prompt on the computer's own screen stays out of reach. Stop ends a run that is still going.",
       "noPicture": "The button shows only on a phone or another computer's window, which this change's checks drive without a picture.",
-      "noDocsSite": "No docs site page describes terminal steps yet; the repository's required-actions page holds the behavior.",
+      "docsSite": ["cards-and-decisions"],
       "provenance": { "origin": "change" }
     }
   ],

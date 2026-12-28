@@ -7,6 +7,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
+import { endWindowsTree } from "../tasks/windowsTree";
 import { withoutModulePath } from "../storage/ownerOnly";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
@@ -115,6 +116,8 @@ export type OpenerOptions = {
   /** How long a run may wait for the person before its outcome is unknown. */
   waitMs?: number;
   signal?: AbortSignal;
+  /** Whether the program that runs the wrapper has ended, for one with no terminal. */
+  exited?: () => boolean;
 };
 
 const DAY_MS = 86_400_000;
@@ -185,13 +188,16 @@ export async function runUnattended(
 ): Promise<TerminalStepResult> {
   const windows = options.platform === "win32";
   const env = windows ? withoutModulePath(personEnv()) : personEnv();
-  const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
   const stop = new AbortController();
+  // Registered before any setup, so a Stop that comes first still ends the run.
   unattended.set(run.runId, stop);
+  const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
   let child: ChildProcess | undefined;
+  let exited = false;
   try {
     await chmod(dir, 0o700);
     const file = await writeWrapper(dir, run, options.platform);
+    if (stop.signal.aborted) return { status: "unknown" };
     child = windows
       ? spawn(
           onPath(env)("powershell.exe") ?? "powershell.exe",
@@ -208,7 +214,15 @@ export async function runUnattended(
     started.stdin?.on("error", () => undefined);
     started.stdin?.end("\n");
     started.once("error", () => stop.abort());
-    return await waitForResult(dir, { ...options, signal: stop.signal });
+    // A wrapper that ends before it writes its pid would otherwise look active until the deadline.
+    started.once("exit", () => {
+      exited = true;
+    });
+    return await waitForResult(dir, {
+      ...options,
+      signal: stop.signal,
+      exited: () => exited,
+    });
   } finally {
     unattended.delete(run.runId);
     // Only a stop ends the group: a command that left something running on purpose keeps it.
@@ -232,9 +246,14 @@ async function endGroup(pid: number, windows: boolean): Promise<void> {
       return false;
     }
   };
+  // Windows has no group to signal: its tree ends by force from the wrapper's pid down.
+  const end = (signal: NodeJS.Signals) => {
+    if (windows) endWindowsTree(pid, () => process.kill(pid));
+    else process.kill(target, signal);
+  };
   for (let waited = 0; alive() && waited <= 3_000; waited += 20) {
-    if (waited === 0) process.kill(target, "SIGTERM");
-    else if (waited === 1_000) process.kill(target, "SIGKILL");
+    if (waited === 0) end("SIGTERM");
+    else if (waited === 1_000) end("SIGKILL");
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
 }
@@ -281,7 +300,7 @@ async function waitForResult(dir: string, options: OpenerOptions): Promise<Termi
   while (Date.now() < deadline && !options.signal?.aborted) {
     const result = await readResult(dir);
     if (result) return result;
-    if (await ended(dir)) {
+    if ((await ended(dir)) || options.exited?.()) {
       // The wrapper may have written its word just before it ended.
       const late = await readResult(dir);
       if (late) return late;

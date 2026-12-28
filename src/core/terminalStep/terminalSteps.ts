@@ -8,6 +8,8 @@ import {
   type TerminalStepRunPress,
   terminalStepPressSchema,
   terminalStepRunPressSchema,
+  type TerminalStepStopPress,
+  terminalStepStopPressSchema,
 } from "@shared/terminalStep";
 import type { TypedWake } from "../orchestrator/wakes";
 
@@ -51,8 +53,8 @@ export type TerminalStepsHost = {
   mayPress: () => boolean;
   /** Opens the step on the home, or sends the order to a computer that runs work. */
   open: (computerId: string, run: TerminalStepRun) => Promise<TerminalStepResult>;
-  /** Ends a run with no terminal on the home, or sends the order to the computer that holds it. */
-  stop: (computerId: string, runId: string) => Promise<void>;
+  /** Ends a run with no terminal on the home, or sends the order to the computer that holds it; false when that computer holds no such run. */
+  stop: (computerId: string, runId: string) => Promise<boolean>;
   /** Tells the first mate a run that did not complete the step. */
   tell: (wake: TypedWake) => void;
 };
@@ -183,19 +185,61 @@ export class TerminalSteps {
       ...(terminal.folder ? { folder: terminal.folder } : {}),
       ...(terminal.version ? { version: terminal.version } : {}),
     };
-    const computer = this.name(computerId);
-    this.running.set(press.task, { computer: computerId, unattended: false });
-    this.host.opened(press.task, { runId: run.runId, computer: computerId });
-    this.host.say(action.cardId, m.cardRequiredActionTerminalOpened({ computer }));
+    this.host.say(
+      action.cardId,
+      m.cardRequiredActionTerminalOpened({ computer: this.name(computerId) }),
+    );
+    await this.launch(press.task, action, run, computerId);
+  }
+
+  /**
+   * The one start both buttons share: records the run as out, opens it and
+   * hears its end. A run with no terminal that comes back unknown is still
+   * the captain's to end: its card stays up with Stop and no second run.
+   */
+  private async launch(
+    taskId: string,
+    action: CaptainAction,
+    run: TerminalStepRun,
+    computerId: string,
+  ): Promise<void> {
+    const unattended = run.unattended === true;
+    this.running.set(taskId, { computer: computerId, runId: run.runId, unattended });
+    this.host.opened(taskId, {
+      runId: run.runId,
+      computer: computerId,
+      ...(unattended ? { unattended: true } : {}),
+    });
+    if (unattended) {
+      this.host.say(
+        action.cardId,
+        m.cardRequiredActionTerminalRunning({ computer: this.name(computerId) }),
+      );
+      // The card the press closed comes back with Stop on it while the run is out.
+      this.host.offerAgain(taskId);
+    }
     let result: TerminalStepResult;
     try {
       result = await this.host.open(computerId, run);
     } catch {
       result = { status: "unknown" };
     } finally {
-      this.running.delete(press.task);
+      this.running.delete(taskId);
     }
-    this.heard(press.task, action, run, computerId, result);
+    if (unattended && result.status === "unknown" && !this.stopped.has(run.runId)) {
+      this.unresolved(taskId, action, computerId);
+      return;
+    }
+    this.heard(taskId, action, run, computerId, result);
+  }
+
+  /** A run with no terminal whose end nobody saw: it stays on the step until Stop reaches its computer. */
+  private unresolved(taskId: string, action: CaptainAction, computerId: string): void {
+    this.host.say(
+      action.cardId,
+      m.cardRequiredActionTerminalUnknown({ computer: this.name(computerId) }),
+    );
+    this.host.offerAgain(taskId);
   }
 
   /**
@@ -250,54 +294,82 @@ export class TerminalSteps {
       ...(terminal.version ? { version: terminal.version } : {}),
       unattended: true,
     };
-    this.running.set(press.task, { computer: computerId, runId: run.runId, unattended: true });
-    this.host.opened(press.task, { runId: run.runId, computer: computerId, unattended: true });
-    this.host.say(
-      action.cardId,
-      m.cardRequiredActionTerminalRunning({ computer: this.name(computerId) }),
-    );
-    // The card the press closed comes back with Stop on it while the run is out.
-    this.host.offerAgain(press.task);
-    let result: TerminalStepResult;
-    try {
-      result = await this.host.open(computerId, run);
-    } catch {
-      result = { status: "unknown" };
-    } finally {
-      this.running.delete(press.task);
-    }
-    this.heard(press.task, action, run, computerId, result);
+    await this.launch(press.task, action, run, computerId);
   }
 
-  /** Refuses a Stop that is not for the run with no terminal the card shows. */
+  private stopPress(arg: string | undefined): TerminalStepStopPress | undefined {
+    try {
+      const parsed = terminalStepStopPressSchema.safeParse(JSON.parse(arg ?? ""));
+      return parsed.success ? parsed.data : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  /** Refuses a Stop that is not for the very run with no terminal the card shows. */
   checkStop(
     arg: string | undefined,
     cardTaskId: string | undefined,
   ): TerminalStepRefusal | undefined {
-    const press = this.press(arg);
-    if (!press || !this.shown(press, cardTaskId)) return { refused: "changed" };
+    const press = this.stopPress(arg);
+    const shown = press && this.shown(press, cardTaskId);
+    if (!press || !shown || shown.action.opened?.runId !== press.runId)
+      return { refused: "changed" };
+    if (!shown.action.opened.unattended) return { refused: "changed" };
     if (!this.host.mayPress())
       return { refused: "words", words: m.cardRequiredActionTerminalWho() };
-    return this.running.get(press.task)?.unattended ? undefined : { refused: "changed" };
+    return undefined;
   }
 
-  /** Ends the run with no terminal; its end then reaches the thread as the captain's own. */
+  /**
+   * Ends the run with no terminal. The thread says it stopped only once the
+   * run's end is heard; a computer that cannot confirm leaves the run on the
+   * step, and a computer that holds no such run lets the step be offered again.
+   */
   async stop(arg: string | undefined): Promise<void> {
-    const press = this.press(arg);
-    const open = press && this.running.get(press.task);
-    if (!press || !open?.unattended || !open.runId) return;
-    this.stopped.add(open.runId);
-    await this.host.stop(open.computer, open.runId).catch(() => undefined);
+    const press = this.stopPress(arg);
+    const action = press && this.host.task(press.task)?.action;
+    const open = action?.opened;
+    if (!press || !action || !open?.unattended || open.runId !== press.runId) return;
+    const waiting = this.running.has(press.task);
+    // A run this app still waits on ends through its own wait, as the captain's own.
+    if (waiting) this.stopped.add(open.runId);
+    const held = await this.host.stop(open.computer, open.runId).catch(() => undefined);
+    if (waiting) {
+      if (held !== true) {
+        this.stopped.delete(open.runId);
+        this.host.say(
+          action.cardId,
+          m.cardRequiredActionTerminalUnknown({ computer: this.name(open.computer) }),
+        );
+      }
+      return;
+    }
+    // No wait is left: the app restarted or lost the computer's reply.
+    if (held === true) this.stopped.add(open.runId);
+    this.heard(
+      press.task,
+      action,
+      { runId: open.runId, generation: action.generation, unattended: true },
+      open.computer,
+      { status: "unknown" },
+    );
   }
 
   /**
    * A run a start found still out: the app that waited for it is gone, so its
-   * result can no longer arrive, and the step is offered again as unknown.
+   * result can no longer arrive. A step opened in a terminal is offered again
+   * as unknown; one with no terminal stays out until Stop reaches it, so a
+   * second run never starts beside one that may still be alive.
    */
   lost(taskId: string): void {
     const action = this.host.task(taskId)?.action;
     if (!action?.opened) return;
     const { runId, computer, unattended } = action.opened;
+    if (unattended) {
+      this.unresolved(taskId, action, computer);
+      return;
+    }
     this.heard(taskId, action, { runId, generation: action.generation, unattended }, computer, {
       status: "unknown",
     });

@@ -39911,6 +39911,210 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Run in Terminal`;
   }
+<<<<<<< HEAD
+=======
+  function cardRequiredActionTerminalRunHere(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّله على ${computer}`;
+      case "de":
+        return `Auf ${computer} ausführen`;
+      case "es":
+        return `Ejecutar en ${computer}`;
+      case "fr":
+        return `Exécuter sur ${computer}`;
+      case "ja":
+        return `${computer} で実行`;
+      case "ko":
+        return `${computer}에서 실행`;
+      case "pl":
+        return `Uruchom na ${computer}`;
+      case "pt-BR":
+        return `Executar em ${computer}`;
+      case "ru":
+        return `Выполнить на ${computer}`;
+      case "vi":
+        return `Chạy trên ${computer}`;
+      case "zh-Hans":
+        return `在 ${computer} 上运行`;
+      case "zh-Hant":
+        return `在 ${computer} 上執行`;
+      case "en-XA":
+        return `[Ŕûñ îţ öñ ${computer} ~~~~]`;
+      case "ar-XB":
+        return `‮Run it on ‬${computer}`;
+    }
+    return `Run it on ${computer}`;
+  }
+  function cardRequiredActionTerminalRunHereNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا.`;
+      case "de":
+        return `Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl.`;
+      case "es":
+        return `Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante.`;
+      case "fr":
+        return `Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt.`;
+      case "ja":
+        return `「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。`;
+      case "ko":
+        return `실행 버튼을 누르면 터미널도 Return도 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요.`;
+      case "pl":
+        return `Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem.`;
+      case "pt-BR":
+        return `Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora.`;
+      case "ru":
+        return `Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой.`;
+      case "vi":
+        return `Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay.`;
+      case "zh-Hans":
+        return `“运行”按钮会立即启动命令，没有终端，也不需要你按 Return 键。需要输入的命令会立即失败。`;
+      case "zh-Hant":
+        return `「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。`;
+      case "en-XA":
+        return `[Å Ŕûñ îţ ƀûţţöñ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţ çáññöţ áñšŵéŕ á ţéŕɱîñáļ þŕöɱþţ, šö á çöɱɱáñð ţĥáţ ŕéáðš îñþûţ éñðš ŵĥéñ ñöñé çöɱéš. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer's own screen stays out of reach.‬`;
+    }
+    return `A Run it button starts the command at once, with no terminal and no Return from you. It cannot answer a terminal prompt, so a command that reads input ends when none comes. A prompt on the computer's own screen stays out of reach.`;
+  }
+  function cardRequiredActionTerminalRunning(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل على ${computer} عند ضغطتك، دون طرفية. «إيقاف» ينهيه.`;
+      case "de":
+        return `Läuft auf ${computer} auf deinen Druck hin, ohne Terminal. „Stopp“ beendet ihn.`;
+      case "es":
+        return `Se ejecuta en ${computer} al pulsar tú, sin terminal. Detener lo termina.`;
+      case "fr":
+        return `S’exécute sur ${computer} à votre demande, sans terminal. Arrêter y met fin.`;
+      case "ja":
+        return `${computer} であなたの操作で、ターミナルなしで実行中です。「停止」で終了できます。`;
+      case "ko":
+        return `${computer}에서 터미널 없이 실행 중이에요. 중지를 누르면 끝나요.`;
+      case "pl":
+        return `Uruchomione na komputerze ${computer} po twoim naciśnięciu, bez terminala. „Zatrzymaj” je kończy.`;
+      case "pt-BR":
+        return `Executando em ${computer} quando você tocou, sem terminal. Parar o encerra.`;
+      case "ru":
+        return `Выполняется на компьютере ${computer} по вашему нажатию, без терминала. «Остановить» завершает её.`;
+      case "vi":
+        return `Đang chạy trên ${computer} khi bạn nhấn, không có terminal. Dừng sẽ kết thúc lệnh.`;
+      case "zh-Hans":
+        return `正在 ${computer} 上按你的操作运行，没有终端。按“停止”可结束。`;
+      case "zh-Hant":
+        return `正在 ${computer} 上依你的操作執行，沒有終端機。按「停止」可結束。`;
+      case "en-XA":
+        return `[Ŕûññîñĝ öñ ${computer} áţ ýöûŕ þŕéšš, ŵîţĥ ñö ţéŕɱîñáļ. Šţöþ éñðš îţ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Running on ‬${computer}‮ at your press, with no terminal. Stop ends it.‬`;
+    }
+    return `Running on ${computer} at your press, with no terminal. Stop ends it.`;
+  }
+  function cardRequiredActionTerminalRunningNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل الأمر دون طرفية. «إيقاف» ينهيه.`;
+      case "de":
+        return `Der Befehl läuft ohne Terminal. „Stopp“ beendet ihn.`;
+      case "es":
+        return `El comando se ejecuta sin terminal. Detener lo termina.`;
+      case "fr":
+        return `La commande s’exécute sans terminal. Arrêter y met fin.`;
+      case "ja":
+        return `コマンドはターミナルなしで実行されています。「停止」で終了できます。`;
+      case "ko":
+        return `명령이 터미널 없이 실행 중이에요. 중지를 누르면 끝나요.`;
+      case "pl":
+        return `Polecenie działa bez terminala. „Zatrzymaj” je kończy.`;
+      case "pt-BR":
+        return `O comando roda sem terminal. Parar o encerra.`;
+      case "ru":
+        return `Команда выполняется без терминала. «Остановить» завершает её.`;
+      case "vi":
+        return `Lệnh chạy không có terminal. Dừng sẽ kết thúc lệnh.`;
+      case "zh-Hans":
+        return `命令正在没有终端的情况下运行。按“停止”可结束。`;
+      case "zh-Hant":
+        return `指令正在沒有終端機的情況下執行。按「停止」可結束。`;
+      case "en-XA":
+        return `[Ţĥé çöɱɱáñð ŕûñš ŵîţĥ ñö ţéŕɱîñáļ. Šţöþ éñðš îţ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The command runs with no terminal. Stop ends it.‬`;
+    }
+    return `The command runs with no terminal. Stop ends it.`;
+  }
+  function cardRequiredActionTerminalStop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف`;
+      case "de":
+        return `Stopp`;
+      case "es":
+        return `Detener`;
+      case "fr":
+        return `Arrêter`;
+      case "ja":
+        return `停止`;
+      case "ko":
+        return `중지`;
+      case "pl":
+        return `Zatrzymaj`;
+      case "pt-BR":
+        return `Parar`;
+      case "ru":
+        return `Остановить`;
+      case "vi":
+        return `Dừng`;
+      case "zh-Hans":
+        return `停止`;
+      case "zh-Hant":
+        return `停止`;
+      case "en-XA":
+        return `[Šţöþ ~~]`;
+      case "ar-XB":
+        return `‮Stop‬`;
+    }
+    return `Stop`;
+  }
+  function cardRequiredActionTerminalStopped(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقفت التشغيل على ${computer}. ما زالت الخطوة بانتظارك.`;
+      case "de":
+        return `Du hast den Lauf auf ${computer} gestoppt. Der Schritt wartet weiter.`;
+      case "es":
+        return `Detuviste la ejecución en ${computer}. El paso sigue esperando.`;
+      case "fr":
+        return `Vous avez arrêté l’exécution sur ${computer}. L’étape attend toujours.`;
+      case "ja":
+        return `${computer} での実行を停止しました。ステップはまだ待機中です。`;
+      case "ko":
+        return `${computer}에서의 실행을 중지했어요. 단계는 계속 기다려요.`;
+      case "pl":
+        return `Zatrzymano uruchomienie na komputerze ${computer}. Krok nadal czeka.`;
+      case "pt-BR":
+        return `Você parou a execução em ${computer}. A etapa continua esperando.`;
+      case "ru":
+        return `Вы остановили выполнение на компьютере ${computer}. Шаг по-прежнему ждёт.`;
+      case "vi":
+        return `Bạn đã dừng lần chạy trên ${computer}. Bước vẫn đang chờ.`;
+      case "zh-Hans":
+        return `你已停止 ${computer} 上的运行。此步骤仍在等待。`;
+      case "zh-Hant":
+        return `你已停止 ${computer} 上的執行。此步驟仍在等待。`;
+      case "en-XA":
+        return `[Ýöû šţöþþéð ţĥé ŕûñ öñ ${computer}. Ţĥé šţéþ šţîļļ ŵáîţš. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You stopped the run on ‬${computer}‮. The step still waits.‬`;
+    }
+    return `You stopped the run on ${computer}. The step still waits.`;
+  }
+>>>>>>> 2128e3132 (Bind Run it on and Stop to their offer and run, and confirm Stop before saying so)
   function cardRequiredActionTerminalUnknown(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -267613,6 +267817,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The computers the button may show on, so each window can drop it elsewhere. */
     on: array(computerId).min(1)
   });
+<<<<<<< HEAD
+=======
+  const TERMINAL_RUN_HERE_OP = "run-terminal-step-here";
+  const TERMINAL_STOP_OP = "stop-terminal-step";
+  terminalStepPressSchema.extend({ computer: computerId });
+  terminalStepPressSchema.extend({
+    runId: string().min(1).max(64)
+  });
+>>>>>>> 2128e3132 (Bind Run it on and Stop to their offer and run, and confirm Stop before saying so)
   const TERMINAL_STEP_ORDER = "inf:computer:terminal-step";
   const terminalStepRunSchema = object({
     runId: string().min(1).max(64),

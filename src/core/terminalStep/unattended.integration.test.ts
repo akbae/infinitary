@@ -39,6 +39,17 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     });
   });
 
+  it("ends a run stopped during its setup before anything starts", async () => {
+    const marker = `${scratchDir("infinitary-unattended-")}/ran`;
+    const step = run(`touch ${marker}`);
+    const result = runUnattended(step, options);
+    expect(stopUnattended(step.runId)).toBe(true);
+    expect(await result).toEqual({ status: "unknown" });
+    const { existsSync } = await import("node:fs");
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(existsSync(marker)).toBe(false);
+  });
+
   it("ends the command, group and all, when it is stopped", async () => {
     const marker = `${scratchDir("infinitary-unattended-")}/pid`;
     const step = run(`sh -c 'echo $$ > ${marker}; sleep 30'`);

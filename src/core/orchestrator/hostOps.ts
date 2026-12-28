@@ -258,7 +258,7 @@ export class HostOps {
         ? chosen.id === REQUIRED_ACTION_TERMINAL
         : op === TERMINAL_RUN_HERE_OP
           ? chosen.id.startsWith(REQUIRED_ACTION_RUN_HERE)
-          : op === TERMINAL_STOP_OP && chosen.id === REQUIRED_ACTION_STOP;
+          : op === TERMINAL_STOP_OP && chosen.id.startsWith(REQUIRED_ACTION_STOP);
     if (op !== TERMINAL_STEP_OP && op !== TERMINAL_RUN_HERE_OP && op !== TERMINAL_STOP_OP) return;
     if (source !== "chrome" || !own) throw new CardChoiceUnavailableError("undeclared");
     const steps = this.terminalSteps;
