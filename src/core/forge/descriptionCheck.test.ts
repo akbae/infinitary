@@ -104,6 +104,23 @@ describe("a description's prose and body limits", () => {
     expect(said).toContain("840 characters outside");
   });
 
+  // INFI-61, the ask that a description is refused only for its own words: the before and
+  // after table the app draws from a story's views is a table, and the sentence after it counts.
+  it("reads the picture table between <table> and </table> as no prose", () => {
+    const picture = (file: string, alt: string) =>
+      `<a href="/uploads/${file}"><img src="/uploads/${file}" alt="${alt}" width="320"></a>`;
+    const table = [
+      '<table><tr><th>Before</th><th>After</th></tr><tr><td width="50%">',
+      picture("000000000001aaaaaaaaaaaaaaaaaaaa/picture.png", "The filter cleared by a reload"),
+      '</td><td width="50%">',
+      picture("000000000002aaaaaaaaaaaaaaaaaaaa/picture.png", "The filter kept by a reload"),
+      "</td></tr></table>",
+    ].join("\n\n");
+    const body = `### Settings\n\n${table}\n\nThe filter stays after a reload.`;
+    expect(refusal({ prose: 32 }, body)).toBe("");
+    expect(refusal({ prose: 31 }, body)).toContain("32 characters of prose");
+  });
+
   it("reads a line that is one link as no prose, and a sentence holding a link as prose", () => {
     expect(refusal({ prose: 1 }, "![A chart](https://example.com/chart.png)")).toBe("");
     expect(refusal({ prose: 1 }, "* [![Build](https://example.com/b.svg)")).toBe("");

@@ -71,6 +71,15 @@ describe.each(["github", "gitlab"] as const)("publishing a runbook's description
     expect(fits.at.change?.body).toBe(HOUSE_BODY);
   });
 
+  // INFI-61, the ask that a description is refused only for its own words: the picture table
+  // drawn from the story's views costs none of the 63 characters the template's sentence holds.
+  it("counts no prose for the picture table it draws from the story's views", async () => {
+    const { at } = await published(`${HOUSE}\n\n{{{pictures}}}`, { prose: 63 });
+    await at.prepare();
+    await at.publish();
+    expect(at.change?.body).toContain("<table><tr><th>Before</th><th>After</th></tr>");
+  });
+
   it("holds a later story to its project text standing once, which an around edit puts there", async () => {
     const { at } = await published(HOUSE, { projectText: {} });
     await at.prepare();

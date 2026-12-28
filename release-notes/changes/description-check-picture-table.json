@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "description-check-picture-table",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A description's pictures no longer count against its prose limit",
+      "body": "When a runbook limits the prose of your pull request descriptions, the table of before and after pictures the app adds is no longer counted as prose. A description with several pictures is now refused only when its own words are too long.",
+      "noPicture": "The check runs before the description reaches the host; no screen of the app changes.",
+      "noDocsSite": "No docs site page covers writing runbooks; the repository's runbook notes say what the prose limit counts.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

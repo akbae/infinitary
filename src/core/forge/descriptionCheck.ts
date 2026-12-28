@@ -22,17 +22,19 @@ function bareLink(line: string): boolean {
   return end > close + 2 && line.slice(end + 1).trim() === "";
 }
 
-/** The lines counted as prose: code, folds, table rows, headings and bare links are not. */
+/** The lines counted as prose: code, folds, tables, headings and bare links are not. */
 function proseLines(text: string): string[] {
   const prose: string[] = [];
   let fence = false;
   let fold = false;
+  let table = false;
   for (const raw of text.split("\n")) {
     const line = raw.trim();
     if (line.startsWith(FENCE)) fence = !fence;
     else if (fence) continue;
     else if (/^<details/i.test(line)) fold = true;
     else if (/^<\/details/i.test(line)) fold = false;
+    else if (table || /^<table/i.test(line)) table = !/<\/table>/i.test(line);
     else if (!fold && line && !/^[|#]/.test(line) && !bareLink(line)) prose.push(line);
   }
   return prose;

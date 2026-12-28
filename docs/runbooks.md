@@ -180,6 +180,7 @@ A description that fails sends nothing, before any picture is uploaded, and the 
 An accepted repair republishes approved words, so it is not checked.
 The limits `prose` and `body` count characters outside the story's project text.
 Prose is every line that is not code, inside a fold, a table row, a heading or one link alone; `body` is all of it.
+A table is a Markdown row or every line from one that starts with `<table` to one that holds `</table>`, so the before and after pictures the app draws from a story's views cost no prose.
 `projectText` asks that the story's project text stands in the description exactly once, so a later story whose project text changed publishes only with the `around` edit that replaces the earlier text.
 Its `marks` are passages that text holds, each of which must stand as often in the description as in the project text, which finds an earlier project text left behind by an edit that replaced only part of it.
 `blocks` names up to four generated blocks, each between a `start` and an `end` marker line.
