@@ -144,6 +144,7 @@ export const settingsActs = {
     line: "Turn Update by itself when no work is running on or off, on the captain's typed words.",
     toRequest: (v) => [v.on],
     readValue: (current) => ({ on: (current as UpdateStatus).selfUpdate === true }),
+    // i18n-exempt: an operation's saved title, written in English like every catalog line's done
     done: (v) => `update by itself is ${v.on ? "on" : "off"}`,
   },
   "models-check": {
