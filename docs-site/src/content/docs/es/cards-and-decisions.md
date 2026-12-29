@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "688d6d113b32e9b1"
+    "4c890d5b1a7051f9"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones
@@ -338,6 +338,7 @@ Tu terminal vuelve a mostrar el comando y solo lo ejecuta cuando pulsas Return; 
 Cómo terminó vuelve al hilo de la tarjeta con el final de su salida, y un paso que se completa cuando su comando tiene éxito se completa solo.
 En una ventana de otro ordenador, o en el teléfono, **Ejecutar en** un ordenador que nombra el paso ejecuta allí el comando con su pulsación, sin terminal y sin que pulse Retorno; el paso se completa cuando el comando termina con estado 0.
 La entrada de terminal de la ejecución termina de inmediato, así que no puede responder a una pregunta, y una pregunta en la pantalla de ese ordenador queda fuera de su alcance.
+La única pregunta que puede responder es la de `sudo` en el ordenador que guarda tu hogar de Infinitary: la primera vez que `sudo` pregunta, Infinitary pide una sola vez tu contraseña de administrador y la guarda en Secretos, luego muestra el comando exacto en una tarjeta de Secretos, y tu aprobación da a `sudo` la contraseña solo para esa ejecución.
 Mientras una ejecución sigue en curso, **Detener** la termina; un segundo **Ejecutar en** espera a que acabe.
 Si ejecutaste el comando por tu cuenta, elige **Lo ejecuté por mi cuenta** en la tarjeta, en cualquier ventana o en tu teléfono, y el paso se completa con tu palabra.
 Cuando un tripulante necesita un paso así antes de que se apruebe nada, como un informe del disco que solo un administrador puede ejecutar, la propia tarjeta del paso aparece enseguida, y la tarjeta del tripulante dice que ya está a la vista.

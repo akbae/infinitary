@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "Elle s’est exécutée sur %1$@ à votre demande, sans terminal, et s’est terminée avec le statut %2$@.";
 "cardRequiredActionTerminalRun" = "Exécuter dans Terminal";
 "cardRequiredActionTerminalRunHere" = "Exécuter sur %1$@";
-"cardRequiredActionTerminalRunHereNote" = "Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt.";
+"cardRequiredActionTerminalRunHereNote" = "Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt. La seule exception est sudo : avec votre accord, Secrets lui donne votre mot de passe administrateur pour cette exécution.";
 "cardRequiredActionTerminalRunning" = "S’exécute sur %1$@ à votre demande, sans terminal. Arrêter y met fin.";
 "cardRequiredActionTerminalRunningNote" = "La commande s’exécute sans terminal. Arrêter y met fin.";
 "cardRequiredActionTerminalStop" = "Arrêter";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "Sur %1$@";
 "secretsRowsOnce" = "Chaque exécution cochée, cette fois seulement";
 "secretsRowsTicked" = " cochées";
+"secretsSudoAskReason" = "Une étape lancée depuis votre téléphone peut utiliser sudo. Infinitary donne ce mot de passe à sudo pour une seule exécution, et seulement après votre accord.";
+"secretsSudoName" = "Mot de passe administrateur";
+"secretsSudoUseLabel" = "Mot de passe administrateur pour sudo";
+"secretsSudoUseOperation" = "Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %1$@. La commande est :";
+"secretsSudoUseOperationFolder" = "Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %1$@, dans le dossier %2$@. La commande est :";
+"secretsSudoUseReason" = "Une étape lancée depuis votre téléphone a demandé à sudo le mot de passe administrateur.";
+"secretsSudoUseResult" = "sudo reçoit le mot de passe pour cette seule exécution, et pour rien d’autre ensuite.";
 "secretsWindowAdded" = "%1$@ a ajouté %2$@ à Secrets.";
 "secretsWindowApprover" = "%1$@ a confirmé que %2$@ approuve les utilisations de Secrets.";
 "secretsWindowCancelled" = "%1$@ a annulé la demande en attente pour %2$@.";

@@ -563,7 +563,7 @@
   "cardRequiredActionTerminalRanHere": "Se ejecutó en {computer} al pulsar tú, sin terminal, y terminó con estado {exit}.",
   "cardRequiredActionTerminalRun": "Ejecutar en Terminal",
   "cardRequiredActionTerminalRunHere": "Ejecutar en {computer}",
-  "cardRequiredActionTerminalRunHereNote": "Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante.",
+  "cardRequiredActionTerminalRunHereNote": "Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante. La única excepción es sudo: con tu aprobación, Secretos le da tu contraseña de administrador para esa ejecución.",
   "cardRequiredActionTerminalRunning": "Se ejecuta en {computer} al pulsar tú, sin terminal. Detener lo termina.",
   "cardRequiredActionTerminalRunningNote": "El comando se ejecuta sin terminal. Detener lo termina.",
   "cardRequiredActionTerminalStop": "Detener",

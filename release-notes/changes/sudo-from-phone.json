@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "sudo-from-phone",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Run a sudo step from your phone",
+      "body": "A step you run from your iPhone with Run it on can now use sudo on your Mac. When sudo asks for a password, Infinitary asks once for your administrator password and keeps it in Secrets, then shows the exact command on a Secrets card. Your Face ID approval gives the password to sudo for that one run and nothing later. A wrong password fails the step with sudo's own words and is not tried again.",
+      "noPicture": "The approval shows on the existing Secrets card and the phone, which this change's checks drive without a new picture.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

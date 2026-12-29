@@ -1455,7 +1455,7 @@
     <string name="cardRequiredActionTerminalRanHere">عمل الأمر على %1$s عند ضغطتك، دون طرفية، وانتهى بالحالة %2$s.</string>
     <string name="cardRequiredActionTerminalRun">تشغيل في الطرفية</string>
     <string name="cardRequiredActionTerminalRunHere">شغّله على %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا. الاستثناء الوحيد هو sudo: بموافقتك تمنحه الأسرار كلمة مرور المسؤول لذلك التشغيل.</string>
     <string name="cardRequiredActionTerminalRunning">يعمل على %1$s عند ضغطتك، دون طرفية. «إيقاف» ينهيه.</string>
     <string name="cardRequiredActionTerminalRunningNote">يعمل الأمر دون طرفية. «إيقاف» ينهيه.</string>
     <string name="cardRequiredActionTerminalStop">إيقاف</string>
@@ -6197,6 +6197,13 @@
         <item quantity="many">هل تعطي الأسرار إلى %1$s برنامجًا؟</item>
         <item quantity="other">هل تعطي الأسرار إلى %1$s برنامج؟</item>
     </plurals>
+    <string name="secretsSudoAskReason">يمكن لخطوة تشغّلها من هاتفك أن تستخدم sudo. يمنح Infinitary كلمة المرور هذه إلى sudo لتشغيل واحد فقط، وبعد موافقتك فقط.</string>
+    <string name="secretsSudoName">كلمة مرور المسؤول</string>
+    <string name="secretsSudoUseLabel">كلمة مرور المسؤول لـ sudo</string>
+    <string name="secretsSudoUseOperation">الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %1$s. الأمر هو:</string>
+    <string name="secretsSudoUseOperationFolder">الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %1$s، في المجلد %2$s. الأمر هو:</string>
+    <string name="secretsSudoUseReason">طلبت خطوة شغّلتها من هاتفك كلمة مرور المسؤول من sudo.</string>
+    <string name="secretsSudoUseResult">يحصل sudo على كلمة المرور لهذا التشغيل الواحد فقط، ولا شيء بعده.</string>
     <string name="secretsWindowAdded">أضاف %1$s ‏%2$s إلى الأسرار.</string>
     <string name="secretsWindowApprover">أكّد %1$s أن %2$s يوافق على استخدامات الأسرار.</string>
     <string name="secretsWindowCancelled">ألغى %1$s الطلب المنتظر لـ %2$s.</string>

@@ -1,7 +1,10 @@
 import type { TerminalStepRun } from "@shared/terminalStep";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { runUnattended, stopUnattended } from "./opener";
+
+// Five times the slowest fastest run (3.6 s: a Stop that waits out its 3 s window), rounded up (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 20_000 });
 
 // The captain's "let me run terminal commands from mobile" (docs/required-actions.md, "Run it on a
 // computer"): the shipped wrapper runs with no terminal, its Return fed on standard input.
@@ -134,6 +137,51 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     expect(await stopUnattended(step.runId)).toBe(true);
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(() => process.kill(pid, 0)).toThrow();
+  });
+
+  it("keeps saying a run is out while a member of its group runs as root, even after the wrapper ended", async () => {
+    const { existsSync, readdirSync, readFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const step = run("sleep 30");
+    const result = await runUnattended(step, { ...options, waitMs: 300 });
+    expect(result).toEqual({ status: "unknown" });
+    const folder = () =>
+      readdirSync(tmpdir())
+        .filter((name) => name.startsWith("infinitary-step-"))
+        .map((name) => join(tmpdir(), name))
+        .find((dir) => {
+          try {
+            return readFileSync(join(dir, "run"), "utf8") === step.runId;
+          } catch {
+            return false;
+          }
+        });
+    const dir = folder() as string;
+    expect(dir).toBeDefined();
+    const real = process.kill.bind(process);
+    // A root member of the group answers EPERM to the existence probe and ignores the signals.
+    const spy = vi.spyOn(process, "kill").mockImplementation(((
+      target: number,
+      signal?: string | number,
+    ) => {
+      if (target < 0 && signal === 0) {
+        const error = new Error("operation not permitted") as NodeJS.ErrnoException;
+        error.code = "EPERM";
+        throw error;
+      }
+      return real(target, signal);
+    }) as typeof process.kill);
+    try {
+      expect(await stopUnattended(step.runId)).toBe(false);
+      expect(existsSync(dir)).toBe(true);
+      expect(await stopUnattended(step.runId)).toBe(false);
+      expect(existsSync(dir)).toBe(true);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(await stopUnattended(step.runId)).toBe(true);
+    expect(existsSync(dir)).toBe(false);
   });
 });
 

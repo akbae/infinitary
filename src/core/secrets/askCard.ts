@@ -1,4 +1,4 @@
-import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
+import { SECRET_APPROVAL_CARD_WORDS, SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import { escapeCardText } from "../orchestrator/cardText";
 import type { WaitingSecretAsk } from "./asks";
 
@@ -88,7 +88,7 @@ export function secretAskBody(
     }
     ${notice ? `<p role="status">${text(notice)}</p>` : ""}
     <p class="secret-ask-reason" dir="auto">“${text(ask.reason)}”</p>
-    <p class="secret-ask-asked">${text(words.asked(ask.task ? (taskTitle ?? ask.task) : null))}</p>
+    <p class="secret-ask-asked">${text(ask.app ? SECRET_APPROVAL_CARD_WORDS.askedApp : words.asked(ask.task ? (taskTitle ?? ask.task) : null))}</p>
     ${how}
     <p class="secret-ask-elsewhere" data-inf-secret-elsewhere>${text(words.elsewhere)}</p>
   </div>`;

@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "已在 %1$@ 上依你的操作執行，沒有終端機，結束狀態為 %2$@。";
 "cardRequiredActionTerminalRun" = "在終端機中執行";
 "cardRequiredActionTerminalRunHere" = "在 %1$@ 上執行";
-"cardRequiredActionTerminalRunHereNote" = "「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。";
+"cardRequiredActionTerminalRunHereNote" = "「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。唯一的例外是 sudo：經你核准，「機密」會在那次執行中把管理員密碼交給它。";
 "cardRequiredActionTerminalRunning" = "正在 %1$@ 上依你的操作執行，沒有終端機。按「停止」可結束。";
 "cardRequiredActionTerminalRunningNote" = "指令正在沒有終端機的情況下執行。按「停止」可結束。";
 "cardRequiredActionTerminalStop" = "停止";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "在 %1$@ 上";
 "secretsRowsOnce" = "每個已勾選的執行，僅此一次";
 "secretsRowsTicked" = " 列已勾選";
+"secretsSudoAskReason" = "你可以從手機執行使用 sudo 的步驟。只有在你核准後，Infinitary 才會把這組密碼交給 sudo，且僅限一次執行。";
+"secretsSudoName" = "管理員密碼";
+"secretsSudoUseLabel" = "sudo 的管理員密碼";
+"secretsSudoUseOperation" = "在 %1$@ 上回答這一次執行中的每個 sudo 密碼提示。指令是：";
+"secretsSudoUseOperationFolder" = "在 %1$@ 上，於資料夾 %2$@ 中，回答這一次執行中的每個 sudo 密碼提示。指令是：";
+"secretsSudoUseReason" = "你從手機執行的步驟要求 sudo 的管理員密碼。";
+"secretsSudoUseResult" = "sudo 只在這一次執行中取得該密碼，之後不再取得。";
 "secretsWindowAdded" = "%1$@ 在機密中新增了 %2$@。";
 "secretsWindowApprover" = "%1$@ 確認了 %2$@ 可以核准機密的使用。";
 "secretsWindowCancelled" = "%1$@ 取消了對 %2$@ 的待處理請求。";

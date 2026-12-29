@@ -511,7 +511,7 @@
   "cardRequiredActionTerminalRanHere": "已在 {computer} 上按你的操作运行，没有终端，退出状态为 {exit}。",
   "cardRequiredActionTerminalRun": "在终端中运行",
   "cardRequiredActionTerminalRunHere": "在 {computer} 上运行",
-  "cardRequiredActionTerminalRunHereNote": "“运行”按钮会立即启动命令，没有终端，也不需要你按 Return 键。需要输入的命令会立即失败。",
+  "cardRequiredActionTerminalRunHereNote": "“运行”按钮会立即启动命令，没有终端，也不需要你按 Return 键。需要输入的命令会立即失败。唯一的例外是 sudo：经你批准，“机密”会在那次运行中把管理员密码交给它。",
   "cardRequiredActionTerminalRunning": "正在 {computer} 上按你的操作运行，没有终端。按“停止”可结束。",
   "cardRequiredActionTerminalRunningNote": "命令正在没有终端的情况下运行。按“停止”可结束。",
   "cardRequiredActionTerminalStop": "停止",

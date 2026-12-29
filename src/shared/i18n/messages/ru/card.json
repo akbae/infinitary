@@ -589,7 +589,7 @@
   "cardRequiredActionTerminalRanHere": "Команда выполнилась на компьютере {computer} по вашему нажатию, без терминала, и завершилась с кодом {exit}.",
   "cardRequiredActionTerminalRun": "Выполнить в Терминале",
   "cardRequiredActionTerminalRunHere": "Выполнить на {computer}",
-  "cardRequiredActionTerminalRunHereNote": "Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой.",
+  "cardRequiredActionTerminalRunHereNote": "Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой. Единственное исключение — sudo: с вашего одобрения «Секреты» дают ему пароль администратора на этот запуск.",
   "cardRequiredActionTerminalRunning": "Выполняется на компьютере {computer} по вашему нажатию, без терминала. «Остановить» завершает её.",
   "cardRequiredActionTerminalRunningNote": "Команда выполняется без терминала. «Остановить» завершает её.",
   "cardRequiredActionTerminalStop": "Остановить",

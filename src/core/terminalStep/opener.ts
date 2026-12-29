@@ -10,6 +10,7 @@ import { hostEnv, personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
 import { endWindowsTreeAndWait } from "../tasks/windowsTree";
+import { type AskpassSession, askpassEnv, serveAskpass } from "./askpass";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */
@@ -184,14 +185,20 @@ const RUN_FOLDER = "infinitary-step-";
  * as `runInTerminal`, started as a program of its own in the person's
  * environment with the Return fed on its standard input. Its input ends
  * after that line and no terminal is there, so a terminal read gets the end
- * of input and the run cannot answer a prompt.
+ * of input and the run cannot answer a prompt, except `sudo`'s through
+ * `options.askpass`.
  */
 export async function runUnattended(
   run: TerminalStepRun,
-  options: Pick<OpenerOptions, "platform" | "pollMs" | "waitMs">,
+  options: Pick<OpenerOptions, "platform" | "pollMs" | "waitMs"> & {
+    /** Answers the run's `sudo` prompts, where this system has `sudo` (not Windows). */
+    askpass?: AskpassSession;
+  },
 ): Promise<TerminalStepResult> {
   const windows = options.platform === "win32";
-  const env = windows ? withoutModulePath(personEnv()) : personEnv();
+  let env = windows ? withoutModulePath(personEnv()) : personEnv();
+  const askpass = windows ? undefined : options.askpass;
+  let serving: Awaited<ReturnType<typeof serveAskpass>> | undefined;
   const stop = new AbortController();
   let ended = true;
   let finish: (ended: boolean) => void = () => {};
@@ -210,6 +217,10 @@ export async function runUnattended(
     await writeFile(join(dir, "run"), run.runId);
     const file = await writeWrapper(dir, run, options.platform);
     if (stop.signal.aborted) return { status: "unknown" };
+    if (askpass) {
+      serving = await serveAskpass(dir, askpass, () => child?.pid, options.pollMs);
+      env = askpassEnv(dir, env);
+    }
     child = windows
       ? spawn(
           onPath(env)("powershell.exe") ?? "powershell.exe",
@@ -241,6 +252,8 @@ export async function runUnattended(
   } finally {
     // Only a stop ends the group: a command that left something running on purpose keeps it.
     if (child?.pid && stop.signal.aborted) ended = await endGroup(child.pid, windows);
+    askpass?.end();
+    await serving?.stop();
     // A folder whose group may still run stays, so a later Stop finds it.
     if (dir && ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     unattended.delete(run.runId);
@@ -259,9 +272,15 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
     try {
       process.kill(target, 0);
       return true;
-    } catch {
-      return false;
+    } catch (error) {
+      // EPERM: a member runs as root, which sudo makes of the command.
+      return (error as NodeJS.ErrnoException).code === "EPERM";
     }
+  };
+  const signal = (name: "SIGTERM" | "SIGKILL") => {
+    try {
+      process.kill(target, name);
+    } catch {}
   };
   // Windows has no group to signal: taskkill ends the tree from the wrapper's pid down and says if it did.
   if (windows) {
@@ -269,11 +288,21 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
     return gone && !alive();
   }
   for (let waited = 0; alive() && waited <= 3_000; waited += 20) {
-    if (waited === 0) process.kill(target, "SIGTERM");
-    else if (waited === 1_000) process.kill(target, "SIGKILL");
+    if (waited === 0) signal("SIGTERM");
+    else if (waited === 1_000) signal("SIGKILL");
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
   return !alive();
+}
+
+/** A group with no wrapper still answers EPERM while a command sudo made root runs in it. */
+function groupOutOfReach(pid: number): boolean {
+  try {
+    process.kill(-pid, 0);
+    return false;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
 }
 
 /**
@@ -324,7 +353,9 @@ export async function stopUnattended(runId: string): Promise<boolean> {
     const pid = Number((await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim());
     const windows = hostPlatform() === "win32";
     const at = Number.isInteger(pid) && pid > 0 ? await wrapperAt(pid, dir, windows) : "other";
-    const ended = at === "other" || (at === "wrapper" && (await endGroup(pid, windows)));
+    const rootLeft = at === "other" && !windows && groupOutOfReach(pid);
+    const ended =
+      (at === "other" && !rootLeft) || (at === "wrapper" && (await endGroup(pid, windows)));
     if (ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     return ended;
   }

@@ -563,7 +563,7 @@
   "cardRequiredActionTerminalRanHere": "Foi executado em {computer} quando você tocou, sem terminal, e terminou com status {exit}.",
   "cardRequiredActionTerminalRun": "Executar no Terminal",
   "cardRequiredActionTerminalRunHere": "Executar em {computer}",
-  "cardRequiredActionTerminalRunHereNote": "Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora.",
+  "cardRequiredActionTerminalRunHereNote": "Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora. A única exceção é o sudo: com a sua aprovação, Segredos entrega a ele a senha de administrador para essa execução.",
   "cardRequiredActionTerminalRunning": "Executando em {computer} quando você tocou, sem terminal. Parar o encerra.",
   "cardRequiredActionTerminalRunningNote": "O comando roda sem terminal. Parar o encerra.",
   "cardRequiredActionTerminalStop": "Parar",

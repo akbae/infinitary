@@ -356,7 +356,7 @@ export function secretApprovalBody(
     .secret-request dl { display:grid; row-gap:10px; margin:0; }
     .secret-request dl > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); column-gap:var(--space-4); align-items:baseline; }
     .secret-request dt { font-size:var(--text-sm); color:var(--fg-3); }
-    .secret-request dd { margin:0; min-width:0; color:var(--fg-1); overflow-wrap:anywhere; }
+    .secret-request dd { margin:0; min-width:0; color:var(--fg-1); overflow-wrap:anywhere; white-space:pre-wrap; }
     .secret-request dd.secret-request-quiet { color:var(--fg-2); }
     .secret-request b { font-weight:500; color:var(--fg-1); }
     .secret-request small { display:block; margin-top:2px; font-size:var(--text-sm); color:var(--fg-3); }
@@ -518,7 +518,7 @@ export function secretRowsBody(
     .secret-request [role="status"] { margin:0 0 var(--space-3); color:var(--fg-1); }
     .secret-request b { font-weight:500; color:var(--fg-1); }
     .secret-request code { font-family:var(--font-mono); font-size:var(--text-sm); color:var(--fg-1); }
-    .secret-request .inf-ask-call { white-space:normal; overflow-wrap:anywhere; }
+    .secret-request .inf-ask-call { white-space:pre-wrap; overflow-wrap:anywhere; }
     .secret-row-secrets { list-style:none; margin:var(--space-1) 0 0; padding:0; display:grid; row-gap:2px; font-size:var(--text-sm); }
     .secret-request-as { margin-inline-start:6px; color:var(--fg-3); }
     .secret-row-task { margin:var(--space-1) 0 0; font-size:var(--text-sm); color:var(--fg-3); }
@@ -527,7 +527,7 @@ export function secretRowsBody(
     .secret-request-deep { display:grid; row-gap:6px; margin:var(--space-2) 0 0; }
     .secret-request-deep > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); column-gap:var(--space-4); align-items:baseline; }
     .secret-request-deep dt { font-size:var(--text-sm); color:var(--fg-3); }
-    .secret-request-deep dd { margin:0; min-width:0; font-size:var(--text-sm); color:var(--fg-2); overflow-wrap:anywhere; }
+    .secret-request-deep dd { margin:0; min-width:0; font-size:var(--text-sm); color:var(--fg-2); overflow-wrap:anywhere; white-space:pre-wrap; }
     .secret-request dl.inf-asks-buttons { margin:var(--space-3) 0 var(--space-2); }
     .secret-request-none { margin:var(--space-4) 0 var(--space-2); }
     @media (max-width:480px) {

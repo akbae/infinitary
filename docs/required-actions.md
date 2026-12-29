@@ -225,6 +225,8 @@ The press runs the step on that computer through the same function Run in Termin
   The folder and version checks, the `pid`, `status` and `output` files, and the 200 lines and 16,000 characters the thread keeps are the same.
 - Its input ends after that one line and no terminal is there, so a terminal read gets the end of input and the run cannot answer a prompt; the card says so.
   A prompt a program shows on the computer's own screen, such as a system dialog, stays out of reach, and the card says that too.
+  The one prompt it can answer is `sudo`'s, on the home computer: the run gives `SUDO_ASKPASS` an app-owned helper and sets `DISPLAY`, and the administrator password comes from Secrets on the captain's approval ([The administrator password for a step run from a phone](secrets.md#the-administrator-password-for-a-step-run-from-a-phone)).
+  A run on another computer that runs work, and a Windows run, get no helper, so their `sudo` fails as before.
 - A computer that runs work gets the same `inf:computer:terminal-step` order with `unattended` set, and only if it lists `terminal-step-here.md`; otherwise the card stays up and says to update it.
 - The thread hears "Running on <computer> at your press, with no terminal", then how it ended.
   Exit 0 completes a step with completion `terminal`, and the task record reads "Ran at your press, with no terminal" (`ran.unattended`).
@@ -233,6 +235,8 @@ The press runs the step on that computer through the same function Run in Termin
   Each Run it on id names its generation, the count of runs that ended on the step (its offer) and its computer, and Stop's id and press name the run, so a tap on an older card never starts or ends a different offer or run.
   Stop ends the wrapper's whole process group (on Windows its whole tree, `endWindowsTreeAndWait`), on the home or through the `inf:computer:terminal-step-stop` order, and the thread says the captain stopped it only once the run's end is heard; the step stays open, offered again, and wakes no one.
   A computer that cannot confirm the Stop leaves the run on the step, and the thread says the result did not come back.
+  Stop ends a `sudo` command through `sudo` itself, which relays the signal to its command.
+  A root process left after `sudo` ends, such as one that ignores the first signal, may not be signalled by the person's user; it counts as still running, so the thread says the Stop could not be confirmed and the folder stays.
   After a restart, Stop signals the number in the run's `pid` file only while that process still runs this run's wrapper, and a wait that ran out on a live wrapper keeps the run's folder so Stop can still end it.
   A computer whose own policy asks for a yes at it holds the start of a run with no terminal for that yes, as for a session (`docs/managed-policy.md`); Stop waits for nothing.
 - A run whose result never came back, or one a restart found still out, stays on the step with Stop and no second Run it on until Stop reaches its computer: a computer that holds no such run lets the step be offered again.

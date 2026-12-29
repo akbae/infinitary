@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "%1$@ であなたの操作で、ターミナルなしで実行され、終了ステータス %2$@ で終わりました。";
 "cardRequiredActionTerminalRun" = "ターミナルで実行";
 "cardRequiredActionTerminalRunHere" = "%1$@ で実行";
-"cardRequiredActionTerminalRunHereNote" = "「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。";
+"cardRequiredActionTerminalRunHereNote" = "「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。 例外は sudo だけです。あなたが承認すると、シークレットがその実行に限って管理者パスワードを渡します。";
 "cardRequiredActionTerminalRunning" = "%1$@ であなたの操作で、ターミナルなしで実行中です。「停止」で終了できます。";
 "cardRequiredActionTerminalRunningNote" = "コマンドはターミナルなしで実行されています。「停止」で終了できます。";
 "cardRequiredActionTerminalStop" = "停止";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "%1$@ で";
 "secretsRowsOnce" = "チェックした各実行を今回だけ";
 "secretsRowsTicked" = " 件チェック済み";
+"secretsSudoAskReason" = "スマートフォンから実行するステップでは sudo を使えます。Infinitary は、あなたが承認した後にだけ、1 回の実行に限ってこのパスワードを sudo に渡します。";
+"secretsSudoName" = "管理者パスワード";
+"secretsSudoUseLabel" = "sudo の管理者パスワード";
+"secretsSudoUseOperation" = "%1$@ での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:";
+"secretsSudoUseOperationFolder" = "%1$@ のフォルダ %2$@ での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:";
+"secretsSudoUseReason" = "スマートフォンから実行したステップが、sudo の管理者パスワードを求めました。";
+"secretsSudoUseResult" = "sudo がパスワードを受け取るのは今回 1 回の実行だけで、以後は受け取りません。";
 "secretsWindowAdded" = "%1$@ がシークレットに %2$@ を追加しました。";
 "secretsWindowApprover" = "%1$@ が、%2$@ でシークレットの使用を承認できるよう確認しました。";
 "secretsWindowCancelled" = "%1$@ が %2$@ の保留中のリクエストを取り消しました。";

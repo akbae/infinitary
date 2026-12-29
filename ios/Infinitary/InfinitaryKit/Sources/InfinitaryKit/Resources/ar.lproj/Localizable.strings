@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "عمل الأمر على %1$@ عند ضغطتك، دون طرفية، وانتهى بالحالة %2$@.";
 "cardRequiredActionTerminalRun" = "تشغيل في الطرفية";
 "cardRequiredActionTerminalRunHere" = "شغّله على %1$@";
-"cardRequiredActionTerminalRunHereNote" = "زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا.";
+"cardRequiredActionTerminalRunHereNote" = "زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا. الاستثناء الوحيد هو sudo: بموافقتك تمنحه الأسرار كلمة مرور المسؤول لذلك التشغيل.";
 "cardRequiredActionTerminalRunning" = "يعمل على %1$@ عند ضغطتك، دون طرفية. «إيقاف» ينهيه.";
 "cardRequiredActionTerminalRunningNote" = "يعمل الأمر دون طرفية. «إيقاف» ينهيه.";
 "cardRequiredActionTerminalStop" = "إيقاف";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "على %1$@";
 "secretsRowsOnce" = "كل تشغيل محدد، هذه المرة فقط";
 "secretsRowsTicked" = " محددة";
+"secretsSudoAskReason" = "يمكن لخطوة تشغّلها من هاتفك أن تستخدم sudo. يمنح Infinitary كلمة المرور هذه إلى sudo لتشغيل واحد فقط، وبعد موافقتك فقط.";
+"secretsSudoName" = "كلمة مرور المسؤول";
+"secretsSudoUseLabel" = "كلمة مرور المسؤول لـ sudo";
+"secretsSudoUseOperation" = "الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %1$@. الأمر هو:";
+"secretsSudoUseOperationFolder" = "الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %1$@، في المجلد %2$@. الأمر هو:";
+"secretsSudoUseReason" = "طلبت خطوة شغّلتها من هاتفك كلمة مرور المسؤول من sudo.";
+"secretsSudoUseResult" = "يحصل sudo على كلمة المرور لهذا التشغيل الواحد فقط، ولا شيء بعده.";
 "secretsWindowAdded" = "أضاف %1$@ ‏%2$@ إلى الأسرار.";
 "secretsWindowApprover" = "أكّد %1$@ أن %2$@ يوافق على استخدامات الأسرار.";
 "secretsWindowCancelled" = "ألغى %1$@ الطلب المنتظر لـ %2$@.";

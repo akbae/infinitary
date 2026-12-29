@@ -58,7 +58,7 @@ import {
 } from "./approvalCard";
 import { approvalCode, type ChallengeNonce, type RemoteDecision } from "./approvals";
 import { type HiddenEntryInput, SecretAppServices } from "./appServices";
-import type { SecretAskAnswer, SecretAskEnded, SecretAskInput } from "./asks";
+import type { SecretAskAnswer, SecretAskEnded, SecretAskInput, SecretAskStatus } from "./asks";
 import { SecretAsks } from "./askToKeep";
 import { SecretAuthorityChanges } from "./authorityChanges";
 import type { BrokeredUse, SecretBroker } from "./brokers";
@@ -1645,6 +1645,15 @@ export class SecretsSettings {
       ask: (input: SecretAskInput) => this.askToKeep(null, input),
       cancel: (id: string) => this.cancelAsk(null, id),
     };
+  }
+
+  /** The app's own ask to keep a secret, which says so on its card and wakes no one when it ends. */
+  askForApp(input: SecretAskInput): Promise<SecretAskAnswer> {
+    return this.asks.askToKeep(null, input, true);
+  }
+
+  askStatus(task: string | null, id: string): SecretAskStatus | undefined {
+    return this.asks.askStatus(task, id);
   }
 
   cancelAsk(task: string | null, id: string): boolean {

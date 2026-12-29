@@ -101,6 +101,8 @@ const fieldSchema = z.strictObject({
 const askSchema = z.strictObject({
   /** The book's own key: the asker and its id together. */
   key: z.string(),
+  /** Asked by the app itself (`SecretsSettings.askForApp`), never by an agent's input. */
+  app: z.literal(true).optional(),
   /** The asking task, or null for the first mate. */
   task: z.string().nullable(),
   id: z.string(),

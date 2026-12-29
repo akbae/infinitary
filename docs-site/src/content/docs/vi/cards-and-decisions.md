@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "688d6d113b32e9b1"
+    "4c890d5b1a7051f9"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Thẻ và quyết định
@@ -338,6 +338,7 @@ Terminal hiện lại lệnh và chỉ chạy khi bạn nhấn Return; đóng c�
 Kết quả quay về luồng của thẻ cùng phần cuối đầu ra, và một bước hoàn tất khi lệnh thành công sẽ tự hoàn tất.
 Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, **Chạy trên** một máy tính mà bước nêu tên sẽ chạy lệnh ở đó khi bạn bấm, không cần terminal và không cần bạn nhấn Return; bước hoàn tất khi lệnh kết thúc với trạng thái 0.
 Đầu vào terminal của lần chạy đóng ngay, nên nó không thể trả lời lời nhắc, và lời nhắc hiện trên màn hình của máy đó nằm ngoài tầm với.
+Lời nhắc duy nhất nó trả lời được là của `sudo` trên máy giữ nhà Infinitary của bạn: lần đầu `sudo` hỏi, Infinitary hỏi một lần mật khẩu quản trị viên và lưu trong Bí mật, rồi hiện đúng lệnh trên một thẻ Bí mật, và sự phê duyệt của bạn đưa mật khẩu cho `sudo` chỉ trong lần chạy đó.
 Khi một lần chạy đang diễn ra, **Dừng** sẽ kết thúc nó; **Chạy trên** lần thứ hai phải đợi đến khi nó xong.
 Nếu bạn đã tự chạy lệnh, hãy chọn **Tôi đã tự chạy** trên thẻ, ở bất kỳ cửa sổ nào hoặc trên điện thoại, và bước đó hoàn tất theo lời bạn.
 Khi một thủy thủ cần một bước như vậy trước khi có gì được phê duyệt, chẳng hạn một báo cáo ổ đĩa mà chỉ quản trị viên mới chạy được, thẻ riêng của bước đó hiện ra ngay, và thẻ của thủy thủ cho biết thẻ đó đang hiển thị.

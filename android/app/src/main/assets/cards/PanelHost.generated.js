@@ -40234,35 +40234,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardRequiredActionTerminalRunHereNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا.`;
+        return `زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا. الاستثناء الوحيد هو sudo: بموافقتك تمنحه الأسرار كلمة مرور المسؤول لذلك التشغيل.`;
       case "de":
-        return `Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl.`;
+        return `Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl. Die einzige Ausnahme ist sudo: Mit deiner Freigabe gibt „Geheimnisse“ ihm dein Administratorpasswort für diesen Lauf.`;
       case "es":
-        return `Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante.`;
+        return `Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante. La única excepción es sudo: con tu aprobación, Secretos le da tu contraseña de administrador para esa ejecución.`;
       case "fr":
-        return `Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt.`;
+        return `Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt. La seule exception est sudo : avec votre accord, Secrets lui donne votre mot de passe administrateur pour cette exécution.`;
       case "ja":
-        return `「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。`;
+        return `「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。 例外は sudo だけです。あなたが承認すると、シークレットがその実行に限って管理者パスワードを渡します。`;
       case "ko":
-        return `실행 버튼을 누르면 터미널도 Return도 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요.`;
+        return `실행 버튼을 누르면 터미널도 Return도 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요. sudo만 예외예요. 승인하시면 비밀 정보가 그 실행에 한해 관리자 비밀번호를 줘요.`;
       case "pl":
-        return `Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem.`;
+        return `Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem. Jedyny wyjątek to sudo: po twojej zgodzie Sekrety dają mu hasło administratora na to uruchomienie.`;
       case "pt-BR":
-        return `Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora.`;
+        return `Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora. A única exceção é o sudo: com a sua aprovação, Segredos entrega a ele a senha de administrador para essa execução.`;
       case "ru":
-        return `Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой.`;
+        return `Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой. Единственное исключение — sudo: с вашего одобрения «Секреты» дают ему пароль администратора на этот запуск.`;
       case "vi":
-        return `Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay.`;
+        return `Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay. Ngoại lệ duy nhất là sudo: khi bạn phê duyệt, Bí mật đưa cho nó mật khẩu quản trị viên cho lần chạy đó.`;
       case "zh-Hans":
-        return `“运行”按钮会立即启动命令，没有终端，也不需要你按 Return 键。需要输入的命令会立即失败。`;
+        return `“运行”按钮会立即启动命令，没有终端，也不需要你按 Return 键。需要输入的命令会立即失败。唯一的例外是 sudo：经你批准，“机密”会在那次运行中把管理员密码交给它。`;
       case "zh-Hant":
-        return `「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。`;
+        return `「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。唯一的例外是 sudo：經你核准，「機密」會在那次執行中把管理員密碼交給它。`;
       case "en-XA":
-        return `[Ŵĥéŕé á Ŕûñ îţ ƀûţţöñ šĥöŵš, îñ á ṽîéŵ ñöţ îñ ƒŕöñţ öƒ ţĥé çöɱþûţéŕ, îţ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéŕé á Ŕûñ îţ ƀûţţöñ šĥöŵš, îñ á ṽîéŵ ñöţ îñ ƒŕöñţ öƒ ţĥé çöɱþûţéŕ, îţ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. Ţĥé öñé éẋçéþţîöñ îš šûðö: ŵîţĥ ýöûŕ áþþŕöṽáļ, Šéçŕéţš ĝîṽéš îţ ýöûŕ áðɱîñîšţŕáţöŕ þáššŵöŕð ƒöŕ ţĥáţ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.‬`;
+        return `‮Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.‬`;
     }
-    return `Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.`;
+    return `Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.`;
   }
   function cardRequiredActionTerminalRunning(input2) {
     const computer = input2.computer;
@@ -132507,6 +132507,240 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `Give secrets to ${count} programs?`;
     }
+  }
+  function secretsSudoAskReason() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن لخطوة تشغّلها من هاتفك أن تستخدم sudo. يمنح Infinitary كلمة المرور هذه إلى sudo لتشغيل واحد فقط، وبعد موافقتك فقط.`;
+      case "de":
+        return `Ein Schritt, den du vom Handy aus startest, kann sudo nutzen. Infinitary gibt dieses Passwort nur nach deiner Freigabe und nur für einen Lauf an sudo weiter.`;
+      case "es":
+        return `Un paso que ejecutas desde el teléfono puede usar sudo. Infinitary entrega esta contraseña a sudo durante una sola ejecución, y solo después de que lo apruebes.`;
+      case "fr":
+        return `Une étape lancée depuis votre téléphone peut utiliser sudo. Infinitary donne ce mot de passe à sudo pour une seule exécution, et seulement après votre accord.`;
+      case "ja":
+        return `スマートフォンから実行するステップでは sudo を使えます。Infinitary は、あなたが承認した後にだけ、1 回の実行に限ってこのパスワードを sudo に渡します。`;
+      case "ko":
+        return `휴대폰에서 실행하는 단계에서 sudo를 쓸 수 있습니다. Infinitary는 승인하신 뒤에만, 한 번의 실행 동안 이 비밀번호를 sudo에 전달합니다.`;
+      case "pl":
+        return `Krok uruchamiany z telefonu może używać sudo. Infinitary przekazuje to hasło sudo na jedno uruchomienie i tylko po twojej zgodzie.`;
+      case "pt-BR":
+        return `Uma etapa que você executa pelo celular pode usar sudo. O Infinitary entrega esta senha ao sudo por uma única execução, e só depois que você aprovar.`;
+      case "ru":
+        return `Шаг, который вы запускаете с телефона, может использовать sudo. Infinitary передаёт этот пароль sudo только на один запуск и только после вашего одобрения.`;
+      case "vi":
+        return `Một bước bạn chạy từ điện thoại có thể dùng sudo. Infinitary chỉ đưa mật khẩu này cho sudo trong một lần chạy, và chỉ sau khi bạn phê duyệt.`;
+      case "zh-Hans":
+        return `你可以从手机运行使用 sudo 的步骤。只有在你批准后，Infinitary 才会把这个密码交给 sudo，且仅限一次运行。`;
+      case "zh-Hant":
+        return `你可以從手機執行使用 sudo 的步驟。只有在你核准後，Infinitary 才會把這組密碼交給 sudo，且僅限一次執行。`;
+      case "en-XA":
+        return `[Å šţéþ ýöû ŕûñ ƒŕöɱ ýöûŕ þĥöñé çáñ ûšé šûðö. Îñƒîñîţáŕý ĝîṽéš ţĥîš þáššŵöŕð ţö šûðö ƒöŕ öñé ŕûñ, áñð öñļý áƒţéŕ ýöû áþþŕöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A step you run from your phone can use sudo. Infinitary gives this password to sudo for one run, and only after you approve it.‬`;
+    }
+    return `A step you run from your phone can use sudo. Infinitary gives this password to sudo for one run, and only after you approve it.`;
+  }
+  function secretsSudoName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمة مرور المسؤول`;
+      case "de":
+        return `Administratorpasswort`;
+      case "es":
+        return `Contraseña de administrador`;
+      case "fr":
+        return `Mot de passe administrateur`;
+      case "ja":
+        return `管理者パスワード`;
+      case "ko":
+        return `관리자 비밀번호`;
+      case "pl":
+        return `Hasło administratora`;
+      case "pt-BR":
+        return `Senha de administrador`;
+      case "ru":
+        return `Пароль администратора`;
+      case "vi":
+        return `Mật khẩu quản trị viên`;
+      case "zh-Hans":
+        return `管理员密码`;
+      case "zh-Hant":
+        return `管理員密碼`;
+      case "en-XA":
+        return `[Åðɱîñîšţŕáţöŕ þáššŵöŕð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Administrator password‬`;
+    }
+    return `Administrator password`;
+  }
+  function secretsSudoUseLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمة مرور المسؤول لـ sudo`;
+      case "de":
+        return `Administratorpasswort für sudo`;
+      case "es":
+        return `Contraseña de administrador para sudo`;
+      case "fr":
+        return `Mot de passe administrateur pour sudo`;
+      case "ja":
+        return `sudo の管理者パスワード`;
+      case "ko":
+        return `sudo용 관리자 비밀번호`;
+      case "pl":
+        return `Hasło administratora dla sudo`;
+      case "pt-BR":
+        return `Senha de administrador para o sudo`;
+      case "ru":
+        return `Пароль администратора для sudo`;
+      case "vi":
+        return `Mật khẩu quản trị viên cho sudo`;
+      case "zh-Hans":
+        return `sudo 的管理员密码`;
+      case "zh-Hant":
+        return `sudo 的管理員密碼`;
+      case "en-XA":
+        return `[Åðɱîñîšţŕáţöŕ þáššŵöŕð ƒöŕ šûðö ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Administrator password for sudo‬`;
+    }
+    return `Administrator password for sudo`;
+  }
+  function secretsSudoUseOperation(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على ${computer}. الأمر هو:`;
+      case "de":
+        return `Jede sudo-Passwortabfrage dieses einen Laufs auf ${computer} beantworten. Der Befehl lautet:`;
+      case "es":
+        return `Responder a cada petición de contraseña de sudo de esta única ejecución en ${computer}. El comando es:`;
+      case "fr":
+        return `Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur ${computer}. La commande est :`;
+      case "ja":
+        return `${computer} での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:`;
+      case "ko":
+        return `${computer}에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령:`;
+      case "pl":
+        return `Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na ${computer}. Polecenie:`;
+      case "pt-BR":
+        return `Responder a cada pedido de senha do sudo desta única execução em ${computer}. O comando é:`;
+      case "ru":
+        return `Отвечать на каждый запрос пароля sudo в этом одном запуске на ${computer}. Команда:`;
+      case "vi":
+        return `Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên ${computer}. Lệnh là:`;
+      case "zh-Hans":
+        return `在 ${computer} 上回答这一次运行中的每个 sudo 密码提示。命令是：`;
+      case "zh-Hant":
+        return `在 ${computer} 上回答這一次執行中的每個 sudo 密碼提示。指令是：`;
+      case "en-XA":
+        return `[Åñšŵéŕ éṽéŕý šûðö þŕöɱþţ öƒ ţĥîš öñé ŕûñ öñ ${computer}. Ţĥé çöɱɱáñð îš: ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer every sudo prompt of this one run on ‬${computer}‮. The command is:‬`;
+    }
+    return `Answer every sudo prompt of this one run on ${computer}. The command is:`;
+  }
+  function secretsSudoUseOperationFolder(input2) {
+    const computer = input2.computer;
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على ${computer}، في المجلد ${folder}. الأمر هو:`;
+      case "de":
+        return `Jede sudo-Passwortabfrage dieses einen Laufs auf ${computer} im Ordner ${folder} beantworten. Der Befehl lautet:`;
+      case "es":
+        return `Responder a cada petición de contraseña de sudo de esta única ejecución en ${computer}, en la carpeta ${folder}. El comando es:`;
+      case "fr":
+        return `Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur ${computer}, dans le dossier ${folder}. La commande est :`;
+      case "ja":
+        return `${computer} のフォルダ ${folder} での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:`;
+      case "ko":
+        return `${computer}의 ${folder} 폴더에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령:`;
+      case "pl":
+        return `Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na ${computer}, w folderze ${folder}. Polecenie:`;
+      case "pt-BR":
+        return `Responder a cada pedido de senha do sudo desta única execução em ${computer}, na pasta ${folder}. O comando é:`;
+      case "ru":
+        return `Отвечать на каждый запрос пароля sudo в этом одном запуске на ${computer}, в папке ${folder}. Команда:`;
+      case "vi":
+        return `Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên ${computer}, trong thư mục ${folder}. Lệnh là:`;
+      case "zh-Hans":
+        return `在 ${computer} 上，于文件夹 ${folder} 中，回答这一次运行中的每个 sudo 密码提示。命令是：`;
+      case "zh-Hant":
+        return `在 ${computer} 上，於資料夾 ${folder} 中，回答這一次執行中的每個 sudo 密碼提示。指令是：`;
+      case "en-XA":
+        return `[Åñšŵéŕ éṽéŕý šûðö þŕöɱþţ öƒ ţĥîš öñé ŕûñ öñ ${computer}, îñ ţĥé ƒöļðéŕ ${folder}. Ţĥé çöɱɱáñð îš: ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer every sudo prompt of this one run on ‬${computer}‮, in the folder ‬${folder}‮. The command is:‬`;
+    }
+    return `Answer every sudo prompt of this one run on ${computer}, in the folder ${folder}. The command is:`;
+  }
+  function secretsSudoUseReason() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبت خطوة شغّلتها من هاتفك كلمة مرور المسؤول من sudo.`;
+      case "de":
+        return `Ein Schritt, den du vom Handy aus gestartet hast, hat sudo nach dem Administratorpasswort gefragt.`;
+      case "es":
+        return `Un paso que ejecutaste desde el teléfono pidió a sudo la contraseña de administrador.`;
+      case "fr":
+        return `Une étape lancée depuis votre téléphone a demandé à sudo le mot de passe administrateur.`;
+      case "ja":
+        return `スマートフォンから実行したステップが、sudo の管理者パスワードを求めました。`;
+      case "ko":
+        return `휴대폰에서 실행한 단계가 sudo의 관리자 비밀번호를 요청했습니다.`;
+      case "pl":
+        return `Krok uruchomiony z telefonu poprosił sudo o hasło administratora.`;
+      case "pt-BR":
+        return `Uma etapa que você executou pelo celular pediu ao sudo a senha de administrador.`;
+      case "ru":
+        return `Шаг, который вы запустили с телефона, запросил у sudo пароль администратора.`;
+      case "vi":
+        return `Một bước bạn chạy từ điện thoại đã yêu cầu sudo cung cấp mật khẩu quản trị viên.`;
+      case "zh-Hans":
+        return `你从手机运行的步骤请求 sudo 的管理员密码。`;
+      case "zh-Hant":
+        return `你從手機執行的步驟要求 sudo 的管理員密碼。`;
+      case "en-XA":
+        return `[Å šţéþ ýöû ŕáñ ƒŕöɱ ýöûŕ þĥöñé ášķéð šûðö ƒöŕ ţĥé áðɱîñîšţŕáţöŕ þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A step you ran from your phone asked sudo for the administrator password.‬`;
+    }
+    return `A step you ran from your phone asked sudo for the administrator password.`;
+  }
+  function secretsSudoUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحصل sudo على كلمة المرور لهذا التشغيل الواحد فقط، ولا شيء بعده.`;
+      case "de":
+        return `sudo erhält das Passwort nur für diesen einen Lauf und für nichts danach.`;
+      case "es":
+        return `sudo recibe la contraseña solo en esta ejecución y en nada posterior.`;
+      case "fr":
+        return `sudo reçoit le mot de passe pour cette seule exécution, et pour rien d’autre ensuite.`;
+      case "ja":
+        return `sudo がパスワードを受け取るのは今回 1 回の実行だけで、以後は受け取りません。`;
+      case "ko":
+        return `sudo는 이번 한 번의 실행에서만 비밀번호를 받고, 이후에는 받지 않습니다.`;
+      case "pl":
+        return `sudo dostaje hasło tylko na to jedno uruchomienie i na nic później.`;
+      case "pt-BR":
+        return `O sudo recebe a senha só nesta execução, e em nada depois.`;
+      case "ru":
+        return `sudo получает пароль только для этого одного запуска и ни для чего позже.`;
+      case "vi":
+        return `sudo chỉ nhận mật khẩu trong lần chạy này, không nhận cho việc nào sau đó.`;
+      case "zh-Hans":
+        return `sudo 只在这一次运行中获得该密码，之后不再获得。`;
+      case "zh-Hant":
+        return `sudo 只在這一次執行中取得該密碼，之後不再取得。`;
+      case "en-XA":
+        return `[šûðö ĝéţš ţĥé þáššŵöŕð ƒöŕ ţĥîš öñé ŕûñ áñð ƒöŕ ñöţĥîñĝ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮sudo gets the password for this one run and for nothing later.‬`;
+    }
+    return `sudo gets the password for this one run and for nothing later.`;
   }
   function secretsWindowAdded(input2) {
     const computer = input2.computer;
@@ -257769,6 +258003,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsRowsOnce,
     secretsRowsTicked,
     secretsRowsTitle,
+    secretsSudoAskReason,
+    secretsSudoName,
+    secretsSudoUseLabel,
+    secretsSudoUseOperation,
+    secretsSudoUseOperationFolder,
+    secretsSudoUseReason,
+    secretsSudoUseResult,
     secretsWindowAdded,
     secretsWindowApprover,
     secretsWindowCancelled,
@@ -264652,6 +264893,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsRowsOnce": [],
     "secretsRowsTicked": [],
     "secretsRowsTitle": ["count"],
+    "secretsSudoAskReason": [],
+    "secretsSudoName": [],
+    "secretsSudoUseLabel": [],
+    "secretsSudoUseOperation": ["computer"],
+    "secretsSudoUseOperationFolder": ["computer", "folder"],
+    "secretsSudoUseReason": [],
+    "secretsSudoUseResult": [],
     "secretsWindowAdded": ["computer", "secret"],
     "secretsWindowApprover": ["computer", "device"],
     "secretsWindowCancelled": ["computer", "secret"],

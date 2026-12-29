@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "%1$@에서 누른 즉시 터미널 없이 실행됐고 상태 %2$@(으)로 끝났어요.";
 "cardRequiredActionTerminalRun" = "터미널에서 실행";
 "cardRequiredActionTerminalRunHere" = "%1$@에서 실행";
-"cardRequiredActionTerminalRunHereNote" = "실행 버튼을 누르면 터미널도 Return도 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요.";
+"cardRequiredActionTerminalRunHereNote" = "실행 버튼을 누르면 터미널도 Return도 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요. sudo만 예외예요. 승인하시면 비밀 정보가 그 실행에 한해 관리자 비밀번호를 줘요.";
 "cardRequiredActionTerminalRunning" = "%1$@에서 터미널 없이 실행 중이에요. 중지를 누르면 끝나요.";
 "cardRequiredActionTerminalRunningNote" = "명령이 터미널 없이 실행 중이에요. 중지를 누르면 끝나요.";
 "cardRequiredActionTerminalStop" = "중지";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "%1$@에서";
 "secretsRowsOnce" = "선택한 각 실행을 이번 한 번만";
 "secretsRowsTicked" = "개 선택됨";
+"secretsSudoAskReason" = "휴대폰에서 실행하는 단계에서 sudo를 쓸 수 있습니다. Infinitary는 승인하신 뒤에만, 한 번의 실행 동안 이 비밀번호를 sudo에 전달합니다.";
+"secretsSudoName" = "관리자 비밀번호";
+"secretsSudoUseLabel" = "sudo용 관리자 비밀번호";
+"secretsSudoUseOperation" = "%1$@에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령:";
+"secretsSudoUseOperationFolder" = "%1$@의 %2$@ 폴더에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령:";
+"secretsSudoUseReason" = "휴대폰에서 실행한 단계가 sudo의 관리자 비밀번호를 요청했습니다.";
+"secretsSudoUseResult" = "sudo는 이번 한 번의 실행에서만 비밀번호를 받고, 이후에는 받지 않습니다.";
 "secretsWindowAdded" = "%1$@에서 비밀 정보에 %2$@을(를) 추가했습니다.";
 "secretsWindowApprover" = "%1$@에서 %2$@이(가) 비밀 정보 사용을 승인하도록 확인했습니다.";
 "secretsWindowCancelled" = "%1$@에서 %2$@에 대한 대기 중인 요청을 취소했습니다.";

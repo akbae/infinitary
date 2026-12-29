@@ -1175,7 +1175,7 @@
     <string name="cardRequiredActionTerminalRanHere">Lệnh đã chạy trên %1$s khi bạn nhấn, không có terminal, và kết thúc với mã trạng thái %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Chạy trong Terminal</string>
     <string name="cardRequiredActionTerminalRunHere">Chạy trên %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay. Ngoại lệ duy nhất là sudo: khi bạn phê duyệt, Bí mật đưa cho nó mật khẩu quản trị viên cho lần chạy đó.</string>
     <string name="cardRequiredActionTerminalRunning">Đang chạy trên %1$s khi bạn nhấn, không có terminal. Dừng sẽ kết thúc lệnh.</string>
     <string name="cardRequiredActionTerminalRunningNote">Lệnh chạy không có terminal. Dừng sẽ kết thúc lệnh.</string>
     <string name="cardRequiredActionTerminalStop">Dừng</string>
@@ -5217,6 +5217,13 @@
     <plurals name="secretsRowsTitle">
         <item quantity="other">Cấp bí mật cho %1$s chương trình?</item>
     </plurals>
+    <string name="secretsSudoAskReason">Một bước bạn chạy từ điện thoại có thể dùng sudo. Infinitary chỉ đưa mật khẩu này cho sudo trong một lần chạy, và chỉ sau khi bạn phê duyệt.</string>
+    <string name="secretsSudoName">Mật khẩu quản trị viên</string>
+    <string name="secretsSudoUseLabel">Mật khẩu quản trị viên cho sudo</string>
+    <string name="secretsSudoUseOperation">Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %1$s. Lệnh là:</string>
+    <string name="secretsSudoUseOperationFolder">Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %1$s, trong thư mục %2$s. Lệnh là:</string>
+    <string name="secretsSudoUseReason">Một bước bạn chạy từ điện thoại đã yêu cầu sudo cung cấp mật khẩu quản trị viên.</string>
+    <string name="secretsSudoUseResult">sudo chỉ nhận mật khẩu trong lần chạy này, không nhận cho việc nào sau đó.</string>
     <string name="secretsWindowAdded">%1$s đã thêm %2$s vào Bí mật.</string>
     <string name="secretsWindowApprover">%1$s đã xác nhận %2$s được duyệt các lần dùng Bí mật.</string>
     <string name="secretsWindowCancelled">%1$s đã hủy yêu cầu đang chờ cho %2$s.</string>
