@@ -1,5 +1,4 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { ImageGenerationRow } from "@shared/imageGeneration";
 import { IMAGE_GENERATION_ROW_WORDS } from "@shared/switchWords";
 import { useEffect } from "react";
 import { Switch } from "../design";

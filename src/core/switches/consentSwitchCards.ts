@@ -8,6 +8,7 @@ import {
   type ConsentSwitchLine,
   consentSwitchArgSchema,
   encodeConsentSwitch,
+  HOOKS_VALUE_WORDS,
   hooksLineValueSchema,
   imageGenerationSourceValueSchema,
   isConsentSwitchLine,
@@ -272,9 +273,6 @@ export function consentSwitchCard(sw: ConsentSwitch, look: Look, refused?: strin
 }
 
 // i18n-exempt: served to the first mate, a model
-const NAME_HOOK =
-  "Pass row true and on true or false for the Hooks switch, or id with off true for one hook's Turn off.";
-// i18n-exempt: served to the first mate, a model
 const NAME_SOURCE = "Name the source as row.";
 // i18n-exempt: served to the first mate, a model
 const NAME_SITE = "Name the site.";
@@ -291,10 +289,10 @@ export function switchFor(
   switch (action) {
     case "hooks": {
       const value = hooksLineValueSchema.safeParse(raw);
-      if (!value.success) return NAME_HOOK;
+      if (!value.success) return HOOKS_VALUE_WORDS;
       if ("row" in value.data) return { switch: { kind: "hooks" }, want: value.data.on };
       if ("off" in value.data) return { switch: { kind: "hook", id: value.data.id } };
-      return NAME_HOOK;
+      return HOOKS_VALUE_WORDS;
     }
     case "web-search-source": {
       const value = webSearchSourceValueSchema.safeParse(raw);
