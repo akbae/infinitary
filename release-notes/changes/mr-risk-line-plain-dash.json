@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mr-risk-line-plain-dash",
+      "reason": "Internal work: the generated risk line in a merge request description uses a plain dash instead of an em dash. No screen in the app changes."
+    }
+  ]
+}
