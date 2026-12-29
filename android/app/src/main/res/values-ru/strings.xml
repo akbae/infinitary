@@ -1343,7 +1343,7 @@
     <string name="cardRequiredActionTerminalRanHere">Команда выполнилась на компьютере %1$s по вашему нажатию, без терминала, и завершилась с кодом %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Выполнить в Терминале</string>
     <string name="cardRequiredActionTerminalRunHere">Выполнить на %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой. Единственное исключение — sudo: с вашего одобрения «Секреты» дают ему пароль администратора на этот запуск.</string>
     <string name="cardRequiredActionTerminalRunning">Выполняется на компьютере %1$s по вашему нажатию, без терминала. «Остановить» завершает её.</string>
     <string name="cardRequiredActionTerminalRunningNote">Команда выполняется без терминала. «Остановить» завершает её.</string>
     <string name="cardRequiredActionTerminalStop">Остановить</string>
@@ -5805,6 +5805,13 @@
         <item quantity="many">Передать секреты %1$s программам?</item>
         <item quantity="other">Передать секреты %1$s программам?</item>
     </plurals>
+    <string name="secretsSudoAskReason">Шаг, который вы запускаете с телефона, может использовать sudo. Infinitary передаёт этот пароль sudo только на один запуск и только после вашего одобрения.</string>
+    <string name="secretsSudoName">Пароль администратора</string>
+    <string name="secretsSudoUseLabel">Пароль администратора для sudo</string>
+    <string name="secretsSudoUseOperation">Отвечать на каждый запрос пароля sudo в этом одном запуске на %2$s. Команда: %1$s</string>
+    <string name="secretsSudoUseOperationFolder">Отвечать на каждый запрос пароля sudo в этом одном запуске на %2$s, в папке %3$s. Команда: %1$s</string>
+    <string name="secretsSudoUseReason">Шаг, который вы запустили с телефона, запросил у sudo пароль администратора.</string>
+    <string name="secretsSudoUseResult">sudo получает пароль только для этого одного запуска и ни для чего позже.</string>
     <string name="secretsWindowAdded">Компьютер %1$s добавил %2$s в Секреты.</string>
     <string name="secretsWindowApprover">Компьютер %1$s подтвердил, что %2$s одобряет использование Секретов.</string>
     <string name="secretsWindowCancelled">Компьютер %1$s отменил ожидающий запрос для %2$s.</string>

@@ -511,7 +511,7 @@
   "cardRequiredActionTerminalRanHere": "{computer} であなたの操作で、ターミナルなしで実行され、終了ステータス {exit} で終わりました。",
   "cardRequiredActionTerminalRun": "ターミナルで実行",
   "cardRequiredActionTerminalRunHere": "{computer} で実行",
-  "cardRequiredActionTerminalRunHereNote": "「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。",
+  "cardRequiredActionTerminalRunHereNote": "「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。 例外は sudo だけです。あなたが承認すると、シークレットがその実行に限って管理者パスワードを渡します。",
   "cardRequiredActionTerminalRunning": "{computer} であなたの操作で、ターミナルなしで実行中です。「停止」で終了できます。",
   "cardRequiredActionTerminalRunningNote": "コマンドはターミナルなしで実行されています。「停止」で終了できます。",
   "cardRequiredActionTerminalStop": "停止",

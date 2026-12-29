@@ -1401,7 +1401,7 @@ export async function createServices(
     ...(standIns.shareServiceUrl ? { serviceAddress: standIns.shareServiceUrl } : {}),
   });
   supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));
-  const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
+  const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns, secrets };
   startTerminalSteps({ ...terminalStepsUse, tell: (wake) => firstmate.notifyOp(wake, "agent") });
   const observeFseventsd = startHomeFseventsd({
     homeName,

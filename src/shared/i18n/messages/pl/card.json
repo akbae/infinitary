@@ -589,7 +589,7 @@
   "cardRequiredActionTerminalRanHere": "Polecenie uruchomiło się na komputerze {computer} po twoim naciśnięciu, bez terminala, i zakończyło ze statusem {exit}.",
   "cardRequiredActionTerminalRun": "Uruchom w Terminalu",
   "cardRequiredActionTerminalRunHere": "Uruchom na {computer}",
-  "cardRequiredActionTerminalRunHereNote": "Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem.",
+  "cardRequiredActionTerminalRunHereNote": "Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem. Jedyny wyjątek to sudo: po twojej zgodzie Sekrety dają mu hasło administratora na to uruchomienie.",
   "cardRequiredActionTerminalRunning": "Uruchomione na komputerze {computer} po twoim naciśnięciu, bez terminala. „Zatrzymaj” je kończy.",
   "cardRequiredActionTerminalRunningNote": "Polecenie działa bez terminala. „Zatrzymaj” je kończy.",
   "cardRequiredActionTerminalStop": "Zatrzymaj",

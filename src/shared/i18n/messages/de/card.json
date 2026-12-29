@@ -537,7 +537,7 @@
   "cardRequiredActionTerminalRanHere": "Er lief auf {computer} auf deinen Druck hin, ohne Terminal, und endete mit Status {exit}.",
   "cardRequiredActionTerminalRun": "Im Terminal ausführen",
   "cardRequiredActionTerminalRunHere": "Auf {computer} ausführen",
-  "cardRequiredActionTerminalRunHereNote": "Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl.",
+  "cardRequiredActionTerminalRunHereNote": "Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl. Die einzige Ausnahme ist sudo: Mit deiner Freigabe gibt „Geheimnisse“ ihm dein Administratorpasswort für diesen Lauf.",
   "cardRequiredActionTerminalRunning": "Läuft auf {computer} auf deinen Druck hin, ohne Terminal. „Stopp“ beendet ihn.",
   "cardRequiredActionTerminalRunningNote": "Der Befehl läuft ohne Terminal. „Stopp“ beendet ihn.",
   "cardRequiredActionTerminalStop": "Stopp",

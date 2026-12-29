@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "688d6d113b32e9b1"
+    "4c890d5b1a7051f9"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartões e decisões
@@ -338,6 +338,7 @@ Seu terminal mostra o comando de novo e só o executa quando você pressiona Ret
 Como terminou volta para a conversa do cartão com o final da saída, e uma etapa concluída pelo sucesso do comando se conclui sozinha.
 Em uma janela de outro computador, ou no telefone, **Executar em** um computador que a etapa nomeia executa o comando lá quando você pressiona, sem terminal e sem Return de sua parte; a etapa é concluída quando o comando termina com status 0.
 A entrada de terminal da execução termina na hora, então ela não consegue responder a uma pergunta, e uma pergunta mostrada na tela desse computador fica fora de alcance.
+A única pergunta que ela consegue responder é a do `sudo` no computador que guarda a sua casa do Infinitary: na primeira vez que o `sudo` pergunta, o Infinitary pede uma única vez a sua senha de administrador e a guarda em Segredos, depois mostra o comando exato em um cartão de Segredos, e a sua aprovação entrega a senha ao `sudo` só para essa execução.
 Enquanto uma execução está em andamento, **Parar** a encerra; um segundo **Executar em** espera até ela terminar.
 Se você executou o comando por conta própria, escolha **Executei por conta própria** no cartão, em qualquer janela ou no seu celular, e a etapa é concluída pela sua palavra.
 Quando um tripulante precisa de uma etapa assim antes de qualquer aprovação, como um relatório do disco que só um administrador pode executar, o cartão próprio da etapa aparece na hora, e o cartão do tripulante diz que ele já está à vista.

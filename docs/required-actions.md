@@ -225,6 +225,8 @@ The press runs the step on that computer through the same function Run in Termin
   The folder and version checks, the `pid`, `status` and `output` files, and the 200 lines and 16,000 characters the thread keeps are the same.
 - Its input ends after that one line and no terminal is there, so a terminal read gets the end of input and the run cannot answer a prompt; the card says so.
   A prompt a program shows on the computer's own screen, such as a system dialog, stays out of reach, and the card says that too.
+  The one prompt it can answer is `sudo`'s, on the home computer: the run gives `SUDO_ASKPASS` an app-owned helper and sets `DISPLAY`, and the administrator password comes from Secrets on the captain's approval ([The administrator password for a step run from a phone](secrets.md#the-administrator-password-for-a-step-run-from-a-phone)).
+  A run on another computer that runs work, and a Windows run, get no helper, so their `sudo` fails as before.
 - A computer that runs work gets the same `inf:computer:terminal-step` order with `unattended` set, and only if it lists `terminal-step-here.md`; otherwise the card stays up and says to update it.
 - The thread hears "Running on <computer> at your press, with no terminal", then how it ended.
   Exit 0 completes a step with completion `terminal`, and the task record reads "Ran at your press, with no terminal" (`ran.unattended`).

@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "Lệnh đã chạy trên %1$@ khi bạn nhấn, không có terminal, và kết thúc với mã trạng thái %2$@.";
 "cardRequiredActionTerminalRun" = "Chạy trong Terminal";
 "cardRequiredActionTerminalRunHere" = "Chạy trên %1$@";
-"cardRequiredActionTerminalRunHereNote" = "Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay.";
+"cardRequiredActionTerminalRunHereNote" = "Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay. Ngoại lệ duy nhất là sudo: khi bạn phê duyệt, Bí mật đưa cho nó mật khẩu quản trị viên cho lần chạy đó.";
 "cardRequiredActionTerminalRunning" = "Đang chạy trên %1$@ khi bạn nhấn, không có terminal. Dừng sẽ kết thúc lệnh.";
 "cardRequiredActionTerminalRunningNote" = "Lệnh chạy không có terminal. Dừng sẽ kết thúc lệnh.";
 "cardRequiredActionTerminalStop" = "Dừng";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "Trên %1$@";
 "secretsRowsOnce" = "Mỗi lần chạy được chọn, chỉ lần này";
 "secretsRowsTicked" = " dòng được chọn";
+"secretsSudoAskReason" = "Một bước bạn chạy từ điện thoại có thể dùng sudo. Infinitary chỉ đưa mật khẩu này cho sudo trong một lần chạy, và chỉ sau khi bạn phê duyệt.";
+"secretsSudoName" = "Mật khẩu quản trị viên";
+"secretsSudoUseLabel" = "Mật khẩu quản trị viên cho sudo";
+"secretsSudoUseOperation" = "Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %2$@. Lệnh là: %1$@";
+"secretsSudoUseOperationFolder" = "Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %2$@, trong thư mục %3$@. Lệnh là: %1$@";
+"secretsSudoUseReason" = "Một bước bạn chạy từ điện thoại đã yêu cầu sudo cung cấp mật khẩu quản trị viên.";
+"secretsSudoUseResult" = "sudo chỉ nhận mật khẩu trong lần chạy này, không nhận cho việc nào sau đó.";
 "secretsWindowAdded" = "%1$@ đã thêm %2$@ vào Bí mật.";
 "secretsWindowApprover" = "%1$@ đã xác nhận %2$@ được duyệt các lần dùng Bí mật.";
 "secretsWindowCancelled" = "%1$@ đã hủy yêu cầu đang chờ cho %2$@.";

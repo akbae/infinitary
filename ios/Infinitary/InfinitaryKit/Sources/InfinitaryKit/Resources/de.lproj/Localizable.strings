@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "Er lief auf %1$@ auf deinen Druck hin, ohne Terminal, und endete mit Status %2$@.";
 "cardRequiredActionTerminalRun" = "Im Terminal ausführen";
 "cardRequiredActionTerminalRunHere" = "Auf %1$@ ausführen";
-"cardRequiredActionTerminalRunHereNote" = "Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl.";
+"cardRequiredActionTerminalRunHereNote" = "Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl. Die einzige Ausnahme ist sudo: Mit deiner Freigabe gibt „Geheimnisse“ ihm dein Administratorpasswort für diesen Lauf.";
 "cardRequiredActionTerminalRunning" = "Läuft auf %1$@ auf deinen Druck hin, ohne Terminal. „Stopp“ beendet ihn.";
 "cardRequiredActionTerminalRunningNote" = "Der Befehl läuft ohne Terminal. „Stopp“ beendet ihn.";
 "cardRequiredActionTerminalStop" = "Stopp";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "Auf %1$@";
 "secretsRowsOnce" = "Jeder angehakte Lauf, nur dieses Mal";
 "secretsRowsTicked" = " angehakt";
+"secretsSudoAskReason" = "Ein Schritt, den du vom Handy aus startest, kann sudo nutzen. Infinitary gibt dieses Passwort nur nach deiner Freigabe und nur für einen Lauf an sudo weiter.";
+"secretsSudoName" = "Administratorpasswort";
+"secretsSudoUseLabel" = "Administratorpasswort für sudo";
+"secretsSudoUseOperation" = "Jede sudo-Passwortabfrage dieses einen Laufs auf %2$@ beantworten. Der Befehl lautet: %1$@";
+"secretsSudoUseOperationFolder" = "Jede sudo-Passwortabfrage dieses einen Laufs auf %2$@ im Ordner %3$@ beantworten. Der Befehl lautet: %1$@";
+"secretsSudoUseReason" = "Ein Schritt, den du vom Handy aus gestartet hast, hat sudo nach dem Administratorpasswort gefragt.";
+"secretsSudoUseResult" = "sudo erhält das Passwort nur für diesen einen Lauf und für nichts danach.";
 "secretsWindowAdded" = "%1$@ hat %2$@ zu Geheimnisse hinzugefügt.";
 "secretsWindowApprover" = "%1$@ hat bestätigt, dass %2$@ Nutzungen von Geheimnisse freigibt.";
 "secretsWindowCancelled" = "%1$@ hat die wartende Anfrage für %2$@ abgebrochen.";

@@ -1287,7 +1287,7 @@
     <string name="cardRequiredActionTerminalRanHere">Elle s’est exécutée sur %1$s à votre demande, sans terminal, et s’est terminée avec le statut %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Exécuter dans Terminal</string>
     <string name="cardRequiredActionTerminalRunHere">Exécuter sur %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt. La seule exception est sudo : avec votre accord, Secrets lui donne votre mot de passe administrateur pour cette exécution.</string>
     <string name="cardRequiredActionTerminalRunning">S’exécute sur %1$s à votre demande, sans terminal. Arrêter y met fin.</string>
     <string name="cardRequiredActionTerminalRunningNote">La commande s’exécute sans terminal. Arrêter y met fin.</string>
     <string name="cardRequiredActionTerminalStop">Arrêter</string>
@@ -5609,6 +5609,13 @@
         <item quantity="many">Donner des secrets à %1$s programmes ?</item>
         <item quantity="other">Donner des secrets à %1$s programmes ?</item>
     </plurals>
+    <string name="secretsSudoAskReason">Une étape lancée depuis votre téléphone peut utiliser sudo. Infinitary donne ce mot de passe à sudo pour une seule exécution, et seulement après votre accord.</string>
+    <string name="secretsSudoName">Mot de passe administrateur</string>
+    <string name="secretsSudoUseLabel">Mot de passe administrateur pour sudo</string>
+    <string name="secretsSudoUseOperation">Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %2$s. La commande est : %1$s</string>
+    <string name="secretsSudoUseOperationFolder">Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %2$s, dans le dossier %3$s. La commande est : %1$s</string>
+    <string name="secretsSudoUseReason">Une étape lancée depuis votre téléphone a demandé à sudo le mot de passe administrateur.</string>
+    <string name="secretsSudoUseResult">sudo reçoit le mot de passe pour cette seule exécution, et pour rien d’autre ensuite.</string>
     <string name="secretsWindowAdded">%1$s a ajouté %2$s à Secrets.</string>
     <string name="secretsWindowApprover">%1$s a confirmé que %2$s approuve les utilisations de Secrets.</string>
     <string name="secretsWindowCancelled">%1$s a annulé la demande en attente pour %2$s.</string>

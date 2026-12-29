@@ -10,6 +10,7 @@ import { hostEnv, personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
 import { endWindowsTreeAndWait } from "../tasks/windowsTree";
+import { type AskpassSession, askpassEnv, serveAskpass } from "./askpass";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */
@@ -184,14 +185,20 @@ const RUN_FOLDER = "infinitary-step-";
  * as `runInTerminal`, started as a program of its own in the person's
  * environment with the Return fed on its standard input. Its input ends
  * after that line and no terminal is there, so a terminal read gets the end
- * of input and the run cannot answer a prompt.
+ * of input and the run cannot answer a prompt, except `sudo`'s through
+ * `options.askpass`.
  */
 export async function runUnattended(
   run: TerminalStepRun,
-  options: Pick<OpenerOptions, "platform" | "pollMs" | "waitMs">,
+  options: Pick<OpenerOptions, "platform" | "pollMs" | "waitMs"> & {
+    /** Answers the run's `sudo` prompts, where this system has `sudo` (not Windows). */
+    askpass?: AskpassSession;
+  },
 ): Promise<TerminalStepResult> {
   const windows = options.platform === "win32";
-  const env = windows ? withoutModulePath(personEnv()) : personEnv();
+  let env = windows ? withoutModulePath(personEnv()) : personEnv();
+  const askpass = windows ? undefined : options.askpass;
+  let serving: Awaited<ReturnType<typeof serveAskpass>> | undefined;
   const stop = new AbortController();
   let ended = true;
   let finish: (ended: boolean) => void = () => {};
@@ -210,6 +217,10 @@ export async function runUnattended(
     await writeFile(join(dir, "run"), run.runId);
     const file = await writeWrapper(dir, run, options.platform);
     if (stop.signal.aborted) return { status: "unknown" };
+    if (askpass) {
+      serving = await serveAskpass(dir, askpass, options.pollMs);
+      env = askpassEnv(dir, env);
+    }
     child = windows
       ? spawn(
           onPath(env)("powershell.exe") ?? "powershell.exe",
@@ -241,6 +252,8 @@ export async function runUnattended(
   } finally {
     // Only a stop ends the group: a command that left something running on purpose keeps it.
     if (child?.pid && stop.signal.aborted) ended = await endGroup(child.pid, windows);
+    await serving?.stop();
+    askpass?.end();
     // A folder whose group may still run stays, so a later Stop finds it.
     if (dir && ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     unattended.delete(run.runId);

@@ -15,6 +15,8 @@ import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { WorkDevices } from "../placed/workDevices";
 import { hostPlatform } from "../platform";
+import type { SecretsSettings } from "../secrets/settings";
+import { SudoPasswords } from "../secrets/sudoBroker";
 import type { StandIns } from "../standIns";
 import type { TaskService } from "../tasks/taskService";
 import { runInTerminal, runUnattended, stopUnattended } from "./opener";
@@ -33,6 +35,7 @@ export function startTerminalSteps({
   devices,
   workDevices,
   standIns,
+  secrets,
   tell,
 }: {
   homeName: () => string;
@@ -41,8 +44,15 @@ export function startTerminalSteps({
   devices: Pick<DevicePairing, "list">;
   workDevices: Pick<WorkDevices, "ask" | "version">;
   standIns: Pick<StandIns, "terminalOpener">;
+  /** Where a run with no terminal asks for the administrator password its `sudo` wants. */
+  secrets?: Pick<
+    SecretsSettings,
+    "askToKeep" | "askStatus" | "cancelAsk" | "use" | "registerBroker"
+  >;
   tell: (wake: TypedWake) => void;
 }): TerminalSteps {
+  const sudo = secrets ? new SudoPasswords(secrets) : undefined;
+  if (sudo) secrets?.registerBroker(sudo.broker);
   const computers = (): TerminalStepComputer[] => [
     { id: TERMINAL_HOME_ID, name: homeName(), opens: true, opensHere: true },
     ...devices
@@ -94,7 +104,10 @@ export function startTerminalSteps({
         (askedFromAView() && devices.list().some((device) => device.id === askingView()))),
     open: async (computerId, run) => {
       if (computerId === TERMINAL_HOME_ID && run.unattended)
-        return runUnattended(run, { platform: hostPlatform() });
+        return runUnattended(run, {
+          platform: hostPlatform(),
+          ...(sudo ? { askpass: sudo.session({ ...run, computer: homeName() }) } : {}),
+        });
       if (computerId === TERMINAL_HOME_ID)
         return runInTerminal(run, {
           platform: hostPlatform(),

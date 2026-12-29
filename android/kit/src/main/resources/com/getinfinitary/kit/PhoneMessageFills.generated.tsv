@@ -4821,6 +4821,13 @@ secretsRowsOn	computer
 secretsRowsOnce		
 secretsRowsTicked		
 secretsRowsTitle	count	count
+secretsSudoAskReason		
+secretsSudoName		
+secretsSudoUseLabel		
+secretsSudoUseOperation	command,computer	
+secretsSudoUseOperationFolder	command,computer,folder	
+secretsSudoUseReason		
+secretsSudoUseResult		
 secretsWindowAdded	computer,secret	
 secretsWindowApprover	computer,device	
 secretsWindowCancelled	computer,secret	

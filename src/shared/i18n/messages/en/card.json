@@ -537,7 +537,7 @@
   "cardRequiredActionTerminalRanHere": "It ran on {computer} at your press, with no terminal, and exited with status {exit}.",
   "cardRequiredActionTerminalRun": "Run in Terminal",
   "cardRequiredActionTerminalRunHere": "Run it on {computer}",
-  "cardRequiredActionTerminalRunHereNote": "Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach.",
+  "cardRequiredActionTerminalRunHereNote": "Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.",
   "cardRequiredActionTerminalRunning": "Running on {computer} at your press, with no terminal. Stop ends it.",
   "cardRequiredActionTerminalRunningNote": "The command runs with no terminal. Stop ends it.",
   "cardRequiredActionTerminalStop": "Stop",

@@ -634,6 +634,27 @@ Its hidden entry carries the typed `consumer` `decision-models`, so its row says
 The Gemini key a person adds for calls in Settings → Intelligence → Models → Live voice is the same consent: its `live-voice` broker declares `signIn` and sends only to Google, for the live model list and a one-session token for each session of a call, and Remove the Gemini key forgets the entry ([Live voice](live-voice.md#the-gemini-key)).
 Its hidden entry carries the typed `consumer` `live-voice`, so its row says Infinitary keeps it for Gemini live voice models and offers Manage in Intelligence, which opens the Live voice row's menu.
 
+### The administrator password for a step run from a phone
+
+A terminal step run with no terminal ("Run it on a computer", [Required actions](required-actions.md#run-it-on-a-computer)) cannot type a password, so its `sudo` asks an app-owned helper instead.
+Measured with sudo 1.9.17p2 on macOS 27.2.1 and no terminal: `sudo` calls `SUDO_ASKPASS` only when `DISPLAY` is set or `-A` is given, so `runUnattended` sets `SUDO_ASKPASS` to the helper in the run's private folder and `DISPLAY` to `:0` when the person's environment has none (`askpass.ts`).
+The helper is a POSIX shell script: it makes a named pipe in that folder (mode `0600`, folder `0700`), writes one file naming the asking `sudo` process, and prints the one line the pipe gives it.
+The home answers through the registered `sudo-password` broker (`sudoBroker.ts`, `SudoPasswords`), so the password never enters an environment variable, an argument, the thread, the run's output files, the journal or a log: it goes from the broker's closure into that pipe.
+
+- The run's first prompt asks.
+  If no password is kept, the ask card (docs/secrets.md, "Asking to keep a secret") asks once, with its masked field, for "Administrator password", and the person's Keep makes it an ordinary kept secret; the next run finds it and asks nothing more there.
+- The use's facts bind the computer, the step and its generation, and the SHA-256 of the exact command and folder, with the administrator password as the one secret.
+  The Secrets approval card shows the exact command.
+  The run's id is not bound, so a saved decision from the Mac's own card names the same command each time; a phone signs Only this time after Face ID and never offers Always allow.
+- One approval answers every `sudo` prompt of that one run and nothing later: the broker holds the password until the run ends, then the owner zero-fills it.
+  Each `sudo` process is answered once, so a wrong password fails the step with `sudo`'s own words (`sudo: no password was provided`) and is never retried; a second `sudo` process of the same run is answered.
+  A denied, expired or never answered approval, or a run that ends first, gives the helper the end of its pipe, and `sudo` fails.
+- Only the home computer on macOS or Linux is covered.
+  Windows has no `sudo` that reads an askpass helper, and an administrator prompt there is a system dialog out of reach.
+  A work computer other than the home gets no helper, because the helper's pipe is a file on the home's disk and a prompt there would need a second private channel to the home; a sudo step on it keeps failing at the prompt, and the person runs it in their terminal there.
+- Not built: Touch ID for `sudo`, a `NOPASSWD` rule, a root-owned helper, and a typed password that is forgotten when the run ends (the captain chose to keep it in Secrets).
+- Tests use a stand-in `sudo` under a scratch folder (`askpass.integration.test.ts`, `sudoBroker.test.ts`); a real `sudo -k true` runs only as the captain's declared test step.
+
 ### Programs that keep running
 
 A protected launch owns a program's whole run, so it cannot start a program its consumer keeps talking to, such as an MCP server over its pipes.

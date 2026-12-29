@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "688d6d113b32e9b1"
+    "4c890d5b1a7051f9"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartes et décisions
@@ -338,6 +338,7 @@ Votre terminal affiche à nouveau la commande et ne l’exécute que lorsque vou
 Son issue revient dans le fil de la carte avec la fin de sa sortie, et une étape terminée par la réussite de sa commande se termine d’elle-même.
 Dans une fenêtre sur un autre ordinateur, ou sur votre téléphone, **Exécuter sur** un ordinateur que l’étape nomme y lance la commande à votre appui, sans terminal et sans Retour de votre part ; l’étape se termine quand la commande sort avec le statut 0.
 L’entrée de terminal de l’exécution se ferme aussitôt, elle ne peut donc répondre à aucune invite, et une invite affichée sur l’écran de cet ordinateur reste hors d’atteinte.
+La seule invite à laquelle elle peut répondre est celle de `sudo` sur l’ordinateur qui détient votre foyer Infinitary : la première fois que `sudo` demande, Infinitary demande une seule fois votre mot de passe administrateur et le garde dans Secrets, puis montre la commande exacte sur une carte de Secrets, et votre accord donne à `sudo` le mot de passe pour cette seule exécution.
 Tant qu’une exécution est en cours, **Arrêter** y met fin ; un second **Exécuter sur** attend qu’elle se termine.
 Si vous avez exécuté la commande vous-même, choisissez **Je l’ai exécutée moi-même** sur la carte, dans n’importe quelle fenêtre ou sur votre téléphone, et l’étape se termine sur votre parole.
 Quand un équipier a besoin d’une telle étape avant toute approbation, comme un rapport du disque que seul un administrateur peut lancer, la carte propre à l’étape s’affiche aussitôt, et la carte de l’équipier indique qu’elle est affichée.

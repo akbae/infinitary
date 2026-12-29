@@ -1175,7 +1175,7 @@
     <string name="cardRequiredActionTerminalRanHere">%1$s であなたの操作で、ターミナルなしで実行され、終了ステータス %2$s で終わりました。</string>
     <string name="cardRequiredActionTerminalRun">ターミナルで実行</string>
     <string name="cardRequiredActionTerminalRunHere">%1$s で実行</string>
-    <string name="cardRequiredActionTerminalRunHereNote">「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。</string>
+    <string name="cardRequiredActionTerminalRunHereNote">「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。 例外は sudo だけです。あなたが承認すると、シークレットがその実行に限って管理者パスワードを渡します。</string>
     <string name="cardRequiredActionTerminalRunning">%1$s であなたの操作で、ターミナルなしで実行中です。「停止」で終了できます。</string>
     <string name="cardRequiredActionTerminalRunningNote">コマンドはターミナルなしで実行されています。「停止」で終了できます。</string>
     <string name="cardRequiredActionTerminalStop">停止</string>
@@ -5217,6 +5217,13 @@
     <plurals name="secretsRowsTitle">
         <item quantity="other">%1$s 個のプログラムにシークレットを渡しますか？</item>
     </plurals>
+    <string name="secretsSudoAskReason">スマートフォンから実行するステップでは sudo を使えます。Infinitary は、あなたが承認した後にだけ、1 回の実行に限ってこのパスワードを sudo に渡します。</string>
+    <string name="secretsSudoName">管理者パスワード</string>
+    <string name="secretsSudoUseLabel">sudo の管理者パスワード</string>
+    <string name="secretsSudoUseOperation">%2$s での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド: %1$s</string>
+    <string name="secretsSudoUseOperationFolder">%2$s のフォルダ %3$s での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド: %1$s</string>
+    <string name="secretsSudoUseReason">スマートフォンから実行したステップが、sudo の管理者パスワードを求めました。</string>
+    <string name="secretsSudoUseResult">sudo がパスワードを受け取るのは今回 1 回の実行だけで、以後は受け取りません。</string>
     <string name="secretsWindowAdded">%1$s がシークレットに %2$s を追加しました。</string>
     <string name="secretsWindowApprover">%1$s が、%2$s でシークレットの使用を承認できるよう確認しました。</string>
     <string name="secretsWindowCancelled">%1$s が %2$s の保留中のリクエストを取り消しました。</string>

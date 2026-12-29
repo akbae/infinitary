@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "688d6d113b32e9b1"
+    "4c890d5b1a7051f9"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Karten und Entscheidungen
@@ -338,6 +338,7 @@ Dein Terminal zeigt den Befehl noch einmal und führt ihn erst aus, wenn du Retu
 Wie er endete, kommt mit dem Ende seiner Ausgabe in den Verlauf der Karte zurück, und ein Schritt, der mit dem Erfolg seines Befehls erledigt ist, wird von selbst erledigt.
 In einem Fenster auf einem anderen Computer oder auf dem Telefon führt **Auf … ausführen** den Befehl auf einem Computer, den der Schritt nennt, auf Ihren Druck aus, ohne Terminal und ohne Return von Ihnen; der Schritt ist abgeschlossen, wenn der Befehl mit Status 0 endet.
 Die Terminal-Eingabe des Laufs endet sofort, er kann also keine Abfrage beantworten, und eine Abfrage auf dem Bildschirm jenes Computers bleibt außer Reichweite.
+Die einzige Abfrage, die er beantworten kann, ist die von `sudo` auf dem Computer, der dein Infinitary-Zuhause hält: Beim ersten Mal, wenn `sudo` fragt, bittet Infinitary einmal um dein Administratorpasswort und bewahrt es in Geheimnisse auf, zeigt dann den genauen Befehl auf einer Karte von Geheimnisse, und deine Freigabe gibt `sudo` das Passwort nur für diesen einen Lauf.
 Während ein Lauf läuft, beendet **Stopp** ihn; ein zweites **Auf … ausführen** wartet, bis er endet.
 Hast du den Befehl selbst ausgeführt, wähle auf der Karte **Ich habe ihn selbst ausgeführt**, in jedem Fenster oder auf deinem Telefon, und der Schritt ist auf dein Wort hin erledigt.
 Braucht ein Crewmitglied einen solchen Schritt, bevor etwas freigegeben ist, etwa einen Bericht über die Festplatte, den nur ein Administrator ausführen kann, erscheint die eigene Karte des Schritts sofort, und die Karte des Crewmitglieds sagt, dass sie jetzt da ist.

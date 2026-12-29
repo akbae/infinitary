@@ -4827,6 +4827,13 @@ public enum PhoneMessages {
     public static func `secretsRowsOnce`() -> String { PhoneWords.format("secretsRowsOnce", []) }
     public static func `secretsRowsTicked`() -> String { PhoneWords.format("secretsRowsTicked", []) }
     public static func `secretsRowsTitle`(`count`: Int) -> String { PhoneWords.format("secretsRowsTitle", [`count`]) }
+    public static func `secretsSudoAskReason`() -> String { PhoneWords.format("secretsSudoAskReason", []) }
+    public static func `secretsSudoName`() -> String { PhoneWords.format("secretsSudoName", []) }
+    public static func `secretsSudoUseLabel`() -> String { PhoneWords.format("secretsSudoUseLabel", []) }
+    public static func `secretsSudoUseOperation`(`command`: String, `computer`: String) -> String { PhoneWords.format("secretsSudoUseOperation", [`command`, `computer`]) }
+    public static func `secretsSudoUseOperationFolder`(`command`: String, `computer`: String, `folder`: String) -> String { PhoneWords.format("secretsSudoUseOperationFolder", [`command`, `computer`, `folder`]) }
+    public static func `secretsSudoUseReason`() -> String { PhoneWords.format("secretsSudoUseReason", []) }
+    public static func `secretsSudoUseResult`() -> String { PhoneWords.format("secretsSudoUseResult", []) }
     public static func `secretsWindowAdded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowAdded", [`computer`, `secret`]) }
     public static func `secretsWindowApprover`(`computer`: String, `device`: String) -> String { PhoneWords.format("secretsWindowApprover", [`computer`, `device`]) }
     public static func `secretsWindowCancelled`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowCancelled", [`computer`, `secret`]) }
@@ -13094,6 +13101,13 @@ extension PhoneWords {
         "secretsRowsOnce": [],
         "secretsRowsTicked": [],
         "secretsRowsTitle": ["count"],
+        "secretsSudoAskReason": [],
+        "secretsSudoName": [],
+        "secretsSudoUseLabel": [],
+        "secretsSudoUseOperation": ["command", "computer"],
+        "secretsSudoUseOperationFolder": ["command", "computer", "folder"],
+        "secretsSudoUseReason": [],
+        "secretsSudoUseResult": [],
         "secretsWindowAdded": ["computer", "secret"],
         "secretsWindowApprover": ["computer", "device"],
         "secretsWindowCancelled": ["computer", "secret"],

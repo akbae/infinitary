@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "Foi executado em %1$@ quando você tocou, sem terminal, e terminou com status %2$@.";
 "cardRequiredActionTerminalRun" = "Executar no Terminal";
 "cardRequiredActionTerminalRunHere" = "Executar em %1$@";
-"cardRequiredActionTerminalRunHereNote" = "Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora.";
+"cardRequiredActionTerminalRunHereNote" = "Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora. A única exceção é o sudo: com a sua aprovação, Segredos entrega a ele a senha de administrador para essa execução.";
 "cardRequiredActionTerminalRunning" = "Executando em %1$@ quando você tocou, sem terminal. Parar o encerra.";
 "cardRequiredActionTerminalRunningNote" = "O comando roda sem terminal. Parar o encerra.";
 "cardRequiredActionTerminalStop" = "Parar";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "Em %1$@";
 "secretsRowsOnce" = "Cada execução marcada, só desta vez";
 "secretsRowsTicked" = " marcadas";
+"secretsSudoAskReason" = "Uma etapa que você executa pelo celular pode usar sudo. O Infinitary entrega esta senha ao sudo por uma única execução, e só depois que você aprovar.";
+"secretsSudoName" = "Senha de administrador";
+"secretsSudoUseLabel" = "Senha de administrador para o sudo";
+"secretsSudoUseOperation" = "Responder a cada pedido de senha do sudo desta única execução em %2$@. O comando é: %1$@";
+"secretsSudoUseOperationFolder" = "Responder a cada pedido de senha do sudo desta única execução em %2$@, na pasta %3$@. O comando é: %1$@";
+"secretsSudoUseReason" = "Uma etapa que você executou pelo celular pediu ao sudo a senha de administrador.";
+"secretsSudoUseResult" = "O sudo recebe a senha só nesta execução, e em nada depois.";
 "secretsWindowAdded" = "%1$@ adicionou %2$@ a Segredos.";
 "secretsWindowApprover" = "%1$@ confirmou que %2$@ aprova usos de Segredos.";
 "secretsWindowCancelled" = "%1$@ cancelou o pedido pendente de %2$@.";

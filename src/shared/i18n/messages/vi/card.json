@@ -511,7 +511,7 @@
   "cardRequiredActionTerminalRanHere": "Lệnh đã chạy trên {computer} khi bạn nhấn, không có terminal, và kết thúc với mã trạng thái {exit}.",
   "cardRequiredActionTerminalRun": "Chạy trong Terminal",
   "cardRequiredActionTerminalRunHere": "Chạy trên {computer}",
-  "cardRequiredActionTerminalRunHereNote": "Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay.",
+  "cardRequiredActionTerminalRunHereNote": "Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay. Ngoại lệ duy nhất là sudo: khi bạn phê duyệt, Bí mật đưa cho nó mật khẩu quản trị viên cho lần chạy đó.",
   "cardRequiredActionTerminalRunning": "Đang chạy trên {computer} khi bạn nhấn, không có terminal. Dừng sẽ kết thúc lệnh.",
   "cardRequiredActionTerminalRunningNote": "Lệnh chạy không có terminal. Dừng sẽ kết thúc lệnh.",
   "cardRequiredActionTerminalStop": "Dừng",

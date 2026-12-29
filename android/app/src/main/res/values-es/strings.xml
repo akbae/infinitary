@@ -1287,7 +1287,7 @@
     <string name="cardRequiredActionTerminalRanHere">Se ejecutó en %1$s al pulsar tú, sin terminal, y terminó con estado %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Ejecutar en Terminal</string>
     <string name="cardRequiredActionTerminalRunHere">Ejecutar en %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante. La única excepción es sudo: con tu aprobación, Secretos le da tu contraseña de administrador para esa ejecución.</string>
     <string name="cardRequiredActionTerminalRunning">Se ejecuta en %1$s al pulsar tú, sin terminal. Detener lo termina.</string>
     <string name="cardRequiredActionTerminalRunningNote">El comando se ejecuta sin terminal. Detener lo termina.</string>
     <string name="cardRequiredActionTerminalStop">Detener</string>
@@ -5609,6 +5609,13 @@
         <item quantity="many">¿Dar secretos a %1$s programas?</item>
         <item quantity="other">¿Dar secretos a %1$s programas?</item>
     </plurals>
+    <string name="secretsSudoAskReason">Un paso que ejecutas desde el teléfono puede usar sudo. Infinitary entrega esta contraseña a sudo durante una sola ejecución, y solo después de que lo apruebes.</string>
+    <string name="secretsSudoName">Contraseña de administrador</string>
+    <string name="secretsSudoUseLabel">Contraseña de administrador para sudo</string>
+    <string name="secretsSudoUseOperation">Responder a cada petición de contraseña de sudo de esta única ejecución en %2$s. El comando es: %1$s</string>
+    <string name="secretsSudoUseOperationFolder">Responder a cada petición de contraseña de sudo de esta única ejecución en %2$s, en la carpeta %3$s. El comando es: %1$s</string>
+    <string name="secretsSudoUseReason">Un paso que ejecutaste desde el teléfono pidió a sudo la contraseña de administrador.</string>
+    <string name="secretsSudoUseResult">sudo recibe la contraseña solo en esta ejecución y en nada posterior.</string>
     <string name="secretsWindowAdded">%1$s añadió %2$s a Secretos.</string>
     <string name="secretsWindowApprover">%1$s confirmó que %2$s aprueba usos de Secretos.</string>
     <string name="secretsWindowCancelled">%1$s canceló la solicitud pendiente de %2$s.</string>

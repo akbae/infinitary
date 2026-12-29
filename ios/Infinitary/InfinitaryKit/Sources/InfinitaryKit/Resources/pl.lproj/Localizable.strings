@@ -1004,7 +1004,7 @@
 "cardRequiredActionTerminalRanHere" = "Polecenie uruchomiło się na komputerze %1$@ po twoim naciśnięciu, bez terminala, i zakończyło ze statusem %2$@.";
 "cardRequiredActionTerminalRun" = "Uruchom w Terminalu";
 "cardRequiredActionTerminalRunHere" = "Uruchom na %1$@";
-"cardRequiredActionTerminalRunHereNote" = "Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem.";
+"cardRequiredActionTerminalRunHereNote" = "Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem. Jedyny wyjątek to sudo: po twojej zgodzie Sekrety dają mu hasło administratora na to uruchomienie.";
 "cardRequiredActionTerminalRunning" = "Uruchomione na komputerze %1$@ po twoim naciśnięciu, bez terminala. „Zatrzymaj” je kończy.";
 "cardRequiredActionTerminalRunningNote" = "Polecenie działa bez terminala. „Zatrzymaj” je kończy.";
 "cardRequiredActionTerminalStop" = "Zatrzymaj";
@@ -4626,6 +4626,13 @@
 "secretsRowsOn" = "Na komputerze %1$@";
 "secretsRowsOnce" = "Każde zaznaczone uruchomienie, tylko tym razem";
 "secretsRowsTicked" = " zaznaczono";
+"secretsSudoAskReason" = "Krok uruchamiany z telefonu może używać sudo. Infinitary przekazuje to hasło sudo na jedno uruchomienie i tylko po twojej zgodzie.";
+"secretsSudoName" = "Hasło administratora";
+"secretsSudoUseLabel" = "Hasło administratora dla sudo";
+"secretsSudoUseOperation" = "Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$@. Polecenie: %1$@";
+"secretsSudoUseOperationFolder" = "Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$@, w folderze %3$@. Polecenie: %1$@";
+"secretsSudoUseReason" = "Krok uruchomiony z telefonu poprosił sudo o hasło administratora.";
+"secretsSudoUseResult" = "sudo dostaje hasło tylko na to jedno uruchomienie i na nic później.";
 "secretsWindowAdded" = "Komputer %1$@ dodał sekret %2$@ do Sekretów.";
 "secretsWindowApprover" = "Komputer %1$@ potwierdził, że urządzenie %2$@ zatwierdza użycia sekretów.";
 "secretsWindowCancelled" = "Komputer %1$@ anulował oczekującą prośbę o sekret %2$@.";

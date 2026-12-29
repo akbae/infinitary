@@ -641,7 +641,7 @@
   "cardRequiredActionTerminalRanHere": "عمل الأمر على {computer} عند ضغطتك، دون طرفية، وانتهى بالحالة {exit}.",
   "cardRequiredActionTerminalRun": "تشغيل في الطرفية",
   "cardRequiredActionTerminalRunHere": "شغّله على {computer}",
-  "cardRequiredActionTerminalRunHereNote": "زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا.",
+  "cardRequiredActionTerminalRunHereNote": "زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا. الاستثناء الوحيد هو sudo: بموافقتك تمنحه الأسرار كلمة مرور المسؤول لذلك التشغيل.",
   "cardRequiredActionTerminalRunning": "يعمل على {computer} عند ضغطتك، دون طرفية. «إيقاف» ينهيه.",
   "cardRequiredActionTerminalRunningNote": "يعمل الأمر دون طرفية. «إيقاف» ينهيه.",
   "cardRequiredActionTerminalStop": "إيقاف",

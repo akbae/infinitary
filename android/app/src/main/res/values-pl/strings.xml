@@ -1343,7 +1343,7 @@
     <string name="cardRequiredActionTerminalRanHere">Polecenie uruchomiło się na komputerze %1$s po twoim naciśnięciu, bez terminala, i zakończyło ze statusem %2$s.</string>
     <string name="cardRequiredActionTerminalRun">Uruchom w Terminalu</string>
     <string name="cardRequiredActionTerminalRunHere">Uruchom na %1$s</string>
-    <string name="cardRequiredActionTerminalRunHereNote">Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem.</string>
+    <string name="cardRequiredActionTerminalRunHereNote">Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem. Jedyny wyjątek to sudo: po twojej zgodzie Sekrety dają mu hasło administratora na to uruchomienie.</string>
     <string name="cardRequiredActionTerminalRunning">Uruchomione na komputerze %1$s po twoim naciśnięciu, bez terminala. „Zatrzymaj” je kończy.</string>
     <string name="cardRequiredActionTerminalRunningNote">Polecenie działa bez terminala. „Zatrzymaj” je kończy.</string>
     <string name="cardRequiredActionTerminalStop">Zatrzymaj</string>
@@ -5805,6 +5805,13 @@
         <item quantity="many">Przekazać sekrety %1$s programom?</item>
         <item quantity="other">Przekazać sekrety %1$s programu?</item>
     </plurals>
+    <string name="secretsSudoAskReason">Krok uruchamiany z telefonu może używać sudo. Infinitary przekazuje to hasło sudo na jedno uruchomienie i tylko po twojej zgodzie.</string>
+    <string name="secretsSudoName">Hasło administratora</string>
+    <string name="secretsSudoUseLabel">Hasło administratora dla sudo</string>
+    <string name="secretsSudoUseOperation">Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$s. Polecenie: %1$s</string>
+    <string name="secretsSudoUseOperationFolder">Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$s, w folderze %3$s. Polecenie: %1$s</string>
+    <string name="secretsSudoUseReason">Krok uruchomiony z telefonu poprosił sudo o hasło administratora.</string>
+    <string name="secretsSudoUseResult">sudo dostaje hasło tylko na to jedno uruchomienie i na nic później.</string>
     <string name="secretsWindowAdded">Komputer %1$s dodał sekret %2$s do Sekretów.</string>
     <string name="secretsWindowApprover">Komputer %1$s potwierdził, że urządzenie %2$s zatwierdza użycia sekretów.</string>
     <string name="secretsWindowCancelled">Komputer %1$s anulował oczekującą prośbę o sekret %2$s.</string>
