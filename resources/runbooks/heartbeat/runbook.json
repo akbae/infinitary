@@ -1,7 +1,7 @@
 {
   "id": "heartbeat",
   "name": "Heartbeat",
-  "description": "When work starts waiting with nothing to bring it up, or after 55 quiet minutes, your brain looks it over, moves it on or asks you once.",
+  "description": "When work waits with nothing to wake it, your brain checks it or asks you once. It also checks after 55 quiet minutes.",
   "firstmate": "guide.md",
   "firstmateWhen": "every heartbeat turn from the Heartbeat automation, a quiet one with no new row too, before anything else.",
   "wakes": [
