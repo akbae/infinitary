@@ -303,23 +303,24 @@ test("presence requests reach Settings while diagnostics asks for a switch card,
         async () => (await window.infinitary.settings.getSharing()).diagnostics.enabled,
       );
     const diagnosticsBefore = await diagnostics();
-    const operationsBefore = await page.evaluate(async () =>
-      (await window.infinitary.tasks.board()).tasks.filter((task) => task.kind === "operation"),
-    );
+    const operationTitles = () =>
+      page.evaluate(async () =>
+        (await window.infinitary.tasks.board()).tasks
+          .filter((task) => task.kind === "operation")
+          .map((task) => task.title),
+      );
+    const operationsBefore = await operationTitles();
     await ask("diagnostics", { on: !diagnosticsBefore });
-    const switchCard = shownCard(
-      page,
-      (diagnosticsBefore ? m.cardSwitchTitleOff : m.cardSwitchTitleOn)({
-        name: m.settingsSharingDiagnostics(),
-      }),
-    );
+    const switchTitle = (diagnosticsBefore ? m.cardSwitchTitleOff : m.cardSwitchTitleOn)({
+      name: m.settingsSharingDiagnostics(),
+    });
+    const switchCard = shownCard(page, switchTitle);
     await expect(switchCard).toBeVisible();
     expect(await diagnostics()).toBe(diagnosticsBefore);
-    expect(
-      await page.evaluate(async () =>
-        (await window.infinitary.tasks.board()).tasks.filter((task) => task.kind === "operation"),
-      ),
-    ).toEqual(operationsBefore);
+    // The card's own row is the only new operation: the change itself writes none.
+    expect((await operationTitles()).filter((title) => !operationsBefore.includes(title))).toEqual([
+      switchTitle,
+    ]);
     await switchCard.getByRole("button", { name: m.cardSwitchNotNow(), exact: true }).click();
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     expect(await diagnostics()).toBe(diagnosticsBefore);
