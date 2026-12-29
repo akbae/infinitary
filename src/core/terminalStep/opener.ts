@@ -298,9 +298,7 @@ function wrapperAt(
       (error, out) => {
         if (out.includes(dir)) return resolve("wrapper");
         // ps exits 1 for no such process; PowerShell exits 0 with no output.
-        const ran = error
-          ? (error as NodeJS.ErrnoException & { code?: unknown }).code === 1 && !out.trim()
-          : true;
+        const ran = error ? (error as { code?: unknown }).code === 1 && !out.trim() : true;
         resolve(ran ? "other" : "unknown");
       },
     );
