@@ -62,7 +62,11 @@ describe("saved change publication", () => {
   it("keeps selected item counts typed and prose judgments with the author (INF-467, captain reach ruling)", async () => {
     const at = await arrange();
     const root = { taskId: TASK, worktree: at.worktree, dir: at.media };
-    await expect(stageChangePresentation({ ...at.draft, checked: [] }, root)).rejects.toThrow();
+    // The floor on checked rows lifts only under a description check's excludes block (SCR-648).
+    const bare = await stageChangePresentation({ ...at.draft, checked: [] }, root);
+    await expect(at.service.prepare(TASK, bare, at.forge)).rejects.toThrow(
+      "A new story needs checked facts",
+    );
     await expect(
       stageChangePresentation({ ...at.draft, checked: Array(7).fill(at.draft.checked[0]) }, root),
     ).rejects.toThrow();
