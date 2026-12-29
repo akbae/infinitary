@@ -213,6 +213,7 @@ A phone, or a window on a computer the step does not name, has no terminal of th
 A phone gets it with no phone code: the released app draws any ordinary host action and sends it through `inf:cards:act`.
 It is never the card's default, so no swipe on a phone presses it.
 A window from before `terminal-step-here.md` gets neither Run it on nor Stop.
+A step's card that an earlier Infinitary put up takes the buttons the step offers now at the next gate sweep, as one revision of the same card, so it gains Run it on after the update (`refreshRequiredActionWaiters`).
 
 The press runs the step on that computer through the same function Run in Terminal uses (`TerminalSteps.startHere`), with these differences:
 
