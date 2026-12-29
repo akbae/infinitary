@@ -1289,7 +1289,11 @@ export class CardService {
     if (!existing) return;
     const buttons = actions && !isDeepStrictEqual(existing.actions, actions) ? actions : undefined;
     if (existing.body === body && !buttons) return;
-    const stamped = this.evidence.stamp({ ...existing, body, ...(buttons && { actions: buttons }) });
+    const stamped = this.evidence.stamp({
+      ...existing,
+      body,
+      ...(buttons && { actions: buttons }),
+    });
     this.host.cardStore.transaction(() => {
       this.evidence.write(stamped, { revise: true, basis: "put", source: "host", cause: "put" });
     });
