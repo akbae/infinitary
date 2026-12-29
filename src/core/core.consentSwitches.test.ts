@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { ACTIONS, type ActionName } from "@shared/actions";
 import {
   type ConsentSwitch,
@@ -44,7 +44,9 @@ afterAll(async () => {
   await core?.services.workspace.poolSettled();
   await core?.services.workspace.deletionsSettled();
   await catalogRefreshesSettled();
-  rmSync(userDataDir, { recursive: true, force: true });
+  await new Promise((resolve) => setImmediate(resolve));
+  rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3 });
+  expect(existsSync(userDataDir)).toBe(false);
   delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
 });
 
