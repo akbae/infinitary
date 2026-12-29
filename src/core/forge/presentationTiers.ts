@@ -31,7 +31,7 @@ function picturesOnly(story: ChangePresentation, view: View): boolean {
 function riskLine(story: ChangePresentation): string {
   const raised = RISK_DIMENSIONS.filter((key) => story.risk[key].level !== "low");
   return raised.length
-    ? `Risk above low: ${raised.map((key) => `${RISK_WORDS[key].label}, ${story.risk[key].level} — ${story.risk[key].why}`).join("; ")}`
+    ? `Risk above low: ${raised.map((key) => `${RISK_WORDS[key].label}, ${story.risk[key].level} - ${story.risk[key].why}`).join("; ")}`
     : "Risk: low in every dimension.";
 }
 
