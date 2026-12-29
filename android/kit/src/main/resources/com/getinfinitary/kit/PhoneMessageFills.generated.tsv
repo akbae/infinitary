@@ -1213,6 +1213,26 @@ cardStandingStripLead	button
 cardStandingStripNote		
 cardStandingYes		
 cardSubmitFeedback		
+cardSwitchChanged	name	
+cardSwitchDiagnosticsOff		
+cardSwitchDiagnosticsOn		
+cardSwitchHookOff		
+cardSwitchHookTitleOff	command	
+cardSwitchHooksOff		
+cardSwitchHooksOn		
+cardSwitchImageOff	source	
+cardSwitchImageOn	source	
+cardSwitchNotNow		
+cardSwitchNowOff		
+cardSwitchNowOn		
+cardSwitchPanelsOff		
+cardSwitchPanelsOn		
+cardSwitchPrivateSiteOn		
+cardSwitchPrivateSiteTitle	site	
+cardSwitchTitleOff	name	
+cardSwitchTitleOn	name	
+cardSwitchWebSearchOff	source	
+cardSwitchWebSearchOn	source	
 cardTabStripLabel		
 cardThreadAddFiles		
 cardThreadCard		
@@ -2312,12 +2332,6 @@ handoverOfferDecisionKeyWhere
 handoverOfferDeviceAddressLink		
 handoverOfferDeviceAddressNothing		
 handoverOfferDeviceAddressTitle		
-handoverOfferHooksChangedEach		
-handoverOfferHooksChangedPress		
-handoverOfferHooksChangedTitle	count	
-handoverOfferHooksClick		
-handoverOfferHooksTitle		
-handoverOfferHooksWhere		
 handoverOfferIntegrationKeyClick		
 handoverOfferIntegrationKeyTitle		
 handoverOfferIntegrationKeyWhere		

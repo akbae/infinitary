@@ -53,7 +53,7 @@ A panel of either source reaches a service outside your projects only through th
 An installed panel's consent card lists each integration it names with its actions, events and why, and an update that names more asks again.
 The retired `net` and `secrets` keys are refused for every source, saying to name an integration instead.
 The compiler is the coherence gate at admission: a panel may import only `react`, the JSX runtimes, `@infinitary/ui`, type-only `@infinitary/contracts` and its own files; a server only `node:*` built-ins and its own files.
-The panels switch is one preference row written only by `ShellPreferencesService.setPersonalPanels` (the Settings control and the safe-mode boot); the first mate's `personalize` has no action for it, because the switch exists for when a panel is what went wrong.
+The panels switch is one preference row written only by `ShellPreferencesService.setPersonalPanels` (the Settings control, the Your panels switch card's tap and the safe-mode boot); the first mate's `personalize` has no action for it, because the switch exists for when a panel is what went wrong.
 The words "extension" and "plugin" never reach a user surface.
 
 ## Compositions

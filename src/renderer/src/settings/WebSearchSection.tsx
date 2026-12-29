@@ -1,10 +1,10 @@
 import * as m from "@shared/i18n/messages.generated";
+import { WEB_SEARCH_ROW_WORDS } from "@shared/switchWords";
 import {
   isSearchService,
   type SearchService,
   WEB_SEARCH_SOURCE_NAMES,
   type WebSearchAddProblem,
-  type WebSearchRow,
   type WebSearchView,
 } from "@shared/webSearch";
 import { useEffect, useId, useState } from "react";
@@ -22,40 +22,6 @@ import "./usageConnection.css";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 import { useSettingSave } from "./useSettingSave";
-
-/** Each row's name, what it spends and where its queries go. */
-const ROW_WORDS: Record<
-  WebSearchRow,
-  { name: () => string; uses: () => string; where: () => string }
-> = {
-  codex: {
-    // i18n-exempt: a product's own name
-    name: () => "Codex",
-    uses: () => m.settingsWebSearchCodexUses(),
-    where: () => m.settingsWebSearchCodexWhere(),
-  },
-  claude: {
-    // i18n-exempt: a product's own name
-    name: () => "Claude",
-    uses: () => m.settingsWebSearchClaudeUses(),
-    where: () => m.settingsWebSearchClaudeWhere(),
-  },
-  brave: {
-    name: () => WEB_SEARCH_SOURCE_NAMES.brave,
-    uses: () => m.settingsWebSearchKeyUses(),
-    where: () => m.settingsWebSearchBraveWhere(),
-  },
-  "exa-key": {
-    name: () => WEB_SEARCH_SOURCE_NAMES["exa-key"],
-    uses: () => m.settingsWebSearchKeyUses(),
-    where: () => m.settingsWebSearchExaKeyWhere(),
-  },
-  exa: {
-    name: () => m.settingsWebSearchExaName(),
-    uses: () => m.settingsWebSearchExaUses(),
-    where: () => m.settingsWebSearchExaWhere(),
-  },
-};
 
 /** What each service's add button says. */
 const ADD_WORDS: Record<SearchService, () => string> = {
@@ -133,7 +99,7 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         {rows.map((row, index) => {
-          const words = ROW_WORDS[row.id];
+          const words = WEB_SEARCH_ROW_WORDS[row.id];
           const name = words.name();
           return (
             <SettingRow

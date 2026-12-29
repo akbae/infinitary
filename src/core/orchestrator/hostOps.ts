@@ -7,6 +7,7 @@ import type {
   TaskLifecycleOp,
   TaskMoveFrom,
 } from "@shared/cards";
+import { CONSENT_SWITCH_OP } from "@shared/consentSwitches";
 import { softHoldWords } from "@shared/holds";
 import { HOOK_TURN_ON_OP } from "@shared/hooks";
 import {
@@ -41,6 +42,7 @@ import { TERMINAL_RUN_HERE_OP, TERMINAL_STEP_OP, TERMINAL_STOP_OP } from "@share
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import type { ConsentSwitchCards } from "../switches/consentSwitchCards";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
 import { TaskService } from "../tasks/taskService";
 import { QUEUED_GO_LINE } from "../tasks/taskStarts";
@@ -154,6 +156,8 @@ export class HostOps {
   private eventScreen: ((arg: string | undefined) => void) | undefined;
   private declineOffer: ((arg: string | undefined) => void) | undefined;
   private hookTurnOn: ((arg: string | undefined) => Promise<void>) | undefined;
+  /** The cards of the consent switches, whose button calls the request Settings sends (docs/consent-switch-cards.md). */
+  consentSwitches: ConsentSwitchCards | undefined;
 
   /** A hook's Turn on card calls the home's own hooks change (docs/hooks.md, "Turn on from a card"). */
   setHookTurnOn(turnOn: (arg: string | undefined) => Promise<void>): void {
@@ -319,6 +323,9 @@ export class HostOps {
         return {};
       case HOOK_TURN_ON_OP:
         void this.hookTurnOn?.(effect.arg);
+        return {};
+      case CONSENT_SWITCH_OP:
+        void this.consentSwitches?.tap(effect.arg);
         return {};
       case "answer-run-card":
         // Answered in `CardActions`, which holds the clicked card's offer.

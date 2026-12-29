@@ -281,6 +281,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   if (!ownWindow) recordStartAtLogin(services.paths.userData, host.presence.getStartAtLogin());
   services.projectSetups.bindDispatch(dispatch);
   services.projectChanges.bindDispatch(dispatch);
+  services.supervisor.hostOps.consentSwitches?.bindDispatch(dispatch);
   // Each project's address is read against git in the background, so a
   // folder or a git that does not answer never keeps the door shut: a run
   // opens its door only once this returns (INF-4622).

@@ -1305,17 +1305,18 @@ describe("the core, driven with no Electron in the process", () => {
     wake = "captain";
     const sharing = await core.dispatch("inf:settings:sharing:get", []);
     for (const action of [
-      "diagnostics",
       "contribution",
       "sharing-ask",
       "purge",
-      "panels-switch",
       "recovery",
       "plugin-consent",
       "card-close",
       "ask-first-merge",
     ])
       expect((await ask(action, {})).text).toContain("stays with the captain");
+    // Diagnostics and Your panels only propose a switch card, which this ask has no host to draw.
+    for (const action of ["diagnostics", "panels-switch"])
+      expect((await ask(action, { on: true })).text).toContain("only the captain's tap");
     expect(await core.dispatch("inf:settings:sharing:get", [])).toEqual(sharing);
     expect(operationCount()).toBe(count + 3);
     for (const action of ["account-sign-in", "custom-connection", "decision-key", "device-address"])

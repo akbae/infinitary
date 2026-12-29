@@ -1,29 +1,10 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { ImageGenerationRow } from "@shared/imageGeneration";
+import { IMAGE_GENERATION_ROW_WORDS } from "@shared/switchWords";
 import { useEffect } from "react";
 import { Switch } from "../design";
 import { ROW_GAP, SECTION_GAP, SETTINGS_QUIET_TEXT, SectionLabel, SettingRow } from "./settingRows";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 import { useSettingSave } from "./useSettingSave";
-
-/** Each row's name, what it spends and where its prompts go. */
-const ROW_WORDS: Record<
-  ImageGenerationRow,
-  { name: () => string; uses: () => string; where: () => string }
-> = {
-  codex: {
-    // i18n-exempt: a product's own name
-    name: () => "Codex",
-    uses: () => m.settingsImageGenerationCodexUses(),
-    where: () => m.settingsImageGenerationCodexWhere(),
-  },
-  grok: {
-    // i18n-exempt: a product's own name
-    name: () => "Grok",
-    uses: () => m.settingsImageGenerationGrokUses(),
-    where: () => m.settingsImageGenerationGrokWhere(),
-  },
-};
 
 /**
  * The Image generation list (docs/image-generation.md): what crewmates make
@@ -79,7 +60,7 @@ export function ImageGenerationSection({ accountsKey }: { accountsKey: string })
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         {rows.map((row, index) => {
-          const words = ROW_WORDS[row.id];
+          const words = IMAGE_GENERATION_ROW_WORDS[row.id];
           const name = words.name();
           return (
             <SettingRow

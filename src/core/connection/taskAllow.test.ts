@@ -7,6 +7,7 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { eventScreenOfferCard } from "../decisions/eventScreenOffer";
 import type { CoreDispatch } from "../dispatcher";
+import { hookTurnOnCard } from "../hooks/hookTurnOnCard";
 import {
   creditsOfferCard,
   firstmateMoveBackCard,
@@ -15,6 +16,7 @@ import {
 } from "../orchestrator/hostCards";
 import { integrationApprovalCard } from "../orchestrator/integrationApprovalCard";
 import { bringCardBody } from "../secrets/bringCard";
+import { consentSwitchCard } from "../switches/consentSwitchCards";
 import { frameWithoutTaskAllow, readsTaskAllow } from "./taskAllow";
 
 // INF-2993: a view that does not list `integration-task-allow` reads a
@@ -534,4 +536,99 @@ it("strips decline-offer effects for desktop views without offer-answers while k
       ?.effect,
   ).toBeUndefined();
   for (const view of [old, oldPhone, current]) await view.close();
+});
+
+// INFI-57's approved plan, part switch-cards: a desktop view that does not
+// list `consent-switch-card` reads a host effect's operation strictly, so
+// the home sends it each switch card with Not now alone; one that lists it
+// and the phone, which reads the operation as text, get the Turn on button.
+it("sends a switch card's Turn on button only to views that read it", async () => {
+  const card = cardSchema.parse({
+    ...consentSwitchCard(
+      { kind: "diagnostics" },
+      {
+        on: false,
+        name: "Diagnostics",
+        title: (to) => (to ? "Turn on Diagnostics" : "Turn off Diagnostics"),
+        about: ["Sends the maker an error report."],
+        says: () => "Tapping Turn on sends diagnostics.",
+      },
+    ),
+    createdAt: 1000,
+  });
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      if (channel === "inf:cards:show") return card;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, { changes: [] });
+  const named = await connectClient(grant, { changes: ["consent-switch-card"] });
+  const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
+  expect(ids(await old.invoke("inf:cards:show", [card.id]))).toEqual(["not-now"]);
+  expect(ids((await named.invoke("inf:cards:list", []))[0])).toEqual(["set", "not-now"]);
+  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(["set", "not-now"]);
+  at.events.emit("inf:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect(ids((oldPush.payload as unknown[])[0])).toEqual(["not-now"]);
+  expect((await named.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await phone.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  await old.close();
+  await named.close();
+  await phone.close();
+});
+
+it("takes from a frame only the buttons its view cannot read when it holds a hook card and a switch card", async () => {
+  const switchCard = cardSchema.parse({
+    ...consentSwitchCard(
+      { kind: "panels" },
+      {
+        on: false,
+        name: "Your panels",
+        title: () => "Turn on Your panels?",
+        about: [],
+        says: () => "Turn on lets your panels run again.",
+      },
+    ),
+    createdAt: 1000,
+  });
+  const hookCard = cardSchema.parse({
+    ...hookTurnOnCard({
+      state: "off",
+      hook: {
+        id: "guard",
+        event: "PreToolUse",
+        matcher: "Bash",
+        command: "/bin/guard.sh",
+        timeout: 60,
+        source: "user",
+        origin: "~/.claude/settings.json",
+        files: [],
+        fingerprint: "f".repeat(64),
+      },
+    } as never),
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [hookCard, switchCard];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const hookOnly = await connectClient(grant, { changes: ["hook-turn-on-card"] });
+  const switchOnly = await connectClient(grant, { changes: ["consent-switch-card"] });
+  const listed = async (client: typeof hookOnly) =>
+    ((await client.invoke("inf:cards:list", [])) as unknown[]).map(ids);
+  expect(await listed(hookOnly)).toEqual([["turn-on", "not-now"], ["not-now"]]);
+  expect(await listed(switchOnly)).toEqual([["not-now"], ["set", "not-now"]]);
+  await hookOnly.close();
+  await switchOnly.close();
 });

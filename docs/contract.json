@@ -34656,7 +34656,8 @@
                               "run-terminal-step",
                               "turn-on-hook",
                               "run-terminal-step-here",
-                              "stop-terminal-step"
+                              "stop-terminal-step",
+                              "set-switch"
                             ]
                           },
                           "arg": {
@@ -36624,7 +36625,8 @@
                                 "run-terminal-step",
                                 "turn-on-hook",
                                 "run-terminal-step-here",
-                                "stop-terminal-step"
+                                "stop-terminal-step",
+                                "set-switch"
                               ]
                             },
                             "arg": {
@@ -147623,7 +147625,8 @@
                                     "run-terminal-step",
                                     "turn-on-hook",
                                     "run-terminal-step-here",
-                                    "stop-terminal-step"
+                                    "stop-terminal-step",
+                                    "set-switch"
                                   ]
                                 },
                                 "arg": {
@@ -170328,7 +170331,8 @@
                               "run-terminal-step",
                               "turn-on-hook",
                               "run-terminal-step-here",
-                              "stop-terminal-step"
+                              "stop-terminal-step",
+                              "set-switch"
                             ]
                           },
                           "arg": {

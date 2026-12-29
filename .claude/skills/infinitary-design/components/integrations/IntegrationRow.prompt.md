@@ -92,7 +92,7 @@ When a crewmate needs one, your first mate asks you first."
 The foot, below its own hairline, is one `ConnectChips` chip, "+ Site", and pressing it opens the add form in the chip's place and focuses the field: the `--text-xs --fg-2` label "Private site", a mono `Input` (placeholder "wiki.corp.example") at the fields' 420 measure, the `--text-sm --fg-3` hint "A name, or a suffix such as .corp.example.com for every name under it.", then a small primary "Add", disabled until the field holds words, beside a ghost "Cancel".
 Add or Enter adds the site, closes the form and puts the focus back on "+ Site"; Cancel or Escape closes it with nothing added and puts the focus back the same way.
 A refused name keeps the form open with its words, and its reason takes the hint's place as one `--danger` `--text-sm` line, until the words change.
-The app's Allow card lands here: Settings opens on Integrations, the box comes into view and takes the focus, and the site it names is listed.
+The site the app's switch card adds is listed here.
 The box is absent where the build keeps no task browsers; it shows on the first mate's computer and on a computer that controls it.
 The words are `PRIVATE_SITES_WORDS` in `src/shared/privateSites.ts`.
 The tab closes with its Data section, under the Private sites box: the Settings `SectionLabel` "Data", 32 above as any section, then one `SettingRow`, Delete Gmail and Calendar content, as General's Purge task data row is drawn, with its `--text-sm --fg-3` description and a small ghost "Delete" that turns into a danger "Confirm delete" on the first press, and whose answer takes the description's place.

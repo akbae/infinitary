@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "consent-switch-cards",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Change Settings switches from a card, on your iPhone too",
+      "body": "Your first mate can now put up a card for the Hooks switch, a hook's Turn off, a web search or image generation source, Diagnostics, Your panels and a private site. The card shows the switch's words from Settings and its state now, and its Turn on or Turn off button works from your iPhone. If the switch changed since the card was drawn, the tap changes nothing and the card redraws. Before, these switches could change only in Settings on your Mac.",
+      "noPicture": "The card is raised on request and its look is the standard host card; there is no fixed view to photograph.",
+      "noDocsSite": "Each switch keeps its place and words in Settings; the card is the same press from another place and adds no setting.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

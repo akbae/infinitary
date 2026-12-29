@@ -91,7 +91,15 @@ export const PANEL_CHANGES = {
   "integration-settings": true,
   "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
   "integration-group-rule": ["consent", "A group's allowance is the captain's consent"],
-  hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
+  hooks: [
+    "consent",
+    "Only the captain's tap, in Settings or on the host's card, sets a hook or the Hooks switch",
+  ],
+  "web-search-source": ["consent", "Where the crew's searches go is the captain's own yes"],
+  "image-generation-source": [
+    "consent",
+    "Where the crew's pictures are made is the captain's own yes",
+  ],
   "integration-key": ["credential", "An integration's key"],
   "integration-check": true,
   "forge-commit-identity": [
