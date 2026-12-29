@@ -165,9 +165,7 @@ describe("SharingSectionView", () => {
     expect(html).toContain("data-sharing-viewer");
     expect(html).toContain("data-sharing-install-id");
     expect(html).toContain(`>${INSTALL_ID}</code>`);
-    expect(html).toContain(
-      "replaced with a new one whenever Diagnostics is turned off and back on",
-    );
+    expect(html).toContain("replaced when Diagnostics is turned off and on");
     expect(html).toContain('data-sharing-records="diagnostics-pending"');
     expect(html).toContain('data-sharing-records="diagnostics-sent"');
     expect(html).toContain('data-sharing-record="main_agent_turn_end"');
@@ -285,6 +283,6 @@ describe("SharingAskView", () => {
     expect(html).toContain("data-sharing-ask");
     expect(html).toContain("Not now");
     expect(html).toContain("Contribute");
-    expect(html).toContain("this is the only time the app asks");
+    expect(html).toContain("The app asks only once.");
   });
 });

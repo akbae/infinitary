@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "tests-match-shortened-english",
+      "reason": "Internal: test expectations, for the file change service restart card, the Sharing settings, the Antigravity sign-in card, a stopped batch and the summary point row, now match the shortened English already shown; nothing a person sees changes."
+    }
+  ]
+}
