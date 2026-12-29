@@ -314,7 +314,8 @@ A build without the list never reads the key and leaves it as it is.
 
 A waiting ask in `<userData>/secret-asks.json` may carry `how`, the how-to its card draws, already checked and drawn again (`docs/secrets.md`, "How to get it").
 Files written before read the same: an ask without it draws no "How to get it" part.
-An older build reads a file holding `how` as unreadable, because its schema is strict, so no ask waits there and no card comes back after the restart, and its next ask rewrites the file without them; such an asker hears nothing more of that ask.
+A waiting ask the app files itself, such as the administrator password's, carries `app: true`, which draws "Asked by Infinitary itself, not by a task." and wakes no one when answered.
+An older build reads a file holding `how` or `app` as unreadable, because its schema is strict, so no ask waits there and no card comes back after the restart, and its next ask rewrites the file without them; such an asker hears nothing more of that ask.
 The format revision therefore stays at 1.
 
 ## Card pictures with a demo recording

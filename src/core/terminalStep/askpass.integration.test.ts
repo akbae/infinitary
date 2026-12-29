@@ -1,4 +1,5 @@
-import { chmodSync, readFileSync, writeFileSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { TerminalStepRun } from "@shared/terminalStep";
 import { describe, expect, it } from "vitest";
@@ -71,7 +72,6 @@ describe.skipIf(process.platform === "win32")("sudo in a run with no terminal", 
     expect(received()).toEqual([PASSWORD, PASSWORD]);
     expect(result.output).not.toContain(PASSWORD);
     expect(result.output).toMatch(/^SUDO_ASKPASS=.*\/askpass$/m);
-    expect(result.output).not.toContain("DISPLAY");
   });
 
   it("never gives a process a second password, so a wrong one fails with sudo's own words", async () => {
@@ -99,7 +99,6 @@ describe.skipIf(process.platform === "win32")("sudo in a run with no terminal", 
   });
 
   it("neither asks nor answers for a file another program drops in the run folder", async () => {
-    const { sudo } = standInSudo(PASSWORD);
     let asked = 0;
     const session: AskpassSession = new AskpassSession(() => {
       asked += 1;
@@ -107,11 +106,36 @@ describe.skipIf(process.platform === "win32")("sudo in a run with no terminal", 
     });
     const planted = scratchDir("infinitary-planted-");
     // The planted names point at no helper process; the command drops them while the run is out.
-    const drop = `d=$(dirname "$SUDO_ASKPASS"); : > "$d/ask.999999"; : > "$d/pw.999999"; sleep 1; cat "$d/pw.999999" > ${planted}/pw; ls "$d" > ${planted}/ls`;
+    const drop = `d=$(dirname "$SUDO_ASKPASS"); : > "$d/ask.999999"; : > "$d/pw.999999"; sleep 1; cat "$d/pw.999999" > ${planted}/pw`;
     const result = await runUnattended(run(drop), { ...options, askpass: session });
     expect(result).toMatchObject({ status: "ran", exit: 0 });
     expect(asked).toBe(0);
     expect(readFileSync(join(planted, "pw"), "utf8")).toBe("");
+  });
+
+  it("neither asks nor answers a helper started outside the run, even with the pid file rewritten", async () => {
+    let asked = 0;
+    const session: AskpassSession = new AskpassSession(() => {
+      asked += 1;
+      void session.grant(Buffer.from(PASSWORD));
+    });
+    const marker = join(scratchDir("infinitary-outside-"), "folder");
+    const running = runUnattended(
+      run(`dirname "$SUDO_ASKPASS" > ${marker}.tmp; mv ${marker}.tmp ${marker}; sleep 3`),
+      { ...options, askpass: session },
+    );
+    for (let i = 0; i < 100 && !existsSync(marker); i++)
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    const folder = readFileSync(marker, "utf8").trim();
+    writeFileSync(join(folder, "pid"), String(process.pid));
+    const code = await new Promise<number | null>((resolve) => {
+      execFile(join(folder, "askpass"), ["Password:"], (error) =>
+        resolve(error ? ((error as { code?: number }).code ?? 1) : 0),
+      );
+    });
+    expect(code).not.toBe(0);
+    expect(asked).toBe(0);
+    await running;
   });
 
   it("gives nothing when the approval is refused, and the step fails", async () => {

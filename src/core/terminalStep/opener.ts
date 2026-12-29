@@ -218,7 +218,7 @@ export async function runUnattended(
     const file = await writeWrapper(dir, run, options.platform);
     if (stop.signal.aborted) return { status: "unknown" };
     if (askpass) {
-      serving = await serveAskpass(dir, askpass, options.pollMs);
+      serving = await serveAskpass(dir, askpass, () => child?.pid, options.pollMs);
       env = askpassEnv(dir, env);
     }
     child = windows
@@ -295,6 +295,16 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
   return !alive();
 }
 
+/** A group with no wrapper still answers EPERM while a command sudo made root runs in it. */
+function groupOutOfReach(pid: number): boolean {
+  try {
+    process.kill(-pid, 0);
+    return false;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
 /**
  * What runs at `pid` now: the wrapper that started from `dir`, another program (a number a restart
  * left behind), or unknown when the lookup could not run, so Stop never reads a failed lookup as an ended run.
@@ -343,7 +353,9 @@ export async function stopUnattended(runId: string): Promise<boolean> {
     const pid = Number((await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim());
     const windows = hostPlatform() === "win32";
     const at = Number.isInteger(pid) && pid > 0 ? await wrapperAt(pid, dir, windows) : "other";
-    const ended = at === "other" || (at === "wrapper" && (await endGroup(pid, windows)));
+    const rootLeft = at === "other" && !windows && groupOutOfReach(pid);
+    const ended =
+      (at === "other" && !rootLeft) || (at === "wrapper" && (await endGroup(pid, windows)));
     if (ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     return ended;
   }

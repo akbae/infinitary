@@ -16,12 +16,7 @@ export type SudoRun = Pick<
 
 type Waiting = { run: SudoRun; ref: string; session: AskpassSession };
 
-/**
- * Releases the administrator password to one run's `sudo` (docs/secrets.md,
- * "The administrator password for a step run from a phone"). The run's id
- * picks the waiting session but is not bound, so a saved decision names the
- * same command each time.
- */
+/** The run id picks the waiting session but is not bound, so a saved decision names the same command each time. */
 export function sudoBroker(waiting: ReadonlyMap<string, Waiting>): SecretBroker {
   return {
     id: SUDO_BROKER,

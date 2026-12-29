@@ -136,18 +136,33 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     expect(() => process.kill(pid, 0)).toThrow();
   });
 
-  it("answers false and keeps the folder when a member of the group runs as root, which Stop cannot end", async () => {
-    const { existsSync, readdirSync } = await import("node:fs");
+  it("keeps saying a run is out while a member of its group runs as root, even after the wrapper ended", async () => {
+    const { existsSync, readdirSync, readFileSync } = await import("node:fs");
     const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
     const step = run("sleep 30");
     const result = await runUnattended(step, { ...options, waitMs: 300 });
     expect(result).toEqual({ status: "unknown" });
+    const folder = () =>
+      readdirSync(tmpdir())
+        .filter((name) => name.startsWith("infinitary-step-"))
+        .map((name) => join(tmpdir(), name))
+        .find((dir) => {
+          try {
+            return readFileSync(join(dir, "run"), "utf8") === step.runId;
+          } catch {
+            return false;
+          }
+        });
+    const dir = folder() as string;
+    expect(dir).toBeDefined();
     const real = process.kill.bind(process);
+    // A root member of the group answers EPERM to the existence probe and ignores the signals.
     const spy = vi.spyOn(process, "kill").mockImplementation(((
       target: number,
       signal?: string | number,
     ) => {
-      if (target < 0) {
+      if (target < 0 && signal === 0) {
         const error = new Error("operation not permitted") as NodeJS.ErrnoException;
         error.code = "EPERM";
         throw error;
@@ -156,12 +171,14 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     }) as typeof process.kill);
     try {
       expect(await stopUnattended(step.runId)).toBe(false);
+      expect(existsSync(dir)).toBe(true);
+      expect(await stopUnattended(step.runId)).toBe(false);
+      expect(existsSync(dir)).toBe(true);
     } finally {
       spy.mockRestore();
     }
-    expect(readdirSync(tmpdir()).some((name) => name.startsWith("infinitary-step-"))).toBe(true);
     expect(await stopUnattended(step.runId)).toBe(true);
-    expect(existsSync(tmpdir())).toBe(true);
+    expect(existsSync(dir)).toBe(false);
   });
 });
 

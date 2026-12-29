@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { constants } from "node:fs";
-import { chmod, open, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { chmod, open, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { hostEnv } from "../hostEnv";
 import { shellQuote } from "./wrapper";
@@ -99,19 +99,17 @@ function processOf(pid: string): Promise<{ ppid: string; command: string } | und
   });
 }
 
-/**
- * The sudo that asked through the helper process `helper`, from the process
- * table, or undefined unless that process runs this run's helper and descends
- * from this run's wrapper: a file another program of the person drops here is
- * neither asked about nor answered.
- */
-async function askingSudo(dir: string, helper: string): Promise<string | undefined> {
-  const wrapper = (await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim();
+// A program of the same user can still run this run's helper from under the wrapper; that is the person's own command's reach.
+async function askingSudo(
+  dir: string,
+  helper: string,
+  wrapper: number | undefined,
+): Promise<string | undefined> {
   const own = await processOf(helper);
   if (!wrapper || !own?.command.includes(join(dir, HELPER))) return undefined;
   let at: string | undefined = own.ppid;
   for (let hops = 0; at && at !== "0" && hops < 16; hops++) {
-    if (at === wrapper) return own.ppid;
+    if (at === String(wrapper)) return own.ppid;
     at = (await processOf(at))?.ppid;
   }
   return undefined;
@@ -122,6 +120,7 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function serveAskpass(
   dir: string,
   session: AskpassSession,
+  wrapper: () => number | undefined,
   pollMs = 50,
 ): Promise<{ stop: () => Promise<void> }> {
   const file = join(dir, HELPER);
@@ -132,7 +131,7 @@ export async function serveAskpass(
   let stopped = false;
 
   const answer = async (name: string) => {
-    const sudo = await askingSudo(dir, name.slice("ask.".length));
+    const sudo = await askingSudo(dir, name.slice("ask.".length), wrapper());
     const password = sudo ? await session.request(sudo) : undefined;
     const fifo = join(dir, name.replace("ask.", "pw."));
     // The helper opens its end after it writes its prompt, so until then this open fails with ENXIO.

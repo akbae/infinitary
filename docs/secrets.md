@@ -640,7 +640,8 @@ A terminal step run with no terminal ("Run it on a computer", [Required actions]
 Measured with sudo 1.9.17p2 on macOS 27.2.1 and no terminal: `sudo` calls `SUDO_ASKPASS` only when `DISPLAY` is set or `-A` is given, so `runUnattended` sets `SUDO_ASKPASS` to the helper in the run's private folder and `DISPLAY` to `:0` when the person's environment has none (`askpass.ts`).
 The helper is a POSIX shell script: it makes a named pipe in that folder (mode `0600`, folder `0700`), writes an empty ask file named for its process, and prints the one line the pipe gives it.
 The home takes the asking `sudo`'s id from the process table, not from the file: it asks and answers only for a process whose parent chain reaches the run's wrapper and whose command line names this run's helper, and opens the pipe with `O_NOFOLLOW` and writes only to a named pipe its own user owns.
-A program of the same user can still read the run folder, run its own `sudo` under the wrapper, or read the pipe's reader's memory, so the helper keeps the password from the run's output, the thread and the logs and does not defend the run against code the person's own command starts.
+The wrapper's id is the one the app started, not a file's.
+A program of the same user can still read or write the run folder, which on a run that does call `sudo` lets it replace the helper or read the pipe first, run its own `sudo` under the wrapper, or read the pipe's reader's memory, so the helper keeps the password from the run's output, the thread and the logs and does not defend the run against code the person's own command starts.
 The home answers through the registered `sudo-password` broker (`sudoBroker.ts`, `SudoPasswords`), so the password never enters an environment variable, an argument, the thread, the run's output files, the journal or a log: it goes from the broker's closure into that pipe.
 
 - The run's first prompt asks.
