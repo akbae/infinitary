@@ -5167,6 +5167,10 @@
     <string name="secretsEnrollConfirmOn">%2$s 無法確認是你本人，請在 %1$s 上確認，它會請你在那台電腦上確認。</string>
     <string name="secretsEnrollConfirmReason">允許 %1$s 核准 %2$s 上機密的使用</string>
     <string name="secretsEnrollHomeReason">允許 %1$s 核准使用機密。</string>
+    <string name="secretsFillUseLabel">網站登入表單的密碼</string>
+    <string name="secretsFillUseOperation">填入其密碼欄。</string>
+    <string name="secretsFillUseOperationLocal">填入其密碼欄。此頁面執行於%1$s，因此工作的程式可以讀取該值。</string>
+    <string name="secretsFillUseResult">網站只會在其輸入欄中收到該密碼，不會收到其他內容。</string>
     <string name="secretsHistoryExportTitle">匯出機密的歷史紀錄</string>
     <string name="secretsKeyOpenTitle">選擇它另外存放的復原金鑰</string>
     <string name="secretsKeySaveMessage">請將這把金鑰和封存檔分開保管。同時擁有兩者的人就能讀取儲存的機密。金鑰無法重設。</string>

@@ -168,6 +168,8 @@ export type Browser = {
   returns: number;
   /** Handed back and not read since: the crewmate's next read is its fresh look. */
   freshLook?: boolean;
+  filled?: true;
+  fills?: number;
   /**
    * The signed-in sites it may use in the kept profile, by site, each with
    * the entry it came from (docs/task-browser.md, "Signed-in sites"). It
@@ -441,7 +443,12 @@ export function bareAddress(url: string): string {
  * only what the task needs.
  */
 export function signedIn(browser: Browser): boolean {
-  return browser.returns > 0 || browser.saved.size > 0 || browser.kept === true;
+  return (
+    browser.returns > 0 ||
+    browser.saved.size > 0 ||
+    browser.kept === true ||
+    browser.filled === true
+  );
 }
 
 /**

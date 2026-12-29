@@ -361,6 +361,30 @@ All photograph guards apply to the whole page even for a crop: a reason is neede
 All new actions use the existing serial queue and captain-control refusal, connection policy and ref books.
 The command exposes no script execution, dialog acceptance (a page's dialog is Cancel for the crewmate, "A page's dialog"), free tabs or emulation, and attaches a file only as "A page that asks for a file" says.
 
+## Filling a kept secret
+
+`fillsecret @ref <secret> --reason <why>` puts a kept Secrets value into one password field of the task's browser; the value never reaches the crewmate (`src/core/browser/secretFill.ts`, `SecretFills`).
+It is the one way a crewmate signs in with a password the captain keeps in Secrets, and it fills no other kind of field.
+
+- The field is a password field by the browser's own reading, never the page's words: the host reads the element's `type` (`HostBrowserPage.field`), since the accessibility tree carries no such fact.
+  The field sits in the page's own document or in a frame from the same site (`sameSignInSite`); a frame from another site, a plain text field, a field in a human check and a ref the page no longer holds are refused in words.
+- `<secret>` names a secret the crewmate may list with `infinitary-secrets-axi`; a hidden entry an app service keeps is refused.
+- The use is bound to this computer, the field's site origin, the field kind and the secret, and to nothing else: not the task, the page's ref, the path or the reason.
+  An Always allow from the captain's card therefore covers later tasks at the same site.
+  On a page this computer serves (a loopback address) the bound facts also hold the task, and the card says the task's program can read the value.
+- The captain's card is the Secrets approval card of an exact use: "Sends to" names the site and "Request for" says it fills its password field.
+  Only this time, Always allow and Not now are the choices; the phone signs Only this time.
+- Under a saved decision the fill happens within the command and the answer says the field was filled.
+  Otherwise the command answers waiting and fills nothing; when the captain answers, the task's inbox hears how the use ended (`secrets-use-ended`).
+  The browser does not stop for idleness while a fill waits (`Browser.fills`).
+- At the captain's yes the host reads the field again and sends nothing if the browser, the page, the ref, the field kind or its origin changed (`PreparedBroker.current`); the use then ends invalidated.
+  The fill itself waits its turn in the task's queue, so no command moves focus between the focus and the typing.
+- The value goes from the vault into the broker's closure and from there to the host's `insertText` for that one field.
+  It is in no argument, environment variable, answer, `RefBook.noteTyped`, `browser.did`, timeline line, journal entry, log or transcript.
+- After a fill the browser counts as signed in (`Browser.filled`, so `signedIn` reads true): typed text the crewmate did not type reads `(value hidden)`, a picture needs a reason and addresses lose their query.
+  `drag` from a filled field is refused.
+- A browser on a computer that runs work has no Secrets, so `fillsecret` there refuses in words.
+
 ## A page that asks for a file
 
 A task's page never appears on the desktop, so no picker of the Mac's ever opens on it: macOS would put the hidden window on the desktop to hold one, with no title bar and no way to close it.

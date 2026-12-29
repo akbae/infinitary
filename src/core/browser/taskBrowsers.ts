@@ -27,6 +27,7 @@ import {
   HostEngineRefused,
   type HostLoadOutcome,
 } from "../host";
+import type { SecretBroker } from "../secrets/brokers";
 import { auditDownload, auditSender } from "./browserAudit";
 import { BrowserControl } from "./browserControl";
 import { taskBrowserLimit, thisComputerSize } from "./browserLimit";
@@ -68,6 +69,7 @@ import { startAfterOpen, startBeforeOpen, startMissing } from "./pageStartSteps"
 import { pagePlaces } from "./places";
 import { type ProjectServer, serveProjectFolder } from "./projectServer";
 import { SavedSignInGrants } from "./savedSignInGrants";
+import { SecretFills } from "./secretFill";
 import { SiteAsks } from "./siteAsks";
 import type {
   BrowserFrameSink,
@@ -256,6 +258,7 @@ export class TaskBrowsers {
   private readonly timer: (ms: number, fn: () => void) => () => void;
   private readonly commands: CrewmateCommands;
   private readonly actions: PageActions;
+  private readonly fills: SecretFills;
   private readonly grants: SavedSignInGrants;
   private readonly asks: SiteAsks;
   private readonly dialogs: PageDialogs;
@@ -328,6 +331,7 @@ export class TaskBrowsers {
     const dialogs = new PageDialogs(core);
     this.commands = commands;
     this.actions = new PageActions(core);
+    this.fills = new SecretFills(core, options.secrets, () => options.computer?.() ?? HERE.this);
     this.grants = grants;
     this.asks = asks;
     this.dialogs = dialogs;
@@ -617,6 +621,10 @@ export class TaskBrowsers {
     });
   }
 
+  get fillBroker(): SecretBroker {
+    return this.fills.broker;
+  }
+
   /**
    * The browser one task's crewmate drives. Each command asks, as it starts,
    * whether the captain holds the browser, so a command queued behind the
@@ -657,6 +665,11 @@ export class TaskBrowsers {
         this.queues.run(
           taskId,
           async () => policy() ?? this.control.held(taskId) ?? this.actions.act(taskId, input),
+        ),
+      fillSecret: (input) =>
+        this.queues.run(
+          taskId,
+          async () => policy() ?? this.control.held(taskId) ?? this.fills.fill(taskId, input),
         ),
       capture: (input) =>
         this.queues.run(
@@ -1605,6 +1618,8 @@ export class TaskBrowsers {
     if (this.watchers.has(taskId) || browser.control !== "crewmate") return;
     browser.cancelIdle = this.timer(this.idleMs, () => {
       if (this.browsers.get(taskId) !== browser) return;
+      // A fill waiting on the captain's yes is use: the page it will fill must still be there.
+      if ((browser.fills ?? 0) > 0) return this.touch(taskId, browser);
       this.stop(taskId, "idle");
       const minutes = Math.round(this.idleMs / 60_000);
       this.stopped.set(taskId, `was stopped after ${minutes} minutes unused`);

@@ -196,6 +196,8 @@ export type BrowserActInput = {
   /** `upload`: files from the task's working copy, by path in it, for the page's file request. */
   files?: string[];
 };
+/** `fillsecret`: a kept secret into a password field, which its crewmate never reads (`secretFill.ts`). */
+export type BrowserFillSecretInput = { ref: string; secret: string; reason: string };
 export type BrowserCaptureInput = {
   ref?: string;
   name?: string;

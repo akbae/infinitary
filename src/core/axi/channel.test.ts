@@ -69,6 +69,7 @@ function standIn(title: string): CrewmateBrowser & { calls: { op: string; input:
     navigate: record("navigate", async () => page(title, "Opened http://127.0.0.1:5555/.")),
     inspect: record("inspect", async () => page(title, "Read the page.")),
     act: record("act", async () => page(title, 'Clicked button "Send" [g1:e2].')),
+    fillSecret: record("fillSecret", async () => page(title, "Filled the password field.")),
     capture: record("capture", async () => ({
       ...page(title, "Saved the visible page."),
       image: { data: "AAAA", mimeType: "image/png" },

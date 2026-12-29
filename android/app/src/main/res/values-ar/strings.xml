@@ -6117,6 +6117,10 @@
     <string name="secretsEnrollConfirmOn">لا يستطيع %2$s التأكد من أنك أنت، لذا أكّد هذا على %1$s، الذي يطلب تأكيده الخاص.</string>
     <string name="secretsEnrollConfirmReason">السماح لـ %1$s بالموافقة على استخدامات الأسرار على %2$s</string>
     <string name="secretsEnrollHomeReason">السماح لـ %1$s بالموافقة على استخدام الأسرار.</string>
+    <string name="secretsFillUseLabel">كلمة المرور لنموذج تسجيل الدخول في موقع ويب</string>
+    <string name="secretsFillUseOperation">ملء حقل كلمة المرور فيه.</string>
+    <string name="secretsFillUseOperationLocal">ملء حقل كلمة المرور فيه. تعمل هذه الصفحة على %1$s، لذا يمكن لبرنامج المهمة قراءة القيمة.</string>
+    <string name="secretsFillUseResult">يتلقى الموقع كلمة المرور في حقله ولا يتلقى شيئًا آخر.</string>
     <string name="secretsHistoryExportTitle">تصدير سجل الأسرار</string>
     <string name="secretsKeyOpenTitle">اختيار مفتاح الاسترداد المنفصل الخاص به</string>
     <string name="secretsKeySaveMessage">احفظ هذا المفتاح بعيدًا عن الأرشيف. يستطيع أي شخص يملكهما معًا قراءة الأسرار المحفوظة. لا يمكن إعادة تعيين المفتاح.</string>

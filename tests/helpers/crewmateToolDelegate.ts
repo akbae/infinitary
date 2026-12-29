@@ -112,6 +112,9 @@ export function crewmateToolDelegate(): Required<
       navigate: async (input) => ({ text: answer("browser.navigate", "page opened")(input) }),
       inspect: async (input) => ({ text: answer("browser.inspect", "page read")(input) }),
       act: async (input) => ({ text: answer("browser.act", "page used")(input) }),
+      fillSecret: async (input) => ({
+        text: answer("browser.fillSecret", "password field filled")(input),
+      }),
       capture: async (input) => {
         calls.push({ callback: "browser.capture", input });
         return { text: "page photographed", image: { data: "AAAA", mimeType: "image/png" } };

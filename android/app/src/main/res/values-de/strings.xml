@@ -5357,6 +5357,10 @@
     <string name="secretsEnrollConfirmOn">%2$s kann nicht bestätigen, dass du es bist. Bestätige das darum auf %1$s, das nach seiner eigenen Bestätigung fragt.</string>
     <string name="secretsEnrollConfirmReason">%1$s Nutzungen von Geheimnisse auf %2$s freigeben lassen</string>
     <string name="secretsEnrollHomeReason">%1$s Geheimnisse freigeben lassen.</string>
+    <string name="secretsFillUseLabel">Passwort für das Anmeldeformular einer Website</string>
+    <string name="secretsFillUseOperation">Das Passwortfeld ausfüllen.</string>
+    <string name="secretsFillUseOperationLocal">Das Passwortfeld ausfüllen. Diese Seite läuft auf %1$s, also kann das Programm der Aufgabe den Wert lesen.</string>
+    <string name="secretsFillUseResult">Die Website erhält das Passwort in ihrem Feld und sonst nichts.</string>
     <string name="secretsHistoryExportTitle">Verlauf der Geheimnisse exportieren</string>
     <string name="secretsKeyOpenTitle">Den zugehörigen Wiederherstellungsschlüssel wählen</string>
     <string name="secretsKeySaveMessage">Bewahre diesen Schlüssel getrennt vom Archiv auf. Wer beides hat, kann die gespeicherten Geheimnisse lesen. Der Schlüssel lässt sich nicht zurücksetzen.</string>

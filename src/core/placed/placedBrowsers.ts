@@ -1119,6 +1119,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
       navigate: refuse,
       inspect: refuse,
       act: refuse,
+      fillSecret: refuse,
       capture: refuse,
       close: refuse,
       pages: refuse,
@@ -1306,6 +1307,11 @@ export class HomeBrowsers {
     /** The captain's private sites list, which every computer's task browsers read. */
     readonly privateSites: PrivateSites,
   ) {}
+
+  /** The home's own fill broker, which Secrets registers (`secretFill.ts`). */
+  get fillBroker() {
+    return this.local.fillBroker;
+  }
 
   isOpen(taskId: string): boolean {
     return this.there.holds(taskId) ? this.there.isOpen(taskId) : this.local.isOpen(taskId);

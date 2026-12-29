@@ -130,6 +130,11 @@ export class PageActions {
         case "drag": {
           const target = entry as RefEntry;
           const to = destination as RefEntry;
+          // i18n-exempt: served to the crewmate, which reads English.
+          if (refs.holdsSecret(target.target))
+            return refused(
+              `Did not drag: ${labelOf(target)} holds a kept secret, which no drag lifts.`,
+            );
           if (!(await page.drag(target.target, to.target)))
             return refused(
               `Did not drag: both elements must be visible together. Read the page with ${browserCommand("snapshot")}.`,

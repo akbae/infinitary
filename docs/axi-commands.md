@@ -123,6 +123,7 @@ A ref is written as the outline shows it, with or without `@`: `@g1:e5`, `g1:e5`
 | `click @ref`, `hover @ref`, `drag @from @to` | Pointer input on a control. |
 | `fill @ref <text>` | Put text in a field, replacing what it holds, or choose a list's option of that label; never sends a form. |
 | `fillform @ref=<text>...` | Fill up to 50 text fields in order without sending. |
+| `fillsecret @ref <secret> --reason <why>` | Put a kept Secrets value into a password field; the crewmate never reads the value, and the command answers waiting when no saved decision covers it (`docs/task-browser.md`, "Filling a kept secret"). |
 | `upload <path>...` | Give a page that asked for a file one from the task's working copy (`docs/task-browser.md`, "A page that asks for a file"). |
 | `press <key> [@ref]` | Press a key on a control or on what has focus. |
 | `scroll <up\|down\|top\|bottom> [@ref]` | Scroll the page, or bring an element into view. |

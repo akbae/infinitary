@@ -109,9 +109,8 @@ import { PlacedWorkScores } from "./routing/placedWork";
 import { startHomeRunbooks } from "./runbooks/homeRunbooks";
 import { beginRunNote } from "./runNote";
 import { openHomeWebSearch } from "./search/openHomeWebSearch";
-import type { SecretBroker } from "./secrets/brokers";
 import { startHomeSecrets } from "./secrets/homeSecrets";
-import type { SecretsSettings } from "./secrets/settings";
+import { LateSecrets } from "./secrets/lateSecrets";
 import { readSelfSource, readSelfSourceIdentity, resolveSelfSourceDir } from "./selfSource/resolve";
 import { SessionBinder } from "./session/binding";
 import { JobEnds, type Told } from "./session/conversationRules";
@@ -763,20 +762,16 @@ export async function createServices(
     : join(host.app.appDir, "resources", "axi-bin");
   // Secrets is built after the crew it raises cards through; a sign-in's key
   // and the reporting connection's headers reach it through these keys.
-  let integrationSecrets: SecretsSettings | undefined;
-  const integrationBrokers: SecretBroker[] = [];
+  const lateSecrets = new LateSecrets();
   const integrationKeys: IntegrationKeys = usageRoutes.keys({
     shown: () => host.secrets !== undefined,
-    reference: async (label) => integrationSecrets?.reference(label),
-    keepHidden: async (input) => integrationSecrets?.keepHidden(input),
-    programKeys: async () => integrationSecrets?.programKeys(),
-    forgetHidden: async (ref) => (await integrationSecrets?.forgetHidden(ref)) ?? false,
-    registerBroker: (broker) => {
-      if (integrationSecrets) integrationSecrets.registerBroker(broker);
-      else integrationBrokers.push(broker);
-    },
+    reference: async (label) => lateSecrets.settings?.reference(label),
+    keepHidden: async (input) => lateSecrets.settings?.keepHidden(input),
+    programKeys: async () => lateSecrets.settings?.programKeys(),
+    forgetHidden: async (ref) => (await lateSecrets.settings?.forgetHidden(ref)) ?? false,
+    registerBroker: lateSecrets.register,
     use: async (input) =>
-      (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
+      (await lateSecrets.settings?.use(input)) ?? { state: "unavailable" as const },
   });
   // The home's action gate, built once the decision models exist below.
   let actionGate: ActionGate;
@@ -868,6 +863,7 @@ export async function createServices(
     placed,
     emit,
     audit: org.telemetry,
+    secrets: lateSecrets,
   });
   browsersThere = browserData?.there;
   const taskCommands = await openTaskChannel({
@@ -1097,8 +1093,7 @@ export async function createServices(
     devices,
     broadcastEvent,
   });
-  integrationSecrets = secrets;
-  for (const broker of integrationBrokers.splice(0)) secrets.registerBroker(broker);
+  lateSecrets.bind(secrets);
   // A Google sign-in an earlier version kept in its own file, the keys an
   // earlier version kept on an MCP server's line, and a decision model's key
   // an earlier version kept in its own file move into Secrets now.

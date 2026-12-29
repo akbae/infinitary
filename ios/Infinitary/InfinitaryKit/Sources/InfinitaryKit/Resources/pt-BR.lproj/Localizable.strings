@@ -4594,6 +4594,10 @@
 "secretsEnrollConfirmOn" = "%2$@ não consegue confirmar que é você, então confirme isto em %1$@, que pede a própria confirmação.";
 "secretsEnrollConfirmReason" = "deixar %1$@ aprovar usos de Segredos em %2$@";
 "secretsEnrollHomeReason" = "Permitir que %1$@ aprove usos de segredos.";
+"secretsFillUseLabel" = "Senha do formulário de login de um site";
+"secretsFillUseOperation" = "Preencher o campo de senha dele.";
+"secretsFillUseOperationLocal" = "Preencher o campo de senha dele. Esta página roda em %1$@, então o programa da tarefa pode ler o valor.";
+"secretsFillUseResult" = "O site recebe a senha no campo dele e nada além disso.";
 "secretsHistoryExportTitle" = "Exportar o histórico de Segredos";
 "secretsKeyOpenTitle" = "Escolha a chave de recuperação separada dele";
 "secretsKeySaveMessage" = "Guarde esta chave separada do arquivo. Quem tiver os dois pode ler os segredos salvos. Não há como redefinir a chave.";

@@ -81,6 +81,7 @@ export class RefBook {
   private readonly byRef = new Map<string, RefEntry>();
   /** What the crewmate typed into each element, in this book's time. */
   private readonly typed = new Map<number, string>();
+  private readonly secret = new Set<number>();
   private next = 1;
   private book: number | undefined;
 
@@ -120,6 +121,14 @@ export class RefBook {
   /** The crewmate typed this into the element, replacing what it held. */
   noteTyped(target: number, text: string): void {
     this.typed.set(target, text);
+  }
+
+  noteSecret(target: number): void {
+    this.secret.add(target);
+  }
+
+  holdsSecret(target: number): boolean {
+    return this.secret.has(target);
   }
 
   /** Whether the element holds just what the crewmate typed into it: then it is the crewmate's to read. */

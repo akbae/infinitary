@@ -219,6 +219,7 @@ export class BrokeredUses {
         if (!authorized() || !entry || entry.version !== version || entry.revision !== revision)
           return false;
       }
+      if (prepared.current && !(await prepared.current())) return false;
       return authorized();
     };
     return {

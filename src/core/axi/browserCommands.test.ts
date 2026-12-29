@@ -173,7 +173,8 @@ describe("infinitary-browser-axi's commands", () => {
 
   // The approved design (rev-10), with the captain's choice on INF-1454 that a
   // crewmate attaches a file a page asked for from its own working copy, and
-  // INF-4585's that it takes back its own request for the captain's help.
+  // INF-4585's that it takes back its own request for the captain's help, and the
+  // fillsecret command that fills a kept Secrets value into a password field.
   it("offers exactly the approved commands, and nothing that runs script, answers a dialog, emulates, profiles or updates", async () => {
     expect(Object.keys(BROWSER_COMMANDS).sort()).toEqual(
       [
@@ -184,6 +185,7 @@ describe("infinitary-browser-axi's commands", () => {
         "drag",
         "fill",
         "fillform",
+        "fillsecret",
         "forward",
         "hover",
         "network",

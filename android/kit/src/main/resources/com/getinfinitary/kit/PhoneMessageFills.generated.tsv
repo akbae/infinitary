@@ -4783,6 +4783,10 @@ secretsEnrollConfirmHere
 secretsEnrollConfirmOn	computer,home	
 secretsEnrollConfirmReason	device,home	
 secretsEnrollHomeReason	device	
+secretsFillUseLabel		
+secretsFillUseOperation		
+secretsFillUseOperationLocal	computer	
+secretsFillUseResult		
 secretsHistoryExportTitle		
 secretsKeyOpenTitle		
 secretsKeySaveMessage		

@@ -12,6 +12,7 @@ import type {
   BrowserAnswer,
   BrowserCaptureInput,
   BrowserCloseInput,
+  BrowserFillSecretInput,
   BrowserInspectInput,
   BrowserNavigateInput,
 } from "./crewmateCommands";
@@ -29,6 +30,7 @@ export type CrewmateBrowser = {
   navigate: (input: BrowserNavigateInput) => Promise<BrowserAnswer>;
   inspect: (input: BrowserInspectInput) => Promise<BrowserAnswer>;
   act: (input: BrowserActInput) => Promise<BrowserAnswer>;
+  fillSecret: (input: BrowserFillSecretInput) => Promise<BrowserAnswer>;
   capture: (input: BrowserCaptureInput) => Promise<BrowserAnswer>;
   close: (input?: BrowserCloseInput) => Promise<BrowserAnswer>;
   /** Every page the browser holds, or that no browser is open; reads nothing on a page. */
@@ -93,6 +95,15 @@ export type TaskBrowsersOptions = {
   guard?: (options: ConnectionGuardOptions) => Promise<ConnectionGuardHandle>;
   /** How a guard resolves a name; the system's resolver when absent. */
   lookup?: GuardLookup;
+  /**
+   * What `fillsecret` asks of Secrets (docs/task-browser.md, "Filling a kept
+   * secret"). Absent on a computer that runs work, which keeps no Secrets, so
+   * its browser refuses in words; present on the home, where it reads `undefined`
+   * until Secrets exists.
+   */
+  secrets?: () => import("./secretFill").FillKeys | undefined;
+  /** This computer's own name, which a fill's saved decision is bound to. */
+  computer?: () => string;
   /** The signed-in sites this computer keeps; with none, nothing is kept or offered. */
   signIns?: SignInStore;
   /**

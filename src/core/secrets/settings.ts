@@ -1685,6 +1685,14 @@ export class SecretsSettings {
     return this.appServices.use(input);
   }
 
+  lendForTask(input: BrokeredUse, task: string): Promise<{ state: UseState }> {
+    return this.appServices.lendForTask(input, task);
+  }
+
+  listed(ref: string): Promise<boolean> {
+    return this.appServices.listed(ref);
+  }
+
   keepHidden(input: HiddenEntryInput): Promise<string | undefined> {
     return this.appServices.keepHidden(input);
   }

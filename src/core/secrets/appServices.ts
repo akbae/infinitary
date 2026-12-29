@@ -115,13 +115,39 @@ export class SecretAppServices {
    * decision raises the ordinary exact-use card and waits on it.
    */
   async use(input: BrokeredUse): Promise<{ state: UseState; result?: unknown }> {
+    const owner = await this.host.ready();
+    if (!owner) return { state: "unavailable" };
+    const receipt = await this.broker(input);
+    return this.ended(owner, receipt);
+  }
+
+  async lendForTask(input: BrokeredUse, task: string): Promise<{ state: UseState }> {
+    const copied = structuredClone(input);
+    if (!validBrokeredUse(copied)) throw new Error("Invalid brokered request.");
+    const owner = await this.host.ready();
+    if (!owner) return { state: "unavailable" };
+    const receipt = await owner.requests.broker(copied);
+    if (receipt.state !== "waiting") return this.ended(owner, receipt);
+    this.host.track(owner, receipt, task);
+    await this.host.offerUse(owner, receipt.request);
+    return { state: "waiting" };
+  }
+
+  async listed(ref: string): Promise<boolean> {
+    const owner = await this.host.ready();
+    return (
+      (await owner?.protected.metadata())?.some((e) => e.ref === ref && e.discoverable) === true
+    );
+  }
+
+  private async ended(
+    owner: Owner,
+    receipt: UseReceipt,
+  ): Promise<{ state: UseState; result?: unknown }> {
     let resolve: (receipt: UseReceipt) => void = () => {};
     const ended = new Promise<UseReceipt>((done) => {
       resolve = done;
     });
-    const owner = await this.host.ready();
-    if (!owner) return { state: "unavailable" };
-    const receipt = await this.broker(input);
     let final: UseReceipt = receipt;
     if (receipt.state === "waiting" || receipt.state === "executing") {
       this.ending.set(receipt.request, resolve);

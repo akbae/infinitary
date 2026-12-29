@@ -4789,6 +4789,10 @@ public enum PhoneMessages {
     public static func `secretsEnrollConfirmOn`(`computer`: String, `home`: String) -> String { PhoneWords.format("secretsEnrollConfirmOn", [`computer`, `home`]) }
     public static func `secretsEnrollConfirmReason`(`device`: String, `home`: String) -> String { PhoneWords.format("secretsEnrollConfirmReason", [`device`, `home`]) }
     public static func `secretsEnrollHomeReason`(`device`: String) -> String { PhoneWords.format("secretsEnrollHomeReason", [`device`]) }
+    public static func `secretsFillUseLabel`() -> String { PhoneWords.format("secretsFillUseLabel", []) }
+    public static func `secretsFillUseOperation`() -> String { PhoneWords.format("secretsFillUseOperation", []) }
+    public static func `secretsFillUseOperationLocal`(`computer`: String) -> String { PhoneWords.format("secretsFillUseOperationLocal", [`computer`]) }
+    public static func `secretsFillUseResult`() -> String { PhoneWords.format("secretsFillUseResult", []) }
     public static func `secretsHistoryExportTitle`() -> String { PhoneWords.format("secretsHistoryExportTitle", []) }
     public static func `secretsKeyOpenTitle`() -> String { PhoneWords.format("secretsKeyOpenTitle", []) }
     public static func `secretsKeySaveMessage`() -> String { PhoneWords.format("secretsKeySaveMessage", []) }
@@ -13063,6 +13067,10 @@ extension PhoneWords {
         "secretsEnrollConfirmOn": ["computer", "home"],
         "secretsEnrollConfirmReason": ["device", "home"],
         "secretsEnrollHomeReason": ["device"],
+        "secretsFillUseLabel": [],
+        "secretsFillUseOperation": [],
+        "secretsFillUseOperationLocal": ["computer"],
+        "secretsFillUseResult": [],
         "secretsHistoryExportTitle": [],
         "secretsKeyOpenTitle": [],
         "secretsKeySaveMessage": [],
