@@ -130,13 +130,12 @@ describe("a switch's card sets the switch through Settings' own request", () => 
     await core.dispatch("inf:settings:sharing:set", ["diagnostics", start]);
   });
 
+  // Left off: turning panels back on seeds the personal workspace and queues git writes that outlive dispose.
   it("Your panels", async () => {
     const enabled = async () => (await core.dispatch("inf:shell:preferences", [])).panels.enabled;
     const start = await enabled();
     await askAndPress("panels-switch", { on: !start }, { kind: "panels" });
     expect(await enabled()).toBe(!start);
-    await core.dispatch("inf:settings:panels:set", [start]);
-    await core.services.personal.refresh();
   });
 
   it("Allow a private site, which a tap only adds", async () => {
