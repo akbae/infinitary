@@ -126,7 +126,9 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     const step = run(`sh -c 'echo $$ > ${marker}; sleep 30'`);
     const result = await runUnattended(step, { ...options, waitMs: 300 });
     expect(result).toEqual({ status: "unknown" });
-    const { readFileSync } = await import("node:fs");
+    const { existsSync, readFileSync } = await import("node:fs");
+    for (let i = 0; i < 100 && !existsSync(marker); i++)
+      await new Promise((resolve) => setTimeout(resolve, 100));
     const pid = Number(readFileSync(marker, "utf8"));
     expect(() => process.kill(pid, 0)).not.toThrow();
     expect(await stopUnattended(step.runId)).toBe(true);
