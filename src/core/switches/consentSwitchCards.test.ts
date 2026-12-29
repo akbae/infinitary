@@ -100,7 +100,7 @@ describe("one hook's Turn off card", () => {
 });
 
 describe("a tap Settings refuses", () => {
-  const drawn = (switches: ConsentSwitchCards, id: string) => {
+  const drawn = (id: string) => {
     const effect = cards.get(id)?.actions.find((action) => action.id === "set")?.effect;
     if (effect?.kind !== "host") throw new Error("The card has no host button");
     return effect.arg;
@@ -108,7 +108,6 @@ describe("a tap Settings refuses", () => {
 
   it("leaves the switch as it was, says why on the redrawn card and in one feed line", async () => {
     const notes: string[] = [];
-    let on = false;
     const switches = new ConsentSwitchCards({
       cards: {
         raiseHostCard: (card) => cards.set(card.id, card as Card),
@@ -117,18 +116,16 @@ describe("a tap Settings refuses", () => {
       note: (text) => notes.push(text),
     });
     switches.bindDispatch((async (channel: string) => {
-      if (channel === "inf:shell:preferences") return { panels: { enabled: on } };
+      if (channel === "inf:shell:preferences") return { panels: { enabled: false } };
       throw new Error("An organization's policy keeps this off.");
     }) as never);
     await switches.propose("panels-switch", { on: true });
     const id = consentSwitchCardId({ kind: "panels" });
-    await switches.tap(drawn(switches, id));
-    expect(on).toBe(false);
+    await switches.tap(drawn(id));
     expect(notes).toEqual(["An organization's policy keeps this off."]);
     expect(cards.get(id)?.body).toContain(
       "<mark>An organization&#39;s policy keeps this off.</mark>",
     );
-    on = true;
   });
 
   it("reads a refusal Settings answers as a value, as a private site's add does", async () => {
@@ -146,7 +143,7 @@ describe("a tap Settings refuses", () => {
         : { ok: false, text: "The list is full." }) as never);
     await switches.propose("private-site-allow", { site: "wiki.corp.example" });
     const id = consentSwitchCardId({ kind: "private-site", site: "wiki.corp.example" });
-    await switches.tap(drawn(switches, id));
+    await switches.tap(drawn(id));
     expect(notes).toEqual(["The list is full."]);
     expect(cards.get(id)?.body).toContain("The list is full.");
   });

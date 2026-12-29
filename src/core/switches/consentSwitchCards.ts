@@ -292,9 +292,8 @@ export function switchFor(
     case "hooks": {
       const value = hooksLineValueSchema.safeParse(raw);
       if (!value.success) return NAME_HOOK;
-      if (value.data.row && value.data.on !== undefined)
-        return { switch: { kind: "hooks" }, want: value.data.on };
-      if (value.data.id && value.data.off) return { switch: { kind: "hook", id: value.data.id } };
+      if ("row" in value.data) return { switch: { kind: "hooks" }, want: value.data.on };
+      if ("off" in value.data) return { switch: { kind: "hook", id: value.data.id } };
       return NAME_HOOK;
     }
     case "web-search-source": {

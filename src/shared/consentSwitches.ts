@@ -56,12 +56,15 @@ export function isConsentSwitchLine(action: string): action is ConsentSwitchLine
 
 /** The state the captain asked for, so a switch already there puts up no card. */
 export const wantedSchema = z.strictObject({ on: z.boolean() });
-export const hooksLineValueSchema = z.strictObject({
-  on: z.boolean().optional(),
-  id: z.string().min(1).max(128).optional(),
-  off: z.literal(true).optional(),
-  row: z.literal(true).optional(),
-});
+const hookIdSchema = z.string().min(1).max(128);
+// i18n-exempt: served to the first mate, a model
+export const HOOKS_VALUE_WORDS =
+  "Pass id for one hook's Turn on card, id with off true for its Turn off, or row true with on true or false for the Hooks switch.";
+export const hooksLineValueSchema = z.union([
+  z.strictObject({ id: hookIdSchema }),
+  z.strictObject({ id: hookIdSchema, off: z.literal(true) }),
+  z.strictObject({ row: z.literal(true), on: z.boolean() }),
+]);
 export const webSearchSourceValueSchema = z.strictObject({
   row: webSearchRowSchema,
   on: z.boolean(),
@@ -72,8 +75,19 @@ export const imageGenerationSourceValueSchema = z.strictObject({
 });
 export const privateSiteAllowValueSchema = z.strictObject({ site: z.string().min(1).max(2_048) });
 
-/** Whether a `hooks` line value asks for a switch card, not the hook Turn on card. */
-export function hooksValueAsksSwitch(value: unknown): boolean {
-  const parsed = hooksLineValueSchema.safeParse(value);
-  return parsed.success && (parsed.data.off === true || parsed.data.row === true);
+/**
+ * Which proposal a catalog line's `app_change` reaches: a hook's Turn on card,
+ * a switch card, the project setup card, or none for a hooks value of no
+ * listed shape, so it never falls through to Turn on.
+ */
+export function proposalFor(
+  action: string,
+  value: unknown,
+): "hook" | "switch" | "project" | "refused" {
+  if (action === "hooks") {
+    const parsed = hooksLineValueSchema.safeParse(value);
+    if (!parsed.success) return "refused";
+    return "off" in parsed.data || "row" in parsed.data ? "switch" : "hook";
+  }
+  return isConsentSwitchLine(action) ? "switch" : "project";
 }

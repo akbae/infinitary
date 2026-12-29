@@ -3,11 +3,6 @@ import { imageGenerationSourceValueSchema, webSearchSourceValueSchema } from "./
 import type { ImageGenerationView } from "./imageGeneration";
 import type { WebSearchView } from "./webSearch";
 
-/**
- * The catalog lines for two switches that have a row per source (docs/consent-switch-cards.md).
- * Like every switch line they only propose: the first mate asks the host for
- * the card, and only the captain's tap on it sets the switch.
- */
 /** Each source with its switch, as the Activity line of a change reads. */
 function sourcesWords(value: Record<string, unknown>): string {
   return (value.sources as { row: string; allowed: boolean }[])
@@ -15,6 +10,11 @@ function sourcesWords(value: Record<string, unknown>): string {
     .join(", ");
 }
 
+/**
+ * The catalog lines for two switches that have a row per source (docs/consent-switch-cards.md).
+ * Like every switch line they only propose: the first mate asks the host for
+ * the card, and only the captain's tap on it sets the switch.
+ */
 export const switchLines = {
   "web-search-source": {
     area: "intelligence",

@@ -1,5 +1,11 @@
 import { rmSync } from "node:fs";
-import { type ConsentSwitch, encodeConsentSwitch } from "@shared/consentSwitches";
+import { ACTIONS, type ActionName } from "@shared/actions";
+import {
+  type ConsentSwitch,
+  encodeConsentSwitch,
+  HOOKS_VALUE_WORDS,
+  proposalFor,
+} from "@shared/consentSwitches";
 import type { HooksView } from "@shared/hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeHost, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
@@ -171,19 +177,66 @@ describe("a card that no longer matches the switch", () => {
 
 describe("the first mate cannot set a switch", () => {
   it("is refused every Settings request a switch card sends", async () => {
-    const firstmate = { kind: "firstmate", wake: "captain" } as const;
-    for (const [channel, args] of [
-      ["inf:settings:hooks:change", [{ kind: "enabled", enabled: true }]],
-      ["inf:settings:web-search:set", ["exa", false]],
-      ["inf:settings:image-generation:set", ["codex", false]],
-      ["inf:settings:sharing:set", ["diagnostics", true]],
-      ["inf:settings:panels:set", [false]],
-      ["inf:browser:private-sites:add", ["other.corp.example"]],
-    ] as const)
-      await expect(core.dispatch(channel, args as never, firstmate), channel).rejects.toThrow();
+    const asFirstmate = (action?: ActionName) =>
+      ({ kind: "firstmate", wake: "captain", evidence: "turn it on", action }) as const;
+    for (const [action, channel, args] of [
+      ["web-search-source", "inf:settings:web-search:set", ["exa", false]],
+      ["image-generation-source", "inf:settings:image-generation:set", ["codex", false]],
+      ["diagnostics", "inf:settings:sharing:set", ["diagnostics", true]],
+      ["panels-switch", "inf:settings:panels:set", [false]],
+      ["private-site-allow", "inf:browser:private-sites:add", ["other.corp.example"]],
+    ] as const) {
+      expect(ACTIONS[action].change).toBe(channel);
+      await expect(
+        core.dispatch(channel, args as never, asFirstmate(action)),
+        action,
+      ).rejects.toThrow("This action stays with the captain in Settings.");
+    }
+    await expect(
+      core.dispatch(
+        "inf:settings:hooks:change",
+        [{ kind: "enabled", enabled: true }],
+        asFirstmate("hooks"),
+      ),
+    ).rejects.toThrow("outside its action catalog");
     expect(await hooksEnabled()).toBe(false);
     expect((await core.dispatch("inf:browser:private-sites", [])).sites).not.toContain(
       "other.corp.example",
+    );
+  });
+
+  it("reaches the right proposal from app_change, and refuses a hooks value of no listed shape", async () => {
+    const reached: string[] = [];
+    const change = createAppTools({
+      dispatch: core.dispatch,
+      actor: () => ({ kind: "firstmate", wake: "captain" }),
+      propose: async (action, value) => {
+        const route = proposalFor(action, value);
+        reached.push(`${action}:${route}`);
+        if (route === "refused") return HOOKS_VALUE_WORDS;
+        return route === "switch"
+          ? (await asFirstMate(action, value)).text
+          : "turn-on or project proposal";
+      },
+    }).find((tool) => tool.name === "app_change");
+    if (!change) throw new Error("Missing app_change");
+    const ask = (action: string, value: unknown) =>
+      change.run({ action, value, evidence: "the captain asked" });
+    await ask("hooks", { row: true, on: true });
+    await ask("hooks", { id: "guard", off: true });
+    await ask("hooks", { id: "guard" });
+    await ask("diagnostics", { on: true });
+    expect(reached).toEqual(["hooks:switch", "hooks:switch", "hooks:hook", "diagnostics:switch"]);
+    reached.length = 0;
+    expect((await ask("hooks", { id: "guard", on: false })).text).toBe(HOOKS_VALUE_WORDS);
+    expect(reached).toEqual(["hooks:refused"]);
+    core.services.supervisor.cards.hostCards.withdrawHostCard(
+      consentSwitchCardId({ kind: "hooks" }),
+      "test",
+    );
+    core.services.supervisor.cards.hostCards.withdrawHostCard(
+      consentSwitchCardId({ kind: "diagnostics" }),
+      "test",
     );
   });
 

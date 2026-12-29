@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { ACTIONS } from "@shared/actions";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { waitForFirstmateIdle } from "./crew";
@@ -21,7 +22,7 @@ import {
   relayedSetting,
 } from "./scenarios/relayedSetting";
 import { boxLoginItems, settingRow } from "./settings";
-import { showCard, shownEntry } from "./stack";
+import { showCard, shownCard, shownEntry } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
@@ -259,7 +260,7 @@ test("Intelligence requests persist and show the same account and routing contro
   }
 });
 
-test("presence requests reach Settings while sharing and purge stay yours and a decision key offers a button", {
+test("presence requests reach Settings while diagnostics asks for a switch card, purge stays yours and a decision key offers a button", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   const app = await launchApp({ withMockProvider: true });
@@ -297,6 +298,31 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
       animations: "disabled",
     });
     await page.keyboard.press("Escape");
+    const diagnostics = () =>
+      page.evaluate(
+        async () => (await window.infinitary.settings.getSharing()).diagnostics.enabled,
+      );
+    const diagnosticsBefore = await diagnostics();
+    const operationsBefore = await page.evaluate(async () =>
+      (await window.infinitary.tasks.board()).tasks.filter((task) => task.kind === "operation"),
+    );
+    await ask("diagnostics", { on: !diagnosticsBefore });
+    const switchCard = shownCard(
+      page,
+      (diagnosticsBefore ? m.cardSwitchTitleOff : m.cardSwitchTitleOn)({
+        name: m.settingsSharingDiagnostics(),
+      }),
+    );
+    await expect(switchCard).toBeVisible();
+    expect(await diagnostics()).toBe(diagnosticsBefore);
+    expect(
+      await page.evaluate(async () =>
+        (await window.infinitary.tasks.board()).tasks.filter((task) => task.kind === "operation"),
+      ),
+    ).toEqual(operationsBefore);
+    await switchCard.getByRole("button", { name: m.cardSwitchNotNow(), exact: true }).click();
+    await expect(page.locator("[data-card-layer]")).toHaveCount(0);
+    expect(await diagnostics()).toBe(diagnosticsBefore);
     const before = await page.evaluate(() => window.infinitary.tasks.board());
     await ask("purge", {});
     const after = await page.evaluate(() => window.infinitary.tasks.board());
