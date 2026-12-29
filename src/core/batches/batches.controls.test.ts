@@ -353,7 +353,7 @@ describe("Stop", () => {
       home.host.pullUnreadable = true;
     };
     await expect(home.batches.controlOrThrow(REPO, { control: "stop", head })).rejects.toThrow(
-      "The app asked to close #31 but could not read it back where the project lives",
+      "The app could not confirm #31 closed. New batches pause until it checks again.",
     );
     expect(home.host.pulls.get(31)?.state).toBe("closed");
     expect(home.record().paused).toBeDefined();

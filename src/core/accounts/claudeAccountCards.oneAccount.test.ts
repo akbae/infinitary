@@ -87,7 +87,7 @@ describe("Antigravity's cards while it keeps one account", () => {
     cards.sync();
     const card = state.up.get("card-antigravity-agy-sign-in-dev_mini");
     expect(card?.body).toContain(
-      "Personal on Mac mini now runs on that computer&#39;s Antigravity CLI sign-in",
+      "use Antigravity CLI&#39;s own sign-in. Personal on Mac mini now uses it",
     );
     expect(card?.body).not.toContain(m.cardAntigravityAgySignInRemovedThere());
     expect(state.up.has("card-antigravity-agy-sign-in")).toBe(false);
