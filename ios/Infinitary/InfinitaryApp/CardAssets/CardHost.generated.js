@@ -268480,12 +268480,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     from: boolean()
   });
   strictObject({ on: boolean() });
-  strictObject({
-    on: boolean().optional(),
-    id: string().min(1).max(128).optional(),
-    off: literal(true).optional(),
-    row: literal(true).optional()
-  });
+  const hookIdSchema = string().min(1).max(128);
+  union([
+    strictObject({ id: hookIdSchema }),
+    strictObject({ id: hookIdSchema, off: literal(true) }),
+    strictObject({ row: literal(true), on: boolean() })
+  ]);
   strictObject({
     row: webSearchRowSchema,
     on: boolean()
