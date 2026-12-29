@@ -52,7 +52,7 @@
   {"said":{"m":"accountsClaudeInstallFirst"},"words":"install Claude Code first"},
   {"said":{"m":"accountsClaudeLoginSilent"},"words":"Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again."},
   {"said":{"m":"accountsClaudeLoginUnfinished","a":{"here":"‹here›"}},"words":"Claude failed to sign in. Check the internet connection on ‹here›, then try again."},
-  {"said":{"m":"accountsClaudeLoginUnreadable","a":{"here":"‹here›"}},"words":"Infinitary could not read the Claude sign-in on ‹here›, so it started no new one. Try again, or reopen Infinitary."},
+  {"said":{"m":"accountsClaudeLoginUnreadable","a":{"here":"‹here›"}},"words":"Infinitary could not read the Claude sign-in on ‹here›, so it started no new one. Try again, or reopen Infinitary from the Dock."},
   {"said":{"m":"accountsClaudeLoginUnreadableReopen","a":{"here":"‹here›"}},"words":"Infinitary couldn't read the Claude login on ‹here›, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it again."},
   {"said":{"m":"accountsClaudeNotThisAccount"},"words":"That is a different Claude account from the one this subscription had. Sign in to the same account, or disconnect this subscription and add the other account."},
   {"said":{"m":"accountsCodeStepCopyAndOpen","a":{"site":"‹site›"}},"words":"Copy code and open ‹site›"},

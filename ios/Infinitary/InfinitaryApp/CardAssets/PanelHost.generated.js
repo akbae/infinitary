@@ -8545,11 +8545,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `Infinitary 無法讀取 ${here} 上的 Claude 登入，因此沒有在它之上開始新的登入。請再試一次；如果持續發生，請結束 Infinitary，然後從 Dock 開啟它。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð ţĥé Çļáûðé šîĝñ-îñ öñ ${here}, šö îţ šţáŕţéð ñö ñéŵ öñé. Ţŕý áĝáîñ, öŕ ŕéöþéñ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð ţĥé Çļáûðé šîĝñ-îñ öñ ${here}, šö îţ šţáŕţéð ñö ñéŵ öñé. Ţŕý áĝáîñ, öŕ ŕéöþéñ Îñƒîñîţáŕý ƒŕöɱ ţĥé Ðöçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary could not read the Claude sign-in on ‬${here}‮, so it started no new one. Try again, or reopen Infinitary.‬`;
+        return `‮Infinitary could not read the Claude sign-in on ‬${here}‮, so it started no new one. Try again, or reopen Infinitary from the Dock.‬`;
     }
-    return `Infinitary could not read the Claude sign-in on ${here}, so it started no new one. Try again, or reopen Infinitary.`;
+    return `Infinitary could not read the Claude sign-in on ${here}, so it started no new one. Try again, or reopen Infinitary from the Dock.`;
   }
   function accountsClaudeLoginUnreadableReopen(input2) {
     const here = input2.here;

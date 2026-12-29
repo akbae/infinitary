@@ -52,7 +52,7 @@
 "accountsClaudeInstallFirst" = "install Claude Code first";
 "accountsClaudeLoginSilent" = "Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again.";
 "accountsClaudeLoginUnfinished" = "Claude failed to sign in. Check the internet connection on %1$@, then try again.";
-"accountsClaudeLoginUnreadable" = "Infinitary could not read the Claude sign-in on %1$@, so it started no new one. Try again, or reopen Infinitary.";
+"accountsClaudeLoginUnreadable" = "Infinitary could not read the Claude sign-in on %1$@, so it started no new one. Try again, or reopen Infinitary from the Dock.";
 "accountsClaudeLoginUnreadableReopen" = "Infinitary couldn't read the Claude login on %1$@, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it again.";
 "accountsClaudeNotThisAccount" = "That is a different Claude account from the one this subscription had. Sign in to the same account, or disconnect this subscription and add the other account.";
 "accountsCodeStepCopyAndOpen" = "Copy code and open %1$@";
