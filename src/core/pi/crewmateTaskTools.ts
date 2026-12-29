@@ -17,6 +17,7 @@ import {
   parseWithZodRefusal,
   stringEnum,
 } from "../session/tools";
+import { BOARD_NOTE_MAX_CHARS } from "../tasks/boardNotes";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
@@ -680,6 +681,67 @@ export function reviseRequiredActionToolFor(mode?: AppToolWordsMode) {
 }
 
 /**
+ * The task board (primitives/task-board.md): notes the workers of one program or parent tree share.
+ * Every worker in the tree reads and edits every note, a retired worker's included.
+ */
+export const BOARD_POST_TOOL = crewmateTool({
+  name: "board_post",
+  label: "Post board note",
+  description: `Post a short note to your task tree's board for the other workers in it, such as a finding, a decision or a claim on a file. At most ${BOARD_NOTE_MAX_CHARS} characters. Returns its id.`,
+  parameters: Type.Object({ body: Type.String() }),
+  bind: ({ onBoardPost }) =>
+    onBoardPost &&
+    (async (params, signal) => ({
+      text: await callWithSignal(onBoardPost, [{ body: params.body }], signal),
+    })),
+});
+
+export const BOARD_SEARCH_TOOL = crewmateTool({
+  name: "board_search",
+  label: "Search board",
+  description:
+    "Search your task tree's board: the latest version of each note not deleted, newest first. Leave query out to list them all.",
+  parameters: Type.Object({
+    query: Type.Optional(Type.String({ description: "Text a note contains, in any case" })),
+  }),
+  bind: ({ onBoardSearch }) =>
+    onBoardSearch &&
+    (async (params, signal) => ({
+      text: await callWithSignal(
+        onBoardSearch,
+        [params.query === undefined ? {} : { query: params.query }],
+        signal,
+      ),
+    })),
+});
+
+export const BOARD_EDIT_TOOL = crewmateTool({
+  name: "board_edit",
+  label: "Edit board note",
+  description:
+    "Replace the body of any note on your task tree's board, whoever posted it. This adds a version and keeps the earlier ones.",
+  parameters: Type.Object({ id: Type.String(), body: Type.String() }),
+  bind: ({ onBoardEdit }) =>
+    onBoardEdit &&
+    (async (params, signal) => ({
+      text: await callWithSignal(onBoardEdit, [{ id: params.id, body: params.body }], signal),
+    })),
+});
+
+export const BOARD_DELETE_TOOL = crewmateTool({
+  name: "board_delete",
+  label: "Delete board note",
+  description:
+    "Hide any note on your task tree's board from search, whoever posted it. Its versions stay.",
+  parameters: Type.Object({ id: Type.String() }),
+  bind: ({ onBoardDelete }) =>
+    onBoardDelete &&
+    (async (params, signal) => ({
+      text: await callWithSignal(onBoardDelete, [{ id: params.id }], signal),
+    })),
+});
+
+/**
  * Every tool a crewmate can hold, in the order both runtimes serve them:
  * the card pair, the record pair, the report, the thread answer, the
  * read-only backlog, the knowledge pair (only a crewmate whose task has a
@@ -704,6 +766,10 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     reportToolFor(mode),
     REPLY_TOOL,
     reviseRequiredActionToolFor(mode),
+    BOARD_POST_TOOL,
+    BOARD_SEARCH_TOOL,
+    BOARD_EDIT_TOOL,
+    BOARD_DELETE_TOOL,
     TASKS_QUERY_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,

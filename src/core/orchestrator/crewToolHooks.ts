@@ -51,6 +51,7 @@ import {
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { wrapToolSlots } from "../session/toolCrossing";
 import type { SecretUsesElsewhere } from "../session/tools";
+import { type BoardNote, boardNoteLine, boardSearchText } from "../tasks/boardNotes";
 import {
   queryTasksAsync,
   type TaskQueryInput,
@@ -317,6 +318,7 @@ export class CrewToolHooks {
         cardMutationText(
           this.core.cards.reviseRequiredAction({ actor: "crewmate", taskId: task.id }, input),
         ),
+      ...(reader ? {} : this.boardHooks(task)),
       ...(reader
         ? {}
         : {
@@ -327,6 +329,26 @@ export class CrewToolHooks {
           }),
       ...this.forgeToolHooks(task),
       ...(reader ? this.readerIntegrationHooks(task) : this.taskCommandHooks(task, machine)),
+    };
+  }
+
+  /** The task board (primitives/task-board.md): the home's notes, whichever computer the worker runs on. */
+  private boardHooks(
+    task: TaskRuntime,
+  ): Pick<CrewmateSpec, "onBoardPost" | "onBoardSearch" | "onBoardEdit" | "onBoardDelete"> {
+    const tasks = this.core.options.tasks;
+    const say = (note: BoardNote) => boardNoteLine(note, tasks.get(note.author)?.key);
+    return {
+      // i18n-exempt: served to the crew in English
+      onBoardPost: ({ body }) => `Posted ${say(tasks.board.post(task.id, body))}`,
+      // i18n-exempt: served to the crew in English
+      onBoardEdit: ({ id, body }) => `Edited ${say(tasks.board.edit(task.id, id, body))}`,
+      onBoardDelete: ({ id }) => {
+        tasks.board.delete(task.id, id);
+        // i18n-exempt: served to the crew in English
+        return `Deleted ${id}; its versions are kept.`;
+      },
+      onBoardSearch: ({ query }) => boardSearchText(tasks.board.search(task.id, query ?? ""), say),
     };
   }
 

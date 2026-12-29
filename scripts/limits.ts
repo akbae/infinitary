@@ -275,6 +275,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
   },
   // The captain's bound for a report's asks, "like 4000 chars", on INF-8592's audit card.
+  // A search answer is one tool result in a worker's context, each note's
+  // body appended whole (primitives/task-board.md).
+  "src/core/tasks/boardNotes.ts": {
+    BOARD_NOTE_MAX_CHARS: physical(
+      "a longer body is refused and says its length; the worker posts the summary and names where the detail lives",
+    ),
+    BOARD_SEARCH_MAX_RESULTS: physical(
+      "the search lists the newest 30 matches and says how many more matched; the worker narrows its query",
+    ),
+  },
   "src/core/tasks/reportEntry.ts": {
     DELIVERED_ASK_LIMIT: {
       rests: "consent",

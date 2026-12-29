@@ -525,6 +525,11 @@ export type CrewmateToolDelegate = {
     input: RequiredActionRevisionInput,
     signal?: AbortSignal,
   ) => Awaitable<string>;
+  /** The task board's four calls (primitives/task-board.md); each returns the tool text, refusals included. */
+  onBoardPost?: (input: { body: string }, signal?: AbortSignal) => Awaitable<string>;
+  onBoardSearch?: (input: { query?: string }, signal?: AbortSignal) => Awaitable<string>;
+  onBoardEdit?: (input: { id: string; body: string }, signal?: AbortSignal) => Awaitable<string>;
+  onBoardDelete?: (input: { id: string }, signal?: AbortSignal) => Awaitable<string>;
   /**
    * One card as it stands, to read before revising or answering it
    * (docs/card-threads.md, "Shared cards"): its words, revision, lifecycle,
