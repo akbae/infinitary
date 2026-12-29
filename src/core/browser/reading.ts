@@ -66,10 +66,14 @@ export type PageScreen = {
 /**
  * Which elements of the page's own document the window shows, from a page
  * snapshot: a laid-out element whose box meets the viewport once the
- * document's scroll is taken off. A frame's document is left out, since
- * the outline does not read it.
+ * document's scroll is taken off and its device pixels become CSS pixels.
+ * A frame's document is left out, since the outline does not read it.
  */
-export function screenFromSnapshot(snapshot: PageSnapshot, viewport: PageSize): PageScreen {
+export function screenFromSnapshot(
+  snapshot: PageSnapshot,
+  viewport: PageSize,
+  unitsPerCssPixel = 1,
+): PageScreen {
   const laidOut = new Set<number>();
   const onScreen = new Set<number>();
   const boxes = new Map<number, { x: number; y: number; width: number; height: number }>();
@@ -84,17 +88,17 @@ export function screenFromSnapshot(snapshot: PageSnapshot, viewport: PageSize): 
     const box = bounds[at];
     if (id === undefined || !box || box.length < 4) continue;
     laidOut.add(id);
-    const [x = 0, y = 0, width = 0, height = 0] = box;
-    const meets =
-      x - left < viewport.width &&
-      x - left + width > 0 &&
-      y - top < viewport.height &&
-      y - top + height > 0;
+    const [docX = 0, docY = 0, docWidth = 0, docHeight = 0] = box;
+    const x = (docX - left) / unitsPerCssPixel;
+    const y = (docY - top) / unitsPerCssPixel;
+    const width = docWidth / unitsPerCssPixel;
+    const height = docHeight / unitsPerCssPixel;
+    const meets = x < viewport.width && x + width > 0 && y < viewport.height && y + height > 0;
     // An empty box meets the window only where it sits inside it.
-    if (meets || (width === 0 && height === 0 && y - top >= 0 && y - top < viewport.height)) {
+    if (meets || (width === 0 && height === 0 && y >= 0 && y < viewport.height)) {
       onScreen.add(id);
     }
-    if (meets && width > 0 && height > 0) boxes.set(id, { x: x - left, y: y - top, width, height });
+    if (meets && width > 0 && height > 0) boxes.set(id, { x, y, width, height });
   }
   return { laidOut, onScreen, boxes };
 }

@@ -138,6 +138,33 @@ describe("which elements the window shows", () => {
     expect([...screen.laidOut].sort()).toEqual([10, 11, 12, 13]);
   });
 
+  it("keeps the browser-actions journey's bottom button on screen at twice the CSS scale", () => {
+    const screen = screenFromSnapshot(
+      {
+        documents: [
+          {
+            nodes: { backendNodeId: [9, 21] },
+            layout: {
+              nodeIndex: [0, 1],
+              bounds: [
+                [64, 361.1875, 243.234375, 58],
+                [64, 4243.1875, 247.75, 58],
+              ],
+            },
+            scrollOffsetY: 2765,
+          },
+        ],
+      },
+      viewport,
+      2,
+    );
+    expect(screen).toEqual({
+      laidOut: new Set([9, 21]),
+      onScreen: new Set([21]),
+      boxes: new Map([[21, { x: 32, y: 739.09375, width: 123.875, height: 29 }]]),
+    });
+  });
+
   it("marks only the nodes the page lays out, leaving the rest to their parent", () => {
     const node = (target: number): BrowserNode => ({
       id: String(target),

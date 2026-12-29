@@ -1290,7 +1290,16 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
             applyMarks(nodes, marksFromSnapshot(snapshot)),
             pointerFromSnapshot(snapshot),
           );
-          return sessionId ? marked : applyScreen(marked, screenFromSnapshot(snapshot, state.size));
+          if (sessionId) return marked;
+          const metrics = await send<{
+            visualViewport: { clientWidth: number };
+            cssVisualViewport: { clientWidth: number };
+          }>("Page.getLayoutMetrics").catch(() => undefined);
+          const unitsPerCssPixel =
+            metrics && metrics.cssVisualViewport.clientWidth > 0
+              ? metrics.visualViewport.clientWidth / metrics.cssVisualViewport.clientWidth
+              : 1;
+          return applyScreen(marked, screenFromSnapshot(snapshot, state.size, unitsPerCssPixel));
         } catch {
           return nodes;
         }
@@ -1391,14 +1400,15 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
         }>("DOM.getDocument", { depth: 1 });
         const document = root.children?.find((node) => node.nodeName === "HTML");
         if (!document) throw new Error("The page has no document to scroll.");
-        const { cssContentSize } = await send<{
-          cssContentSize: { width: number; height: number };
-        }>("Page.getLayoutMetrics");
+        // The protocol scroll rect uses the deprecated device-pixel metrics, not CSS pixels.
+        const { contentSize } = await send<{ contentSize: { height: number } }>(
+          "Page.getLayoutMetrics",
+        );
         await send("DOM.scrollIntoViewIfNeeded", {
           backendNodeId: document.backendNodeId,
           rect: {
             x: 0,
-            y: direction === "top" ? 0 : Math.max(0, cssContentSize.height - 1),
+            y: direction === "top" ? 0 : Math.max(0, contentSize.height - 1),
             width: 1,
             height: 1,
           },

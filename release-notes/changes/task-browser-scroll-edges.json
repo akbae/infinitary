@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-scroll-edges",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A task's browser scrolls to the end of the page",
+      "body": "On high-density displays, scrolling to the end reaches the bottom, and the outline shows the content in view.",
+      "noPicture": "The fix restores the existing scroll command and its outline without changing the app's layout.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
