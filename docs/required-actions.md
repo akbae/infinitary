@@ -216,7 +216,7 @@ A window from before `terminal-step-here.md` gets neither Run it on nor Stop.
 
 The press runs the step on that computer through the same function Run in Terminal uses (`TerminalSteps.startHere`), with these differences:
 
-- The home accepts it only from its own window or a paired view, never the command line or another program of the account (`TerminalSteps.checkHere`).
+- The home accepts it only from its own window or a paired view, never the command line or a program a worker started (`TerminalSteps.checkHere`).
   The window is told by who is at the local door, as for a yes at a computer (`crewAtDoor`, `loopbackCaller`): a caller no worker started, whether the window shares the first mate's process or opens beside a first mate started by a command.
   Another program of the account that is no worker's passes that check too, as it could pair a view of its own through the same door.
   A paired view that may only read cannot send it.

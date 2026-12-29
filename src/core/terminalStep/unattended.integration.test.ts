@@ -102,6 +102,25 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     }
   });
 
+  it("keeps the folder and answers false when the lookup of the pid's program cannot run", async () => {
+    const { mkdtempSync, writeFileSync, existsSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const dir = mkdtempSync(join(tmpdir(), "infinitary-step-"));
+    writeFileSync(join(dir, "run"), "run-unread");
+    writeFileSync(join(dir, "pid"), String(process.pid));
+    const path = process.env.PATH;
+    process.env.PATH = scratchDir("infinitary-empty-path-");
+    try {
+      expect(await stopUnattended("run-unread")).toBe(false);
+    } finally {
+      process.env.PATH = path;
+    }
+    expect(existsSync(dir)).toBe(true);
+    const { rmSync } = await import("node:fs");
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   it("keeps a live run's folder when the wait runs out, so a later Stop still ends it", async () => {
     const marker = `${scratchDir("infinitary-unattended-")}/pid`;
     const step = run(`sh -c 'echo $$ > ${marker}; sleep 30'`);

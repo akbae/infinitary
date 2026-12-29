@@ -6,7 +6,7 @@ import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
-import { personEnv } from "../hostEnv";
+import { hostEnv, personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
 import { endWindowsTreeAndWait } from "../tasks/windowsTree";
@@ -276,16 +276,33 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
   return !alive();
 }
 
-/** Whether the process now at `pid` is still the wrapper that started from `dir`: a number a restart left behind may belong to another program. */
-function isWrapperOf(pid: number, dir: string, windows: boolean): Promise<boolean> {
+/**
+ * What runs at `pid` now: the wrapper that started from `dir`, another program (a number a restart
+ * left behind), or unknown when the lookup could not run, so Stop never reads a failed lookup as an ended run.
+ */
+function wrapperAt(
+  pid: number,
+  dir: string,
+  windows: boolean,
+): Promise<"wrapper" | "other" | "unknown"> {
   // i18n-exempt: PowerShell arguments, not words
   const query = `(Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}').CommandLine`;
   const [program, args] = windows
     ? ["powershell.exe", ["-NoProfile", "-Command", query]]
     : ["ps", ["-p", String(pid), "-o", "command="]];
   return new Promise((resolve) => {
-    execFile(program as string, args as string[], { windowsHide: true }, (error, out) =>
-      resolve(!error && out.includes(dir)),
+    execFile(
+      program as string,
+      args as string[],
+      { env: hostEnv(), timeout: 10_000, windowsHide: true },
+      (error, out) => {
+        if (out.includes(dir)) return resolve("wrapper");
+        // ps exits 1 for no such process; PowerShell exits 0 with no output.
+        const ran = error
+          ? (error as NodeJS.ErrnoException & { code?: unknown }).code === 1 && !out.trim()
+          : true;
+        resolve(ran ? "other" : "unknown");
+      },
     );
   });
 }
@@ -308,11 +325,8 @@ export async function stopUnattended(runId: string): Promise<boolean> {
     if ((await readFile(join(dir, "run"), "utf8").catch(() => undefined)) !== runId) continue;
     const pid = Number((await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim());
     const windows = hostPlatform() === "win32";
-    const ended =
-      !Number.isInteger(pid) ||
-      pid <= 0 ||
-      !(await isWrapperOf(pid, dir, windows)) ||
-      (await endGroup(pid, windows));
+    const at = Number.isInteger(pid) && pid > 0 ? await wrapperAt(pid, dir, windows) : "other";
+    const ended = at === "other" || (at === "wrapper" && (await endGroup(pid, windows)));
     if (ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     return ended;
   }

@@ -122,8 +122,7 @@ export async function answerRequest(
   };
   if (refused) return reply({ ok: false, error: refused });
   const channel = frame.channel as CoreInvokeChannel;
-  // A press on a card from the local door counts as the app's own window when the door's caller
-  // is read and is no program a worker started; any other program of the account passes the same.
+  // A local-door card press is the app's own window unless a worker started the caller or it is unread.
   const doorCaller =
     client.local && channel === CARD_ACT_CHANNEL ? doorEnds.get(client.ws) : undefined;
   const homeWindow =
