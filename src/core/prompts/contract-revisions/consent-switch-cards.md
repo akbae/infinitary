@@ -11,3 +11,12 @@ What changed for the first mate:
 
 Homes: the catalog lines in `src/shared/crewActionsActions.ts`, `src/shared/switchActions.ts` and `src/shared/actions.ts`, and the `needs_firstmate` field of `report` in `src/core/pi/crewmateTaskTools.ts`.
 The fixed context grows by about 90 tokens (characters / 4).
+
+## Served sentences removed or altered
+
+From `node scripts/served-sentences.ts`, run against main: the crewmate's `report` tool `needs_firstmate` sentence and its twin on the `infinitary-task-axi report --needs-firstmate` command, one sentence in two places. The first mate's served text lists none.
+
+1. tool report, needs_firstmate, and command infinitary-task-axi report, --needs-firstmate
+   - Before: Relay captain-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), unrunnable checks/other-computer work (computer, need, destination), or a hook's Turn on after its file changed (name the hook's command; the host draws the card, never you).
+   - After: Relay captain-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), unrunnable checks/other-computer work (computer, need, destination), or a hook's Turn on after its file changed or a consent switch's tap, such as Diagnostics or a web search source (name the hook's command or the switch; the host draws the card, never you).
+   - Mark: kept. It says all it did and adds a consent switch's tap, such as Diagnostics or a web search source, naming the switch.
