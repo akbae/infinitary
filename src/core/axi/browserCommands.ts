@@ -412,6 +412,34 @@ export function browserCommands(
         return ask(browser, "fillform", "act", { action: "fill", fields }, NO_RULES);
       },
     ),
+    // i18n-exempt: served to the crewmate, which reads English.
+    fillsecret: command(
+      "fillsecret @ref <secret> --reason <why>",
+      `Put a kept secret into a password field of the page, by its ref and the secret's reference (list them with infinitary-secrets-axi): the app takes the value from Secrets and types it into that one field, so you never read it. It fills only a field the browser itself reads as a password field, in the page's own document or a frame from its site. With no saved decision it answers waiting at once: the captain answers on a Secrets card, and your inbox hears how it ended; carry on meanwhile. After it the browser counts as signed in, and a field it filled cannot be dragged. --reason says why this site needs this secret, which the captain reads.`,
+      async (args, browser) => {
+        // i18n-exempt: served to the crewmate, which reads English.
+        const spec = "fillsecret @ref <secret> --reason <why>";
+        // i18n-exempt: served to the crewmate, which reads English.
+        if (args.positional.length !== 2)
+          invalid("fillsecret needs a ref and a secret's reference", usage("fillsecret", spec));
+        const reason = args.flags["--reason"];
+        // i18n-exempt: served to the crewmate, which reads English.
+        if (typeof reason !== "string" || !reason.trim())
+          invalid(
+            "fillsecret needs --reason: why this site needs this secret",
+            usage("fillsecret", spec),
+          );
+        const ref = refArg(args.positional[0], "fillsecret", spec);
+        return ask(
+          browser,
+          "fillsecret",
+          "fillSecret",
+          { ref, secret: args.positional[1] as string, reason },
+          NO_RULES,
+        );
+      },
+      { "--reason": "value" },
+    ),
     upload: command(
       "upload <path>...",
       "Give the page the files it asked for, after a click on its file button or field: each a file in your working copy, by its path there. Nothing outside your working copy is ever attached.",

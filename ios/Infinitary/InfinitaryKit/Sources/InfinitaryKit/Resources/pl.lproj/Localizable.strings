@@ -4594,6 +4594,10 @@
 "secretsEnrollConfirmOn" = "%2$@ nie może potwierdzić, że to ty, więc potwierdź to na komputerze %1$@, który poprosi o własne potwierdzenie.";
 "secretsEnrollConfirmReason" = "pozwolić urządzeniu %1$@ zatwierdzać użycia Sekretów na komputerze %2$@";
 "secretsEnrollHomeReason" = "Pozwól, aby urządzenie %1$@ zatwierdzało użycia sekretów.";
+"secretsFillUseLabel" = "Hasło do formularza logowania witryny";
+"secretsFillUseOperation" = "Wypełnij jej pole hasła.";
+"secretsFillUseOperationLocal" = "Wypełnij jej pole hasła. Ta strona działa na %1$@, więc program zadania może odczytać wartość.";
+"secretsFillUseResult" = "Witryna dostaje hasło w swoim polu i nic więcej.";
 "secretsHistoryExportTitle" = "Eksportuj historię Sekretów";
 "secretsKeyOpenTitle" = "Wybierz jego osobny klucz odzyskiwania";
 "secretsKeySaveMessage" = "Przechowuj ten klucz osobno od archiwum. Każdy, kto ma jedno i drugie, może odczytać zapisane sekrety. Klucza nie da się zresetować.";

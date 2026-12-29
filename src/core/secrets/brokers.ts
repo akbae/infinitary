@@ -88,6 +88,8 @@ export type SecretBroker = {
 
 export type PreparedBroker = {
   facts: BrokerFacts;
+  /** Read again as the use starts and just before it runs: false ends it invalidated and sends nothing. */
+  current?(): Promise<boolean>;
   run(values: Readonly<Record<string, Buffer>>): Promise<unknown>;
   dispose?(): Promise<void>;
 };

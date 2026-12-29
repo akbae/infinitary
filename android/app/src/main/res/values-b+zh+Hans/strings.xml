@@ -5167,6 +5167,10 @@
     <string name="secretsEnrollConfirmOn">%2$s 无法确认是你本人，请在 %1$s 上确认，它会请你在那台电脑上确认。</string>
     <string name="secretsEnrollConfirmReason">允许 %1$s 批准 %2$s 上机密的使用</string>
     <string name="secretsEnrollHomeReason">允许 %1$s 批准机密使用。</string>
+    <string name="secretsFillUseLabel">网站登录表单的密码</string>
+    <string name="secretsFillUseOperation">填入其密码栏。</string>
+    <string name="secretsFillUseOperationLocal">填入其密码栏。此页面运行在%1$s上，因此任务的程序可以读取该值。</string>
+    <string name="secretsFillUseResult">网站只会在其输入栏中收到该密码，不会收到其他内容。</string>
     <string name="secretsHistoryExportTitle">导出机密历史记录</string>
     <string name="secretsKeyOpenTitle">选择它单独的恢复密钥</string>
     <string name="secretsKeySaveMessage">请将此密钥与存档分开保管。同时拥有两者的人都能读取已保存的机密。密钥无法重置。</string>

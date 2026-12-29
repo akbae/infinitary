@@ -4594,6 +4594,10 @@
 "secretsEnrollConfirmOn" = "%2$@ ではご本人の確認ができません。%1$@ で確認してください。%1$@ が自身の確認を求めます。";
 "secretsEnrollConfirmReason" = "%2$@ のシークレットの使用を %1$@ で承認できるようにする";
 "secretsEnrollHomeReason" = "%1$@ がシークレットの使用を承認できるようにします。";
+"secretsFillUseLabel" = "ウェブサイトのサインインフォームのパスワード";
+"secretsFillUseOperation" = "パスワード欄に入力する。";
+"secretsFillUseOperationLocal" = "パスワード欄に入力する。このページは%1$@で動いているため、タスクのプログラムがその値を読めます。";
+"secretsFillUseResult" = "サイトはその欄でパスワードを受け取り、ほかには何も受け取りません。";
 "secretsHistoryExportTitle" = "シークレットの履歴を書き出す";
 "secretsKeyOpenTitle" = "対応する別の復元キーを選択";
 "secretsKeySaveMessage" = "このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。";

@@ -5547,6 +5547,10 @@
     <string name="secretsEnrollConfirmOn">%2$s ne peut pas confirmer que c’est vous : confirmez donc ceci sur %1$s, qui demande sa propre confirmation.</string>
     <string name="secretsEnrollConfirmReason">laisser %1$s approuver les utilisations de Secrets sur %2$s</string>
     <string name="secretsEnrollHomeReason">Autoriser %1$s à approuver l’utilisation des secrets.</string>
+    <string name="secretsFillUseLabel">Mot de passe pour le formulaire de connexion d\'un site</string>
+    <string name="secretsFillUseOperation">Remplir son champ de mot de passe.</string>
+    <string name="secretsFillUseOperationLocal">Remplir son champ de mot de passe. Cette page s\'exécute sur %1$s, donc le programme de la tâche peut lire la valeur.</string>
+    <string name="secretsFillUseResult">Le site reçoit le mot de passe dans son champ et rien d\'autre.</string>
     <string name="secretsHistoryExportTitle">Exporter l’historique des Secrets</string>
     <string name="secretsKeyOpenTitle">Choisir sa clé de récupération séparée</string>
     <string name="secretsKeySaveMessage">Conservez cette clé à l’écart de l’archive. Quiconque possède les deux peut lire les secrets enregistrés. Cette clé ne peut pas être réinitialisée.</string>

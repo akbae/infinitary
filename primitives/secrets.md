@@ -34,6 +34,7 @@ The agent facade contains only metadata/receipt reads, `inject`, `status`, `canc
 `bring` asks the captain to bring secrets from another tool: Infinitary binds the program or file by real path and digest, raises its own card, and on the captain's press runs or reads it itself, sealing each ticked value with no agent ever holding one; a file or tool is read only as such an approved bring, never by an automatic scan ([`../docs/secrets.md`](../docs/secrets.md), "Bringing secrets from another tool"); on a computer that runs work the tool runs there and its values cross to the home once: only the ticked ones for Bring into Secrets, every value a `lines` source holds for Read it.
 A named JSON read only returns selected string fields to the protected owner; a run that names kept keys needs fresh approval and the same recipient and version checks as `inject`, and the result still contains no value.
 Only a trusted controller can call `approve`; AXI has no approval, value getter, policy writer or global export.
+A task's browser fills a kept password into one password field through the registered `browser-password-fill` broker, which hands the opened value to the host's typing for that field and never to the crewmate ([`../docs/secrets.md`](../docs/secrets.md), "A password into a web form").
 The optional [`../src/core/axi/secretsCommands.ts`](../src/core/axi/secretsCommands.ts) table uses the existing launcher, isolated command process and task channel independently of a browser.
 The channel organizes replies, not security principals.
 

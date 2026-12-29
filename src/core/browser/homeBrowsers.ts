@@ -1,3 +1,4 @@
+import { HERE } from "@shared/deviceNames";
 import type { FmEvent } from "@shared/events";
 import { browserRuleValues, strictestPolicy } from "@shared/managedPolicy";
 import type { HomeDevices } from "../devices/homeDevices";
@@ -7,6 +8,7 @@ import type { AppPaths } from "../paths";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { SaidPolicies } from "../policy/computerPolicies";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
+import type { LateSecrets } from "../secrets/lateSecrets";
 import type { LateTaskFacts } from "../tasks/homeTaskProtocol";
 import type { TaskService } from "../tasks/taskService";
 import {
@@ -33,6 +35,7 @@ export function startHomeBrowsers({
   placed,
   emit,
   audit,
+  secrets,
 }: {
   host: Pick<HostCapabilities, "app" | "browser">;
   paths: AppPaths;
@@ -47,6 +50,8 @@ export function startHomeBrowsers({
   emit: CoreEventSink;
   /** The audit stream's sender (docs/audit-stream.md). */
   audit?: HomeBrowserAudit;
+  /** `fillsecret`'s Secrets, built after the browsers (`secretFill.ts`). */
+  secrets?: LateSecrets;
 }) {
   const browserDisabled = (taskId: string) => {
     const device = tasks.get(taskId)?.deviceId;
@@ -70,8 +75,11 @@ export function startHomeBrowsers({
     browserPolicyReported: (device: string) => saidPolicies.reportedInContact(device),
     legacyGrant: (task: string) => placed.legacyBrowserGrant(task),
     audit,
+    ...(secrets ? { secrets: () => secrets.settings } : {}),
+    computer: () => devices.names.own() ?? HERE.this,
   };
   const browserData = createHomeBrowserStores(browserOptions);
+  if (browserData) secrets?.register(browserData.fillBroker);
   const readBrowsers = () =>
     browserData && startTaskBrowsers({ ...browserOptions, stores: browserData });
   const refreshBrowserPolicy = (deviceId?: string) => {

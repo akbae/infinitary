@@ -3,6 +3,7 @@ import type {
   BrowserAnswer,
   BrowserCaptureInput,
   BrowserCloseInput,
+  BrowserFillSecretInput,
   BrowserInspectInput,
   BrowserNavigateInput,
 } from "../browser/crewmateCommands";
@@ -33,12 +34,20 @@ import type { StopsOp, StopsReply } from "./stopCommands";
 export const AXI_KEY_HEADER = "x-infinitary-axi-key";
 
 /** The task browser's operations a command may ask for: `CrewmateBrowser`'s, nothing more. */
-export type BrowserOp = "navigate" | "inspect" | "act" | "capture" | "close" | "pages";
+export type BrowserOp =
+  | "navigate"
+  | "inspect"
+  | "act"
+  | "fillSecret"
+  | "capture"
+  | "close"
+  | "pages";
 
 export type BrowserOpInput = {
   navigate: BrowserNavigateInput;
   inspect: BrowserInspectInput;
   act: BrowserActInput;
+  fillSecret: BrowserFillSecretInput;
   capture: BrowserCaptureInput;
   close: BrowserCloseInput;
   pages: Record<string, never>;

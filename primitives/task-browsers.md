@@ -57,6 +57,8 @@ Do not add a second store of website sign-ins: each computer's signed-in sites l
 - The crewmate never learns which sites are listed; only the host adds `Use my <site> sign-in` to a request card (`offeredSignIn`).
 - The first mate never changes a site's rule or removes a signed-in site; those, and the view's control requests, are the captain's own, from any window that controls the first mate.
 
+- Secret fill: `fillsecret @ref <secret> --reason <why>` puts a kept Secrets value into one password field through the registered `browser-password-fill` broker; the crewmate never reads the value, the captain's card is Secrets' own exact-use card, and the browser counts as signed in afterward ([`../docs/task-browser.md`](../docs/task-browser.md), "Filling a kept secret").
+
 ## Compositions
 
 - With [Cards and consent](cards-and-consent.md): doors, help requests and final-submission reviews are ordinary cards; the click is the captain's answer.

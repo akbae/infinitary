@@ -130711,6 +130711,139 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Let ${device} approve Secrets uses.`;
   }
+  function secretsFillUseLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمة المرور لنموذج تسجيل الدخول في موقع ويب`;
+      case "de":
+        return `Passwort für das Anmeldeformular einer Website`;
+      case "es":
+        return `Contraseña para el formulario de acceso de un sitio web`;
+      case "fr":
+        return `Mot de passe pour le formulaire de connexion d'un site`;
+      case "ja":
+        return `ウェブサイトのサインインフォームのパスワード`;
+      case "ko":
+        return `웹사이트 로그인 양식의 비밀번호`;
+      case "pl":
+        return `Hasło do formularza logowania witryny`;
+      case "pt-BR":
+        return `Senha do formulário de login de um site`;
+      case "ru":
+        return `Пароль для формы входа на сайте`;
+      case "vi":
+        return `Mật khẩu cho biểu mẫu đăng nhập của một trang web`;
+      case "zh-Hans":
+        return `网站登录表单的密码`;
+      case "zh-Hant":
+        return `網站登入表單的密碼`;
+      case "en-XA":
+        return `[Þáššŵöŕð ƒöŕ á ŵéƀšîţé'š šîĝñ-îñ ƒöŕɱ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Password for a website's sign-in form‬`;
+    }
+    return `Password for a website's sign-in form`;
+  }
+  function secretsFillUseOperation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملء حقل كلمة المرور فيه.`;
+      case "de":
+        return `Das Passwortfeld ausfüllen.`;
+      case "es":
+        return `Rellenar su campo de contraseña.`;
+      case "fr":
+        return `Remplir son champ de mot de passe.`;
+      case "ja":
+        return `パスワード欄に入力する。`;
+      case "ko":
+        return `비밀번호 입력란을 채웁니다.`;
+      case "pl":
+        return `Wypełnij jej pole hasła.`;
+      case "pt-BR":
+        return `Preencher o campo de senha dele.`;
+      case "ru":
+        return `Заполнить его поле пароля.`;
+      case "vi":
+        return `Điền vào ô mật khẩu của trang.`;
+      case "zh-Hans":
+        return `填入其密码栏。`;
+      case "zh-Hant":
+        return `填入其密碼欄。`;
+      case "en-XA":
+        return `[Ƒîļļ îţš þáššŵöŕð ƒîéļð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill its password field.‬`;
+    }
+    return `Fill its password field.`;
+  }
+  function secretsFillUseOperationLocal(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملء حقل كلمة المرور فيه. تعمل هذه الصفحة على ${computer}، لذا يمكن لبرنامج المهمة قراءة القيمة.`;
+      case "de":
+        return `Das Passwortfeld ausfüllen. Diese Seite läuft auf ${computer}, also kann das Programm der Aufgabe den Wert lesen.`;
+      case "es":
+        return `Rellenar su campo de contraseña. Esta página se ejecuta en ${computer}, así que el programa de la tarea puede leer el valor.`;
+      case "fr":
+        return `Remplir son champ de mot de passe. Cette page s'exécute sur ${computer}, donc le programme de la tâche peut lire la valeur.`;
+      case "ja":
+        return `パスワード欄に入力する。このページは${computer}で動いているため、タスクのプログラムがその値を読めます。`;
+      case "ko":
+        return `비밀번호 입력란을 채웁니다. 이 페이지는 ${computer}에서 실행되므로 작업의 프로그램이 그 값을 읽을 수 있습니다.`;
+      case "pl":
+        return `Wypełnij jej pole hasła. Ta strona działa na ${computer}, więc program zadania może odczytać wartość.`;
+      case "pt-BR":
+        return `Preencher o campo de senha dele. Esta página roda em ${computer}, então o programa da tarefa pode ler o valor.`;
+      case "ru":
+        return `Заполнить его поле пароля. Эта страница работает на ${computer}, поэтому программа задачи может прочитать значение.`;
+      case "vi":
+        return `Điền vào ô mật khẩu của trang. Trang này chạy trên ${computer}, nên chương trình của tác vụ có thể đọc giá trị.`;
+      case "zh-Hans":
+        return `填入其密码栏。此页面运行在${computer}上，因此任务的程序可以读取该值。`;
+      case "zh-Hant":
+        return `填入其密碼欄。此頁面執行於${computer}，因此工作的程式可以讀取該值。`;
+      case "en-XA":
+        return `[Ƒîļļ îţš þáššŵöŕð ƒîéļð. Ţĥîš þáĝé ŕûñš öñ ${computer}, šö ţĥé ţášķ'š þŕöĝŕáɱ çáñ ŕéáð ţĥé ṽáļûé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill its password field. This page runs on ‬${computer}‮, so the task's program can read the value.‬`;
+    }
+    return `Fill its password field. This page runs on ${computer}, so the task's program can read the value.`;
+  }
+  function secretsFillUseResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتلقى الموقع كلمة المرور في حقله ولا يتلقى شيئًا آخر.`;
+      case "de":
+        return `Die Website erhält das Passwort in ihrem Feld und sonst nichts.`;
+      case "es":
+        return `El sitio recibe la contraseña en su campo y nada más.`;
+      case "fr":
+        return `Le site reçoit le mot de passe dans son champ et rien d'autre.`;
+      case "ja":
+        return `サイトはその欄でパスワードを受け取り、ほかには何も受け取りません。`;
+      case "ko":
+        return `사이트는 그 입력란에서 비밀번호만 받고 다른 것은 받지 않습니다.`;
+      case "pl":
+        return `Witryna dostaje hasło w swoim polu i nic więcej.`;
+      case "pt-BR":
+        return `O site recebe a senha no campo dele e nada além disso.`;
+      case "ru":
+        return `Сайт получает пароль в своём поле и больше ничего.`;
+      case "vi":
+        return `Trang web nhận mật khẩu trong ô của nó và không nhận gì khác.`;
+      case "zh-Hans":
+        return `网站只会在其输入栏中收到该密码，不会收到其他内容。`;
+      case "zh-Hant":
+        return `網站只會在其輸入欄中收到該密碼，不會收到其他內容。`;
+      case "en-XA":
+        return `[Ţĥé šîţé ĝéţš ţĥé þáššŵöŕð îñ îţš ƒîéļð áñð ĝéţš ñöţĥîñĝ éļšé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The site gets the password in its field and gets nothing else.‬`;
+    }
+    return `The site gets the password in its field and gets nothing else.`;
+  }
   function secretsHistoryExportTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -257965,6 +258098,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsEnrollConfirmOn,
     secretsEnrollConfirmReason,
     secretsEnrollHomeReason,
+    secretsFillUseLabel,
+    secretsFillUseOperation,
+    secretsFillUseOperationLocal,
+    secretsFillUseResult,
     secretsHistoryExportTitle,
     secretsKeyOpenTitle,
     secretsKeySaveMessage,
@@ -264855,6 +264992,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsEnrollConfirmOn": ["computer", "home"],
     "secretsEnrollConfirmReason": ["device", "home"],
     "secretsEnrollHomeReason": ["device"],
+    "secretsFillUseLabel": [],
+    "secretsFillUseOperation": [],
+    "secretsFillUseOperationLocal": ["computer"],
+    "secretsFillUseResult": [],
     "secretsHistoryExportTitle": [],
     "secretsKeyOpenTitle": [],
     "secretsKeySaveMessage": [],

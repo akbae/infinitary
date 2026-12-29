@@ -254,6 +254,7 @@ const OPS: ReadonlySet<BrowserOp> = new Set([
   "navigate",
   "inspect",
   "act",
+  "fillSecret",
   "capture",
   "close",
   "pages",

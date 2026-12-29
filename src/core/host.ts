@@ -201,6 +201,8 @@ export type HostLoadOutcome = { ok: true; status?: number } | { ok: false; code:
  */
 export const FORM_RESEND = "form-resend";
 
+export type HostBrowserField = { kind: "password" | "other"; origin: string };
+
 /** An element's place on the page, in the page's own viewport pixels. */
 export type HostBrowserBox = { x: number; y: number; width: number; height: number };
 
@@ -490,6 +492,7 @@ export type HostBrowserPage = {
   focus: (target: number, options?: { selectAll?: boolean }) => Promise<void>;
   /** Text typed into whatever has focus, as a person's typing would arrive. */
   insertText: (text: string) => Promise<void>;
+  field: (target: number) => Promise<HostBrowserField | null>;
   press: (key: BrowserKey) => Promise<void>;
   scroll: (direction: "up" | "down" | "top" | "bottom") => Promise<void>;
   /**

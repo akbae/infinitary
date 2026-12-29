@@ -13,6 +13,7 @@ import type { WebSignIns } from "../../src/core/browser/webSignIns";
 import type {
   HostBrowserCookies,
   HostBrowserEngine,
+  HostBrowserField,
   HostBrowserFrame,
   HostBrowserInput,
   HostBrowserInputAnswer,
@@ -277,6 +278,12 @@ export class FakePage implements HostBrowserPage {
   insertText = async (text: string) => {
     this.effects.push(`insert ${text}`);
   };
+  /** The field the next read answers for each target, as a test sets it; a target not set is a plain text field at the page's own origin. */
+  fields = new Map<number, HostBrowserField | null>();
+  field = async (target: number): Promise<HostBrowserField | null> =>
+    this.fields.has(target)
+      ? (this.fields.get(target) ?? null)
+      : { kind: "other", origin: new URL(this.url()).origin };
   press = async (key: string) => {
     this.effects.push(`press ${key}`);
   };
@@ -408,6 +415,10 @@ export function harness(
     audit?: TaskBrowsersOptions["audit"];
     /** Whether anything takes the audit events now; always when absent. */
     auditing?: TaskBrowsersOptions["auditing"];
+    /** What Secrets lends the browser for `fillsecret`; none, as on a computer that keeps no Secrets, when absent. */
+    secrets?: TaskBrowsersOptions["secrets"];
+    /** This computer's name on a fill's card. */
+    computer?: TaskBrowsersOptions["computer"];
   } = {},
 ) {
   const pages: FakePage[] = [];
@@ -485,6 +496,8 @@ export function harness(
     ...(options.rules ? { rules: options.rules } : {}),
     ...(options.audit ? { audit: options.audit } : {}),
     ...(options.auditing ? { auditing: options.auditing } : {}),
+    ...(options.secrets ? { secrets: options.secrets } : {}),
+    ...(options.computer ? { computer: options.computer } : {}),
     guard: async (guardOptions) => {
       const guard = {
         ...guardOptions,

@@ -5167,6 +5167,10 @@
     <string name="secretsEnrollConfirmOn">%2$s ではご本人の確認ができません。%1$s で確認してください。%1$s が自身の確認を求めます。</string>
     <string name="secretsEnrollConfirmReason">%2$s のシークレットの使用を %1$s で承認できるようにする</string>
     <string name="secretsEnrollHomeReason">%1$s がシークレットの使用を承認できるようにします。</string>
+    <string name="secretsFillUseLabel">ウェブサイトのサインインフォームのパスワード</string>
+    <string name="secretsFillUseOperation">パスワード欄に入力する。</string>
+    <string name="secretsFillUseOperationLocal">パスワード欄に入力する。このページは%1$sで動いているため、タスクのプログラムがその値を読めます。</string>
+    <string name="secretsFillUseResult">サイトはその欄でパスワードを受け取り、ほかには何も受け取りません。</string>
     <string name="secretsHistoryExportTitle">シークレットの履歴を書き出す</string>
     <string name="secretsKeyOpenTitle">対応する別の復元キーを選択</string>
     <string name="secretsKeySaveMessage">このキーはアーカイブとは別に保管してください。両方を持つ人は誰でも保存されたシークレットを読めます。キーのリセットはできません。</string>

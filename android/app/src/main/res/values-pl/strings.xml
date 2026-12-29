@@ -5737,6 +5737,10 @@
     <string name="secretsEnrollConfirmOn">%2$s nie może potwierdzić, że to ty, więc potwierdź to na komputerze %1$s, który poprosi o własne potwierdzenie.</string>
     <string name="secretsEnrollConfirmReason">pozwolić urządzeniu %1$s zatwierdzać użycia Sekretów na komputerze %2$s</string>
     <string name="secretsEnrollHomeReason">Pozwól, aby urządzenie %1$s zatwierdzało użycia sekretów.</string>
+    <string name="secretsFillUseLabel">Hasło do formularza logowania witryny</string>
+    <string name="secretsFillUseOperation">Wypełnij jej pole hasła.</string>
+    <string name="secretsFillUseOperationLocal">Wypełnij jej pole hasła. Ta strona działa na %1$s, więc program zadania może odczytać wartość.</string>
+    <string name="secretsFillUseResult">Witryna dostaje hasło w swoim polu i nic więcej.</string>
     <string name="secretsHistoryExportTitle">Eksportuj historię Sekretów</string>
     <string name="secretsKeyOpenTitle">Wybierz jego osobny klucz odzyskiwania</string>
     <string name="secretsKeySaveMessage">Przechowuj ten klucz osobno od archiwum. Każdy, kto ma jedno i drugie, może odczytać zapisane sekrety. Klucza nie da się zresetować.</string>

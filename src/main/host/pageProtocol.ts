@@ -27,6 +27,7 @@ import {
   type HostPageStorage,
 } from "@core/host";
 import { TASK_BROWSER_PASTE_MAX } from "@shared/taskBrowser";
+import { readField } from "./pageField";
 import { type Holding, holdPage, holdReady, newHolding } from "./pageHold";
 import { cropPng } from "./pngCrop";
 import { PageFrames, type SessionSend } from "./taskBrowserFrames";
@@ -1204,6 +1205,7 @@ export type ProtocolCommands = Pick<
   | "drag"
   | "focus"
   | "insertText"
+  | "field"
   | "press"
   | "scroll"
   | "choose"
@@ -1367,6 +1369,10 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
     },
     insertText: async (text) => {
       await send("Input.insertText", { text });
+    },
+    field: async (target) => {
+      const objectId = await objectOf(target);
+      return objectId ? readField(sendTo, objectId, placed(target).sessionId) : null;
     },
     press: async (key) => {
       const def = KEYS[key];

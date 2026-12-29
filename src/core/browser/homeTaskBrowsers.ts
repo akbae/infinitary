@@ -23,6 +23,7 @@ import { browserLookup } from "./connectionGuard";
 import { keptPagesIn } from "./keptPages";
 import { PageStarts } from "./pageStarts";
 import { PrivateSites } from "./privateSites";
+import type { FillKeys } from "./secretFill";
 import { TaskBrowsers } from "./taskBrowsers";
 import { WebSignIns } from "./webSignIns";
 
@@ -58,6 +59,10 @@ type HomeBrowserOptions = {
    */
   audit?: HomeBrowserAudit;
   stores?: HomeBrowsers;
+  /** What `fillsecret` asks of Secrets, read at each fill: Secrets is built after the browsers. */
+  secrets?: () => FillKeys | undefined;
+  /** This computer's own name, for a fill's saved decision. */
+  computer?: () => string;
 };
 
 export function startTaskBrowsers(options: HomeBrowserOptions): HomeBrowsers | undefined {
@@ -78,6 +83,8 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     max: taskBrowserLimit(
       computerSizeStandIn(process.env, host.app.packaged) ?? thisComputerSize(),
     ),
+    secrets: () => options.secrets?.(),
+    ...(options.computer ? { computer: options.computer } : {}),
     disabled: () => options.policy().disableBrowser === true,
     installedOnly: () => options.policy().disableBuiltInBrowserEngine === true,
     rules: () => browserRulesOf(options.policy()),

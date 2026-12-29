@@ -5357,6 +5357,10 @@
     <string name="secretsEnrollConfirmOn">%2$s cannot confirm it is you, so confirm this on %1$s, which asks for its own confirmation.</string>
     <string name="secretsEnrollConfirmReason">let %1$s approve Secrets uses on %2$s</string>
     <string name="secretsEnrollHomeReason">Let %1$s approve Secrets uses.</string>
+    <string name="secretsFillUseLabel">Password for a website\'s sign-in form</string>
+    <string name="secretsFillUseOperation">Fill its password field.</string>
+    <string name="secretsFillUseOperationLocal">Fill its password field. This page runs on %1$s, so the task\'s program can read the value.</string>
+    <string name="secretsFillUseResult">The site gets the password in its field and gets nothing else.</string>
     <string name="secretsHistoryExportTitle">Export Secrets history</string>
     <string name="secretsKeyOpenTitle">Choose its separate recovery key</string>
     <string name="secretsKeySaveMessage">Keep this key separately from the archive. Anyone with both can read the saved secrets. There is no key reset.</string>
