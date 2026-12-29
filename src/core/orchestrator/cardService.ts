@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { appDeclineOf, withAppDecline } from "@shared/cardDecline";
 import {
   ANSWER_DONE_ACTION_ID,
@@ -164,7 +165,7 @@ export class CardService {
       scheduleBroadcast: () => this.scheduleBroadcast(),
     });
     this.requiredActions = new CardRequiredActions(host, this.cards, this.evidence, {
-      reviseBody: (id, body) => this.reviseBody(id, body),
+      reviseBody: (id, body, actions) => this.reviseBody(id, body, actions),
       takeDown: (id, reason) => this.takeDown(id, reason),
       placed: (card) => this.placed(card),
       scheduleBroadcast: () => this.scheduleBroadcast(),
@@ -1279,13 +1280,16 @@ export class CardService {
    * The host rewrites an open card's body in place, as a revision of the
    * same card (`cardStore.revise`) with an offer of its own, so the stage
    * marks what changed since the captain last looked: the merge line on a
-   * self-merging task's story note (INF-1219). A card no longer on the
-   * stack, or a body that is the same, changes nothing.
+   * self-merging task's story note (INF-1219). A step's card also takes the
+   * buttons its step offers now (`refreshRequiredActionWaiters`). A card no
+   * longer on the stack, or one that is the same, changes nothing.
    */
-  reviseBody(id: string, body: string): void {
+  reviseBody(id: string, body: string, actions?: Card["actions"]): void {
     const existing = this.cards.get(id);
-    if (!existing || existing.body === body) return;
-    const stamped = this.evidence.stamp({ ...existing, body });
+    if (!existing) return;
+    const buttons = actions && !isDeepStrictEqual(existing.actions, actions) ? actions : undefined;
+    if (existing.body === body && !buttons) return;
+    const stamped = this.evidence.stamp({ ...existing, body, ...(buttons && { actions: buttons }) });
     this.host.cardStore.transaction(() => {
       this.evidence.write(stamped, { revise: true, basis: "put", source: "host", cause: "put" });
     });

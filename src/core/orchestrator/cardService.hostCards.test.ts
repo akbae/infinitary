@@ -684,4 +684,61 @@ describe("host cards", () => {
     expect(offers()).toBe(1);
     cards.dispose();
   });
+
+  // The captain's report after an update, "not seeing how to run from mobile still": a step's
+  // card an earlier Infinitary put up kept that version's buttons, so no phone drew Run it on.
+  it("gives a step's card from an earlier version the Run it on button, in one revision", () => {
+    const { tasks, cardStore, make } = setup();
+    let cards = make();
+    seedTask(tasks, { id: "phone-run", title: "Run a step from a phone", status: "completed" });
+    tasks.delivery.declareRequiredActions(
+      "phone-run",
+      {
+        cardId: "card-phone-run-1",
+        offerId: "offer-1",
+        actions: [
+          {
+            id: "try-step-from-iphone",
+            target: "Your iPhone",
+            title: "Run a test step from your iPhone",
+            consequence: "Until you do, nothing shows that the iPhone draws and sends the button.",
+            instructions: ["On the iPhone, open this step's card and tap Run it on."],
+            criterion: "The step's thread shows the macOS version and exit status 0.",
+            prerequisites: [],
+            completion: { kind: "terminal" },
+            terminal: { command: "sw_vers -productVersion", on: ["this-mac"] },
+          },
+        ],
+      },
+      true,
+    );
+    const row = tasks.listOpen().find((task) => task.delivery?.captainAction);
+    if (!row) throw new Error("no required action");
+    cards.presentRequiredAction(row.id);
+    const cardId = tasks.get(row.id)?.delivery?.captainAction?.cardId ?? "";
+    const saved = cardStore.get(cardId);
+    if (!saved) throw new Error("the step's card did not go up");
+    // The buttons the captain's card held, as the version before Run it on saved them.
+    const earlier = ["defer", "failed", "confirm", "run-in-terminal"];
+    cardStore.revise({
+      ...saved,
+      actions: saved.actions.filter((action) => earlier.includes(action.id)),
+    });
+    cards.dispose();
+    cards = make();
+    const buttons = () => ({
+      shown: cards.get(cardId)?.actions.map((action) => action.id),
+      saved: cardStore.get(cardId)?.actions.map((action) => action.id),
+    });
+    expect(buttons()).toEqual({ shown: earlier, saved: earlier });
+
+    cards.refreshRequiredActionWaiters(row.id);
+    const now = ["defer", "failed", "confirm", "run-it-on-1-0-this-mac", "run-in-terminal"];
+    expect(buttons()).toEqual({ shown: now, saved: now });
+    const offers = () => cardStore.observations(cardId).filter((o) => o.kind === "offer").length;
+    expect(offers()).toBe(2);
+    cards.refreshRequiredActionWaiters(row.id);
+    expect(offers()).toBe(2);
+    cards.dispose();
+  });
 });

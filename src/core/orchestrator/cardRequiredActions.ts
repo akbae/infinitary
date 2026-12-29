@@ -19,7 +19,7 @@ export class CardRequiredActions {
     private readonly cards: Map<string, Card>,
     private readonly evidence: CardEvidence,
     private readonly seams: {
-      reviseBody: (id: string, body: string) => void;
+      reviseBody: (id: string, body: string, actions: Card["actions"]) => void;
       takeDown: (id: string, resolution: string) => void;
       placed: (card: Card) => void;
       scheduleBroadcast: () => void;
@@ -42,7 +42,8 @@ export class CardRequiredActions {
    * A shown step's card names the work waiting on it, and a plan's later
    * parts are filed after its card went up (docs/required-actions.md, "A
    * plan's steps"), so each sweep redraws the body once that work changes.
-   * Only the body moves: its thread, title and choices stay.
+   * Its buttons follow what the step offers now, so a card an earlier
+   * Infinitary put up gains Run it on. Its thread and title stay.
    */
   refreshRequiredActionWaiters(taskId: string): void {
     const action = this.host.tasks.get(taskId)?.delivery?.captainAction;
@@ -54,7 +55,7 @@ export class CardRequiredActions {
       shown.createdAt,
       requiredActionProvenance(this.host.tasks, this.host.cardStore),
     );
-    this.seams.reviseBody(shown.id, next.body);
+    this.seams.reviseBody(shown.id, next.body, next.actions);
   }
 
   /**

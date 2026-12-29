@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "step-card-buttons-after-update",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A step's card that was already up gains Run it on after you update",
+      "body": "A card for a step that gives you a command to run kept the buttons of the version that put it up. After an update that added Run it on, such a card showed no such button on your iPhone or on another computer's window until it was taken down and shown again. The card now takes the buttons its step offers once the updated app starts.",
+      "noPicture": "The button shows only on a phone or another computer's window, which this change's check reads from the saved card without a picture.",
+      "noDocsSite": "The cards and decisions page already says where Run it on shows; this fix makes a card from before an update follow it.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
