@@ -219,7 +219,9 @@ A new iPhone check adds its Android counterpart in the same change.
 ## The home computer updates first (captain, 2026-12-11)
 
 The captain's words: "we always let home update first (requires a click), and home then make other machines catch up... don't let each individual machine decide their own update automatically because that would cause a lot of inconsistencies and potential breakage".
-Every app update design lets the home computer update first, and that update starts only on a click.
+Every app update design lets the home computer update first, and that update starts only on a click or on the captain's own typed words asking for it.
+Typed words count when the captain types them to the first mate, or to a crewmate whose report quotes them through the app.
+No model starts an update on its own judgment.
 Once the home runs the new version, the home makes every other computer, and the app open on it, catch up to that version.
 No computer or app decides or starts its own update.
 The one exception is a home copy run from source whose owner turned on Update by itself when no work is running: that standing switch counts as the click.

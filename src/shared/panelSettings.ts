@@ -184,6 +184,8 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "command-keys": { unreadable: "later" },
   "update-channel": { unreadable: "home" },
   "update-check": { unreadable: "act" },
+  "update-install": { unreadable: "act" },
+  "update-by-itself": { unreadable: "home" },
   "models-check": { unreadable: "act" },
   "inbox-link": { unreadable: "act" },
   "panel-retry": { unreadable: "act" },

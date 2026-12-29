@@ -250,6 +250,7 @@ export function cardReply(mode?: AppToolWordsMode): string {
     "The thread line is the answer, which the card's body never repeats, and a reply never moves its card from its thread.",
     "Replies resolve nothing but signs_off and settles; buttons stay: a reply is not a closing choice and does not authorize merging; never close merely for a reply.",
     "When the captain's words decide what your own decision asks, however put, answer naming answers_message with settles: what they decided, in a few words; its choices go and their message is its answer. The host refuses it on a card only their click answers (a merge, settle, write or host action, browser hand-off, allows or validation_request); there its choices stay for their click, so answer in the thread without settles.",
+    "When their words ask to install an app update or to set Update by itself, report them verbatim with needs_firstmate and captain_words_from, keep your card up, and never update from the shell; the first mate acts.",
     "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_firstmate, naming the card's id, and leave the card up: a model switch keeps the task's cards and the captain's unsent picks.",
     "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the captain's words verbatim with needs_firstmate, naming the card's id; the first mate acts.",
   ].join(" ");

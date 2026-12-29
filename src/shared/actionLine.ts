@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { ActionActor } from "./actions";
 import type { DeviceMake } from "./deviceArrival";
 import type { Said, SaidPart } from "./i18n/said";
 import type { CoreInvokeChannel } from "./ipc";
@@ -100,12 +101,14 @@ type ActionLineBase = {
    * (own ambient styles, read by name): the value its feed line says, from
    * the request, the handler's answer and the line's value read before, or
    * null when this request was not the line's act (a secret action other
-   * than ending a read), so it leaves no line of this one's.
+   * than ending a read), so it leaves no line of this one's. It also gets
+   * who asked, so a line can be written for one actor only.
    */
   trailOf?: (
     args: readonly unknown[],
     result: unknown,
     before: unknown,
+    actor?: ActionActor,
   ) => Record<string, unknown> | null;
   /**
    * A `trailOf` line whose act changes one setting of several (an
