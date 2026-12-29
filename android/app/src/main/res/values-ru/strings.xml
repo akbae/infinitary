@@ -5808,8 +5808,8 @@
     <string name="secretsSudoAskReason">Шаг, который вы запускаете с телефона, может использовать sudo. Infinitary передаёт этот пароль sudo только на один запуск и только после вашего одобрения.</string>
     <string name="secretsSudoName">Пароль администратора</string>
     <string name="secretsSudoUseLabel">Пароль администратора для sudo</string>
-    <string name="secretsSudoUseOperation">Отвечать на каждый запрос пароля sudo в этом одном запуске на %2$s. Команда: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">Отвечать на каждый запрос пароля sudo в этом одном запуске на %2$s, в папке %3$s. Команда: %1$s</string>
+    <string name="secretsSudoUseOperation">Отвечать на каждый запрос пароля sudo в этом одном запуске на %1$s. Команда:</string>
+    <string name="secretsSudoUseOperationFolder">Отвечать на каждый запрос пароля sudo в этом одном запуске на %1$s, в папке %2$s. Команда:</string>
     <string name="secretsSudoUseReason">Шаг, который вы запустили с телефона, запросил у sudo пароль администратора.</string>
     <string name="secretsSudoUseResult">sudo получает пароль только для этого одного запуска и ни для чего позже.</string>
     <string name="secretsWindowAdded">Компьютер %1$s добавил %2$s в Секреты.</string>

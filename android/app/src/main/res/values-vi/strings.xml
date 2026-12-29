@@ -5220,8 +5220,8 @@
     <string name="secretsSudoAskReason">Một bước bạn chạy từ điện thoại có thể dùng sudo. Infinitary chỉ đưa mật khẩu này cho sudo trong một lần chạy, và chỉ sau khi bạn phê duyệt.</string>
     <string name="secretsSudoName">Mật khẩu quản trị viên</string>
     <string name="secretsSudoUseLabel">Mật khẩu quản trị viên cho sudo</string>
-    <string name="secretsSudoUseOperation">Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %2$s. Lệnh là: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %2$s, trong thư mục %3$s. Lệnh là: %1$s</string>
+    <string name="secretsSudoUseOperation">Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %1$s. Lệnh là:</string>
+    <string name="secretsSudoUseOperationFolder">Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %1$s, trong thư mục %2$s. Lệnh là:</string>
     <string name="secretsSudoUseReason">Một bước bạn chạy từ điện thoại đã yêu cầu sudo cung cấp mật khẩu quản trị viên.</string>
     <string name="secretsSudoUseResult">sudo chỉ nhận mật khẩu trong lần chạy này, không nhận cho việc nào sau đó.</string>
     <string name="secretsWindowAdded">%1$s đã thêm %2$s vào Bí mật.</string>

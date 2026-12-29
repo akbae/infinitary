@@ -18,7 +18,7 @@ function keys(answer: SecretAskAnswer, later: SecretAskStatus[] = []) {
   return {
     calls,
     keys: {
-      askToKeep: async () => {
+      askForApp: async () => {
         calls.asked += 1;
         return answer;
       },

@@ -5416,8 +5416,8 @@
     <string name="secretsSudoAskReason">Ein Schritt, den du vom Handy aus startest, kann sudo nutzen. Infinitary gibt dieses Passwort nur nach deiner Freigabe und nur für einen Lauf an sudo weiter.</string>
     <string name="secretsSudoName">Administratorpasswort</string>
     <string name="secretsSudoUseLabel">Administratorpasswort für sudo</string>
-    <string name="secretsSudoUseOperation">Jede sudo-Passwortabfrage dieses einen Laufs auf %2$s beantworten. Der Befehl lautet: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">Jede sudo-Passwortabfrage dieses einen Laufs auf %2$s im Ordner %3$s beantworten. Der Befehl lautet: %1$s</string>
+    <string name="secretsSudoUseOperation">Jede sudo-Passwortabfrage dieses einen Laufs auf %1$s beantworten. Der Befehl lautet:</string>
+    <string name="secretsSudoUseOperationFolder">Jede sudo-Passwortabfrage dieses einen Laufs auf %1$s im Ordner %2$s beantworten. Der Befehl lautet:</string>
     <string name="secretsSudoUseReason">Ein Schritt, den du vom Handy aus gestartet hast, hat sudo nach dem Administratorpasswort gefragt.</string>
     <string name="secretsSudoUseResult">sudo erhält das Passwort nur für diesen einen Lauf und für nichts danach.</string>
     <string name="secretsWindowAdded">%1$s hat %2$s zu Geheimnisse hinzugefügt.</string>

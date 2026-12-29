@@ -4629,8 +4629,8 @@
 "secretsSudoAskReason" = "Une étape lancée depuis votre téléphone peut utiliser sudo. Infinitary donne ce mot de passe à sudo pour une seule exécution, et seulement après votre accord.";
 "secretsSudoName" = "Mot de passe administrateur";
 "secretsSudoUseLabel" = "Mot de passe administrateur pour sudo";
-"secretsSudoUseOperation" = "Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %2$@. La commande est : %1$@";
-"secretsSudoUseOperationFolder" = "Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %2$@, dans le dossier %3$@. La commande est : %1$@";
+"secretsSudoUseOperation" = "Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %1$@. La commande est :";
+"secretsSudoUseOperationFolder" = "Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur %1$@, dans le dossier %2$@. La commande est :";
 "secretsSudoUseReason" = "Une étape lancée depuis votre téléphone a demandé à sudo le mot de passe administrateur.";
 "secretsSudoUseResult" = "sudo reçoit le mot de passe pour cette seule exécution, et pour rien d’autre ensuite.";
 "secretsWindowAdded" = "%1$@ a ajouté %2$@ à Secrets.";

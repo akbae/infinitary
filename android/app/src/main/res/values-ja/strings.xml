@@ -5220,8 +5220,8 @@
     <string name="secretsSudoAskReason">スマートフォンから実行するステップでは sudo を使えます。Infinitary は、あなたが承認した後にだけ、1 回の実行に限ってこのパスワードを sudo に渡します。</string>
     <string name="secretsSudoName">管理者パスワード</string>
     <string name="secretsSudoUseLabel">sudo の管理者パスワード</string>
-    <string name="secretsSudoUseOperation">%2$s での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">%2$s のフォルダ %3$s での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド: %1$s</string>
+    <string name="secretsSudoUseOperation">%1$s での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:</string>
+    <string name="secretsSudoUseOperationFolder">%1$s のフォルダ %2$s での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:</string>
     <string name="secretsSudoUseReason">スマートフォンから実行したステップが、sudo の管理者パスワードを求めました。</string>
     <string name="secretsSudoUseResult">sudo がパスワードを受け取るのは今回 1 回の実行だけで、以後は受け取りません。</string>
     <string name="secretsWindowAdded">%1$s がシークレットに %2$s を追加しました。</string>

@@ -4629,8 +4629,8 @@
 "secretsSudoAskReason" = "Ein Schritt, den du vom Handy aus startest, kann sudo nutzen. Infinitary gibt dieses Passwort nur nach deiner Freigabe und nur für einen Lauf an sudo weiter.";
 "secretsSudoName" = "Administratorpasswort";
 "secretsSudoUseLabel" = "Administratorpasswort für sudo";
-"secretsSudoUseOperation" = "Jede sudo-Passwortabfrage dieses einen Laufs auf %2$@ beantworten. Der Befehl lautet: %1$@";
-"secretsSudoUseOperationFolder" = "Jede sudo-Passwortabfrage dieses einen Laufs auf %2$@ im Ordner %3$@ beantworten. Der Befehl lautet: %1$@";
+"secretsSudoUseOperation" = "Jede sudo-Passwortabfrage dieses einen Laufs auf %1$@ beantworten. Der Befehl lautet:";
+"secretsSudoUseOperationFolder" = "Jede sudo-Passwortabfrage dieses einen Laufs auf %1$@ im Ordner %2$@ beantworten. Der Befehl lautet:";
 "secretsSudoUseReason" = "Ein Schritt, den du vom Handy aus gestartet hast, hat sudo nach dem Administratorpasswort gefragt.";
 "secretsSudoUseResult" = "sudo erhält das Passwort nur für diesen einen Lauf und für nichts danach.";
 "secretsWindowAdded" = "%1$@ hat %2$@ zu Geheimnisse hinzugefügt.";

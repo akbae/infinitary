@@ -4629,8 +4629,8 @@
 "secretsSudoAskReason" = "Một bước bạn chạy từ điện thoại có thể dùng sudo. Infinitary chỉ đưa mật khẩu này cho sudo trong một lần chạy, và chỉ sau khi bạn phê duyệt.";
 "secretsSudoName" = "Mật khẩu quản trị viên";
 "secretsSudoUseLabel" = "Mật khẩu quản trị viên cho sudo";
-"secretsSudoUseOperation" = "Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %2$@. Lệnh là: %1$@";
-"secretsSudoUseOperationFolder" = "Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %2$@, trong thư mục %3$@. Lệnh là: %1$@";
+"secretsSudoUseOperation" = "Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %1$@. Lệnh là:";
+"secretsSudoUseOperationFolder" = "Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên %1$@, trong thư mục %2$@. Lệnh là:";
 "secretsSudoUseReason" = "Một bước bạn chạy từ điện thoại đã yêu cầu sudo cung cấp mật khẩu quản trị viên.";
 "secretsSudoUseResult" = "sudo chỉ nhận mật khẩu trong lần chạy này, không nhận cho việc nào sau đó.";
 "secretsWindowAdded" = "%1$@ đã thêm %2$@ vào Bí mật.";

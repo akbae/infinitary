@@ -252,8 +252,8 @@ export async function runUnattended(
   } finally {
     // Only a stop ends the group: a command that left something running on purpose keeps it.
     if (child?.pid && stop.signal.aborted) ended = await endGroup(child.pid, windows);
-    await serving?.stop();
     askpass?.end();
+    await serving?.stop();
     // A folder whose group may still run stays, so a later Stop finds it.
     if (dir && ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     unattended.delete(run.runId);
@@ -272,9 +272,15 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
     try {
       process.kill(target, 0);
       return true;
-    } catch {
-      return false;
+    } catch (error) {
+      // EPERM: a member runs as root, which sudo makes of the command.
+      return (error as NodeJS.ErrnoException).code === "EPERM";
     }
+  };
+  const signal = (name: "SIGTERM" | "SIGKILL") => {
+    try {
+      process.kill(target, name);
+    } catch {}
   };
   // Windows has no group to signal: taskkill ends the tree from the wrapper's pid down and says if it did.
   if (windows) {
@@ -282,8 +288,8 @@ async function endGroup(pid: number, windows: boolean): Promise<boolean> {
     return gone && !alive();
   }
   for (let waited = 0; alive() && waited <= 3_000; waited += 20) {
-    if (waited === 0) process.kill(target, "SIGTERM");
-    else if (waited === 1_000) process.kill(target, "SIGKILL");
+    if (waited === 0) signal("SIGTERM");
+    else if (waited === 1_000) signal("SIGKILL");
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
   return !alive();

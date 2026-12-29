@@ -71,9 +71,10 @@ describe("the administrator password broker", () => {
     });
     const approved = f.approve(receipt.request);
     expect((await session.request("101"))?.toString()).toBe(PASSWORD);
-    // A second prompt from the same sudo means its first password was wrong.
-    expect(await session.request("101")).toBeUndefined();
     expect((await session.request("102"))?.toString()).toBe(PASSWORD);
+    // A second prompt from the same sudo means its password was wrong: nothing more goes out in this run.
+    expect(await session.request("101")).toBeUndefined();
+    expect(await session.request("104")).toBeUndefined();
     session.end();
     expect(await approved).toEqual({ request: receipt.request, state: "completed" });
     expect(await session.request("103")).toBeUndefined();
@@ -88,15 +89,29 @@ describe("the administrator password broker", () => {
       run("sudo truf", { runId: "b" }),
       run("sudo true", { runId: "c", folder: "/work" }),
       run("sudo true", { runId: "d", generation: 3 }),
+      run("sudo true", { runId: "e", computer: "Laptop" }),
+      run("sudo true", { runId: "f", task: "task-2" }),
+      run("sudo true", { runId: "g", version: "a".repeat(40) }),
     ]);
     const digests = new Set<string>();
-    for (const id of ["a", "b", "c", "d"]) {
+    for (const id of ["a", "b", "c", "d", "e", "f", "g"]) {
       const receipt = await f.requests.broker(f.use(id));
       digests.add(f.backend.describeBrokered(receipt.request)?.facts.inputDigest ?? "");
     }
-    expect(digests.size).toBe(4);
+    expect(digests.size).toBe(7);
     const again = await f.requests.broker({ ...f.use("a"), id: "second-intent" });
     expect(f.backend.describeBrokered(again.request)?.facts.inputDigest).toBe([...digests][0]);
+  });
+
+  it("shows a command of several lines on lines of their own, below what the use does", async () => {
+    const command = "sudo a # note\nsudo b";
+    const f = await fixture([run(command)]);
+    const receipt = await f.requests.broker(f.use("run-1"));
+    expect(f.backend.describeBrokered(receipt.request)?.facts.operation.split("\n")).toEqual([
+      expect.stringContaining("Studio Mac"),
+      "sudo a # note",
+      "sudo b",
+    ]);
   });
 
   it("answers nothing for a run no session waits for", async () => {

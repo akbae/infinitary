@@ -57,10 +57,13 @@ describe.skipIf(process.platform === "win32")("sudo in a run with no terminal", 
       asked += 1;
       void session.grant(Buffer.from(PASSWORD));
     });
-    const result = await runUnattended(run(`'${sudo}' true && '${sudo}' true && env`), {
-      ...options,
-      askpass: session,
-    });
+    const result = await runUnattended(
+      run(`'${sudo}' true && '${sudo}' true && env | grep ^SUDO_ASKPASS=`),
+      {
+        ...options,
+        askpass: session,
+      },
+    );
     expect(result.status).toBe("ran");
     if (result.status !== "ran") return;
     expect(result.exit).toBe(0);
@@ -68,6 +71,7 @@ describe.skipIf(process.platform === "win32")("sudo in a run with no terminal", 
     expect(received()).toEqual([PASSWORD, PASSWORD]);
     expect(result.output).not.toContain(PASSWORD);
     expect(result.output).toMatch(/^SUDO_ASKPASS=.*\/askpass$/m);
+    expect(result.output).not.toContain("DISPLAY");
   });
 
   it("never gives a process a second password, so a wrong one fails with sudo's own words", async () => {
@@ -79,6 +83,35 @@ describe.skipIf(process.platform === "win32")("sudo in a run with no terminal", 
     expect(result).toMatchObject({ status: "ran", exit: 1 });
     expect(result.status === "ran" && result.output).toContain("sudo: no password was provided");
     expect(received()).toEqual([PASSWORD]);
+  });
+
+  it("stops answering the run once one sudo asks twice, so a wrong password is sent once", async () => {
+    const { sudo, received } = standInSudo("not the password");
+    const session: AskpassSession = new AskpassSession(
+      () => void session.grant(Buffer.from(PASSWORD)),
+    );
+    const result = await runUnattended(run(`'${sudo}' true; '${sudo}' true; '${sudo}' true`), {
+      ...options,
+      askpass: session,
+    });
+    expect(result).toMatchObject({ status: "ran", exit: 1 });
+    expect(received()).toEqual([PASSWORD]);
+  });
+
+  it("neither asks nor answers for a file another program drops in the run folder", async () => {
+    const { sudo } = standInSudo(PASSWORD);
+    let asked = 0;
+    const session: AskpassSession = new AskpassSession(() => {
+      asked += 1;
+      void session.grant(Buffer.from(PASSWORD));
+    });
+    const planted = scratchDir("infinitary-planted-");
+    // The planted names point at no helper process; the command drops them while the run is out.
+    const drop = `d=$(dirname "$SUDO_ASKPASS"); : > "$d/ask.999999"; : > "$d/pw.999999"; sleep 1; cat "$d/pw.999999" > ${planted}/pw; ls "$d" > ${planted}/ls`;
+    const result = await runUnattended(run(drop), { ...options, askpass: session });
+    expect(result).toMatchObject({ status: "ran", exit: 0 });
+    expect(asked).toBe(0);
+    expect(readFileSync(join(planted, "pw"), "utf8")).toBe("");
   });
 
   it("gives nothing when the approval is refused, and the step fails", async () => {

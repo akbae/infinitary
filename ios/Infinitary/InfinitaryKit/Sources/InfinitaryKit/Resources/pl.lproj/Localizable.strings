@@ -4629,8 +4629,8 @@
 "secretsSudoAskReason" = "Krok uruchamiany z telefonu może używać sudo. Infinitary przekazuje to hasło sudo na jedno uruchomienie i tylko po twojej zgodzie.";
 "secretsSudoName" = "Hasło administratora";
 "secretsSudoUseLabel" = "Hasło administratora dla sudo";
-"secretsSudoUseOperation" = "Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$@. Polecenie: %1$@";
-"secretsSudoUseOperationFolder" = "Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$@, w folderze %3$@. Polecenie: %1$@";
+"secretsSudoUseOperation" = "Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %1$@. Polecenie:";
+"secretsSudoUseOperationFolder" = "Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %1$@, w folderze %2$@. Polecenie:";
 "secretsSudoUseReason" = "Krok uruchomiony z telefonu poprosił sudo o hasło administratora.";
 "secretsSudoUseResult" = "sudo dostaje hasło tylko na to jedno uruchomienie i na nic później.";
 "secretsWindowAdded" = "Komputer %1$@ dodał sekret %2$@ do Sekretów.";

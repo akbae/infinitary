@@ -5808,8 +5808,8 @@
     <string name="secretsSudoAskReason">Krok uruchamiany z telefonu może używać sudo. Infinitary przekazuje to hasło sudo na jedno uruchomienie i tylko po twojej zgodzie.</string>
     <string name="secretsSudoName">Hasło administratora</string>
     <string name="secretsSudoUseLabel">Hasło administratora dla sudo</string>
-    <string name="secretsSudoUseOperation">Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$s. Polecenie: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %2$s, w folderze %3$s. Polecenie: %1$s</string>
+    <string name="secretsSudoUseOperation">Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %1$s. Polecenie:</string>
+    <string name="secretsSudoUseOperationFolder">Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na %1$s, w folderze %2$s. Polecenie:</string>
     <string name="secretsSudoUseReason">Krok uruchomiony z telefonu poprosił sudo o hasło administratora.</string>
     <string name="secretsSudoUseResult">sudo dostaje hasło tylko na to jedno uruchomienie i na nic później.</string>
     <string name="secretsWindowAdded">Komputer %1$s dodał sekret %2$s do Sekretów.</string>

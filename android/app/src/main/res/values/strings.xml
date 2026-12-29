@@ -5416,8 +5416,8 @@
     <string name="secretsSudoAskReason">A step you run from your phone can use sudo. Infinitary gives this password to sudo for one run, and only after you approve it.</string>
     <string name="secretsSudoName">Administrator password</string>
     <string name="secretsSudoUseLabel">Administrator password for sudo</string>
-    <string name="secretsSudoUseOperation">Answer every sudo prompt of this one run on %2$s. The command is: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">Answer every sudo prompt of this one run on %2$s, in the folder %3$s. The command is: %1$s</string>
+    <string name="secretsSudoUseOperation">Answer every sudo prompt of this one run on %1$s. The command is:</string>
+    <string name="secretsSudoUseOperationFolder">Answer every sudo prompt of this one run on %1$s, in the folder %2$s. The command is:</string>
     <string name="secretsSudoUseReason">A step you ran from your phone asked sudo for the administrator password.</string>
     <string name="secretsSudoUseResult">sudo gets the password for this one run and for nothing later.</string>
     <string name="secretsWindowAdded">%1$s added %2$s to Secrets.</string>

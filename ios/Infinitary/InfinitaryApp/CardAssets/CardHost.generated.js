@@ -132357,75 +132357,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Administrator password for sudo`;
   }
   function secretsSudoUseOperation(input2) {
-    const command = input2.command;
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على ${computer}. الأمر هو: ${command}`;
+        return `الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على ${computer}. الأمر هو:`;
       case "de":
-        return `Jede sudo-Passwortabfrage dieses einen Laufs auf ${computer} beantworten. Der Befehl lautet: ${command}`;
+        return `Jede sudo-Passwortabfrage dieses einen Laufs auf ${computer} beantworten. Der Befehl lautet:`;
       case "es":
-        return `Responder a cada petición de contraseña de sudo de esta única ejecución en ${computer}. El comando es: ${command}`;
+        return `Responder a cada petición de contraseña de sudo de esta única ejecución en ${computer}. El comando es:`;
       case "fr":
-        return `Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur ${computer}. La commande est : ${command}`;
+        return `Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur ${computer}. La commande est :`;
       case "ja":
-        return `${computer} での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド: ${command}`;
+        return `${computer} での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:`;
       case "ko":
-        return `${computer}에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령: ${command}`;
+        return `${computer}에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령:`;
       case "pl":
-        return `Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na ${computer}. Polecenie: ${command}`;
+        return `Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na ${computer}. Polecenie:`;
       case "pt-BR":
-        return `Responder a cada pedido de senha do sudo desta única execução em ${computer}. O comando é: ${command}`;
+        return `Responder a cada pedido de senha do sudo desta única execução em ${computer}. O comando é:`;
       case "ru":
-        return `Отвечать на каждый запрос пароля sudo в этом одном запуске на ${computer}. Команда: ${command}`;
+        return `Отвечать на каждый запрос пароля sudo в этом одном запуске на ${computer}. Команда:`;
       case "vi":
-        return `Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên ${computer}. Lệnh là: ${command}`;
+        return `Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên ${computer}. Lệnh là:`;
       case "zh-Hans":
-        return `在 ${computer} 上回答这一次运行中的每个 sudo 密码提示。命令是：${command}`;
+        return `在 ${computer} 上回答这一次运行中的每个 sudo 密码提示。命令是：`;
       case "zh-Hant":
-        return `在 ${computer} 上回答這一次執行中的每個 sudo 密碼提示。指令是：${command}`;
+        return `在 ${computer} 上回答這一次執行中的每個 sudo 密碼提示。指令是：`;
       case "en-XA":
-        return `[Åñšŵéŕ éṽéŕý šûðö þŕöɱþţ öƒ ţĥîš öñé ŕûñ öñ ${computer}. Ţĥé çöɱɱáñð îš: ${command} ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñšŵéŕ éṽéŕý šûðö þŕöɱþţ öƒ ţĥîš öñé ŕûñ öñ ${computer}. Ţĥé çöɱɱáñð îš: ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Answer every sudo prompt of this one run on ‬${computer}‮. The command is: ‬${command}`;
+        return `‮Answer every sudo prompt of this one run on ‬${computer}‮. The command is:‬`;
     }
-    return `Answer every sudo prompt of this one run on ${computer}. The command is: ${command}`;
+    return `Answer every sudo prompt of this one run on ${computer}. The command is:`;
   }
   function secretsSudoUseOperationFolder(input2) {
-    const command = input2.command;
     const computer = input2.computer;
     const folder = input2.folder;
     switch (currentLanguage()) {
       case "ar":
-        return `الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على ${computer}، في المجلد ${folder}. الأمر هو: ${command}`;
+        return `الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على ${computer}، في المجلد ${folder}. الأمر هو:`;
       case "de":
-        return `Jede sudo-Passwortabfrage dieses einen Laufs auf ${computer} im Ordner ${folder} beantworten. Der Befehl lautet: ${command}`;
+        return `Jede sudo-Passwortabfrage dieses einen Laufs auf ${computer} im Ordner ${folder} beantworten. Der Befehl lautet:`;
       case "es":
-        return `Responder a cada petición de contraseña de sudo de esta única ejecución en ${computer}, en la carpeta ${folder}. El comando es: ${command}`;
+        return `Responder a cada petición de contraseña de sudo de esta única ejecución en ${computer}, en la carpeta ${folder}. El comando es:`;
       case "fr":
-        return `Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur ${computer}, dans le dossier ${folder}. La commande est : ${command}`;
+        return `Répondre à chaque demande de mot de passe de sudo de cette seule exécution sur ${computer}, dans le dossier ${folder}. La commande est :`;
       case "ja":
-        return `${computer} のフォルダ ${folder} での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド: ${command}`;
+        return `${computer} のフォルダ ${folder} での今回 1 回の実行に含まれるすべての sudo のパスワード要求に答えます。コマンド:`;
       case "ko":
-        return `${computer}의 ${folder} 폴더에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령: ${command}`;
+        return `${computer}의 ${folder} 폴더에서 이번 한 번의 실행에 나오는 모든 sudo 비밀번호 요청에 답합니다. 명령:`;
       case "pl":
-        return `Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na ${computer}, w folderze ${folder}. Polecenie: ${command}`;
+        return `Odpowiadaj na każde pytanie sudo o hasło w tym jednym uruchomieniu na ${computer}, w folderze ${folder}. Polecenie:`;
       case "pt-BR":
-        return `Responder a cada pedido de senha do sudo desta única execução em ${computer}, na pasta ${folder}. O comando é: ${command}`;
+        return `Responder a cada pedido de senha do sudo desta única execução em ${computer}, na pasta ${folder}. O comando é:`;
       case "ru":
-        return `Отвечать на каждый запрос пароля sudo в этом одном запуске на ${computer}, в папке ${folder}. Команда: ${command}`;
+        return `Отвечать на каждый запрос пароля sudo в этом одном запуске на ${computer}, в папке ${folder}. Команда:`;
       case "vi":
-        return `Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên ${computer}, trong thư mục ${folder}. Lệnh là: ${command}`;
+        return `Trả lời mọi lời nhắc mật khẩu của sudo trong lần chạy này trên ${computer}, trong thư mục ${folder}. Lệnh là:`;
       case "zh-Hans":
-        return `在 ${computer} 上，于文件夹 ${folder} 中，回答这一次运行中的每个 sudo 密码提示。命令是：${command}`;
+        return `在 ${computer} 上，于文件夹 ${folder} 中，回答这一次运行中的每个 sudo 密码提示。命令是：`;
       case "zh-Hant":
-        return `在 ${computer} 上，於資料夾 ${folder} 中，回答這一次執行中的每個 sudo 密碼提示。指令是：${command}`;
+        return `在 ${computer} 上，於資料夾 ${folder} 中，回答這一次執行中的每個 sudo 密碼提示。指令是：`;
       case "en-XA":
-        return `[Åñšŵéŕ éṽéŕý šûðö þŕöɱþţ öƒ ţĥîš öñé ŕûñ öñ ${computer}, îñ ţĥé ƒöļðéŕ ${folder}. Ţĥé çöɱɱáñð îš: ${command} ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñšŵéŕ éṽéŕý šûðö þŕöɱþţ öƒ ţĥîš öñé ŕûñ öñ ${computer}, îñ ţĥé ƒöļðéŕ ${folder}. Ţĥé çöɱɱáñð îš: ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Answer every sudo prompt of this one run on ‬${computer}‮, in the folder ‬${folder}‮. The command is: ‬${command}`;
+        return `‮Answer every sudo prompt of this one run on ‬${computer}‮, in the folder ‬${folder}‮. The command is:‬`;
     }
-    return `Answer every sudo prompt of this one run on ${computer}, in the folder ${folder}. The command is: ${command}`;
+    return `Answer every sudo prompt of this one run on ${computer}, in the folder ${folder}. The command is:`;
   }
   function secretsSudoUseReason() {
     switch (currentLanguage()) {
@@ -264647,8 +264645,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsSudoAskReason": [],
     "secretsSudoName": [],
     "secretsSudoUseLabel": [],
-    "secretsSudoUseOperation": ["command", "computer"],
-    "secretsSudoUseOperationFolder": ["command", "computer", "folder"],
+    "secretsSudoUseOperation": ["computer"],
+    "secretsSudoUseOperationFolder": ["computer", "folder"],
     "secretsSudoUseReason": [],
     "secretsSudoUseResult": [],
     "secretsWindowAdded": ["computer", "secret"],

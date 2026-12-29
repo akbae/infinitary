@@ -121,7 +121,11 @@ export class SecretAsks {
    * own card asks the captain. Asking again with a waiting ask's id raises
    * nothing new.
    */
-  async askToKeep(task: string | null, input: SecretAskInput): Promise<SecretAskAnswer> {
+  async askToKeep(
+    task: string | null,
+    input: SecretAskInput,
+    app = false,
+  ): Promise<SecretAskAnswer> {
     const copied = structuredClone(input);
     if (!validSecretAsk(copied)) throw new Error("Invalid ask.");
     if (!this.host.options.open)
@@ -179,6 +183,7 @@ export class SecretAsks {
     const how = copied.how === undefined ? undefined : secretAskHow(copied.how);
     const ask: WaitingSecretAsk = {
       key,
+      ...(app ? { app: true as const } : {}),
       task,
       id: copied.id,
       reason: copied.reason.trim(),
@@ -392,7 +397,7 @@ export class SecretAsks {
     for (const [id, offer] of this.host.offers)
       if (offer.group === group) this.host.offers.delete(id);
     this.host.options.withdraw(this.askCardId(ask), SECRET_ASK_CARD_WORDS.ended);
-    if (tell) this.host.options.asked?.(ask.task, ended);
+    if (tell && !ask.app) this.host.options.asked?.(ask.task, ended);
     this.host.options.changed();
   }
 

@@ -6200,8 +6200,8 @@
     <string name="secretsSudoAskReason">يمكن لخطوة تشغّلها من هاتفك أن تستخدم sudo. يمنح Infinitary كلمة المرور هذه إلى sudo لتشغيل واحد فقط، وبعد موافقتك فقط.</string>
     <string name="secretsSudoName">كلمة مرور المسؤول</string>
     <string name="secretsSudoUseLabel">كلمة مرور المسؤول لـ sudo</string>
-    <string name="secretsSudoUseOperation">الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %2$s. الأمر هو: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %2$s، في المجلد %3$s. الأمر هو: %1$s</string>
+    <string name="secretsSudoUseOperation">الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %1$s. الأمر هو:</string>
+    <string name="secretsSudoUseOperationFolder">الردّ على كل طلب كلمة مرور من sudo في هذا التشغيل الواحد على %1$s، في المجلد %2$s. الأمر هو:</string>
     <string name="secretsSudoUseReason">طلبت خطوة شغّلتها من هاتفك كلمة مرور المسؤول من sudo.</string>
     <string name="secretsSudoUseResult">يحصل sudo على كلمة المرور لهذا التشغيل الواحد فقط، ولا شيء بعده.</string>
     <string name="secretsWindowAdded">أضاف %1$s ‏%2$s إلى الأسرار.</string>

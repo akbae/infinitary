@@ -1647,6 +1647,11 @@ export class SecretsSettings {
     };
   }
 
+  /** The app's own ask to keep a secret, which says so on its card and wakes no one when it ends. */
+  askForApp(input: SecretAskInput): Promise<SecretAskAnswer> {
+    return this.asks.askToKeep(null, input, true);
+  }
+
   askStatus(task: string | null, id: string): SecretAskStatus | undefined {
     return this.asks.askStatus(task, id);
   }

@@ -4830,8 +4830,8 @@ public enum PhoneMessages {
     public static func `secretsSudoAskReason`() -> String { PhoneWords.format("secretsSudoAskReason", []) }
     public static func `secretsSudoName`() -> String { PhoneWords.format("secretsSudoName", []) }
     public static func `secretsSudoUseLabel`() -> String { PhoneWords.format("secretsSudoUseLabel", []) }
-    public static func `secretsSudoUseOperation`(`command`: String, `computer`: String) -> String { PhoneWords.format("secretsSudoUseOperation", [`command`, `computer`]) }
-    public static func `secretsSudoUseOperationFolder`(`command`: String, `computer`: String, `folder`: String) -> String { PhoneWords.format("secretsSudoUseOperationFolder", [`command`, `computer`, `folder`]) }
+    public static func `secretsSudoUseOperation`(`computer`: String) -> String { PhoneWords.format("secretsSudoUseOperation", [`computer`]) }
+    public static func `secretsSudoUseOperationFolder`(`computer`: String, `folder`: String) -> String { PhoneWords.format("secretsSudoUseOperationFolder", [`computer`, `folder`]) }
     public static func `secretsSudoUseReason`() -> String { PhoneWords.format("secretsSudoUseReason", []) }
     public static func `secretsSudoUseResult`() -> String { PhoneWords.format("secretsSudoUseResult", []) }
     public static func `secretsWindowAdded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowAdded", [`computer`, `secret`]) }
@@ -13104,8 +13104,8 @@ extension PhoneWords {
         "secretsSudoAskReason": [],
         "secretsSudoName": [],
         "secretsSudoUseLabel": [],
-        "secretsSudoUseOperation": ["command", "computer"],
-        "secretsSudoUseOperationFolder": ["command", "computer", "folder"],
+        "secretsSudoUseOperation": ["computer"],
+        "secretsSudoUseOperationFolder": ["computer", "folder"],
         "secretsSudoUseReason": [],
         "secretsSudoUseResult": [],
         "secretsWindowAdded": ["computer", "secret"],

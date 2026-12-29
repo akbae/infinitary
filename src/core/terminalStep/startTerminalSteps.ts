@@ -47,7 +47,7 @@ export function startTerminalSteps({
   /** Where a run with no terminal asks for the administrator password its `sudo` wants. */
   secrets?: Pick<
     SecretsSettings,
-    "askToKeep" | "askStatus" | "cancelAsk" | "use" | "registerBroker"
+    "askForApp" | "askStatus" | "cancelAsk" | "use" | "registerBroker"
   >;
   tell: (wake: TypedWake) => void;
 }): TerminalSteps {

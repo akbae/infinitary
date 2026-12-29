@@ -1,5 +1,5 @@
 import type { TerminalStepRun } from "@shared/terminalStep";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { runUnattended, stopUnattended } from "./opener";
 
@@ -134,6 +134,34 @@ describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
     expect(await stopUnattended(step.runId)).toBe(true);
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(() => process.kill(pid, 0)).toThrow();
+  });
+
+  it("answers false and keeps the folder when a member of the group runs as root, which Stop cannot end", async () => {
+    const { existsSync, readdirSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const step = run("sleep 30");
+    const result = await runUnattended(step, { ...options, waitMs: 300 });
+    expect(result).toEqual({ status: "unknown" });
+    const real = process.kill.bind(process);
+    const spy = vi.spyOn(process, "kill").mockImplementation(((
+      target: number,
+      signal?: string | number,
+    ) => {
+      if (target < 0) {
+        const error = new Error("operation not permitted") as NodeJS.ErrnoException;
+        error.code = "EPERM";
+        throw error;
+      }
+      return real(target, signal);
+    }) as typeof process.kill);
+    try {
+      expect(await stopUnattended(step.runId)).toBe(false);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(readdirSync(tmpdir()).some((name) => name.startsWith("infinitary-step-"))).toBe(true);
+    expect(await stopUnattended(step.runId)).toBe(true);
+    expect(existsSync(tmpdir())).toBe(true);
   });
 });
 

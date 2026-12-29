@@ -9,7 +9,6 @@ import type { UseState } from "./requests";
 export const SUDO_BROKER = "sudo-password";
 const SUDO_ASK = "sudo-password";
 
-/** What the run is, as its approval binds it: the computer, the step and its generation, and the exact command and folder. */
 export type SudoRun = Pick<
   TerminalStepRun,
   "runId" | "task" | "generation" | "command" | "folder" | "version"
@@ -18,12 +17,10 @@ export type SudoRun = Pick<
 type Waiting = { run: SudoRun; ref: string; session: AskpassSession };
 
 /**
- * The broker that releases the administrator password to one run's `sudo`
- * (docs/secrets.md, "The administrator password for a step run from a phone").
- * Its facts bind the computer, the step and its generation, and the SHA-256 of
- * the exact command and folder; the run's id picks the waiting session and is
- * not bound, so the saved decision of a Mac's own card names the same run each
- * time. `run` hands the password to the session and holds it until the run ends.
+ * Releases the administrator password to one run's `sudo` (docs/secrets.md,
+ * "The administrator password for a step run from a phone"). The run's id
+ * picks the waiting session but is not bound, so a saved decision names the
+ * same command each time.
  */
 export function sudoBroker(waiting: ReadonlyMap<string, Waiting>): SecretBroker {
   return {
@@ -34,18 +31,16 @@ export function sudoBroker(waiting: ReadonlyMap<string, Waiting>): SecretBroker 
       const one = typeof id === "string" ? waiting.get(id) : undefined;
       if (!one) return undefined;
       const { run } = one;
+      const where = run.folder
+        ? m.secretsSudoUseOperationFolder({ computer: run.computer, folder: run.folder })
+        : m.secretsSudoUseOperation({ computer: run.computer });
       return {
         facts: {
           broker: SUDO_BROKER,
           label: m.secretsSudoUseLabel(),
           destination: run.computer,
-          operation: run.folder
-            ? m.secretsSudoUseOperationFolder({
-                computer: run.computer,
-                folder: run.folder,
-                command: run.command,
-              })
-            : m.secretsSudoUseOperation({ computer: run.computer, command: run.command }),
+          // The command stands on its own lines, so the cards keep its line breaks (pre-wrap).
+          operation: `${where}\n${run.command}`,
           inputDigest: sha256(
             canonical({
               computer: run.computer,
@@ -72,20 +67,14 @@ export function sudoBroker(waiting: ReadonlyMap<string, Waiting>): SecretBroker 
   };
 }
 
-/** What the service reads of Secrets. */
-export type SudoKeys = {
-  askToKeep: (task: string | null, input: SecretAskInput) => Promise<SecretAskAnswer>;
+type SudoKeys = {
+  askForApp: (input: SecretAskInput) => Promise<SecretAskAnswer>;
   askStatus: (task: string | null, id: string) => SecretAskStatus | undefined;
   cancelAsk: (task: string | null, id: string) => boolean;
   use: (input: BrokeredUse) => Promise<{ state: UseState }>;
 };
 
-/**
- * Raises what a run's first sudo prompt needs: the kept password, asked once
- * on the ask card with its masked field, then the use's approval card. The
- * password a run gets is the one entry kept under the one name, so a second
- * entry is never asked for while one stands.
- */
+/** Raises what a run's first sudo prompt needs: the kept password, asked once, then the use's approval. */
 export class SudoPasswords {
   private readonly waiting = new Map<string, Waiting>();
   readonly broker = sudoBroker(this.waiting);
@@ -95,7 +84,6 @@ export class SudoPasswords {
     private readonly pollMs = 1_000,
   ) {}
 
-  /** A session for one run: its first prompt starts the asking. */
   session(run: SudoRun): AskpassSession {
     const session: AskpassSession = new AskpassSession(() => void this.begin(run, session));
     return session;
@@ -113,16 +101,15 @@ export class SudoPasswords {
         input: { run: run.runId },
       });
     } catch {
-      // A failed ask or use leaves the run's prompt refused, as a refusal does.
+      // A failed ask or use leaves the prompt refused, as a denial does.
     } finally {
       this.waiting.delete(run.runId);
       session.refuse();
     }
   }
 
-  /** The kept password's reference, asking once on the ask card while none is kept. */
   private async kept(session: AskpassSession): Promise<string | undefined> {
-    const answer = await this.keys.askToKeep(null, {
+    const answer = await this.keys.askForApp({
       id: SUDO_ASK,
       reason: m.secretsSudoAskReason(),
       secrets: [{ name: m.secretsSudoName() }],

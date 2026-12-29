@@ -5612,8 +5612,8 @@
     <string name="secretsSudoAskReason">Un paso que ejecutas desde el teléfono puede usar sudo. Infinitary entrega esta contraseña a sudo durante una sola ejecución, y solo después de que lo apruebes.</string>
     <string name="secretsSudoName">Contraseña de administrador</string>
     <string name="secretsSudoUseLabel">Contraseña de administrador para sudo</string>
-    <string name="secretsSudoUseOperation">Responder a cada petición de contraseña de sudo de esta única ejecución en %2$s. El comando es: %1$s</string>
-    <string name="secretsSudoUseOperationFolder">Responder a cada petición de contraseña de sudo de esta única ejecución en %2$s, en la carpeta %3$s. El comando es: %1$s</string>
+    <string name="secretsSudoUseOperation">Responder a cada petición de contraseña de sudo de esta única ejecución en %1$s. El comando es:</string>
+    <string name="secretsSudoUseOperationFolder">Responder a cada petición de contraseña de sudo de esta única ejecución en %1$s, en la carpeta %2$s. El comando es:</string>
     <string name="secretsSudoUseReason">Un paso que ejecutaste desde el teléfono pidió a sudo la contraseña de administrador.</string>
     <string name="secretsSudoUseResult">sudo recibe la contraseña solo en esta ejecución y en nada posterior.</string>
     <string name="secretsWindowAdded">%1$s añadió %2$s a Secretos.</string>

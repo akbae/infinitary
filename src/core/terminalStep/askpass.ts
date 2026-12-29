@@ -1,25 +1,16 @@
+import { execFile } from "node:child_process";
 import { constants } from "node:fs";
 import { chmod, open, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { hostEnv } from "../hostEnv";
 import { shellQuote } from "./wrapper";
 
-/**
- * What a run with no terminal lets `sudo` ask for (docs/secrets.md, "The
- * administrator password for a step run from a phone"): the password of the
- * person's administrator account, held by Secrets and released for this one
- * run on the person's approval. It never enters an environment variable, an
- * argument, a file or a log: it goes from the broker's closure into a named
- * pipe only the helper of the asking sudo reads.
- */
+/** The password one run's `sudo` may ask for, released for that run on the person's approval (docs/secrets.md). */
 export class AskpassSession {
   private readonly answered = new Set<string>();
   private asked = false;
   private over = false;
-
-  /** Whether the run has ended. */
-  get finished(): boolean {
-    return this.over;
-  }
+  private spent = false;
   private settle: (password: Buffer | undefined) => void = () => {};
   private finish: () => void = () => {};
   private readonly approved = new Promise<Buffer | undefined>((resolve) => {
@@ -29,26 +20,28 @@ export class AskpassSession {
     this.finish = resolve;
   });
 
-  /** `ask` raises the approval once, at the run's first prompt. */
   constructor(private readonly ask: () => void) {}
 
-  /**
-   * One prompt from the sudo process `ppid`. A copy of the password the first
-   * time that process asks; nothing for a process that asked before, since a
-   * second prompt from one sudo means its first password was wrong.
-   */
+  get finished(): boolean {
+    return this.over;
+  }
+
+  /** A second prompt from one sudo means its password was wrong; nothing more is sent in this run, so a lockout count stays at one. */
   async request(ppid: string): Promise<Buffer | undefined> {
     if (!this.asked) {
       this.asked = true;
       this.ask();
     }
     const password = await this.approved;
-    if (!password || this.over || this.answered.has(ppid)) return undefined;
+    if (!password || this.over || this.spent) return undefined;
+    if (this.answered.has(ppid)) {
+      this.spent = true;
+      return undefined;
+    }
     this.answered.add(ppid);
     return Buffer.from(password);
   }
 
-  /** The broker's run holds the password until the run ends, so its closure keeps custody. */
   grant(password: Buffer): Promise<void> {
     this.settle(password);
     return this.ended;
@@ -65,16 +58,10 @@ export class AskpassSession {
   }
 }
 
-/** A prompt's file: the helper's process id in its name, the asking sudo's id inside. */
 const ASK = /^ask\.\d+$/;
 const HELPER = "askpass";
 
-/**
- * The helper sudo runs (`SUDO_ASKPASS`): it makes a pipe in the run's private
- * folder, tells the home which sudo asked, and prints what the pipe gives it.
- * The folder is the person's own and private (`0700`), as the run's wrapper is.
- */
-export function askpassScript(dir: string): string {
+function askpassScript(dir: string): string {
   const q = shellQuote;
   // i18n-exempt: shell code, no words a person reads.
   return [
@@ -83,7 +70,7 @@ export function askpassScript(dir: string): string {
     'fifo="$dir/pw.$$"',
     '( umask 077; mkfifo "$fifo" ) || exit 1',
     `trap 'rm -f "$fifo" "$dir/ask.$$.tmp"' EXIT`,
-    `printf '%s\\n' "$PPID" > "$dir/ask.$$.tmp" && mv -f "$dir/ask.$$.tmp" "$dir/ask.$$" || exit 1`,
+    `: > "$dir/ask.$$.tmp" && mv -f "$dir/ask.$$.tmp" "$dir/ask.$$" || exit 1`,
     'IFS= read -r password < "$fifo" || exit 1',
     '[ -n "$password" ] || exit 1',
     `printf '%s\\n' "$password"`,
@@ -91,17 +78,47 @@ export function askpassScript(dir: string): string {
   ].join("\n");
 }
 
-/** What the run's command gets so that its `sudo` asks the helper: the helper, and a display for sudo to believe in. */
+// sudo runs SUDO_ASKPASS with no terminal only when DISPLAY is set.
 export function askpassEnv(dir: string, env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return { ...env, SUDO_ASKPASS: join(dir, HELPER), DISPLAY: env.DISPLAY || ":0" };
 }
 
-const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+function processOf(pid: string): Promise<{ ppid: string; command: string } | undefined> {
+  return new Promise((resolve) => {
+    execFile(
+      "ps",
+      ["-o", "ppid=", "-o", "command=", "-p", pid],
+      { env: hostEnv(), timeout: 10_000 },
+      (error, out) => {
+        const found = /^\s*(\d+)\s+(.*)$/s.exec(out);
+        resolve(
+          error || !found ? undefined : { ppid: found[1] as string, command: found[2] as string },
+        );
+      },
+    );
+  });
+}
 
 /**
- * Writes the helper into the run's folder and answers its prompts through
- * `session` until `stop` is called, which refuses any prompt still waiting.
+ * The sudo that asked through the helper process `helper`, from the process
+ * table, or undefined unless that process runs this run's helper and descends
+ * from this run's wrapper: a file another program of the person drops here is
+ * neither asked about nor answered.
  */
+async function askingSudo(dir: string, helper: string): Promise<string | undefined> {
+  const wrapper = (await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim();
+  const own = await processOf(helper);
+  if (!wrapper || !own?.command.includes(join(dir, HELPER))) return undefined;
+  let at: string | undefined = own.ppid;
+  for (let hops = 0; at && at !== "0" && hops < 16; hops++) {
+    if (at === wrapper) return own.ppid;
+    at = (await processOf(at))?.ppid;
+  }
+  return undefined;
+}
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export async function serveAskpass(
   dir: string,
   session: AskpassSession,
@@ -115,18 +132,22 @@ export async function serveAskpass(
   let stopped = false;
 
   const answer = async (name: string) => {
-    const ppid = (await readFile(join(dir, name), "utf8").catch(() => "")).trim();
-    const password = ppid ? await session.request(ppid) : undefined;
+    const sudo = await askingSudo(dir, name.slice("ask.".length));
+    const password = sudo ? await session.request(sudo) : undefined;
     const fifo = join(dir, name.replace("ask.", "pw."));
-    // The helper opens its end after it writes its prompt, so a write end opened
-    // before then fails (ENXIO) until it does; gone means its folder or process is.
+    // The helper opens its end after it writes its prompt, so until then this open fails with ENXIO.
     for (;;) {
       try {
-        const handle = await open(fifo, constants.O_WRONLY | constants.O_NONBLOCK);
+        const handle = await open(
+          fifo,
+          constants.O_WRONLY | constants.O_NONBLOCK | constants.O_NOFOLLOW,
+        );
         try {
-          // `read` in the helper ends a line at the newline, so the password is one line.
-          if (password) {
+          const made = await handle.stat();
+          // Only the helper's own pipe gets the password, never a file or a link put in its place.
+          if (password && made.isFIFO() && made.uid === process.getuid?.()) {
             await handle.write(password);
+            // `read` ends a line at the newline.
             await handle.write("\n");
           }
         } finally {
@@ -160,7 +181,6 @@ export async function serveAskpass(
       session.refuse();
       stopped = true;
       await loop;
-      // A prompt still unanswered gets the end of its pipe, so its sudo fails instead of waiting for ever.
       for (const name of await readdir(dir).catch(() => [] as string[])) {
         if (!ASK.test(name) || seen.has(name)) continue;
         seen.add(name);
