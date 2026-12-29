@@ -8,7 +8,7 @@ import * as m from "./i18n/messages.generated";
 describe("the Devices row of an app that waits for the home's update first", () => {
   it("says to update this computer first, not to run the package manager there", () => {
     const line = appFollowLine({ version: "0.8.4", step: "cannot", reason: "home-first" });
-    expect(line).toContain("update this computer first");
+    expect(line).toContain("Update this computer first");
     expect(line).not.toContain("update it there with that package manager");
   });
 });

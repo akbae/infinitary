@@ -1,7 +1,7 @@
 {
   "id": "pull-comments",
   "name": "Pull request comments",
-  "description": "A crewmate answers comments on its pull request until it merges: clear fixes by itself, unclear ones as a choice for you.",
+  "description": "A crewmate answers comments on its pull request until it merges. It fixes clear ones and asks you about unclear ones.",
   "firstmate": "guide.md",
   "firstmateWhen": "an ask to watch, or stop answering, comments on a pull request.",
   "crew": {
