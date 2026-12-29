@@ -1132,8 +1132,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:settings:layout:set": (layout) => services.preferences.setLayout(layout),
 
-    // The host-owned switch (Step 5): the window's control is the only
-    // caller, so the reason is always the captain's own.
+    // The host-owned switch (Step 5): the window's control and the
+    // switch card's tap are the callers, so the reason is always the captain's own.
     "inf:settings:panels:set": (enabled) =>
       services.preferences.setPersonalPanels(enabled, "captain"),
 

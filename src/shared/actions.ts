@@ -10,7 +10,7 @@ import { automationLines } from "./automationActions";
 import { batchLines } from "./batchActions";
 import { budgetLines } from "./budgetActions";
 import { shortCommit } from "./buildIdentity";
-import { privateSiteAllowValueSchema } from "./consentSwitches";
+import { privateSiteAllowValueSchema, wantedSchema } from "./consentSwitches";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
@@ -183,7 +183,7 @@ function switchProposal(
     proposes: true,
     change,
     current,
-    value: z.strictObject({}),
+    value: wantedSchema,
     line,
     alwaysTrail: true,
     toRequest: () => [],
@@ -1108,7 +1108,7 @@ const actionLines = {
     ...switchProposal(
       "inf:settings:sharing:set",
       "inf:settings:sharing:get",
-      "The Diagnostics switch, anonymous usage events (docs/sharing.md): this line's current value says whether it is on. When the captain asks to turn it on or off, call app_change with this line and an empty value: the host puts up one card that shows what it sends, its state now and what the tap changes, and only the captain's tap on it, on their phone too, sets it. You never set it. The preview and the viewer stay in Settings → General.",
+      "The Diagnostics switch, anonymous usage events: this line's current value says whether it is on. When the captain asks to turn it on or off, call app_change with this line and on true or false for the state asked: the host puts up one card that shows what it sends, or says it is already so, its state now and what the tap changes, and only the captain's tap on it, on their phone too, sets it. You never set it. The preview and the viewer stay in Settings → General.",
       "diagnostics changed",
     ),
     alwaysTrail: false,
@@ -1151,7 +1151,7 @@ const actionLines = {
     ...switchProposal(
       "inf:settings:panels:set",
       "inf:shell:preferences",
-      "The Your panels switch, which runs or takes down every panel the captain has (docs/ui-plugins.md): this line's current value says whether it is on. When the captain asks to turn it on or off, call app_change with this line and an empty value: the host puts up one card that shows its state now and what the tap changes, and only the captain's tap on it, on their phone too, sets it. You never set it.",
+      "The Your panels switch, which runs or takes down every panel the captain has: this line's current value says whether it is on. When the captain asks to turn it on or off, call app_change with this line and on true or false for the state asked: the host puts up one card, or says it is already so, that shows its state now and what the tap changes, and only the captain's tap on it, on their phone too, sets it. You never set it.",
       "panels switch changed",
     ),
     alwaysTrail: false,

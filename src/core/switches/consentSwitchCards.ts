@@ -5,11 +5,14 @@ import {
   CONSENT_SWITCH_OP,
   type ConsentSwitch,
   type ConsentSwitchKind,
+  type ConsentSwitchLine,
   consentSwitchArgSchema,
   encodeConsentSwitch,
   hooksLineValueSchema,
   imageGenerationSourceValueSchema,
+  isConsentSwitchLine,
   privateSiteAllowValueSchema,
+  wantedSchema,
   webSearchSourceValueSchema,
 } from "@shared/consentSwitches";
 import type { HooksChange, HooksView } from "@shared/hooks";
@@ -17,8 +20,12 @@ import { hookCallsWords, hookSourceWords, hookWhenWords } from "@shared/hooksWor
 import * as m from "@shared/i18n/messages.generated";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { normalizePrivateSite, type PrivateSiteChange } from "@shared/privateSites";
-import { DIAGNOSTICS_SUMMARY, type SharingView } from "@shared/sharing";
-import { IMAGE_GENERATION_ROW_WORDS, WEB_SEARCH_ROW_WORDS } from "@shared/switchWords";
+import type { SharingView } from "@shared/sharing";
+import {
+  diagnosticsRowWords,
+  IMAGE_GENERATION_ROW_WORDS,
+  WEB_SEARCH_ROW_WORDS,
+} from "@shared/switchWords";
 import type { CoreDispatch } from "../dispatcher";
 import { hostCard } from "../orchestrator/hostCards";
 
@@ -44,7 +51,7 @@ type Look = {
   blocked?: (to: boolean) => string | undefined;
 };
 
-/** The request Settings sends for a tap: its channel and arguments, and how it answers a refusal. */
+/** The request Settings sends for a tap: its channel and arguments. */
 type Request = { channel: CoreInvokeChannel; args: unknown[] };
 
 type Ask = CoreDispatch;
@@ -176,7 +183,7 @@ const TABLE: { [K in ConsentSwitchKind]: SwitchRow<Of<K>> } = {
         on: view.diagnostics.enabled,
         name,
         title: plainTitle(name),
-        about: [DIAGNOSTICS_SUMMARY],
+        about: [diagnosticsRowWords(view)],
         says: (to) => (to ? m.cardSwitchDiagnosticsOn() : m.cardSwitchDiagnosticsOff()),
         blocked: (to) =>
           to && view.diagnosticsLocked ? m.settingsSharingDiagnosticsLocked() : undefined,
@@ -193,7 +200,11 @@ const TABLE: { [K in ConsentSwitchKind]: SwitchRow<Of<K>> } = {
         on: panels.enabled,
         name,
         title: plainTitle(name),
-        about: [m.settingsGeneralYourPanelsOn()],
+        about: [
+          panels.enabled || panels.offReason !== "safe-mode"
+            ? m.settingsGeneralYourPanelsOn()
+            : m.settingsGeneralYourPanelsSafeMode(),
+        ],
         says: (to) => (to ? m.cardSwitchPanelsOn() : m.cardSwitchPanelsOff()),
       };
     },
@@ -262,44 +273,58 @@ export function consentSwitchCard(sw: ConsentSwitch, look: Look, refused?: strin
 
 // i18n-exempt: served to the first mate, a model
 const NAME_HOOK =
-  "Pass row true for the Hooks switch, or id with off true for one hook's Turn off.";
+  "Pass row true and on true or false for the Hooks switch, or id with off true for one hook's Turn off.";
 // i18n-exempt: served to the first mate, a model
 const NAME_SOURCE = "Name the source as row.";
 // i18n-exempt: served to the first mate, a model
 const NAME_SITE = "Name the site.";
 // i18n-exempt: served to the first mate, a model
+const NAME_WANTED = "Pass on true or false for the state asked.";
+// i18n-exempt: served to the first mate, a model
 const NO_SWITCH = "That line has no switch card.";
 
-/** The switch a catalog line's value names, or the reason it names none. */
-export function switchFor(action: string, raw: unknown): ConsentSwitch | string {
+/** The switch a catalog line's value names and the state asked for, or the reason it names none. */
+export function switchFor(
+  action: ConsentSwitchLine,
+  raw: unknown,
+): { switch: ConsentSwitch; want?: boolean } | string {
   switch (action) {
     case "hooks": {
       const value = hooksLineValueSchema.safeParse(raw);
       if (!value.success) return NAME_HOOK;
-      if (value.data.row) return { kind: "hooks" };
-      if (value.data.id && value.data.off) return { kind: "hook", id: value.data.id };
+      if (value.data.row && value.data.on !== undefined)
+        return { switch: { kind: "hooks" }, want: value.data.on };
+      if (value.data.id && value.data.off) return { switch: { kind: "hook", id: value.data.id } };
       return NAME_HOOK;
     }
     case "web-search-source": {
       const value = webSearchSourceValueSchema.safeParse(raw);
-      return value.success ? { kind: "web-search", row: value.data.row } : NAME_SOURCE;
+      return value.success
+        ? { switch: { kind: "web-search", row: value.data.row }, want: value.data.on }
+        : NAME_SOURCE;
     }
     case "image-generation-source": {
       const value = imageGenerationSourceValueSchema.safeParse(raw);
-      return value.success ? { kind: "image-generation", row: value.data.row } : NAME_SOURCE;
+      return value.success
+        ? { switch: { kind: "image-generation", row: value.data.row }, want: value.data.on }
+        : NAME_SOURCE;
     }
     case "diagnostics":
-      return { kind: "diagnostics" };
-    case "panels-switch":
-      return { kind: "panels" };
+    case "panels-switch": {
+      const value = wantedSchema.safeParse(raw);
+      return value.success
+        ? {
+            switch: { kind: action === "diagnostics" ? "diagnostics" : "panels" },
+            want: value.data.on,
+          }
+        : NAME_WANTED;
+    }
     case "private-site-allow": {
       const value = privateSiteAllowValueSchema.safeParse(raw);
       if (!value.success) return NAME_SITE;
       const checked = normalizePrivateSite(value.data.site);
-      return checked.ok ? { kind: "private-site", site: checked.site } : checked.text;
+      return checked.ok ? { switch: { kind: "private-site", site: checked.site } } : checked.text;
     }
-    default:
-      return NO_SWITCH;
   }
 }
 
@@ -341,15 +366,16 @@ export class ConsentSwitchCards {
 
   /** Puts up the card for the switch a catalog line names, answering what the asker is told. */
   async propose(action: string, raw: unknown): Promise<{ text: string; cardId?: string }> {
-    const sw = switchFor(action, raw);
-    // i18n-exempt: served to the first mate, a model
-    if (typeof sw === "string") return { text: sw };
+    if (!isConsentSwitchLine(action)) return { text: NO_SWITCH };
+    const named = switchFor(action, raw);
+    if (typeof named === "string") return { text: named };
+    const sw = named.switch;
     const row = TABLE[sw.kind] as SwitchRow<ConsentSwitch>;
     const look = await this.look(sw);
     // i18n-exempt: served to the first mate, a model
     if (!look) return { text: "That switch is not listed now, so there is no card for it." };
     const to = !look.on;
-    if (!(to ? row.ways.on : row.ways.off))
+    if (named.want === look.on || !(to ? row.ways.on : row.ways.off))
       // i18n-exempt: served to the first mate, a model
       return { text: look.on ? "That switch is already on." : "That switch is already off." };
     const blocked = look.blocked?.(to);

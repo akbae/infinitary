@@ -1,19 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { ACTIONS } from "../../src/shared/actions";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { normalizePrivateSite, PRIVATE_SITES_WORDS } from "../../src/shared/privateSites";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
-import { pressKey, typeInto } from "./windowKeys";
+import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * The private sites list (docs/task-browser.md, "Private sites"; the
  * keyboard rule, docs/keyboard.md "A new feature"): the first mate offers
- * the app's own Allow card for a site a crewmate named, the captain's Allow
- * - pressed by key - opens Settings › Integrations with the Private sites box
- * in focus and the site added, and the captain opens the field with + Site,
+ * the app's own switch card for a site a crewmate named, the captain's Turn on
+ * - pressed by key - adds the site, and the captain opens the field with + Site,
  * adds a suffix, is refused an address, closes the field with Escape and
  * removes the first site, all from the keyboard (INF-4150's plan), with each
  * change saved where task browsers read it and the add on the record as one
@@ -27,32 +27,29 @@ const SITE = "wiki.corp.example";
 const SUFFIX = ".corp.example.com";
 const ADDRESS = "10.20.30.40";
 
-test("an Allow card adds a private site, and Settings adds, refuses and removes one by keys", async () => {
+test("a switch card adds a private site, and Settings adds, refuses and removes one by keys", async () => {
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { page } = launched;
     const saved = () => page.evaluate(() => window.infinitary.browser.privateSites());
 
-    await test.step("the Allow card's key adds the site and lands on Integrations", async () => {
+    await test.step("the switch card's Turn on key adds the site", async () => {
       await askFirstmate(
         page,
         APP_CATALOG_PROMPT_MARKER +
           JSON.stringify({ action: "private-site-allow", value: { site: SITE } }),
       );
-      const offer = ACTIONS["private-site-allow"].offer?.(
-        { site: SITE },
-        { sites: [] },
-        { platform: process.platform },
-      );
-      if (!offer) throw new Error("The private site line offers a card");
-      const card = shownCard(page, offer.title);
+      const card = shownCard(page, m.cardSwitchPrivateSiteTitle({ site: SITE }));
       await expect(card).toBeVisible();
       expect((await saved()).sites).toEqual([]);
-      await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
+      await pressKey(
+        card.getByRole("button", { name: m.settingsHooksTurnOn(), exact: true }),
+        "Enter",
+      );
+      await expect.poll(async () => (await saved()).sites).toEqual([SITE]);
+      await runFromSearch(launched.app, page, "settings.integrations");
       const section = settingsSection(page, "integrations").locator("[data-private-sites]");
       await expect(section.locator(`[data-private-site="${SITE}"]`)).toBeVisible();
-      await expect(section).toBeFocused();
-      await expect.poll(async () => (await saved()).sites).toEqual([SITE]);
       // The captain's add is one operation on the record, naming the site it saved.
       const done = ACTIONS["private-site-allow"].done({ site: SITE });
       await expect

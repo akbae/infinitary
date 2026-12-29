@@ -22,6 +22,7 @@ The words on a card are Settings' own: web search and image generation rows shar
 ## Asking for a card
 
 The first mate asks through `app_change` on the switch's catalog line (`hooks` with `row: true` or an `id` with `off: true`, `web-search-source`, `image-generation-source`, `diagnostics`, `panels-switch`, `private-site-allow`).
+A two-way switch's value carries the state asked for (`on: true` or `on: false`), so a switch already there gets the answer already on or already off and no card.
 Each line is `tier: "hands"` and `proposes: true`, so `app_change` hands the request to the host, which reads the switch, and raises the card, and never sets it.
 No card goes up for a switch that is not listed, one already in the state the tap would give, one that Settings would refuse (an organization's policy, a locked Diagnostics) or a private site name that does not check.
 A crewmate asks the first mate with `report`'s `needs_firstmate`.

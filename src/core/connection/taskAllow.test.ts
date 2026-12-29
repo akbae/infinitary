@@ -7,6 +7,7 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { eventScreenOfferCard } from "../decisions/eventScreenOffer";
 import type { CoreDispatch } from "../dispatcher";
+import { hookTurnOnCard } from "../hooks/hookTurnOnCard";
 import {
   creditsOfferCard,
   firstmateMoveBackCard,
@@ -580,4 +581,54 @@ it("sends a switch card's Turn on button only to views that read it", async () =
   await old.close();
   await named.close();
   await phone.close();
+});
+
+it("takes from a frame only the buttons its view cannot read when it holds a hook card and a switch card", async () => {
+  const switchCard = cardSchema.parse({
+    ...consentSwitchCard(
+      { kind: "panels" },
+      {
+        on: false,
+        name: "Your panels",
+        title: () => "Turn on Your panels?",
+        about: [],
+        says: () => "Turn on lets your panels run again.",
+      },
+    ),
+    createdAt: 1000,
+  });
+  const hookCard = cardSchema.parse({
+    ...hookTurnOnCard({
+      state: "off",
+      hook: {
+        id: "guard",
+        event: "PreToolUse",
+        matcher: "Bash",
+        command: "/bin/guard.sh",
+        timeout: 60,
+        source: "user",
+        origin: "~/.claude/settings.json",
+        files: [],
+        fingerprint: "f".repeat(64),
+      },
+    } as never),
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [hookCard, switchCard];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const hookOnly = await connectClient(grant, { changes: ["hook-turn-on-card"] });
+  const switchOnly = await connectClient(grant, { changes: ["consent-switch-card"] });
+  const listed = async (client: typeof hookOnly) =>
+    ((await client.invoke("inf:cards:list", [])) as unknown[]).map(ids);
+  expect(await listed(hookOnly)).toEqual([["turn-on", "not-now"], ["not-now"]]);
+  expect(await listed(switchOnly)).toEqual([["not-now"], ["set", "not-now"]]);
+  await hookOnly.close();
+  await switchOnly.close();
 });

@@ -46364,35 +46364,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardSwitchHookOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "de":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "es":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "fr":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "ja":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "ko":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "pl":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "pt-BR":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "ru":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "vi":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "zh-Hans":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "zh-Hant":
-        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+        return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
       case "en-XA":
-        return `[Ţûŕñ öƒƒ šţöþš ţĥîš ĥööķ. Îţš šáṽéð çöþý šţáýš, áñð ýöû çáñ ţûŕñ îţ öñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ öƒƒ šţöþš ţĥîš ĥööķ áñð ðéļéţéš îţš šáṽéð çöþý. Å ĥööķ šţîļļ ļîšţéð çáñ ƀé ţûŕñéð öñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn off stops this hook. Its saved copy stays, and you can turn it on again.‬`;
+        return `‮Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.‬`;
     }
-    return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+    return `Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.`;
   }
   function cardSwitchHookTitleOff(input2) {
     const command = input2.command;
@@ -271002,13 +271002,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch: consentSwitchSchema,
     from: boolean()
   });
+  strictObject({ on: boolean() });
   strictObject({
+    on: boolean().optional(),
     id: string().min(1).max(128).optional(),
     off: literal(true).optional(),
     row: literal(true).optional()
   });
-  strictObject({ row: webSearchRowSchema });
-  strictObject({ row: imageGenerationRowSchema });
+  strictObject({
+    row: webSearchRowSchema,
+    on: boolean()
+  });
+  strictObject({
+    row: imageGenerationRowSchema,
+    on: boolean()
+  });
   strictObject({ site: string().min(1).max(2048) });
   const HOOK_EVENTS = ["PreToolUse", "PostToolUse"];
   const hookEventSchema = _enum(HOOK_EVENTS);

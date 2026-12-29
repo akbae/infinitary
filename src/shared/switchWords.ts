@@ -1,5 +1,6 @@
 import * as m from "./i18n/messages.generated";
 import type { ImageGenerationRow } from "./imageGeneration";
+import { DIAGNOSTICS_SUMMARY, type SharingView } from "./sharing";
 import { WEB_SEARCH_SOURCE_NAMES, type WebSearchRow } from "./webSearch";
 
 /** Settings → Intelligence, Web search: each row's name, what it spends and where its queries go. */
@@ -54,3 +55,13 @@ export const IMAGE_GENERATION_ROW_WORDS: Record<
     where: () => m.settingsImageGenerationGrokWhere(),
   },
 };
+
+/** Settings → General, Sharing: what the Diagnostics row says it records and where it goes. */
+export function diagnosticsRowWords(view: SharingView): string {
+  return view.diagnosticsDestination
+    ? m.settingsSharingDiagnosticsSent({
+        summary: DIAGNOSTICS_SUMMARY,
+        destination: view.diagnosticsDestination,
+      })
+    : m.settingsSharingDiagnosticsNowhere({ summary: DIAGNOSTICS_SUMMARY });
+}

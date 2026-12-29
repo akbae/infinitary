@@ -16,6 +16,7 @@ import {
   type SharingView,
 } from "@shared/sharing";
 import { PRIVACY_POLICY_PAGE } from "@shared/sitePages";
+import { diagnosticsRowWords } from "@shared/switchWords";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -66,12 +67,7 @@ export function installIdNote(place: { this: string }): string {
 /** The rows' words: one function, so a build's honesty is a fact of the view, not the copy. */
 export function sharingRowDescription(view: SharingView, channel: SharingChannel): string {
   if (channel === "diagnostics") {
-    return view.diagnosticsDestination
-      ? m.settingsSharingDiagnosticsSent({
-          summary: DIAGNOSTICS_SUMMARY,
-          destination: view.diagnosticsDestination,
-        })
-      : m.settingsSharingDiagnosticsNowhere({ summary: DIAGNOSTICS_SUMMARY });
+    return diagnosticsRowWords(view);
   }
   return m.settingsSharingContributionDescription();
 }

@@ -734,7 +734,7 @@
   "cardSwitchChanged": "{name} changed after this card was drawn, so nothing was set. This card shows it as it is now.",
   "cardSwitchDiagnosticsOff": "Turn off stops recording events, and drops those waiting to send and the install ID.",
   "cardSwitchDiagnosticsOn": "Turn on records these events. Nothing is sent until you have been shown what is sent.",
-  "cardSwitchHookOff": "Turn off stops this hook. Its saved copy stays, and you can turn it on again.",
+  "cardSwitchHookOff": "Turn off stops this hook and deletes its saved copy. A hook still listed can be turned on again.",
   "cardSwitchHookTitleOff": "Turn off the hook {command}?",
   "cardSwitchHooksOff": "Turn off stops every hook. Each keeps its saved copy.",
   "cardSwitchHooksOn": "Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.",

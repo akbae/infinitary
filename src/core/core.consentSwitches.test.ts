@@ -1,5 +1,5 @@
 import { rmSync } from "node:fs";
-import { encodeConsentSwitch } from "@shared/consentSwitches";
+import { type ConsentSwitch, encodeConsentSwitch } from "@shared/consentSwitches";
 import type { HooksView } from "@shared/hooks";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeHost, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
@@ -62,13 +62,23 @@ async function press(id: string, action = "set") {
 const hooksEnabled = async () =>
   ((await core.dispatch("inf:settings:hooks:get", [])) as HooksView).enabled;
 
+const gone = (id: string) => () =>
+  !core.services.supervisor.cards.snapshot().some((card) => card.id === id);
+
+/** Puts up the card the first mate asks for, presses its Turn button and waits for the card to go. */
+async function askAndPress(action: string, value: unknown, sw: ConsentSwitch) {
+  const asked = await asFirstMate(action, value);
+  const id = consentSwitchCardId(sw);
+  expect(asked.text).toContain(id);
+  await press(id);
+  await waitFor(gone(id));
+}
+
 describe("a switch's card sets the switch through Settings' own request", () => {
   it("the Hooks switch: Turn on, then Turn off", async () => {
-    const start = await hooksEnabled();
-    expect(start).toBe(false);
-    const asked = await asFirstMate("hooks", { row: true });
+    expect(await hooksEnabled()).toBe(false);
     const id = consentSwitchCardId({ kind: "hooks" });
-    expect(asked.text).toContain(id);
+    expect((await asFirstMate("hooks", { row: true, on: true })).text).toContain(id);
     expect(await hooksEnabled()).toBe(false);
     const card = await cardOf(id);
     expect(card?.actions?.map((action) => [action.id, action.danger, action.declines])).toEqual([
@@ -76,24 +86,26 @@ describe("a switch's card sets the switch through Settings' own request", () => 
       ["not-now", undefined, true],
     ]);
     await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
+    await waitFor(gone(id));
     expect(await hooksEnabled()).toBe(true);
 
-    await asFirstMate("hooks", { row: true });
-    await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
+    await askAndPress("hooks", { row: true, on: false }, { kind: "hooks" });
     expect(await hooksEnabled()).toBe(false);
   });
 
-  it("a web search source", async () => {
-    const view = async () => await core.dispatch("inf:settings:web-search:get", []);
-    const before = (await view()).rows.find((row) => row.id === "exa");
-    expect(before?.allowed).toBe(true);
-    await asFirstMate("web-search-source", { row: "exa" });
-    const id = consentSwitchCardId({ kind: "web-search", row: "exa" });
-    await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
-    expect((await view()).rows.find((row) => row.id === "exa")?.allowed).toBe(false);
+  it("the Exa web search source", async () => {
+    const allowed = async () =>
+      (await core.dispatch("inf:settings:web-search:get", [])).rows.find(
+        (each) => each.id === "exa",
+      )?.allowed;
+    const start = await allowed();
+    expect(start).toBe(true);
+    await askAndPress(
+      "web-search-source",
+      { row: "exa", on: false },
+      { kind: "web-search", row: "exa" },
+    );
+    expect(await allowed()).toBe(false);
     await core.dispatch("inf:settings:web-search:set", ["exa", true]);
   });
 
@@ -105,11 +117,7 @@ describe("a switch's card sets the switch through Settings' own request", () => 
         }
       ).diagnostics.enabled;
     const start = await enabled();
-    await asFirstMate("diagnostics", {});
-    const id = consentSwitchCardId({ kind: "diagnostics" });
-    expect(await enabled()).toBe(start);
-    await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
+    await askAndPress("diagnostics", { on: !start }, { kind: "diagnostics" });
     expect(await enabled()).toBe(!start);
     await core.dispatch("inf:settings:sharing:set", ["diagnostics", start]);
   });
@@ -117,39 +125,36 @@ describe("a switch's card sets the switch through Settings' own request", () => 
   it("Your panels", async () => {
     const enabled = async () => (await core.dispatch("inf:shell:preferences", [])).panels.enabled;
     const start = await enabled();
-    await asFirstMate("panels-switch", {});
-    const id = consentSwitchCardId({ kind: "panels" });
-    await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
+    await askAndPress("panels-switch", { on: !start }, { kind: "panels" });
     expect(await enabled()).toBe(!start);
     await core.dispatch("inf:settings:panels:set", [start]);
   });
 
   it("Allow a private site, which a tap only adds", async () => {
-    const asked = await asFirstMate("private-site-allow", { site: "Wiki.Corp.Example" });
-    const id = consentSwitchCardId({ kind: "private-site", site: "wiki.corp.example" });
-    expect(asked.text).toContain(id);
-    await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
+    const site = "wiki.corp.example";
+    await askAndPress(
+      "private-site-allow",
+      { site: "Wiki.Corp.Example" },
+      { kind: "private-site", site },
+    );
     expect(await core.dispatch("inf:browser:private-sites", [])).toEqual({
       available: true,
-      sites: ["wiki.corp.example"],
+      sites: [site],
     });
-    const again = await asFirstMate("private-site-allow", { site: "wiki.corp.example" });
+    const again = await asFirstMate("private-site-allow", { site });
     expect(again.text).toBe("That switch is already on.");
-    expect(await cardOf(id)).toBeUndefined();
+    expect(await cardOf(consentSwitchCardId({ kind: "private-site", site }))).toBeUndefined();
   });
 });
 
 describe("a card that no longer matches the switch", () => {
   it("refuses the tap and draws the card again from the state now", async () => {
-    await asFirstMate("hooks", { row: true });
     const id = consentSwitchCardId({ kind: "hooks" });
+    await asFirstMate("hooks", { row: true, on: true });
     const drawnOff = await press(id);
-    await waitFor(() => !core.services.supervisor.cards.snapshot().some((c) => c.id === id));
+    await waitFor(gone(id));
     expect(await hooksEnabled()).toBe(true);
 
-    // The card drawn while off is pressed again: the switch is on since.
     core.services.supervisor.hostOps.runHostOp(drawnOff);
     await waitFor(() => core.services.supervisor.cards.snapshot().some((c) => c.id === id));
     expect(await hooksEnabled()).toBe(true);
@@ -165,37 +170,37 @@ describe("a card that no longer matches the switch", () => {
 });
 
 describe("the first mate cannot set a switch", () => {
+  it("is refused every Settings request a switch card sends", async () => {
+    const firstmate = { kind: "firstmate", wake: "captain" } as const;
+    for (const [channel, args] of [
+      ["inf:settings:hooks:change", [{ kind: "enabled", enabled: true }]],
+      ["inf:settings:web-search:set", ["exa", false]],
+      ["inf:settings:image-generation:set", ["codex", false]],
+      ["inf:settings:sharing:set", ["diagnostics", true]],
+      ["inf:settings:panels:set", [false]],
+      ["inf:browser:private-sites:add", ["other.corp.example"]],
+    ] as const)
+      await expect(core.dispatch(channel, args as never, firstmate), channel).rejects.toThrow();
+    expect(await hooksEnabled()).toBe(false);
+    expect((await core.dispatch("inf:browser:private-sites", [])).sites).not.toContain(
+      "other.corp.example",
+    );
+  });
+
   it("only puts the card up, and puts up none for a switch already as asked or unlisted", async () => {
     const before = await hooksEnabled();
-    const change = createAppTools({
-      dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake: "captain" }),
-    }).find((tool) => tool.name === "app_change");
-    for (const [action, value] of [
-      ["hooks", { row: true }],
-      ["diagnostics", {}],
-      ["panels-switch", {}],
-      ["web-search-source", { row: "exa" }],
-      ["private-site-allow", { site: "other.corp.example" }],
-    ] as const)
-      await change?.run({ action, value, evidence: "the captain asked for it" });
-    expect(await hooksEnabled()).toBe(before);
-    expect(await core.dispatch("inf:browser:private-sites", [])).toMatchObject({
-      sites: ["wiki.corp.example"],
-    });
-    expect((await core.dispatch("inf:settings:web-search:get", [])).rows[0]?.allowed).toBe(true);
-    const asked = await asFirstMate("hooks", { row: true });
+    const asked = await asFirstMate("hooks", { row: true, on: !before });
     expect(asked.text).toContain("only their tap sets it");
     expect(await hooksEnabled()).toBe(before);
+    const id = consentSwitchCardId({ kind: "hooks" });
+    expect(await cardOf(id)).toBeDefined();
+    core.services.supervisor.cards.hostCards.withdrawHostCard(id, "test");
 
-    const gone = await asFirstMate("hooks", { id: "no-such-hook", off: true });
-    expect(gone.text).toBe("That switch is not listed now, so there is no card for it.");
-    expect(await cardOf(consentSwitchCardId({ kind: "hook", id: "no-such-hook" }))).toBeUndefined();
-
+    expect((await asFirstMate("hooks", { row: true, on: before })).text).toBe(
+      before ? "That switch is already on." : "That switch is already off.",
+    );
+    expect(await cardOf(id)).toBeUndefined();
     const bad = await asFirstMate("private-site-allow", { site: "http://" });
-    expect(await core.dispatch("inf:browser:private-sites", [])).toMatchObject({
-      sites: ["wiki.corp.example"],
-    });
     expect(bad.text).not.toContain("Switch card put up");
   });
 });

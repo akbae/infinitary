@@ -92,7 +92,7 @@ describe("action permissions and channel parity", () => {
 
   // INF-3116, answer A: the first mate only proposes the app's Allow card for
   // a private site; INFI-57's switch-cards part draws it as a switch card the
-  // captain taps (`consentSwitchCards.test.ts` checks the name and the list).
+  // captain taps (`core.consentSwitches.test.ts` presses it).
   it("proposes a private site's card and never runs the add itself", () => {
     const allow = ACTIONS["private-site-allow"];
     expect(allow.tier).toBe("hands");

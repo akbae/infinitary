@@ -298,7 +298,6 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
     });
     await page.keyboard.press("Escape");
     const before = await page.evaluate(() => window.infinitary.tasks.board());
-    await ask("diagnostics", {});
     await ask("purge", {});
     const after = await page.evaluate(() => window.infinitary.tasks.board());
     expect(after.tasks.filter((task) => task.kind === "operation")).toEqual(

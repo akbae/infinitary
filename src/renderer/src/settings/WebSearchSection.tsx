@@ -5,7 +5,6 @@ import {
   type SearchService,
   WEB_SEARCH_SOURCE_NAMES,
   type WebSearchAddProblem,
-  type WebSearchRow,
   type WebSearchView,
 } from "@shared/webSearch";
 import { useEffect, useId, useState } from "react";

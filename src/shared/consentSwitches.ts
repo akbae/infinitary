@@ -50,14 +50,26 @@ export const CONSENT_SWITCH_LINES = [
   "private-site-allow",
 ] as const;
 export type ConsentSwitchLine = (typeof CONSENT_SWITCH_LINES)[number];
+export function isConsentSwitchLine(action: string): action is ConsentSwitchLine {
+  return (CONSENT_SWITCH_LINES as readonly string[]).includes(action);
+}
 
+/** The state the captain asked for, so a switch already there puts up no card. */
+export const wantedSchema = z.strictObject({ on: z.boolean() });
 export const hooksLineValueSchema = z.strictObject({
+  on: z.boolean().optional(),
   id: z.string().min(1).max(128).optional(),
   off: z.literal(true).optional(),
   row: z.literal(true).optional(),
 });
-export const webSearchSourceValueSchema = z.strictObject({ row: webSearchRowSchema });
-export const imageGenerationSourceValueSchema = z.strictObject({ row: imageGenerationRowSchema });
+export const webSearchSourceValueSchema = z.strictObject({
+  row: webSearchRowSchema,
+  on: z.boolean(),
+});
+export const imageGenerationSourceValueSchema = z.strictObject({
+  row: imageGenerationRowSchema,
+  on: z.boolean(),
+});
 export const privateSiteAllowValueSchema = z.strictObject({ site: z.string().min(1).max(2_048) });
 
 /** Whether a `hooks` line value asks for a switch card, not the hook Turn on card. */
