@@ -136,6 +136,7 @@ describe("a switch's card sets the switch through Settings' own request", () => 
     await askAndPress("panels-switch", { on: !start }, { kind: "panels" });
     expect(await enabled()).toBe(!start);
     await core.dispatch("inf:settings:panels:set", [start]);
+    await core.services.personal.refresh();
   });
 
   it("Allow a private site, which a tap only adds", async () => {
