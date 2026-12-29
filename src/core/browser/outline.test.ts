@@ -43,6 +43,8 @@ function tree(root: Spec): BrowserNode[] {
       ...(spec.target !== undefined ? { target: spec.target } : {}),
       ...(spec.onScreen !== undefined ? { onScreen: spec.onScreen } : {}),
       ...(spec.frameUrl !== undefined ? { frameUrl: spec.frameUrl } : {}),
+      ...(spec.owns !== undefined ? { owns: spec.owns } : {}),
+      ...(spec.pointed !== undefined ? { pointed: spec.pointed } : {}),
     };
     nodes.push(node);
     node.childIds = (spec.children ?? []).map(walk);
@@ -580,5 +582,35 @@ describe("the page outline", () => {
       { typedOnly: true },
     );
     expect(hidden).toEqual({ hidden: true });
+  });
+
+  it("reads a menu its button owns under the button, and refs a clickable list item", () => {
+    const nodes = tree({
+      role: "RootWebArea",
+      children: [
+        {
+          role: "button",
+          name: "Add account",
+          target: 10,
+          owns: [20],
+          children: [
+            {
+              role: "menu",
+              target: 20,
+              children: [
+                { role: "listitem", target: 21, pointed: true, children: [text("Snowflake")] },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    const lines = outlinePage(nodes, book()).text.split("\n");
+    const at = (needle: string) => lines.findIndex((line) => line.includes(needle));
+    expect(lines[at("Add account")]).not.toContain("Snowflake");
+    expect(at("Snowflake")).toBeGreaterThan(at("Add account"));
+    expect(lines.slice(at("Add account")).join("\n")).toMatch(
+      /listitem \[[\w:]+\]\n\s+text "Snowflake"/,
+    );
   });
 });

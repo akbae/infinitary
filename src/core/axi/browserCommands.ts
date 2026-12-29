@@ -352,7 +352,7 @@ export function browserCommands(
     ),
     click: command(
       "click @ref",
-      `Click a control by its ref. A click on a link waits for the page it opens. ${rules.payment}. ${rules.review}. ${rules.document}.`,
+      `Click a control by its ref, or the clickable text beside which a ref stands, such as a menu item or chip. A click on a link waits for the page it opens. ${rules.payment}. ${rules.review}. ${rules.document}.`,
       async (args, browser) => {
         if (args.positional.length !== 1)
           invalid("click needs one ref", usage("click", "click @ref"));

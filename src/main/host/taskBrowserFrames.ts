@@ -45,14 +45,23 @@ export type RawAxNode = {
   role?: RawAxValue;
   name?: RawAxValue;
   value?: RawAxValue;
-  properties?: { name: string; value?: RawAxValue }[];
+  properties?: {
+    name: string;
+    value?: RawAxValue & { relatedNodes?: { backendDOMNodeId?: number }[] };
+  }[];
   childIds?: string[];
   backendDOMNodeId?: number;
 };
 
 export function nodeOf(raw: RawAxNode): BrowserNode {
   const properties: Record<string, string | number | boolean> = {};
+  const owns: number[] = [];
   for (const property of raw.properties ?? []) {
+    if (property.name === "owns") {
+      for (const related of property.value?.relatedNodes ?? []) {
+        if (related.backendDOMNodeId !== undefined) owns.push(related.backendDOMNodeId);
+      }
+    }
     const value = property.value?.value;
     if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
       properties[property.name] = value;
@@ -68,6 +77,7 @@ export function nodeOf(raw: RawAxNode): BrowserNode {
     childIds: raw.childIds ?? [],
     ...(raw.backendDOMNodeId !== undefined ? { target: raw.backendDOMNodeId } : {}),
     properties,
+    ...(owns.length > 0 ? { owns } : {}),
   };
 }
 
@@ -264,7 +274,13 @@ export class PageFrames {
     nodes = await marked(nodes, sessionId);
     // Each element's number names its frame too, so a ref never reaches another frame's.
     nodes = nodes.map((node) =>
-      node.target === undefined ? node : { ...node, target: this.targetOf(node.target, sessionId) },
+      node.target === undefined
+        ? node
+        : {
+            ...node,
+            target: this.targetOf(node.target, sessionId),
+            ...(node.owns ? { owns: node.owns.map((id) => this.targetOf(id, sessionId)) } : {}),
+          },
     );
     // The frames from other sites attached through this session.
     for (const frame of [...this.bySession.values()].filter((f) => f.parent === sessionId)) {

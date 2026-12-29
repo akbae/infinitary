@@ -53,6 +53,8 @@ export type BrowserNode = {
    * document's address, which its line names the site of.
    */
   frameUrl?: string;
+  owns?: readonly number[];
+  pointed?: boolean;
 };
 
 /**
@@ -687,9 +689,23 @@ export function outlinePage(
   };
 
   // `check` is the human check a node sits in, whose controls only the captain uses.
-  const walk = (id: string, depth: number, shown?: boolean, check?: string): void => {
+  const lent = new Set<number>();
+  const lend = (press: number | undefined, name: string, check?: string): string => {
+    if (press === undefined || lent.has(press)) return "";
+    lent.add(press);
+    return ` [${refs.refFor(press, "text", name, check)}]`;
+  };
+  const walk = (
+    id: string,
+    depth: number,
+    shown?: boolean,
+    check?: string,
+    above?: number,
+  ): void => {
     const node = byId.get(id);
     if (!node || seen.has(node.id)) return;
+    const press =
+      node.pointed && node.target !== undefined && !CONTROLS.has(node.role) ? node.target : above;
     // An element the host could not place reads as where its parent is.
     const onScreen = node.onScreen ?? shown;
     if (SILENT.has(node.role)) {
@@ -717,7 +733,7 @@ export function outlinePage(
           const ref =
             cutShort(node.name) && node.target !== undefined
               ? ` [${refs.refFor(node.target, "text", text, check)}]`
-              : "";
+              : lend(press, text, check);
           const cut = cutShort(node.name) ? ` (${CUT_SHORT})` : "";
           emit(
             depth,
@@ -731,7 +747,7 @@ export function outlinePage(
       return;
     }
     if (node.ignored) {
-      for (const child of node.childIds) walk(child, depth, onScreen, check);
+      for (const child of node.childIds) walk(child, depth, onScreen, check, press);
       return;
     }
     if (LEAVES.has(node.role)) {
@@ -750,7 +766,12 @@ export function outlinePage(
       );
       if (node.role === "combobox" || node.role === "listbox") return;
       // A control's own text is its name; mark the rest read so it is not repeated.
-      for (const child of node.childIds) fold(child);
+      const owned = new Set(node.owns ?? []);
+      for (const child of node.childIds) {
+        const target = byId.get(child)?.target;
+        if (target !== undefined && owned.has(target)) walk(child, depth + 1, onScreen, check);
+        else fold(child);
+      }
       return;
     }
     if (node.role === "Iframe" || node.role === "IframePresentational") {
@@ -774,11 +795,17 @@ export function outlinePage(
     }
     const framed = FRAMES.has(node.role) || (NAMED_FRAMES.has(node.role) && node.name);
     if (framed) {
-      emit(depth, node.name ? `${node.role} ${quoted(node.name)}` : node.role, node.role, onScreen);
-      for (const child of node.childIds) walk(child, depth + 1, onScreen, check);
+      const own = node.pointed ? lend(press, node.name, check) : "";
+      emit(
+        depth,
+        `${node.name ? `${node.role} ${quoted(node.name)}` : node.role}${own}`,
+        node.role,
+        onScreen,
+      );
+      for (const child of node.childIds) walk(child, depth + 1, onScreen, check, press);
       return;
     }
-    for (const child of node.childIds) walk(child, depth, onScreen, check);
+    for (const child of node.childIds) walk(child, depth, onScreen, check, press);
   };
 
   for (const root of roots) walk(root.id, 0);

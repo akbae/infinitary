@@ -3,10 +3,12 @@ import { BROWSER_SCHEMES } from "@core/browser/destinations";
 import type { BrowserKey } from "@core/browser/keys";
 import {
   applyMarks,
+  applyPointer,
   applyScreen,
   fullPageClip,
   marksFromSnapshot,
   type PageSnapshot,
+  pointerFromSnapshot,
   screenFromSnapshot,
 } from "@core/browser/reading";
 import {
@@ -1279,10 +1281,13 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
         try {
           const snapshot = await sendTo<PageSnapshot>(
             "DOMSnapshot.captureSnapshot",
-            { computedStyles: [], includeDOMRects: false },
+            { computedStyles: ["cursor"], includeDOMRects: false },
             sessionId,
           );
-          const marked = applyMarks(nodes, marksFromSnapshot(snapshot));
+          const marked = applyPointer(
+            applyMarks(nodes, marksFromSnapshot(snapshot)),
+            pointerFromSnapshot(snapshot),
+          );
           return sessionId ? marked : applyScreen(marked, screenFromSnapshot(snapshot, state.size));
         } catch {
           return nodes;
