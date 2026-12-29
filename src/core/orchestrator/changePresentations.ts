@@ -64,6 +64,7 @@ import type { StagedChangePresentation } from "../pi/changePresentation";
 import {
   type DescriptionTemplateDefinition,
   descriptionTemplateFromSource,
+  refuseNoCheckedFacts,
 } from "../runbooks/descriptionTemplate";
 import { type StoryRequest, storyLedgers, storyNumberOf } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
@@ -211,6 +212,7 @@ export class ChangePresentations {
         async () => {
           if ((await this.options.head(taskId)) !== staged.head)
             throw new Error("The code changed. Prepare a story for the current committed version.");
+          refuseNoCheckedFacts(this.options.descriptionTemplate?.(taskId)?.check, staged);
           const branch = await this.options.branch?.(taskId);
           const destination = await storyDestination(target);
           const kept = this.options.tasks.delivery.changePresentation(taskId, branch);

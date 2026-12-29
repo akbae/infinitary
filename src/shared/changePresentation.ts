@@ -137,7 +137,7 @@ export const presentationValidationRowSchema = z.strictObject({
   evidence: words,
 });
 const validationRows = z.array(presentationValidationRowSchema);
-const checked = z.array(presentationCheckSchema).min(1).max(6);
+const checked = z.array(presentationCheckSchema).max(6);
 
 /** Commit text is separate from PR template text and can deliberately have an empty body. */
 const squashText = z.strictObject({
@@ -615,12 +615,6 @@ function storyTiers(
       code: "custom",
       path: [story.before.length !== 1 ? "before" : "after"],
       message: "Give one Before and one After account.",
-    });
-  if (!story.checked?.length)
-    ctx.addIssue({
-      code: "custom",
-      path: ["checked"],
-      message: "A new story needs checked facts.",
     });
   if (story.why.length > 2)
     ctx.addIssue({

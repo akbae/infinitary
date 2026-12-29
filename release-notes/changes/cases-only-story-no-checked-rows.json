@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cases-only-story-no-checked-rows",
+      "reason": "A story with no checked rows now publishes when its project text holds a block its project's description check declares with excludes; it changes only what a crew worker's story may hold, nothing a person sees."
+    }
+  ]
+}

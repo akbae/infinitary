@@ -90,3 +90,21 @@ export function readDescriptionTemplate(
   }
   return definition;
 }
+
+/** A story may hold no checked rows only under a block its description check declares with excludes. */
+export function refuseNoCheckedFacts(
+  check: DescriptionCheck | undefined,
+  story: { version: number; checked?: unknown[]; projectText: string },
+): void {
+  if (story.version !== 2 || story.checked?.length) return;
+  if (
+    check?.blocks?.some(
+      (block) => block.excludes?.length && story.projectText.includes(block.start),
+    )
+  )
+    return;
+  // i18n-exempt: served to the crewmate as a tool refusal
+  throw new Error(
+    "A new story needs checked facts, unless its projectText holds a block its project's description check declares with excludes.",
+  );
+}
