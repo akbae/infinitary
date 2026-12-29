@@ -15,6 +15,7 @@ const SITE = `<!doctype html><title>Browser actions</title>
 <label>Name <input id="name"></label><label>City <input id="city"></label>
 <button id="source">Drag item</button><button id="target">Drop here</button><p id="result">Not dropped</p>
 <div id="pad"></div><button id="bottom">End of page</button>
+<button id="owner" aria-owns="popup" onclick="popup.style.display='block'">Open popup</button><ul id="popup" style="display:none"><li style="cursor:pointer" onclick="result.textContent='Picked from popup'">Popup item</li></ul>
 <script>let down=false;source.onpointerdown=e=>{down=e.isTrusted};target.onpointerup=e=>{if(down&&e.isTrusted)result.textContent='Dropped with real input';down=false};if(location.search==='?native'){source.draggable=true;target.ondragover=e=>e.preventDefault();target.ondrop=e=>{e.preventDefault();if(e.isTrusted)result.textContent='Dropped with native drag'};}</script>`;
 
 // This journey exercises the real core delegate and Electron host inside the
@@ -120,6 +121,17 @@ test("guarded browser actions use real input and photograph one element", async 
     expect(top).toContain('button "Show menu"');
     expect(top).not.toContain('button "End of page"');
     await call("capture", { name: "top-after" });
+    await call("act", { action: "click", ref: ref("Open popup") });
+    outline = (await call("inspect")).text;
+    const lines = outline.split("\n");
+    const owner = lines.findIndex((line) => line.includes('button "Open popup"'));
+    expect(lines[owner]).not.toContain("Popup item");
+    const item = lines.findIndex((line) => line.includes('text "Popup item"'));
+    expect(item).toBeGreaterThan(owner);
+    const itemRef = lines[item - 1]?.match(/\[(g\d+:e\d+)\]/)?.[1];
+    if (!itemRef) throw new Error(`No ref for the popup item: ${outline}`);
+    await call("act", { action: "click", ref: itemRef });
+    expect(await pageSays(launched.app, url, "result")).toBe("Picked from popup");
     outline = (await call("navigate", { url: `${url}?native` })).text;
     await call("act", { action: "drag", ref: ref("Drag item"), to: ref("Drop here") });
     expect(await pageSays(launched.app, url, "result")).toBe("Dropped with native drag");

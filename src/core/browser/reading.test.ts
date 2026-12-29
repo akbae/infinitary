@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { BrowserNode } from "./outline";
 import {
   applyMarks,
+  applyPointer,
   applyScreen,
   fullPageClip,
   isPageNoise,
   marksFromSnapshot,
+  pointerFromSnapshot,
   screenFromSnapshot,
 } from "./reading";
 
@@ -184,5 +186,31 @@ describe("which elements the window shows", () => {
     );
     expect(shown?.box).toEqual({ x: 8, y: 200, width: 600, height: 40 });
     expect(above?.box).toBeUndefined();
+  });
+});
+
+describe("clickable text", () => {
+  it("marks the outermost element whose cursor is a pointer", () => {
+    const snapshot = {
+      strings: ["div", "default", "pointer"],
+      documents: [
+        {
+          nodes: { backendNodeId: [1, 2, 3], parentIndex: [-1, 0, 1] },
+          layout: { nodeIndex: [0, 1, 2], styles: [[1], [2], [2]] },
+        },
+      ],
+    };
+    const pointed = pointerFromSnapshot(snapshot);
+    expect([...pointed]).toEqual([2]);
+    const nodes: BrowserNode[] = [2, 3].map((target) => ({
+      id: String(target),
+      role: "listitem",
+      name: "",
+      ignored: false,
+      childIds: [],
+      target,
+      properties: {},
+    }));
+    expect(applyPointer(nodes, pointed).map((node) => node.pointed)).toEqual([true, undefined]);
   });
 });

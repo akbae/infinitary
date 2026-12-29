@@ -331,6 +331,15 @@ Neither the host event seam nor the list carries request or response bodies, hea
 These observations do not retry a request or change the connection guard, final-submission rule, hidden-input rule or captain-control refusal.
 The command still exposes no page script execution.
 
+## Popups and clickable text
+
+A control that owns an element through `aria-owns`, as a Vuetify menu button does, shows that element on the lines beneath it, one indent deeper.
+The control's own name is its own content only.
+The host adds `cursor` to the computed styles of the page snapshot it takes on each read and marks the outermost element whose cursor is a pointer.
+Inside such an element that has no control role (a list item, a chip, a navigation expander), the first line that is not a control carries a ref to the element.
+Controls inside keep their own refs.
+`click`, `hover` and `scroll` accept that ref.
+
 ## Input actions
 
 `hover` moves the pointer onto the element a ref names, without clicking.

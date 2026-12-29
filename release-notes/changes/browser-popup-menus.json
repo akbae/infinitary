@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "browser-popup-menus",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A task's browser reads popup menus and clickable text",
+      "body": "A worker using a web page can now see the menu a button opens and click its items, and click chips and list items that have no button role.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "No screen changes: a task's browser outline gains menu items and clickable text.",
+      "noDocsSite": "The crew's browser page covers the outline; this adds refs to more of what a page shows."
+    }
+  ],
+  "exclusions": []
+}

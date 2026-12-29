@@ -46,7 +46,7 @@ export type PageSnapshot = {
       parentIndex?: number[];
     };
     /** The laid-out nodes: each one's index in `nodes`, and its box on the page. */
-    layout?: { nodeIndex?: number[]; bounds?: number[][] };
+    layout?: { nodeIndex?: number[]; bounds?: number[][]; styles?: number[][] };
     /** How far the document is scrolled, in the page's own pixels. */
     scrollOffsetX?: number;
     scrollOffsetY?: number;
@@ -111,6 +111,41 @@ export function applyScreen(nodes: readonly BrowserNode[], screen: PageScreen): 
     const box = screen.boxes?.get(node.target);
     return { ...node, onScreen: screen.onScreen.has(node.target), ...(box ? { box } : {}) };
   });
+}
+
+/**
+ * The outermost elements whose cursor is a pointer (their parent's is not),
+ * from a snapshot read with `computedStyles: ["cursor"]`: what a page shows
+ * as clickable, such as a chip or a list item with no control role.
+ */
+export function pointerFromSnapshot(snapshot: PageSnapshot): Set<number> {
+  const pointed = new Set<number>();
+  const strings = snapshot.strings ?? [];
+  for (const document of snapshot.documents ?? []) {
+    const ids = document.nodes?.backendNodeId ?? [];
+    const parents = document.nodes?.parentIndex ?? [];
+    const indexes = document.layout?.nodeIndex ?? [];
+    const styles = document.layout?.styles ?? [];
+    const over = new Set<number>();
+    for (let at = 0; at < indexes.length; at += 1) {
+      if (textAt(strings, styles[at]?.[0]) === "pointer") over.add(indexes[at] ?? -1);
+    }
+    for (const index of over) {
+      const id = ids[index];
+      if (id !== undefined && !over.has(parents[index] ?? -1)) pointed.add(id);
+    }
+  }
+  return pointed;
+}
+
+export function applyPointer(
+  nodes: readonly BrowserNode[],
+  pointed: ReadonlySet<number>,
+): BrowserNode[] {
+  if (pointed.size === 0) return [...nodes];
+  return nodes.map((node) =>
+    node.target !== undefined && pointed.has(node.target) ? { ...node, pointed: true } : node,
+  );
 }
 
 function textAt(strings: string[], index: number | undefined): string {
