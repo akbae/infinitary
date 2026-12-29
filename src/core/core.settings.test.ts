@@ -453,6 +453,8 @@ describe("the core, driven with no Electron in the process", () => {
       "account-disconnect",
       "custom-connection-file",
       "projects-folder",
+      "update-install",
+      "update-by-itself",
       "panel-retry",
       "private-site-remove",
       "secret-end-read",
