@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "runbook-words-match-shortened-english",
+      "reason": "Internal: runbook manifest descriptions and one test expectation now match the shortened English already shown; nothing a person sees changes."
+    }
+  ]
+}
