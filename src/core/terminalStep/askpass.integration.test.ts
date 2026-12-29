@@ -2,10 +2,13 @@ import { execFile } from "node:child_process";
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { TerminalStepRun } from "@shared/terminalStep";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { AskpassSession } from "./askpass";
 import { runUnattended } from "./opener";
+
+// Five times the slowest fastest run (3.6 s: a Stop that waits out its 3 s window), rounded up (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 20_000 });
 
 // The captain's "let me run terminal commands from mobile": a sudo in a step with no terminal asks
 // the app's helper (docs/secrets.md, "The administrator password for a step run from a phone").

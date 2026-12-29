@@ -3,6 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { runUnattended, stopUnattended } from "./opener";
 
+// Five times the slowest fastest run (3.6 s: a Stop that waits out its 3 s window), rounded up (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 20_000 });
+
 // The captain's "let me run terminal commands from mobile" (docs/required-actions.md, "Run it on a
 // computer"): the shipped wrapper runs with no terminal, its Return fed on standard input.
 
