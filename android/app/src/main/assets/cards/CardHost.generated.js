@@ -80544,11 +80544,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的分支上有另一個提交，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ƀŕáñçĥ ĥáš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ţáķé ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ƀŕáñçĥ ĥáš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ. Ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its branch has another commit, so it could not take the builder's newer version - your brain is told‬`;
+        return `‮its branch has another commit, so it could not move to the builder's newer version. Your brain is told‬`;
     }
-    return `its branch has another commit, so it could not take the builder's newer version - your brain is told`;
+    return `its branch has another commit, so it could not move to the builder's newer version. Your brain is told`;
   }
   function feedReviewCopyHasCommits() {
     switch (currentLanguage()) {
@@ -80577,11 +80577,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `它的工作副本裡有自己的提交，所以無法切換到建置者的新版本，已告知你的大副`;
       case "en-XA":
-        return `[îţš ŵöŕķîñĝ çöþý ĥáš îţš öŵñ çöɱɱîţš, šö îţ çöûļð ñöţ ţáķé ţĥé ƀûîļðéŕ'š ṽéŕšîöñ. Ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš îţš öŵñ çöɱɱîţš, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ. Ýöûŕ ƀŕáîñ îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮its working copy has its own commits, so it could not take the builder's version. Your brain is told‬`;
+        return `‮its working copy has its own commits, so it could not move to the builder's newer version. Your brain is told‬`;
     }
-    return `its working copy has its own commits, so it could not take the builder's version. Your brain is told`;
+    return `its working copy has its own commits, so it could not move to the builder's newer version. Your brain is told`;
   }
   function feedReviewCopyHasEdits() {
     switch (currentLanguage()) {
@@ -98799,11 +98799,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `${model} 是這個等級上另一家供應商的模型，額度已用完，會使用點數，所以審查留在建置者的供應商。`;
       case "en-XA":
-        return `[${model} ĥáð ûšéð ûþ îţš áļļöŵáñçé áñð ŵöûļð ĥáṽé šþéñţ çŕéðîţš, šö ţĥé ŕéṽîéŵ šţáýéð öñ ţĥé ƀûîļðéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model}, ţĥé öţĥéŕ þŕöṽîðéŕ'š ɱöðéļ, ĥáð ûšéð ûþ îţš áļļöŵáñçé áñð ŵöûļð ĥáṽé šþéñţ çŕéðîţš. Ţĥé ŕéṽîéŵ šţáýéð ŵîţĥ ţĥé ƀûîļðéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ had used up its allowance and would have spent credits, so the review stayed on the builder's provider.‬`;
+        return `${model}‮, the other provider's model, had used up its allowance and would have spent credits. The review stayed with the builder's provider.‬`;
     }
-    return `${model} had used up its allowance and would have spent credits, so the review stayed on the builder's provider.`;
+    return `${model}, the other provider's model, had used up its allowance and would have spent credits. The review stayed with the builder's provider.`;
   }
   function modelReasonReviewKept(input2) {
     const task = input2.task;
