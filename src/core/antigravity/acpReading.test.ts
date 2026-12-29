@@ -73,7 +73,7 @@ describe("the model a session runs on", () => {
       name: gemini.id,
     });
     expect(chooseAntigravityModel({ current: orch.id, offered: [] }, undefined)).toBe(
-      `${orch.id} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`,
+      `Infinitary does not run ${orch.id}: Antigravity's own settings choose its thinking levels, and Infinitary cannot show them.`,
     );
   });
 
@@ -121,7 +121,7 @@ describe("the model a session runs on", () => {
   it("refuses a wanted Orchestrator with Orchestrator words and moves off an Orchestrator default", () => {
     const neon = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
     const refused = (name: string) =>
-      `${name} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`;
+      `Infinitary does not run ${name}: Antigravity's own settings choose its thinking levels, and Infinitary cannot show them.`;
     expect(chooseAntigravityModel({ current: orch.id, offered: recordedOffer }, orch.id)).toBe(
       refused("Orchestrator (Neon)"),
     );

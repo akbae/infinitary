@@ -2450,8 +2450,8 @@
     <string name="feedResetRemovalRemoved">%1$s was out of reach when Infinitary was reset. It is back, and what Infinitary set up there is removed.</string>
     <string name="feedResetRemovalStayed">%1$s stayed out of reach for 30 days after Infinitary was reset. What Infinitary set up there stays until you delete it there.</string>
     <string name="feedReviewBlocked">The review could not finish</string>
-    <string name="feedReviewBranchHasCommit">its branch has another commit, so it could not take the builder\'s newer version - your brain is told</string>
-    <string name="feedReviewCopyHasCommits">its working copy has its own commits, so it could not take the builder\'s version. Your brain is told</string>
+    <string name="feedReviewBranchHasCommit">its branch has another commit, so it could not move to the builder\'s newer version. Your brain is told</string>
+    <string name="feedReviewCopyHasCommits">its working copy has its own commits, so it could not move to the builder\'s newer version. Your brain is told</string>
     <string name="feedReviewCopyHasEdits">its working copy has uncommitted edits, so it could not move to the builder\'s newer version. Your brain is told</string>
     <string name="feedReviewFindings">The review found things to fix</string>
     <string name="feedReviewPassed">Passed its review</string>
@@ -3280,7 +3280,7 @@
     <string name="mergesOnItsOwn">Merges on its own</string>
     <string name="modelChoiceReviewAway">The review went to a provider other than the builder\'s, passing over %1$s, which had more allowance to spare.</string>
     <string name="modelChoiceReviewKept">%2$s, the other provider\'s model, had %1$s%% or less left. The review stayed with the builder\'s provider.</string>
-    <string name="modelChoiceReviewKeptCredits">%1$s had used up its allowance and would have spent credits, so the review stayed on the builder\'s provider.</string>
+    <string name="modelChoiceReviewKeptCredits">%1$s, the other provider\'s model, had used up its allowance and would have spent credits. The review stayed with the builder\'s provider.</string>
     <string name="modelReasonReviewKept">Reviewing %1$s on the builder\'s provider</string>
     <string name="modelReasonReviewKeptUnnamed">Reviewing on the builder\'s provider</string>
     <string name="modelWhyKindBuild">Build</string>
