@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "shortened-review-messages-keep-facts",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Two shortened review messages keep their facts",
+      "body": "When a review stays on its builder's provider because another model would have spent credits, the reason again says that model is the other provider's. A failed review whose working copy holds its own commits again says it could not move to the builder's newer version.",
+      "noPicture": "Only the words of existing lines change.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

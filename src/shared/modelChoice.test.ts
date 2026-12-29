@@ -35,7 +35,7 @@ describe("modelChoiceLine - a review's provider (INF-9161)", () => {
       ],
     };
     expect(modelChoiceLine(choice, name)).toBe(
-      "GPT-6.1 Sol, the other provider's model at this level, had 10% or less left, so the review stayed on the builder's provider.",
+      "GPT-6.1 Sol, the other provider's model, had 10% or less left. The review stayed with the builder's provider.",
     );
   });
 
@@ -50,7 +50,7 @@ describe("modelChoiceLine - a review's provider (INF-9161)", () => {
       ],
     };
     expect(modelChoiceLine(choice, name)).toBe(
-      "GPT-6.1 Sol, the other provider's model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder's provider.",
+      "GPT-6.1 Sol, the other provider's model, had used up its allowance and would have spent credits. The review stayed with the builder's provider.",
     );
   });
 
