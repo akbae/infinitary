@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "claude-sign-in-refusal-names-the-dock",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "The unread Claude sign-in message names the Dock again",
+      "body": "On a Mac, when Infinitary cannot read the Claude sign-in and starts no new one, the message again says to reopen Infinitary from the Dock. A Mac opened another way can be refused its saved sign-in.",
+      "noPicture": "Only the words of an existing message change.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -25,7 +25,7 @@
   },
   "accountsClaudeLoginUnreadable": {
     "was": "Infinitary couldn't read the Claude login on {here}, so it didn't start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock.",
-    "now": "Infinitary could not read the Claude sign-in on {here}, so it started no new one. Try again, or reopen Infinitary."
+    "now": "Infinitary could not read the Claude sign-in on {here}, so it started no new one. Try again, or reopen Infinitary from the Dock."
   },
   "accountsCustomApiCapabilityHint": {
     "was": "Save checks the chosen profile and cache setting. Checks may incur charges; they do not prove reasoning or a cache hit. Your server may cache automatically, even with None. Model's own sends no reasoning setting, so the reasoning level you pick does not reach the model; some models still think at their own default.",
