@@ -40,7 +40,7 @@ export function completionAllowed(
   action: CaptainAction,
   generation: number,
   mode: "confirmed" | "checked" | "ran",
-  ran: { runId: string; computer: string } | undefined,
+  ran: { runId: string; computer: string; unattended?: boolean } | undefined,
 ): boolean {
   const kinds = action.requirements.map((requirement) => requirement.action);
   if (mode === "ran")

@@ -1,8 +1,13 @@
 import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
-import { TERMINAL_STEP_OP } from "@shared/terminalStep";
+import { TERMINAL_RUN_HERE_OP, TERMINAL_STEP_OP, TERMINAL_STOP_OP } from "@shared/terminalStep";
 import { describe, expect, it } from "vitest";
 import { type TerminalStepReads, terminalStepFor } from "../connection/terminalStepCompatibility";
-import { REQUIRED_ACTION_TERMINAL, requiredActionCard } from "./requiredActionCard";
+import {
+  REQUIRED_ACTION_RUN_HERE,
+  REQUIRED_ACTION_STOP,
+  REQUIRED_ACTION_TERMINAL,
+  requiredActionCard,
+} from "./requiredActionCard";
 
 // The #399 plan (docs/required-actions.md, "A step that runs in your
 // terminal"): a step's card draws its command whole in mono with Copy, the
@@ -93,8 +98,53 @@ describe("a terminal step's card", () => {
       "defer",
       "failed",
       "confirm",
+      `${REQUIRED_ACTION_RUN_HERE}3-0-this-mac`,
+      `${REQUIRED_ACTION_RUN_HERE}3-0-dev-1`,
       REQUIRED_ACTION_TERMINAL,
     ]);
+  });
+
+  it("offers Run it on each named computer, never as the default a swipe presses", () => {
+    const { actions, body } = card({ kind: "terminal" });
+    const here = actions.filter((action) => action.id.startsWith(REQUIRED_ACTION_RUN_HERE));
+    expect(here.map((action) => [action.label, action.default, action.variant])).toEqual([
+      ["Run it on Studio", undefined, "secondary"],
+      ["Run it on Build box", undefined, "secondary"],
+    ]);
+    expect(here[1]?.effect).toEqual({
+      kind: "host",
+      op: TERMINAL_RUN_HERE_OP,
+      arg: JSON.stringify({
+        task: "task-1",
+        generation: 3,
+        on: ["this-mac", "dev-1"],
+        computer: "dev-1",
+        offer: 0,
+      }),
+    });
+    expect(body).toContain("terminal input ends at once");
+  });
+
+  it("draws Stop, and no Run it on, while a run with no terminal is out", () => {
+    const out = requiredActionCard(
+      "task-1",
+      {
+        ...step({ kind: "terminal" }),
+        opened: { runId: "run-1", computer: "this-mac", unattended: true },
+      },
+      10,
+    );
+    expect(out.actions.map((entry) => entry.id)).toEqual([
+      "defer",
+      "failed",
+      "confirm",
+      `${REQUIRED_ACTION_STOP}run-1`,
+      REQUIRED_ACTION_TERMINAL,
+    ]);
+    expect(out.actions.find((entry) => entry.id === "stop-run-run-1")?.effect).toMatchObject({
+      op: TERMINAL_STOP_OP,
+      arg: expect.stringContaining('"runId":"run-1"'),
+    });
   });
 
   it("gives a step the captain confirms by hand the same one button, I ran it myself, as its default", () => {
@@ -102,6 +152,8 @@ describe("a terminal step's card", () => {
     expect(actions.map((action) => [action.label, action.default === true])).toEqual([
       ["Not now", false],
       ["It failed", false],
+      ["Run it on Studio", false],
+      ["Run it on Build box", false],
       ["Run in Terminal", false],
       ["I ran it myself", true],
     ]);
@@ -115,12 +167,29 @@ describe("a terminal step's card as each window and phone reads it", () => {
   const WHERE: [string, TerminalStepReads, string[]][] = [
     [
       "Infinitary's window on a named computer",
-      { reads: true, here: ["this-mac"] },
+      { reads: true, here: ["this-mac"], runs: true },
       ["confirm", REQUIRED_ACTION_TERMINAL],
     ],
-    ["a window on another computer", { reads: true, here: ["dev-9"] }, ["confirm"]],
-    ["a phone", { reads: true, here: [] }, ["confirm"]],
-    ["a window from before terminal steps", { reads: false, here: ["this-mac"] }, ["confirm"]],
+    [
+      "a window on another computer",
+      { reads: true, here: ["dev-9"], runs: true },
+      ["confirm", "run-it-on-3-0-this-mac", "run-it-on-3-0-dev-1"],
+    ],
+    [
+      "a phone",
+      { reads: false, here: [], runs: true },
+      ["confirm", "run-it-on-3-0-this-mac", "run-it-on-3-0-dev-1"],
+    ],
+    [
+      "a window from before Run it on a computer",
+      { reads: true, here: ["dev-9"], runs: false },
+      ["confirm"],
+    ],
+    [
+      "a window from before terminal steps",
+      { reads: false, here: ["this-mac"], runs: false },
+      ["confirm"],
+    ],
   ];
 
   it.each(WHERE)("%s offers I ran it myself", (_where, reads, completing) => {

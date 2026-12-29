@@ -1585,6 +1585,8 @@ export type ActionActor =
        * the change on that press (docs/ui-plugins.md, "Changing settings").
        */
       panel?: string;
+      /** The app's own window on this computer asked, as its local door proved, not another program of the account. */
+      homeWindow?: boolean;
       /** The paired view (a phone, or a Mac that controls this one) that asked, by its device id. */
       view?: string;
       /** The contract version that paired view's hello spoke, as its connection heard it. */

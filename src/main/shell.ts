@@ -478,7 +478,7 @@ export class Shell {
     if (mode.kind === "home")
       return mode.window
         ? mode.window.dispatch(channel, rawArgs, viewer)
-        : mode.core.dispatch(channel, rawArgs, { kind: "captain" }, viewer);
+        : mode.core.dispatch(channel, rawArgs, { kind: "captain", homeWindow: true }, viewer);
     if (mode.kind === "beside") return mode.beside.dispatch(channel, rawArgs, viewer);
     return mode.view.dispatch(channel, rawArgs, viewer);
   }

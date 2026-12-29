@@ -31,6 +31,17 @@ export function asAView<T>(
   );
 }
 
+const homeWindow = new AsyncLocalStorage<true>();
+
+/** Runs a request the app's own window made: in this process, or from a door caller no worker started. */
+export function asHomeWindow<T>(work: () => T): T {
+  return homeWindow.run(true, work);
+}
+
+export function askedFromHomeWindow(): boolean {
+  return homeWindow.getStore() === true;
+}
+
 export function askedFromAView(): boolean {
   return asking.getStore() !== undefined;
 }

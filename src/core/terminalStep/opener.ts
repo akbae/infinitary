@@ -1,13 +1,15 @@
-import { spawn } from "node:child_process";
+import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
-import { personEnv } from "../hostEnv";
+import { hostEnv, personEnv } from "../hostEnv";
+import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
+import { endWindowsTreeAndWait } from "../tasks/windowsTree";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */
@@ -115,6 +117,8 @@ export type OpenerOptions = {
   /** How long a run may wait for the person before its outcome is unknown. */
   waitMs?: number;
   signal?: AbortSignal;
+  /** Whether the program that runs the wrapper has ended, for one with no terminal. */
+  exited?: () => boolean;
 };
 
 const DAY_MS = 86_400_000;
@@ -138,18 +142,7 @@ export async function runInTerminal(
   const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
   try {
     await chmod(dir, 0o700);
-    const windows = options.platform === "win32";
-    const file = join(dir, windows ? "step.ps1" : "step.command");
-    const input = {
-      dir,
-      command: run.command,
-      ...(run.folder ? { folder: run.folder } : {}),
-      ...(run.version ? { version: run.version } : {}),
-      words: wrapperWords(run),
-    };
-    await writeFile(file, windows ? powershellWrapper(input) : posixWrapper(input), {
-      mode: 0o700,
-    });
+    const file = await writeWrapper(dir, run, options.platform);
     const open = options.standIn
       ? { program: options.standIn, args: [file] }
       : openCommand(file, options.platform, env, onPath(env));
@@ -159,6 +152,183 @@ export async function runInTerminal(
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
+}
+
+async function writeWrapper(
+  dir: string,
+  run: TerminalStepRun,
+  platform: NodeJS.Platform,
+): Promise<string> {
+  const windows = platform === "win32";
+  const file = join(dir, windows ? "step.ps1" : "step.command");
+  const input = {
+    dir,
+    command: run.command,
+    ...(run.folder ? { folder: run.folder } : {}),
+    ...(run.version ? { version: run.version } : {}),
+    words: wrapperWords(run),
+  };
+  await writeFile(file, windows ? powershellWrapper(input) : posixWrapper(input), { mode: 0o700 });
+  return file;
+}
+
+/** A run with no terminal this computer holds: its abort, and its end once the group is gone. */
+const unattended = new Map<string, { abort: AbortController; done: Promise<boolean> }>();
+
+const RUN_FOLDER = "infinitary-step-";
+
+/**
+ * Runs one step with no terminal, at the captain's press from a view that is
+ * not in front of this computer (docs/required-actions.md, "Run it on a
+ * computer"): the same wrapper, folder and version checks and result files
+ * as `runInTerminal`, started as a program of its own in the person's
+ * environment with the Return fed on its standard input. Its input ends
+ * after that line and no terminal is there, so a terminal read gets the end
+ * of input and the run cannot answer a prompt.
+ */
+export async function runUnattended(
+  run: TerminalStepRun,
+  options: Pick<OpenerOptions, "platform" | "pollMs" | "waitMs">,
+): Promise<TerminalStepResult> {
+  const windows = options.platform === "win32";
+  const env = windows ? withoutModulePath(personEnv()) : personEnv();
+  const stop = new AbortController();
+  let ended = true;
+  let finish: (ended: boolean) => void = () => {};
+  const done = new Promise<boolean>((resolve) => {
+    finish = resolve;
+  });
+  // Registered before any setup, so a Stop that comes first still ends the run.
+  unattended.set(run.runId, { abort: stop, done });
+  let child: ChildProcess | undefined;
+  let exited = false;
+  let dir: string | undefined;
+  try {
+    dir = await mkdtemp(join(tmpdir(), RUN_FOLDER));
+    await chmod(dir, 0o700);
+    // Names the run to a Stop that finds no registry entry, after the app restarted.
+    await writeFile(join(dir, "run"), run.runId);
+    const file = await writeWrapper(dir, run, options.platform);
+    if (stop.signal.aborted) return { status: "unknown" };
+    child = windows
+      ? spawn(
+          onPath(env)("powershell.exe") ?? "powershell.exe",
+          ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file], // i18n-exempt: PowerShell arguments, not words
+          { env, stdio: ["pipe", "ignore", "ignore"], windowsHide: true },
+        )
+      : spawn("/bin/sh", [file], {
+          env,
+          stdio: ["pipe", "ignore", "ignore"],
+          // Its own process group, so Stop ends the command with the wrapper.
+          detached: true,
+        });
+    const started = child;
+    started.stdin?.on("error", () => undefined);
+    started.stdin?.end("\n");
+    started.once("error", () => stop.abort());
+    // A wrapper that ends before it writes its pid would otherwise look active until the deadline.
+    started.once("exit", () => {
+      exited = true;
+    });
+    const result = await waitForResult(dir, {
+      ...options,
+      signal: stop.signal,
+      exited: () => exited,
+    });
+    // The wait ran out on a wrapper still alive: its folder stays so a later Stop finds and ends it.
+    if (result.status === "unknown" && !exited && !stop.signal.aborted) ended = false;
+    return result;
+  } finally {
+    // Only a stop ends the group: a command that left something running on purpose keeps it.
+    if (child?.pid && stop.signal.aborted) ended = await endGroup(child.pid, windows);
+    // A folder whose group may still run stays, so a later Stop finds it.
+    if (dir && ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    unattended.delete(run.runId);
+    finish(ended);
+  }
+}
+
+/**
+ * Ends the wrapper's process group and waits until it is gone, so that nothing
+ * the command started outlives the run and its folder; a group that ignores
+ * the first signal gets the second after a second. False when it still runs.
+ */
+async function endGroup(pid: number, windows: boolean): Promise<boolean> {
+  const target = windows ? pid : -pid;
+  const alive = () => {
+    try {
+      process.kill(target, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  // Windows has no group to signal: taskkill ends the tree from the wrapper's pid down and says if it did.
+  if (windows) {
+    const gone = await endWindowsTreeAndWait(pid);
+    return gone && !alive();
+  }
+  for (let waited = 0; alive() && waited <= 3_000; waited += 20) {
+    if (waited === 0) process.kill(target, "SIGTERM");
+    else if (waited === 1_000) process.kill(target, "SIGKILL");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  return !alive();
+}
+
+/**
+ * What runs at `pid` now: the wrapper that started from `dir`, another program (a number a restart
+ * left behind), or unknown when the lookup could not run, so Stop never reads a failed lookup as an ended run.
+ */
+function wrapperAt(
+  pid: number,
+  dir: string,
+  windows: boolean,
+): Promise<"wrapper" | "other" | "unknown"> {
+  // i18n-exempt: PowerShell arguments, not words
+  const query = `(Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}').CommandLine`;
+  const [program, args] = windows
+    ? ["powershell.exe", ["-NoProfile", "-Command", query]]
+    : ["ps", ["-p", String(pid), "-o", "command="]];
+  return new Promise((resolve) => {
+    execFile(
+      program as string,
+      args as string[],
+      { env: hostEnv(), timeout: 10_000, windowsHide: true },
+      (error, out) => {
+        if (out.includes(dir)) return resolve("wrapper");
+        // ps exits 1 for no such process; PowerShell exits 0 with no output.
+        const ran = error ? (error as { code?: unknown }).code === 1 && !out.trim() : true;
+        resolve(ran ? "other" : "unknown");
+      },
+    );
+  });
+}
+
+/**
+ * Ends a run with no terminal this computer holds, and says whether no live
+ * run remains: true once its group is gone, or when no folder of this run is
+ * left (it ended, or never started); false when the group could not be ended.
+ */
+export async function stopUnattended(runId: string): Promise<boolean> {
+  const live = unattended.get(runId);
+  if (live) {
+    live.abort.abort();
+    return live.done;
+  }
+  const root = tmpdir();
+  for (const name of await readdir(root).catch(() => [] as string[])) {
+    if (!name.startsWith(RUN_FOLDER)) continue;
+    const dir = join(root, name);
+    if ((await readFile(join(dir, "run"), "utf8").catch(() => undefined)) !== runId) continue;
+    const pid = Number((await readFile(join(dir, "pid"), "utf8").catch(() => "")).trim());
+    const windows = hostPlatform() === "win32";
+    const at = Number.isInteger(pid) && pid > 0 ? await wrapperAt(pid, dir, windows) : "other";
+    const ended = at === "other" || (at === "wrapper" && (await endGroup(pid, windows)));
+    if (ended) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    return ended;
+  }
+  return true;
 }
 
 /**
@@ -196,7 +366,7 @@ async function waitForResult(dir: string, options: OpenerOptions): Promise<Termi
   while (Date.now() < deadline && !options.signal?.aborted) {
     const result = await readResult(dir);
     if (result) return result;
-    if (await ended(dir)) {
+    if ((await ended(dir)) || options.exited?.()) {
       // The wrapper may have written its word just before it ended.
       const late = await readResult(dir);
       if (late) return late;

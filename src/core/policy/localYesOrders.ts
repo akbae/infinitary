@@ -1,5 +1,6 @@
 import { FILE_ORDER_CHANNELS } from "@shared/files";
 import type { LocalYesKind, LocalYesVersions } from "@shared/localYes";
+import { TERMINAL_STEP_ORDER } from "@shared/terminalStep";
 import {
   WORK_DOWNLOAD_ORDER,
   WORK_PACKAGE_ORDER,
@@ -31,7 +32,14 @@ export const LOCAL_YES_ORDERS: Readonly<Record<string, LocalYesKind>> = {
   [WORK_PACKAGE_ORDER]: "update",
 };
 
-export function localYesKindOf(channel: string): LocalYesKind | null {
+/** A step run with no terminal drives the computer with nobody there, so it asks as a session does; opening a terminal and Stop need no yes. */
+export function localYesKindOf(channel: string, args?: unknown): LocalYesKind | null {
+  if (channel === TERMINAL_STEP_ORDER) {
+    const run: unknown = Array.isArray(args) ? args[0] : undefined;
+    const unattended =
+      typeof run === "object" && run !== null && "unattended" in run && run.unattended === true;
+    return unattended ? "session" : null;
+  }
   return Object.hasOwn(LOCAL_YES_ORDERS, channel) ? (LOCAL_YES_ORDERS[channel] ?? null) : null;
 }
 
@@ -45,8 +53,9 @@ export function gateHomeOrder(
   yes: LocalYes,
   channel: string,
   home: { deviceId: string; name: string; versions: LocalYesVersions },
+  args?: unknown,
 ): void {
-  const kind = localYesKindOf(channel);
+  const kind = localYesKindOf(channel, args);
   if (!kind) return;
   const verdict = yes.gate({
     deviceId: home.deviceId,

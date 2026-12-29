@@ -88,7 +88,7 @@ describe("the app as a view of another Mac", () => {
     ).toEqual([
       "inf:settings:appearance:set",
       [{ ...DEFAULT_SHELL_PREFERENCES.appearance, size: 110 }],
-      { kind: "captain" },
+      { kind: "captain", homeWindow: true },
       undefined,
     ]);
 

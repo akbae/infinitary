@@ -151,7 +151,7 @@ A required action may carry `terminal` (`requiredActionTerminalSchema`, `src/sha
 
 - `command`: the exact text to run, newlines and tabs allowed.
 - `on`: the ids of the computers where it may open: `this-mac` for the first mate's own computer and a paired computer that runs work by its device id.
-  A phone is never one.
+  A phone is never one: it has no terminal, so it presses Run it on a computer instead.
 - `folder`: optional, an absolute folder it runs in.
 - `version`: optional, the full commit the folder must be at; it needs `folder`.
 
@@ -172,9 +172,10 @@ Run in Terminal shows only in a window in front of a computer the step names (`t
 | Where the captain is | What the card offers | Why |
 | --- | --- | --- |
 | Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
-| A window on another computer | The command, Copy, I ran it myself, and the computers where Run in Terminal opens it | A terminal opened elsewhere would wait where nobody sees it. |
-| A phone | The command, Copy, I ran it myself, and where to press | A phone runs no terminal step. |
+| A window on another computer | The command, Copy, I ran it myself, the computers where Run in Terminal opens it, and Run it on each | A terminal opened elsewhere would wait where nobody sees it. |
+| A phone | The command, Copy, I ran it myself, where to press, and Run it on each named computer | A phone has no terminal of its own; Run it on a computer runs the step with no terminal ("Run it on a computer"). |
 | A window from an Infinitary before this change | The command, Copy and I ran it myself, with no Run in Terminal | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
+| A window that lists terminal steps but not Run it on a computer | The same as a window on another computer, without Run it on | It cannot read the run's `unattended` mark (`src/shared/contract-changes/terminal-step-here.md`). |
 | A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
 
 The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.
@@ -205,6 +206,35 @@ When that run ends, a command that ran, or one the captain or its folder stopped
 A terminal that never opened, a result that never came back and a run a restart lost add nothing, since their lines tell the captain what to do next.
 After a run that failed, I ran it myself on the card offered again finishes the step the same way.
 A wait the first mate puts on the step while its run is out, such as work it needs, a tag or an outside event, keeps the run on the step, and when the run ends with the wait still holding, the step waits as blocked and its card comes back once the wait clears (`TaskDeliveries.dropTerminalRun`).
+
+### Run it on a computer
+
+A phone, or a window on a computer the step does not name, has no terminal of the step's own, so it draws Run it on <computer name> for each computer in `terminal.on`, in place of Run in Terminal and only where Run in Terminal is not drawn (`terminalStepFor`).
+A phone gets it with no phone code: the released app draws any ordinary host action and sends it through `inf:cards:act`.
+It is never the card's default, so no swipe on a phone presses it.
+A window from before `terminal-step-here.md` gets neither Run it on nor Stop.
+
+The press runs the step on that computer through the same function Run in Terminal uses (`TerminalSteps.startHere`), with these differences:
+
+- The home accepts it only from its own window or a paired view, never the command line or a program a worker started (`TerminalSteps.checkHere`).
+  The window is told by who is at the local door, as for a yes at a computer (`crewAtDoor`, `loopbackCaller`): a caller no worker started, whether the window shares the first mate's process or opens beside a first mate started by a command.
+  Another program of the account that is no worker's passes that check too, as it could pair a view of its own through the same door.
+  A paired view that may only read cannot send it.
+- The wrapper (`src/core/terminalStep/wrapper.ts`) runs as a program of its own in the person's environment (`personEnv`), with no terminal and the Return fed on its standard input (`runUnattended`, `src/core/terminalStep/opener.ts`).
+  The folder and version checks, the `pid`, `status` and `output` files, and the 200 lines and 16,000 characters the thread keeps are the same.
+- Its input ends after that one line and no terminal is there, so a terminal read gets the end of input and the run cannot answer a prompt; the card says so.
+  A prompt a program shows on the computer's own screen, such as a system dialog, stays out of reach, and the card says that too.
+- A computer that runs work gets the same `inf:computer:terminal-step` order with `unattended` set, and only if it lists `terminal-step-here.md`; otherwise the card stays up and says to update it.
+- The thread hears "Running on <computer> at your press, with no terminal", then how it ended.
+  Exit 0 completes a step with completion `terminal`, and the task record reads "Ran at your press, with no terminal" (`ran.unattended`).
+  Any other outcome offers the step again, as a run in a terminal does.
+- While the run is out, the step's card is drawn again with Stop and no second Run it on, and a second press is refused (`opened.unattended`).
+  Each Run it on id names its generation, the count of runs that ended on the step (its offer) and its computer, and Stop's id and press name the run, so a tap on an older card never starts or ends a different offer or run.
+  Stop ends the wrapper's whole process group (on Windows its whole tree, `endWindowsTreeAndWait`), on the home or through the `inf:computer:terminal-step-stop` order, and the thread says the captain stopped it only once the run's end is heard; the step stays open, offered again, and wakes no one.
+  A computer that cannot confirm the Stop leaves the run on the step, and the thread says the result did not come back.
+  After a restart, Stop signals the number in the run's `pid` file only while that process still runs this run's wrapper, and a wait that ran out on a live wrapper keeps the run's folder so Stop can still end it.
+  A computer whose own policy asks for a yes at it holds the start of a run with no terminal for that yes, as for a session (`docs/managed-policy.md`); Stop waits for nothing.
+- A run whose result never came back, or one a restart found still out, stays on the step with Stop and no second Run it on until Stop reaches its computer: a computer that holds no such run lets the step be offered again.
 
 ## Confirmation and deferral
 
@@ -284,4 +314,4 @@ The observer consumes only a fresh authenticated connection hello through `WorkD
 Every requirement must match that device and version, the connection must take work, and prerequisites must already be satisfied.
 Unreachable, incompatible or stale facts leave the action unconfirmed.
 Observed results read “Checked by your first mate”.
-There is no arbitrary remote check or command runner: a terminal step runs only after the captain's Return in their own terminal.
+There is no arbitrary remote check or command runner: a terminal step runs only at the captain's press, after their Return in their own terminal or, from Run it on a computer, with the Return fed by the app.

@@ -4,8 +4,10 @@ import { z } from "zod";
  * A step only the captain can do that runs in their own terminal
  * (docs/required-actions.md, "A step that runs in your terminal"): the exact
  * command, the computers where Run in Terminal may open it, and the folder
- * and version it must run in. The host never runs it: the person reads it in
- * their terminal and presses Return.
+ * and version it must run in. The host runs it only at the captain's press:
+ * Run in Terminal opens it in their terminal, where they read it and press
+ * Return; Run it on a computer, drawn only where Run in Terminal is not, runs
+ * it there with no terminal and feeds the Return itself.
  */
 /** The id of the first mate's own computer, as `computer_versions` and `move_task` name it. */
 export const TERMINAL_HOME_ID = "this-mac";
@@ -163,6 +165,22 @@ export const terminalStepPressSchema = z.object({
 });
 export type TerminalStepPress = z.infer<typeof terminalStepPressSchema>;
 
+/** The host op Run it on a computer carries (`TerminalStepRunPress` as JSON): the same step, run with no terminal. */
+export const TERMINAL_RUN_HERE_OP = "run-terminal-step-here" as const;
+/** The host op Stop carries (`TerminalStepStopPress` as JSON), drawn while a run with no terminal is out. */
+export const TERMINAL_STOP_OP = "stop-terminal-step" as const;
+export const terminalStepRunPressSchema = terminalStepPressSchema.extend({
+  computer: computerId,
+  /** Which offer of the step the button belongs to: a run's end makes the next offer a new one. */
+  offer: z.number().int().min(0),
+});
+export type TerminalStepRunPress = z.infer<typeof terminalStepRunPressSchema>;
+/** Stop names the very run its card showed, so a tap on an older card never ends a newer run. */
+export const terminalStepStopPressSchema = terminalStepPressSchema.extend({
+  runId: z.string().min(1).max(64),
+});
+export type TerminalStepStopPress = z.infer<typeof terminalStepStopPressSchema>;
+
 /** The order the home sends a computer that runs work to open a step there. */
 export const TERMINAL_STEP_ORDER = "inf:computer:terminal-step";
 export const terminalStepRunSchema = z.object({
@@ -173,6 +191,8 @@ export const terminalStepRunSchema = z.object({
   command: z.string().min(1),
   folder: z.string().min(1).max(1024).optional(),
   version: z.string().optional(),
+  /** Run with no terminal, the Return fed by the app (`runUnattended`). */
+  unattended: z.boolean().optional(),
 });
 export type TerminalStepRun = z.infer<typeof terminalStepRunSchema>;
 
@@ -196,6 +216,18 @@ export const terminalStepResultSchema = z.discriminatedUnion("status", [
   z.object({ status: z.literal("unknown") }),
 ]);
 export type TerminalStepResult = z.infer<typeof terminalStepResultSchema>;
+
+/** The order the home sends to end a run with no terminal that a computer that runs work holds. */
+export const TERMINAL_STEP_STOP_ORDER = "inf:computer:terminal-step-stop";
+
+/** `terminal-step-here.md` */
+export const terminalStepHereOrders = {
+  [TERMINAL_STEP_STOP_ORDER]: {
+    effect: "change",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: z.boolean(),
+  },
+} as const;
 
 export const terminalStepOrders = {
   [TERMINAL_STEP_ORDER]: {

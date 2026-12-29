@@ -1079,6 +1079,7 @@ export class TaskDeliveries {
         activatedAt: prior?.activatedAt ?? this.writer.now(),
         // A re-filing leaves a Run in Terminal still out on the step (`dropTerminalRun`).
         ...(prior?.opened ? { opened: prior.opened } : {}),
+        ...(prior?.ended ? { ended: prior.ended } : {}),
       };
       this.writer.writeDeliveryRecords(id, { captainAction: state });
       const first = state.requirements[0]?.action;
@@ -1442,6 +1443,7 @@ export class TaskDeliveries {
     const action = record?.delivery?.captainAction;
     if (!action?.opened) return;
     const { opened: _heard, ...kept } = action;
+    kept.ended = (action.ended ?? 0) + 1;
     if (record?.status === "open" && !this.captainActionReady(id)) kept.state = "blocked";
     this.writer.writeDeliveryRecords(id, { captainAction: kept });
   }
@@ -1451,7 +1453,7 @@ export class TaskDeliveries {
     id: string,
     generation: number,
     mode: "confirmed" | "checked" | "ran",
-    ran?: { runId: string; computer: string },
+    ran?: { runId: string; computer: string; unattended?: boolean },
   ): boolean {
     return this.writer.write(() => {
       const action = this.tasks.get(id)?.delivery?.captainAction;

@@ -2,10 +2,13 @@ import { deviceRunsWork, isPhone } from "@shared/devices";
 import {
   TERMINAL_HOME_ID,
   TERMINAL_STEP_ORDER,
+  TERMINAL_STEP_STOP_ORDER,
   terminalStepResultSchema,
 } from "@shared/terminalStep";
+import { askedFromAView, askedFromHomeWindow, askingView } from "../askedFromAView";
+import { askedFromTheCommand } from "../askedFromTheCommand";
 import { listsChange } from "../connection/contractChanges";
-import { TERMINAL_STEP } from "../connection/terminalStepCompatibility";
+import { TERMINAL_STEP, TERMINAL_STEP_HERE } from "../connection/terminalStepCompatibility";
 import { askedInFrontOf } from "../devices/askedInFrontOf";
 import type { DevicePairing } from "../devices/pairing";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -14,7 +17,7 @@ import type { WorkDevices } from "../placed/workDevices";
 import { hostPlatform } from "../platform";
 import type { StandIns } from "../standIns";
 import type { TaskService } from "../tasks/taskService";
-import { runInTerminal } from "./opener";
+import { runInTerminal, runUnattended, stopUnattended } from "./opener";
 import { type TerminalStepComputer, TerminalSteps } from "./terminalSteps";
 
 /**
@@ -41,7 +44,7 @@ export function startTerminalSteps({
   tell: (wake: TypedWake) => void;
 }): TerminalSteps {
   const computers = (): TerminalStepComputer[] => [
-    { id: TERMINAL_HOME_ID, name: homeName(), opens: true },
+    { id: TERMINAL_HOME_ID, name: homeName(), opens: true, opensHere: true },
     ...devices
       .list()
       .filter((device) => deviceRunsWork(device.kind) && !isPhone(device))
@@ -49,6 +52,7 @@ export function startTerminalSteps({
         id: device.id,
         name: device.name,
         opens: listsChange(workDevices.version(device.id)?.changes, TERMINAL_STEP),
+        opensHere: listsChange(workDevices.version(device.id)?.changes, TERMINAL_STEP_HERE),
       })),
   ];
   tasks.delivery.terminalComputers.set(computers);
@@ -72,7 +76,11 @@ export function startTerminalSteps({
       run
         ? tasks.delivery.deferCaptainAction(id, { state: "deferred", opened: run })
         : tasks.delivery.dropTerminalRun(id),
+    // A card still up from before the run, such as one Stop was drawn on, comes down first so
+    // the offer is drawn from the step as it stands now.
     offerAgain: (id) => {
+      const cardId = tasks.get(id)?.delivery?.captainAction?.cardId;
+      if (cardId) supervisor.cards.takeDown(cardId, "terminal-run-ended");
       supervisor.cards.presentRequiredAction(id);
     },
     say: (cardId, text) => {
@@ -80,7 +88,13 @@ export function startTerminalSteps({
     },
     computers,
     inFrontOf: (id) => askedInFrontOf(id === TERMINAL_HOME_ID ? null : id, () => devices.list()),
+    mayPress: () =>
+      !askedFromTheCommand() &&
+      (askedFromHomeWindow() ||
+        (askedFromAView() && devices.list().some((device) => device.id === askingView()))),
     open: async (computerId, run) => {
+      if (computerId === TERMINAL_HOME_ID && run.unattended)
+        return runUnattended(run, { platform: hostPlatform() });
       if (computerId === TERMINAL_HOME_ID)
         return runInTerminal(run, {
           platform: hostPlatform(),
@@ -90,6 +104,10 @@ export function startTerminalSteps({
         await workDevices.ask(computerId, TERMINAL_STEP_ORDER, [run]),
       );
     },
+    stop: async (computerId, runId) =>
+      computerId === TERMINAL_HOME_ID
+        ? await stopUnattended(runId)
+        : (await workDevices.ask(computerId, TERMINAL_STEP_STOP_ORDER, [runId])) === true,
     tell,
   });
   supervisor.hostOps.setTerminalSteps(steps);

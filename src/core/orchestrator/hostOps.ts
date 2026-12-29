@@ -37,7 +37,7 @@ import {
   queueStartedRefusal,
 } from "@shared/taskQueue";
 import { type CrewStop, isUnstartedWork } from "@shared/tasks";
-import { TERMINAL_STEP_OP } from "@shared/terminalStep";
+import { TERMINAL_RUN_HERE_OP, TERMINAL_STEP_OP, TERMINAL_STOP_OP } from "@shared/terminalStep";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -53,7 +53,11 @@ import type { PluginConsentHandler, ProjectSetupHandler } from "./crewSupervisor
 import { stallCardId } from "./idleLadder";
 import { awaitsGo } from "./readyGo";
 import { crewRefusedOf } from "./refusedAccounts";
-import { REQUIRED_ACTION_TERMINAL } from "./requiredActionCard";
+import {
+  REQUIRED_ACTION_RUN_HERE,
+  REQUIRED_ACTION_STOP,
+  REQUIRED_ACTION_TERMINAL,
+} from "./requiredActionCard";
 import { describeStatus } from "./settleService";
 import { planUnfiledWake } from "./startWakes";
 
@@ -107,6 +111,11 @@ export function backlogLeftLine(actor: "captain" | "firstmate", basis?: BacklogS
  * drop and pending-start doors that answer them. Shares the crew's state
  * through `CrewCore`.
  */
+type TerminalStepsHandler = Pick<
+  TerminalSteps,
+  "check" | "start" | "checkHere" | "startHere" | "checkStop" | "stop"
+>;
+
 export class HostOps {
   /**
    * Starts that wait for the Firstmate to apply the captain's standing
@@ -223,10 +232,10 @@ export class HostOps {
     this.fseventsdOff.check(id);
   }
 
-  private terminalSteps: Pick<TerminalSteps, "check" | "start"> | undefined;
+  private terminalSteps: TerminalStepsHandler | undefined;
 
   /** Run in Terminal on a step's card (docs/required-actions.md, "A step that runs in your terminal"). */
-  setTerminalSteps(handler: Pick<TerminalSteps, "check" | "start">): void {
+  setTerminalSteps(handler: TerminalStepsHandler): void {
     this.terminalSteps = handler;
   }
 
@@ -241,12 +250,25 @@ export class HostOps {
     source: "chrome" | "frame",
     cardTaskId: string | undefined,
   ): void {
-    if (chosen.effect?.kind !== "host" || chosen.effect.op !== TERMINAL_STEP_OP) return;
-    if (source !== "chrome" || chosen.id !== REQUIRED_ACTION_TERMINAL)
-      throw new CardChoiceUnavailableError("undeclared");
-    const refusal: TerminalStepRefusal | undefined = this.terminalSteps
-      ? this.terminalSteps.check(chosen.effect.arg, cardTaskId)
-      : { refused: "changed" };
+    if (chosen.effect?.kind !== "host") return;
+    const { op, arg } = chosen.effect;
+    // Each op comes only from its own button on the step's card, never a body's script.
+    const own =
+      op === TERMINAL_STEP_OP
+        ? chosen.id === REQUIRED_ACTION_TERMINAL
+        : op === TERMINAL_RUN_HERE_OP
+          ? chosen.id.startsWith(REQUIRED_ACTION_RUN_HERE)
+          : op === TERMINAL_STOP_OP && chosen.id.startsWith(REQUIRED_ACTION_STOP);
+    if (op !== TERMINAL_STEP_OP && op !== TERMINAL_RUN_HERE_OP && op !== TERMINAL_STOP_OP) return;
+    if (source !== "chrome" || !own) throw new CardChoiceUnavailableError("undeclared");
+    const steps = this.terminalSteps;
+    const refusal: TerminalStepRefusal | undefined = !steps
+      ? { refused: "changed" }
+      : op === TERMINAL_STEP_OP
+        ? steps.check(arg, cardTaskId)
+        : op === TERMINAL_RUN_HERE_OP
+          ? steps.checkHere(arg, cardTaskId)
+          : steps.checkStop(arg, cardTaskId);
     if (refusal?.refused === "changed") throw new CardChoiceUnavailableError("action-changed");
     if (refusal) throw new Error(refusal.words);
   }
@@ -313,6 +335,12 @@ export class HostOps {
         return {};
       case TERMINAL_STEP_OP:
         void this.terminalSteps?.start(effect.arg);
+        return {};
+      case TERMINAL_RUN_HERE_OP:
+        void this.terminalSteps?.startHere(effect.arg);
+        return {};
+      case TERMINAL_STOP_OP:
+        void this.terminalSteps?.stop(effect.arg);
         return {};
       case "retry-firstmate":
         this.core.hooks().retryConverse();
