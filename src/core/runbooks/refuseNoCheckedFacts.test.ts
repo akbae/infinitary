@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { refuseNoCheckedFacts } from "./descriptionTemplate";
 
+const START = "<!-- eval-case-review:start -->";
+const END = "<!-- eval-case-review:end -->";
 const check = {
   blocks: [
     {
@@ -26,7 +28,7 @@ describe("refuseNoCheckedFacts", () => {
     expect(() => refuseNoCheckedFacts(check, { ...story, projectText: "text" })).toThrow(
       "needs checked facts",
     );
-    const bare = { blocks: [{ ...check.blocks[0], excludes: undefined }] };
+    const bare = { blocks: [{ start: START, end: END }] };
     expect(() => refuseNoCheckedFacts(bare, story)).toThrow("needs checked facts");
   });
   it("asks nothing of a story that has rows", () => {
