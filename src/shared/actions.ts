@@ -10,6 +10,7 @@ import { automationLines } from "./automationActions";
 import { batchLines } from "./batchActions";
 import { budgetLines } from "./budgetActions";
 import { shortCommit } from "./buildIdentity";
+import { privateSiteAllowValueSchema } from "./consentSwitches";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
@@ -59,7 +60,7 @@ import { panelLines } from "./panelActions";
 import { phoneOffer } from "./phoneInviteOffer";
 import { AUTOMATIC_COMPUTER } from "./placement";
 import type { Appearance, Layout } from "./preferences";
-import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
+import type { PrivateSitesView } from "./privateSites";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
 import { catalogEntry, speedOffersLine } from "./providers";
@@ -83,6 +84,7 @@ import { showLines } from "./showActions";
 import { type DeviceSignIns, signInPlace } from "./signIns";
 import { spentStartLines } from "./spentStartAnswer";
 import { summaryPointLines } from "./summaryPointActions";
+import { switchLines } from "./switchActions";
 import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
 import { themeLines } from "./themeActions";
@@ -161,6 +163,30 @@ function owned(
     toRequest: (v) => v.args as unknown[],
     // What it reads stays the captain's: an owned line hands the first mate
     // nothing of it unless it names a field (INF-5350).
+    readValue: () => ({}),
+    done: () => done,
+  };
+}
+/**
+ * A switch the captain sets from the host's card (docs/consent-switch-cards.md):
+ * app_change only proposes it, so the line holds no request the first mate runs.
+ */
+function switchProposal(
+  change: CoreInvokeChannel,
+  current: CoreInvokeChannel,
+  line: string,
+  done: string,
+): ActionLine {
+  return {
+    area: "general",
+    tier: "hands",
+    proposes: true,
+    change,
+    current,
+    value: z.strictObject({}),
+    line,
+    alwaysTrail: true,
+    toRequest: () => [],
     readValue: () => ({}),
     done: () => done,
   };
@@ -461,37 +487,15 @@ const actionLines = {
   "private-site-allow": {
     area: "integrations",
     tier: "hands",
-    handover: "settings",
+    proposes: true,
     change: "inf:browser:private-sites:add",
     current: "inf:browser:private-sites",
-    value: z.strictObject({ site: z.string().min(1).max(2_048) }),
-    line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change puts up the app's own card, and only the captain's Allow click adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
+    value: privateSiteAllowValueSchema,
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change checks the name and puts up the host's own card, and only the captain's tap on it, on their phone too, adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
     toRequest: (v) => [v.site],
     readValue: (c) => ({ privateSites: (c as PrivateSitesView).sites }),
     done: (v) => `allowed ${String(v.site)} for task browsers`,
-    offer: (v, c) => {
-      const checked = normalizePrivateSite(String(v.site));
-      if (!checked.ok) throw new Error(checked.text);
-      const site = checked.site;
-      if ((c as PrivateSitesView | null)?.sites.includes(site))
-        throw new Error(`${site} is already on the private sites list.`);
-      const suffix = site.startsWith(".");
-      return {
-        cardId: `app-private-site-${cardSlug(site)}`,
-        title: suffix
-          ? `Let task browsers reach sites under ${site}?`
-          : `Let task browsers reach ${site}?`,
-        paragraphs: [
-          suffix
-            ? `Task browsers on all your computers could then open every site ending in ${site}, over https or http.`
-            : `Task browsers on all your computers could then open ${site}, over https or http.`,
-          "Any page a crewmate opens could reach it too, as in an ordinary browser. It never reaches a program that listens only inside this computer, or cloud metadata addresses. You can remove it in Settings → Integrations → Private sites.",
-        ],
-        label: "Allow",
-        decline: "Not now",
-        arrival: { privateSite: site },
-      };
-    },
   },
   "device-remove": {
     area: "general",
@@ -1101,10 +1105,10 @@ const actionLines = {
   },
   diagnostics: {
     fields: ["diagnostics"],
-    ...owned(
+    ...switchProposal(
       "inf:settings:sharing:set",
       "inf:settings:sharing:get",
-      "Diagnostics stays yours: Settings → General, beside the preview.",
+      "The Diagnostics switch, anonymous usage events (docs/sharing.md): this line's current value says whether it is on. When the captain asks to turn it on or off, call app_change with this line and an empty value: the host puts up one card that shows what it sends, its state now and what the tap changes, and only the captain's tap on it, on their phone too, sets it. You never set it. The preview and the viewer stay in Settings → General.",
       "diagnostics changed",
     ),
     alwaysTrail: false,
@@ -1144,10 +1148,10 @@ const actionLines = {
     "task data purged",
   ),
   "panels-switch": {
-    ...owned(
+    ...switchProposal(
       "inf:settings:panels:set",
       "inf:shell:preferences",
-      "The panels switch stays yours in Settings → General.",
+      "The Your panels switch, which runs or takes down every panel the captain has (docs/ui-plugins.md): this line's current value says whether it is on. When the captain asks to turn it on or off, call app_change with this line and an empty value: the host puts up one card that shows its state now and what the tap changes, and only the captain's tap on it, on their phone too, sets it. You never set it.",
       "panels switch changed",
     ),
     alwaysTrail: false,
@@ -1567,6 +1571,7 @@ const actionLines = {
   ...showLines,
   ...summaryPointLines,
   ...crewActionsLines,
+  ...switchLines,
   ...keptFilesLines,
   ...settingsActs,
 } as const satisfies Record<string, ActionLine>;

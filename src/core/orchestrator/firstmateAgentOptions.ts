@@ -270,6 +270,8 @@ export type FirstmateAgentOptions = {
   proposeProject?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
   /** The host's own Turn on card for a hook row (`app_change hooks`, docs/hooks.md). */
   proposeHook?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
+  /** The host's own card for a consent switch (`app_change` on a switch line, docs/consent-switch-cards.md). */
+  proposeSwitch?: (action: string, value: unknown) => Promise<{ text: string; cardId?: string }>;
   changeProject?: (
     action: ActionName,
     value: unknown,

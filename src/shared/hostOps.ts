@@ -1,3 +1,4 @@
+import { CONSENT_SWITCH_OP } from "./consentSwitches.ts";
 import { HOOK_TURN_ON_OP } from "./hooks.ts";
 import { TERMINAL_RUN_HERE_OP, TERMINAL_STEP_OP, TERMINAL_STOP_OP } from "./terminalStep.ts";
 
@@ -103,4 +104,6 @@ export const HOST_OPS = [
   // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepStopPress` as JSON).
   TERMINAL_RUN_HERE_OP,
   TERMINAL_STOP_OP,
+  // A consent switch's Turn on or Turn off on its card (`arg` = `ConsentSwitchArg` as JSON; docs/consent-switch-cards.md).
+  CONSENT_SWITCH_OP,
 ] as const;

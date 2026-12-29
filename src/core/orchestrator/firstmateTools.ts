@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { AttachmentRef } from "@shared/attachments";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
+import { CONSENT_SWITCH_LINES, hooksValueAsksSwitch } from "@shared/consentSwitches";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
@@ -1026,9 +1027,11 @@ export function buildFirstmateTools(
         ? {
             propose: async (action, value) => {
               const proposed =
-                action === "hooks"
+                action === "hooks" && !hooksValueAsksSwitch(value)
                   ? await host.options.proposeHook?.(value)
-                  : await host.options.proposeProject?.(value);
+                  : (CONSENT_SWITCH_LINES as readonly string[]).includes(action)
+                    ? await host.options.proposeSwitch?.(action, value)
+                    : await host.options.proposeProject?.(value);
               if (!proposed) return "";
               if (proposed.cardId) {
                 const row = host.options.tasks.capture.openCardTaskFor(proposed.cardId);

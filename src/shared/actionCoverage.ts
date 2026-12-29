@@ -77,7 +77,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:settings:hooks:change": [
     "consent",
-    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, in Settings or on the card the host draws for one row, and neither the first mate nor a crewmate ever turns one on",
+    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own tap sets it, in Settings or on the card the host draws for a hook's Turn on or Turn off or for the Hooks switch (after seeing the exact command and files for a hook), and neither the first mate nor a crewmate ever sets one",
   ],
   "inf:accounts:allowance-reader-check": [
     "consent",
@@ -494,14 +494,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:keys:set": [
     "window",
     "The saved keys, written whole by Keyboard settings; the first mate changes one command's keys through the window with command-keys",
-  ],
-  "inf:settings:web-search:set": [
-    "consent",
-    "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
-  ],
-  "inf:settings:image-generation:set": [
-    "consent",
-    "The captain's own yes to the crew making pictures on their Codex plan, sent to an outside company; a model cannot grant it",
   ],
   "inf:runbooks:folder": [
     "window",

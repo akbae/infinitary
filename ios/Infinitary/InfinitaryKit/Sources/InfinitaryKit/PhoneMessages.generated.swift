@@ -1219,6 +1219,26 @@ public enum PhoneMessages {
     public static func `cardStandingStripNote`() -> String { PhoneWords.format("cardStandingStripNote", []) }
     public static func `cardStandingYes`() -> String { PhoneWords.format("cardStandingYes", []) }
     public static func `cardSubmitFeedback`() -> String { PhoneWords.format("cardSubmitFeedback", []) }
+    public static func `cardSwitchChanged`(`name`: String) -> String { PhoneWords.format("cardSwitchChanged", [`name`]) }
+    public static func `cardSwitchDiagnosticsOff`() -> String { PhoneWords.format("cardSwitchDiagnosticsOff", []) }
+    public static func `cardSwitchDiagnosticsOn`() -> String { PhoneWords.format("cardSwitchDiagnosticsOn", []) }
+    public static func `cardSwitchHookOff`() -> String { PhoneWords.format("cardSwitchHookOff", []) }
+    public static func `cardSwitchHookTitleOff`(`command`: String) -> String { PhoneWords.format("cardSwitchHookTitleOff", [`command`]) }
+    public static func `cardSwitchHooksOff`() -> String { PhoneWords.format("cardSwitchHooksOff", []) }
+    public static func `cardSwitchHooksOn`() -> String { PhoneWords.format("cardSwitchHooksOn", []) }
+    public static func `cardSwitchImageOff`(`source`: String) -> String { PhoneWords.format("cardSwitchImageOff", [`source`]) }
+    public static func `cardSwitchImageOn`(`source`: String) -> String { PhoneWords.format("cardSwitchImageOn", [`source`]) }
+    public static func `cardSwitchNotNow`() -> String { PhoneWords.format("cardSwitchNotNow", []) }
+    public static func `cardSwitchNowOff`() -> String { PhoneWords.format("cardSwitchNowOff", []) }
+    public static func `cardSwitchNowOn`() -> String { PhoneWords.format("cardSwitchNowOn", []) }
+    public static func `cardSwitchPanelsOff`() -> String { PhoneWords.format("cardSwitchPanelsOff", []) }
+    public static func `cardSwitchPanelsOn`() -> String { PhoneWords.format("cardSwitchPanelsOn", []) }
+    public static func `cardSwitchPrivateSiteOn`() -> String { PhoneWords.format("cardSwitchPrivateSiteOn", []) }
+    public static func `cardSwitchPrivateSiteTitle`(`site`: String) -> String { PhoneWords.format("cardSwitchPrivateSiteTitle", [`site`]) }
+    public static func `cardSwitchTitleOff`(`name`: String) -> String { PhoneWords.format("cardSwitchTitleOff", [`name`]) }
+    public static func `cardSwitchTitleOn`(`name`: String) -> String { PhoneWords.format("cardSwitchTitleOn", [`name`]) }
+    public static func `cardSwitchWebSearchOff`(`source`: String) -> String { PhoneWords.format("cardSwitchWebSearchOff", [`source`]) }
+    public static func `cardSwitchWebSearchOn`(`source`: String) -> String { PhoneWords.format("cardSwitchWebSearchOn", [`source`]) }
     public static func `cardTabStripLabel`() -> String { PhoneWords.format("cardTabStripLabel", []) }
     public static func `cardThreadAddFiles`() -> String { PhoneWords.format("cardThreadAddFiles", []) }
     public static func `cardThreadCard`() -> String { PhoneWords.format("cardThreadCard", []) }
@@ -2318,12 +2338,6 @@ public enum PhoneMessages {
     public static func `handoverOfferDeviceAddressLink`() -> String { PhoneWords.format("handoverOfferDeviceAddressLink", []) }
     public static func `handoverOfferDeviceAddressNothing`() -> String { PhoneWords.format("handoverOfferDeviceAddressNothing", []) }
     public static func `handoverOfferDeviceAddressTitle`() -> String { PhoneWords.format("handoverOfferDeviceAddressTitle", []) }
-    public static func `handoverOfferHooksChangedEach`() -> String { PhoneWords.format("handoverOfferHooksChangedEach", []) }
-    public static func `handoverOfferHooksChangedPress`() -> String { PhoneWords.format("handoverOfferHooksChangedPress", []) }
-    public static func `handoverOfferHooksChangedTitle`(`count`: String) -> String { PhoneWords.format("handoverOfferHooksChangedTitle", [`count`]) }
-    public static func `handoverOfferHooksClick`() -> String { PhoneWords.format("handoverOfferHooksClick", []) }
-    public static func `handoverOfferHooksTitle`() -> String { PhoneWords.format("handoverOfferHooksTitle", []) }
-    public static func `handoverOfferHooksWhere`() -> String { PhoneWords.format("handoverOfferHooksWhere", []) }
     public static func `handoverOfferIntegrationKeyClick`() -> String { PhoneWords.format("handoverOfferIntegrationKeyClick", []) }
     public static func `handoverOfferIntegrationKeyTitle`() -> String { PhoneWords.format("handoverOfferIntegrationKeyTitle", []) }
     public static func `handoverOfferIntegrationKeyWhere`() -> String { PhoneWords.format("handoverOfferIntegrationKeyWhere", []) }
@@ -9472,6 +9486,26 @@ extension PhoneWords {
         "cardStandingStripNote": [],
         "cardStandingYes": [],
         "cardSubmitFeedback": [],
+        "cardSwitchChanged": ["name"],
+        "cardSwitchDiagnosticsOff": [],
+        "cardSwitchDiagnosticsOn": [],
+        "cardSwitchHookOff": [],
+        "cardSwitchHookTitleOff": ["command"],
+        "cardSwitchHooksOff": [],
+        "cardSwitchHooksOn": [],
+        "cardSwitchImageOff": ["source"],
+        "cardSwitchImageOn": ["source"],
+        "cardSwitchNotNow": [],
+        "cardSwitchNowOff": [],
+        "cardSwitchNowOn": [],
+        "cardSwitchPanelsOff": [],
+        "cardSwitchPanelsOn": [],
+        "cardSwitchPrivateSiteOn": [],
+        "cardSwitchPrivateSiteTitle": ["site"],
+        "cardSwitchTitleOff": ["name"],
+        "cardSwitchTitleOn": ["name"],
+        "cardSwitchWebSearchOff": ["source"],
+        "cardSwitchWebSearchOn": ["source"],
         "cardTabStripLabel": [],
         "cardThreadAddFiles": [],
         "cardThreadCard": [],
@@ -10571,12 +10605,6 @@ extension PhoneWords {
         "handoverOfferDeviceAddressLink": [],
         "handoverOfferDeviceAddressNothing": [],
         "handoverOfferDeviceAddressTitle": [],
-        "handoverOfferHooksChangedEach": [],
-        "handoverOfferHooksChangedPress": [],
-        "handoverOfferHooksChangedTitle": ["count"],
-        "handoverOfferHooksClick": [],
-        "handoverOfferHooksTitle": [],
-        "handoverOfferHooksWhere": [],
         "handoverOfferIntegrationKeyClick": [],
         "handoverOfferIntegrationKeyTitle": [],
         "handoverOfferIntegrationKeyWhere": [],

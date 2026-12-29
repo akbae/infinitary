@@ -558,6 +558,11 @@ describe("FirstmateAgent", () => {
       if (channel === "inf:devices:sign-ins") return computers as never;
       if (channel === "inf:accounts:list") return [] as never;
       if (channel === "inf:settings:decisions") return { settings: {} } as never;
+      if (
+        channel === "inf:settings:web-search:get" ||
+        channel === "inf:settings:image-generation:get"
+      )
+        return { rows: [] } as never;
       return true as never;
     });
     await agent.converse("sign in to codex on the mini");

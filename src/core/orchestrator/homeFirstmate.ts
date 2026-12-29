@@ -36,6 +36,7 @@ import type { DecisionStore } from "../storage/decisionStore";
 import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
+import { ConsentSwitchCards } from "../switches/consentSwitchCards";
 import type { KeptJobs } from "../tasks/keptJobs";
 import type { TaskService } from "../tasks/taskService";
 import type { ProjectChanges } from "../workspace/projectChanges";
@@ -191,6 +192,11 @@ export function startHomeFirstmate({
     note: (text) => broadcastEvent({ type: "firstmate_note", text }),
   });
   supervisor.hostOps.setHookTurnOn((arg) => hookCards.turnOn(arg));
+  const consentSwitches = new ConsentSwitchCards({
+    cards: supervisor.cards.hostCards,
+    note: (text) => broadcastEvent({ type: "firstmate_note", text }),
+  });
+  supervisor.hostOps.consentSwitches = consentSwitches;
   const firstmate = new FirstmateAgent({
     step,
     skillCommands,
@@ -322,6 +328,7 @@ export function startHomeFirstmate({
     installPlugin: (request) => pluginInstaller.install(request),
     proposeProject: (value) => projectSetups.propose(value),
     proposeHook: (value) => hookCards.propose(value),
+    proposeSwitch: (action, value) => consentSwitches.propose(action, value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });
   askToConfirmDirections({ knowledge, inbox, notify: (wake) => firstmate.notifyOp(wake, "agent") });

@@ -5,7 +5,7 @@ import {
   CODEX_PROVIDER_ID,
   type CrewSearch,
   crewSearchFor,
-} from "./providers";
+} from "./providers.ts";
 
 /**
  * The search services a person adds to the list with a key of their own

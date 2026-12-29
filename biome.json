@@ -429,6 +429,7 @@
         "!src/core/core.settings.doors.test.ts",
         "!src/core/core.settings.test.ts",
         "!src/core/core.settings.trail.test.ts",
+        "!src/core/core.consentSwitches.test.ts",
         "!src/core/core.settingsParity.test.ts",
         "!src/core/core.updateWords.test.ts",
         "!src/core/core.wiring.test.ts",

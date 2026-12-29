@@ -6477,7 +6477,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integration-settings": true,
     "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
     "integration-group-rule": ["consent", "A group's allowance is the captain's consent"],
-    hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
+    hooks: [
+      "consent",
+      "Only the captain's tap, in Settings or on the host's card, sets a hook or the Hooks switch"
+    ],
+    "web-search-source": ["consent", "Where the crew's searches go is the captain's own yes"],
+    "image-generation-source": [
+      "consent",
+      "Where the crew's pictures are made is the captain's own yes"
+    ],
     "integration-key": ["credential", "An integration's key"],
     "integration-check": true,
     "forge-commit-identity": [
@@ -46253,6 +46261,675 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Submit feedback`;
   }
+  function cardSwitchChanged(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "de":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "es":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "fr":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "ja":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "ko":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "pl":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "pt-BR":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "ru":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "vi":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "zh-Hans":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "zh-Hant":
+        return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+      case "en-XA":
+        return `[${name} çĥáñĝéð áƒţéŕ ţĥîš çáŕð ŵáš ðŕáŵñ, šö ñöţĥîñĝ ŵáš šéţ. Ţĥîš çáŕð šĥöŵš îţ áš îţ îš ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ changed after this card was drawn, so nothing was set. This card shows it as it is now.‬`;
+    }
+    return `${name} changed after this card was drawn, so nothing was set. This card shows it as it is now.`;
+  }
+  function cardSwitchDiagnosticsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "de":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "es":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "fr":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "ja":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "ko":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "pl":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "pt-BR":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "ru":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "vi":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "zh-Hans":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "zh-Hant":
+        return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ šţöþš ŕéçöŕðîñĝ éṽéñţš, áñð ðŕöþš ţĥöšé ŵáîţîñĝ ţö šéñð áñð ţĥé îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off stops recording events, and drops those waiting to send and the install ID.‬`;
+    }
+    return `Turn off stops recording events, and drops those waiting to send and the install ID.`;
+  }
+  function cardSwitchDiagnosticsOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "de":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "es":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "fr":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "ja":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "ko":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "pl":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "pt-BR":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "ru":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "vi":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "zh-Hans":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "zh-Hant":
+        return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ŕéçöŕðš ţĥéšé éṽéñţš. Ñöţĥîñĝ îš šéñţ ûñţîļ ýöû ĥáṽé ƀééñ šĥöŵñ ŵĥáţ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on records these events. Nothing is sent until you have been shown what is sent.‬`;
+    }
+    return `Turn on records these events. Nothing is sent until you have been shown what is sent.`;
+  }
+  function cardSwitchHookOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "de":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "es":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "fr":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "ja":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "ko":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "pl":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "pt-BR":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "ru":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "vi":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "zh-Hans":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "zh-Hant":
+        return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ šţöþš ţĥîš ĥööķ. Îţš šáṽéð çöþý šţáýš, áñð ýöû çáñ ţûŕñ îţ öñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off stops this hook. Its saved copy stays, and you can turn it on again.‬`;
+    }
+    return `Turn off stops this hook. Its saved copy stays, and you can turn it on again.`;
+  }
+  function cardSwitchHookTitleOff(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off the hook ${command}?`;
+      case "de":
+        return `Turn off the hook ${command}?`;
+      case "es":
+        return `Turn off the hook ${command}?`;
+      case "fr":
+        return `Turn off the hook ${command}?`;
+      case "ja":
+        return `Turn off the hook ${command}?`;
+      case "ko":
+        return `Turn off the hook ${command}?`;
+      case "pl":
+        return `Turn off the hook ${command}?`;
+      case "pt-BR":
+        return `Turn off the hook ${command}?`;
+      case "ru":
+        return `Turn off the hook ${command}?`;
+      case "vi":
+        return `Turn off the hook ${command}?`;
+      case "zh-Hans":
+        return `Turn off the hook ${command}?`;
+      case "zh-Hant":
+        return `Turn off the hook ${command}?`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ ţĥé ĥööķ ${command}? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off the hook ‬${command}‮?‬`;
+    }
+    return `Turn off the hook ${command}?`;
+  }
+  function cardSwitchHooksOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "de":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "es":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "fr":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "ja":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "ko":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "pl":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "pt-BR":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "ru":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "vi":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "zh-Hans":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "zh-Hant":
+        return `Turn off stops every hook. Each keeps its saved copy.`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ šţöþš éṽéŕý ĥööķ. Éáçĥ ķééþš îţš šáṽéð çöþý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off stops every hook. Each keeps its saved copy.‬`;
+    }
+    return `Turn off stops every hook. Each keeps its saved copy.`;
+  }
+  function cardSwitchHooksOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "de":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "es":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "fr":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "ja":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "ko":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "pl":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "pt-BR":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "ru":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "vi":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "zh-Hans":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "zh-Hant":
+        return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ļéţš ţĥé ĥööķš ýöû ţûŕñéð öñ ŕûñ ƀéƒöŕé áñð áƒţéŕ éáçĥ çŕéŵɱáţé çáļļ. Ñöţĥîñĝ ŕûñš ţĥáţ ýöû ðîð ñöţ ţûŕñ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.‬`;
+    }
+    return `Turn on lets the hooks you turned on run before and after each crewmate call. Nothing runs that you did not turn on.`;
+  }
+  function cardSwitchImageOff(input2) {
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "de":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "es":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "fr":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "ja":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "ko":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "pl":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "pt-BR":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "ru":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "vi":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "zh-Hans":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "zh-Hant":
+        return `Turn off stops crewmates making pictures with ${source}.`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ šţöþš çŕéŵɱáţéš ɱáķîñĝ þîçţûŕéš ŵîţĥ ${source}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off stops crewmates making pictures with ‬${source}‮.‬`;
+    }
+    return `Turn off stops crewmates making pictures with ${source}.`;
+  }
+  function cardSwitchImageOn(input2) {
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "de":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "es":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "fr":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "ja":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "ko":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "pl":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "pt-BR":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "ru":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "vi":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "zh-Hans":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "zh-Hant":
+        return `Turn on lets crewmates make pictures with ${source}.`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ļéţš çŕéŵɱáţéš ɱáķé þîçţûŕéš ŵîţĥ ${source}. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on lets crewmates make pictures with ‬${source}‮.‬`;
+    }
+    return `Turn on lets crewmates make pictures with ${source}.`;
+  }
+  function cardSwitchNotNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Not now`;
+      case "de":
+        return `Not now`;
+      case "es":
+        return `Not now`;
+      case "fr":
+        return `Not now`;
+      case "ja":
+        return `Not now`;
+      case "ko":
+        return `Not now`;
+      case "pl":
+        return `Not now`;
+      case "pt-BR":
+        return `Not now`;
+      case "ru":
+        return `Not now`;
+      case "vi":
+        return `Not now`;
+      case "zh-Hans":
+        return `Not now`;
+      case "zh-Hant":
+        return `Not now`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function cardSwitchNowOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `It is off now.`;
+      case "de":
+        return `It is off now.`;
+      case "es":
+        return `It is off now.`;
+      case "fr":
+        return `It is off now.`;
+      case "ja":
+        return `It is off now.`;
+      case "ko":
+        return `It is off now.`;
+      case "pl":
+        return `It is off now.`;
+      case "pt-BR":
+        return `It is off now.`;
+      case "ru":
+        return `It is off now.`;
+      case "vi":
+        return `It is off now.`;
+      case "zh-Hans":
+        return `It is off now.`;
+      case "zh-Hant":
+        return `It is off now.`;
+      case "en-XA":
+        return `[Îţ îš öƒƒ ñöŵ. ~~~~~]`;
+      case "ar-XB":
+        return `‮It is off now.‬`;
+    }
+    return `It is off now.`;
+  }
+  function cardSwitchNowOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `It is on now.`;
+      case "de":
+        return `It is on now.`;
+      case "es":
+        return `It is on now.`;
+      case "fr":
+        return `It is on now.`;
+      case "ja":
+        return `It is on now.`;
+      case "ko":
+        return `It is on now.`;
+      case "pl":
+        return `It is on now.`;
+      case "pt-BR":
+        return `It is on now.`;
+      case "ru":
+        return `It is on now.`;
+      case "vi":
+        return `It is on now.`;
+      case "zh-Hans":
+        return `It is on now.`;
+      case "zh-Hant":
+        return `It is on now.`;
+      case "en-XA":
+        return `[Îţ îš öñ ñöŵ. ~~~~~]`;
+      case "ar-XB":
+        return `‮It is on now.‬`;
+    }
+    return `It is on now.`;
+  }
+  function cardSwitchPanelsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "de":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "es":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "fr":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "ja":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "ko":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "pl":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "pt-BR":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "ru":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "vi":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "zh-Hans":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "zh-Hant":
+        return `Turn off takes every panel down until you turn them back on.`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ ţáķéš éṽéŕý þáñéļ ðöŵñ ûñţîļ ýöû ţûŕñ ţĥéɱ ƀáçķ öñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off takes every panel down until you turn them back on.‬`;
+    }
+    return `Turn off takes every panel down until you turn them back on.`;
+  }
+  function cardSwitchPanelsOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on lets your panels run again.`;
+      case "de":
+        return `Turn on lets your panels run again.`;
+      case "es":
+        return `Turn on lets your panels run again.`;
+      case "fr":
+        return `Turn on lets your panels run again.`;
+      case "ja":
+        return `Turn on lets your panels run again.`;
+      case "ko":
+        return `Turn on lets your panels run again.`;
+      case "pl":
+        return `Turn on lets your panels run again.`;
+      case "pt-BR":
+        return `Turn on lets your panels run again.`;
+      case "ru":
+        return `Turn on lets your panels run again.`;
+      case "vi":
+        return `Turn on lets your panels run again.`;
+      case "zh-Hans":
+        return `Turn on lets your panels run again.`;
+      case "zh-Hant":
+        return `Turn on lets your panels run again.`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ļéţš ýöûŕ þáñéļš ŕûñ áĝáîñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on lets your panels run again.‬`;
+    }
+    return `Turn on lets your panels run again.`;
+  }
+  function cardSwitchPrivateSiteOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "de":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "es":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "fr":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "ja":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "ko":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "pl":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "pt-BR":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "ru":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "vi":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "zh-Hans":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "zh-Hant":
+        return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+      case "en-XA":
+        return `[Ţûŕñ öñ áððš îţ ţö Þŕîṽáţé šîţéš ƒöŕ éṽéŕý çöɱþûţéŕ. Ţášķ ƀŕöŵšéŕš çöûļð ţĥéñ öþéñ îţ öṽéŕ ĥţţþš öŕ ĥţţþ. Îţ ñéṽéŕ ŕéáçĥéš á þŕöĝŕáɱ ţĥáţ ļîšţéñš öñļý îñšîðé ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.‬`;
+    }
+    return `Turn on adds it to Private sites for every computer. Task browsers could then open it over https or http. It never reaches a program that listens only inside this computer.`;
+  }
+  function cardSwitchPrivateSiteTitle(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Let task browsers reach ${site}?`;
+      case "de":
+        return `Let task browsers reach ${site}?`;
+      case "es":
+        return `Let task browsers reach ${site}?`;
+      case "fr":
+        return `Let task browsers reach ${site}?`;
+      case "ja":
+        return `Let task browsers reach ${site}?`;
+      case "ko":
+        return `Let task browsers reach ${site}?`;
+      case "pl":
+        return `Let task browsers reach ${site}?`;
+      case "pt-BR":
+        return `Let task browsers reach ${site}?`;
+      case "ru":
+        return `Let task browsers reach ${site}?`;
+      case "vi":
+        return `Let task browsers reach ${site}?`;
+      case "zh-Hans":
+        return `Let task browsers reach ${site}?`;
+      case "zh-Hant":
+        return `Let task browsers reach ${site}?`;
+      case "en-XA":
+        return `[Ļéţ ţášķ ƀŕöŵšéŕš ŕéáçĥ ${site}? ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let task browsers reach ‬${site}‮?‬`;
+    }
+    return `Let task browsers reach ${site}?`;
+  }
+  function cardSwitchTitleOff(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off ${name}?`;
+      case "de":
+        return `Turn off ${name}?`;
+      case "es":
+        return `Turn off ${name}?`;
+      case "fr":
+        return `Turn off ${name}?`;
+      case "ja":
+        return `Turn off ${name}?`;
+      case "ko":
+        return `Turn off ${name}?`;
+      case "pl":
+        return `Turn off ${name}?`;
+      case "pt-BR":
+        return `Turn off ${name}?`;
+      case "ru":
+        return `Turn off ${name}?`;
+      case "vi":
+        return `Turn off ${name}?`;
+      case "zh-Hans":
+        return `Turn off ${name}?`;
+      case "zh-Hant":
+        return `Turn off ${name}?`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ ${name}? ~~~~]`;
+      case "ar-XB":
+        return `‮Turn off ‬${name}‮?‬`;
+    }
+    return `Turn off ${name}?`;
+  }
+  function cardSwitchTitleOn(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on ${name}?`;
+      case "de":
+        return `Turn on ${name}?`;
+      case "es":
+        return `Turn on ${name}?`;
+      case "fr":
+        return `Turn on ${name}?`;
+      case "ja":
+        return `Turn on ${name}?`;
+      case "ko":
+        return `Turn on ${name}?`;
+      case "pl":
+        return `Turn on ${name}?`;
+      case "pt-BR":
+        return `Turn on ${name}?`;
+      case "ru":
+        return `Turn on ${name}?`;
+      case "vi":
+        return `Turn on ${name}?`;
+      case "zh-Hans":
+        return `Turn on ${name}?`;
+      case "zh-Hant":
+        return `Turn on ${name}?`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ${name}? ~~~]`;
+      case "ar-XB":
+        return `‮Turn on ‬${name}‮?‬`;
+    }
+    return `Turn on ${name}?`;
+  }
+  function cardSwitchWebSearchOff(input2) {
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "de":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "es":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "fr":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "ja":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "ko":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "pl":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "pt-BR":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "ru":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "vi":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "zh-Hans":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "zh-Hant":
+        return `Turn off stops crewmates searching the web with ${source}.`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ šţöþš çŕéŵɱáţéš šéáŕçĥîñĝ ţĥé ŵéƀ ŵîţĥ ${source}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off stops crewmates searching the web with ‬${source}‮.‬`;
+    }
+    return `Turn off stops crewmates searching the web with ${source}.`;
+  }
+  function cardSwitchWebSearchOn(input2) {
+    const source = input2.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "de":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "es":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "fr":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "ja":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "ko":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "pl":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "pt-BR":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "ru":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "vi":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "zh-Hans":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "zh-Hant":
+        return `Turn on lets crewmates search the web with ${source}.`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ļéţš çŕéŵɱáţéš šéáŕçĥ ţĥé ŵéƀ ŵîţĥ ${source}. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on lets crewmates search the web with ‬${source}‮.‬`;
+    }
+    return `Turn on lets crewmates search the web with ${source}.`;
+  }
   function cardTabStripLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -84997,205 +85674,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮There is no address to choose‬`;
     }
     return `There is no address to choose`;
-  }
-  function handoverOfferHooksChangedEach() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `Each runs its old approved copy until you do.`;
-      case "de":
-        return `Each runs its old approved copy until you do.`;
-      case "es":
-        return `Each runs its old approved copy until you do.`;
-      case "fr":
-        return `Each runs its old approved copy until you do.`;
-      case "ja":
-        return `Each runs its old approved copy until you do.`;
-      case "ko":
-        return `Each runs its old approved copy until you do.`;
-      case "pl":
-        return `Each runs its old approved copy until you do.`;
-      case "pt-BR":
-        return `Each runs its old approved copy until you do.`;
-      case "ru":
-        return `Each runs its old approved copy until you do.`;
-      case "vi":
-        return `Each runs its old approved copy until you do.`;
-      case "zh-Hans":
-        return `Each runs its old approved copy until you do.`;
-      case "zh-Hant":
-        return `Each runs its old approved copy until you do.`;
-      case "en-XA":
-        return `[Éáçĥ ŕûñš îţš öļð áþþŕöṽéð çöþý ûñţîļ ýöû ðö. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Each runs its old approved copy until you do.‬`;
-    }
-    return `Each runs its old approved copy until you do.`;
-  }
-  function handoverOfferHooksChangedPress() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "de":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "es":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "fr":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "ja":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "ko":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "pl":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "pt-BR":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "ru":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "vi":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "zh-Hans":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "zh-Hant":
-        return `Press Turn on again on each row in Settings → General.`;
-      case "en-XA":
-        return `[Þŕéšš Ţûŕñ öñ áĝáîñ öñ éáçĥ ŕöŵ îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Press Turn on again on each row in Settings → General.‬`;
-    }
-    return `Press Turn on again on each row in Settings → General.`;
-  }
-  function handoverOfferHooksChangedTitle(input2) {
-    const count = input2.count;
-    switch (currentLanguage()) {
-      case "ar":
-        return `Turn on ${count} changed hooks again`;
-      case "de":
-        return `Turn on ${count} changed hooks again`;
-      case "es":
-        return `Turn on ${count} changed hooks again`;
-      case "fr":
-        return `Turn on ${count} changed hooks again`;
-      case "ja":
-        return `Turn on ${count} changed hooks again`;
-      case "ko":
-        return `Turn on ${count} changed hooks again`;
-      case "pl":
-        return `Turn on ${count} changed hooks again`;
-      case "pt-BR":
-        return `Turn on ${count} changed hooks again`;
-      case "ru":
-        return `Turn on ${count} changed hooks again`;
-      case "vi":
-        return `Turn on ${count} changed hooks again`;
-      case "zh-Hans":
-        return `Turn on ${count} changed hooks again`;
-      case "zh-Hant":
-        return `Turn on ${count} changed hooks again`;
-      case "en-XA":
-        return `[Ţûŕñ öñ ${count} çĥáñĝéð ĥööķš áĝáîñ ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Turn on ‬${count}‮ changed hooks again‬`;
-    }
-    return `Turn on ${count} changed hooks again`;
-  }
-  function handoverOfferHooksClick() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `Only your click turns a hook on or off.`;
-      case "de":
-        return `Only your click turns a hook on or off.`;
-      case "es":
-        return `Only your click turns a hook on or off.`;
-      case "fr":
-        return `Only your click turns a hook on or off.`;
-      case "ja":
-        return `Only your click turns a hook on or off.`;
-      case "ko":
-        return `Only your click turns a hook on or off.`;
-      case "pl":
-        return `Only your click turns a hook on or off.`;
-      case "pt-BR":
-        return `Only your click turns a hook on or off.`;
-      case "ru":
-        return `Only your click turns a hook on or off.`;
-      case "vi":
-        return `Only your click turns a hook on or off.`;
-      case "zh-Hans":
-        return `Only your click turns a hook on or off.`;
-      case "zh-Hant":
-        return `Only your click turns a hook on or off.`;
-      case "en-XA":
-        return `[Öñļý ýöûŕ çļîçķ ţûŕñš á ĥööķ öñ öŕ öƒƒ. ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Only your click turns a hook on or off.‬`;
-    }
-    return `Only your click turns a hook on or off.`;
-  }
-  function handoverOfferHooksTitle() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `Turn hooks on or off in Settings`;
-      case "de":
-        return `Turn hooks on or off in Settings`;
-      case "es":
-        return `Turn hooks on or off in Settings`;
-      case "fr":
-        return `Turn hooks on or off in Settings`;
-      case "ja":
-        return `Turn hooks on or off in Settings`;
-      case "ko":
-        return `Turn hooks on or off in Settings`;
-      case "pl":
-        return `Turn hooks on or off in Settings`;
-      case "pt-BR":
-        return `Turn hooks on or off in Settings`;
-      case "ru":
-        return `Turn hooks on or off in Settings`;
-      case "vi":
-        return `Turn hooks on or off in Settings`;
-      case "zh-Hans":
-        return `Turn hooks on or off in Settings`;
-      case "zh-Hant":
-        return `Turn hooks on or off in Settings`;
-      case "en-XA":
-        return `[Ţûŕñ ĥööķš öñ öŕ öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Turn hooks on or off in Settings‬`;
-    }
-    return `Turn hooks on or off in Settings`;
-  }
-  function handoverOfferHooksWhere() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `Hooks are in Settings → General.`;
-      case "de":
-        return `Hooks are in Settings → General.`;
-      case "es":
-        return `Hooks are in Settings → General.`;
-      case "fr":
-        return `Hooks are in Settings → General.`;
-      case "ja":
-        return `Hooks are in Settings → General.`;
-      case "ko":
-        return `Hooks are in Settings → General.`;
-      case "pl":
-        return `Hooks are in Settings → General.`;
-      case "pt-BR":
-        return `Hooks are in Settings → General.`;
-      case "ru":
-        return `Hooks are in Settings → General.`;
-      case "vi":
-        return `Hooks are in Settings → General.`;
-      case "zh-Hans":
-        return `Hooks are in Settings → General.`;
-      case "zh-Hant":
-        return `Hooks are in Settings → General.`;
-      case "en-XA":
-        return `[Ĥööķš áŕé îñ Šéţţîñĝš → Ĝéñéŕáļ. ~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Hooks are in Settings → General.‬`;
-    }
-    return `Hooks are in Settings → General.`;
   }
   function handoverOfferIntegrationKeyClick() {
     switch (currentLanguage()) {
@@ -254907,6 +255385,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardStandingStripNote,
     cardStandingYes,
     cardSubmitFeedback,
+    cardSwitchChanged,
+    cardSwitchDiagnosticsOff,
+    cardSwitchDiagnosticsOn,
+    cardSwitchHookOff,
+    cardSwitchHookTitleOff,
+    cardSwitchHooksOff,
+    cardSwitchHooksOn,
+    cardSwitchImageOff,
+    cardSwitchImageOn,
+    cardSwitchNotNow,
+    cardSwitchNowOff,
+    cardSwitchNowOn,
+    cardSwitchPanelsOff,
+    cardSwitchPanelsOn,
+    cardSwitchPrivateSiteOn,
+    cardSwitchPrivateSiteTitle,
+    cardSwitchTitleOff,
+    cardSwitchTitleOn,
+    cardSwitchWebSearchOff,
+    cardSwitchWebSearchOn,
     cardTabStripLabel,
     cardThreadAddFiles,
     cardThreadCard,
@@ -256006,12 +256504,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     handoverOfferDeviceAddressLink,
     handoverOfferDeviceAddressNothing,
     handoverOfferDeviceAddressTitle,
-    handoverOfferHooksChangedEach,
-    handoverOfferHooksChangedPress,
-    handoverOfferHooksChangedTitle,
-    handoverOfferHooksClick,
-    handoverOfferHooksTitle,
-    handoverOfferHooksWhere,
     handoverOfferIntegrationKeyClick,
     handoverOfferIntegrationKeyTitle,
     handoverOfferIntegrationKeyWhere,
@@ -261776,6 +262268,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardStandingStripNote": [],
     "cardStandingYes": [],
     "cardSubmitFeedback": [],
+    "cardSwitchChanged": ["name"],
+    "cardSwitchDiagnosticsOff": [],
+    "cardSwitchDiagnosticsOn": [],
+    "cardSwitchHookOff": [],
+    "cardSwitchHookTitleOff": ["command"],
+    "cardSwitchHooksOff": [],
+    "cardSwitchHooksOn": [],
+    "cardSwitchImageOff": ["source"],
+    "cardSwitchImageOn": ["source"],
+    "cardSwitchNotNow": [],
+    "cardSwitchNowOff": [],
+    "cardSwitchNowOn": [],
+    "cardSwitchPanelsOff": [],
+    "cardSwitchPanelsOn": [],
+    "cardSwitchPrivateSiteOn": [],
+    "cardSwitchPrivateSiteTitle": ["site"],
+    "cardSwitchTitleOff": ["name"],
+    "cardSwitchTitleOn": ["name"],
+    "cardSwitchWebSearchOff": ["source"],
+    "cardSwitchWebSearchOn": ["source"],
     "cardTabStripLabel": [],
     "cardThreadAddFiles": [],
     "cardThreadCard": [],
@@ -262875,12 +263387,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "handoverOfferDeviceAddressLink": [],
     "handoverOfferDeviceAddressNothing": [],
     "handoverOfferDeviceAddressTitle": [],
-    "handoverOfferHooksChangedEach": [],
-    "handoverOfferHooksChangedPress": [],
-    "handoverOfferHooksChangedTitle": ["count"],
-    "handoverOfferHooksClick": [],
-    "handoverOfferHooksTitle": [],
-    "handoverOfferHooksWhere": [],
     "handoverOfferIntegrationKeyClick": [],
     "handoverOfferIntegrationKeyTitle": [],
     "handoverOfferIntegrationKeyWhere": [],
@@ -270225,6 +270731,285 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     strictObject({ ok: literal(false), refused: abilityRefusalSchema })
   ]);
   const deviceMakeSchema = _enum(["link", "command", "user-command"]);
+  const IMAGE_GENERATION_ROWS = ["codex", "grok"];
+  const imageGenerationRowSchema = _enum(IMAGE_GENERATION_ROWS);
+  object({ codex: boolean(), grok: boolean() }).partial();
+  object({
+    rows: array(object({ id: imageGenerationRowSchema, allowed: boolean() }))
+  });
+  const privateSiteSchema = string().min(1).max(253);
+  object({
+    available: boolean(),
+    sites: array(privateSiteSchema)
+  });
+  discriminatedUnion("ok", [
+    object({ ok: literal(true), sites: array(privateSiteSchema) }),
+    object({ ok: literal(false), text: string() })
+  ]);
+  const saidTimeSchema = strictObject({ time: number() });
+  const leafFillSchema = union([string(), number(), saidTimeSchema]);
+  const saidPartSchema = strictObject({
+    m: string(),
+    a: record(string(), leafFillSchema).optional()
+  });
+  const saidSchema = strictObject({
+    m: string(),
+    a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
+  });
+  const SAID_LIST = "[list]";
+  function wordList(fills) {
+    const given = fills ?? {};
+    const items = [];
+    for (let at = 0; at < Object.keys(given).length; at++) {
+      const name = given[String(at)];
+      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
+      if (item === void 0) return void 0;
+      items.push(item);
+    }
+    return items.length ? formatList(items) : void 0;
+  }
+  const SAID_WORDS = "[words]";
+  // @__NO_SIDE_EFFECTS__
+  function saidPart(m, ...args) {
+    const [a] = args;
+    return a && Object.keys(a).length ? { m, a } : { m };
+  }
+  function isMessage(name) {
+    return Object.hasOwn(MESSAGES, name);
+  }
+  function fillOf(value) {
+    if (typeof value === "string" || typeof value === "number") return value;
+    if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
+    if (value.m === SAID_LIST) return wordList(value.a);
+    return wordSaid(value);
+  }
+  function wordSaid(fact) {
+    if (fact.m === SAID_WORDS) {
+      const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
+      return typeof words2 === "string" ? words2 : void 0;
+    }
+    if (!isMessage(fact.m)) return void 0;
+    const given = fact.a ?? {};
+    const input2 = {};
+    for (const blank of MESSAGE_FILLS[fact.m]) {
+      const value = given[blank];
+      if (value === void 0) return void 0;
+      const filled = fillOf(value);
+      if (filled === void 0) return void 0;
+      input2[blank] = filled;
+    }
+    const word = MESSAGES[fact.m];
+    return word(input2);
+  }
+  function wordedLine(line2) {
+    if (!line2.said) return line2.text;
+    return wordSaid(line2.said) ?? line2.text;
+  }
+  array(strictObject({ text: string(), said: saidSchema }));
+  const HERE = {
+    this: "this computer"
+  };
+  const HERE_IN = {
+    en: [HERE.this],
+    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
+    es: ["esta computadora", "este ordenador", "este equipo"],
+    fr: ["cet ordinateur"],
+    ja: ["このコンピューター", "このコンピュータ"],
+    ko: ["이 컴퓨터"],
+    "pt-BR": [
+      "este computador",
+      "esse computador",
+      ["neste computador", "em {name}"],
+      ["nesse computador", "em {name}"],
+      ["deste computador", "de {name}"],
+      ["desse computador", "de {name}"]
+    ],
+    ru: [
+      "этот компьютер",
+      "этом компьютере",
+      "этого компьютера",
+      "этому компьютеру",
+      "этим компьютером"
+    ],
+    vi: ["máy tính này"],
+    "zh-Hans": ["这台电脑", "此电脑"],
+    "zh-Hant": ["這台電腦", "此電腦"],
+    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
+    pl: [
+      ["ten komputer", "komputer {name}"],
+      ["tego komputera", "komputera {name}"],
+      ["temu komputerowi", "komputerowi {name}"],
+      ["tym komputerze", "komputerze {name}"],
+      ["tym komputerem", "komputerem {name}"]
+    ]
+  };
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const HERE_FORMS = new Map(
+    Object.values(HERE_IN).flat().flatMap((form) => {
+      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
+      return [
+        [said, around],
+        [capitalized(said), capitalized(around)]
+      ];
+    }).sort(([a], [b]) => b.length - a.length)
+  );
+  new RegExp(
+    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g"
+  );
+  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
+  object({
+    requested: crewSpeedSchema,
+    sent: crewSpeedSchema,
+    /** Only a provider reply can confirm service. */
+    confirmed: string().optional(),
+    reason: string().optional()
+  });
+  const unavailableSchema$1 = object({
+    note: string(),
+    detail: string(),
+    link: object({ label: string(), url: string() }).optional(),
+    appFound: boolean().optional(),
+    /**
+     * The provider is off for now (`isComingSoonProvider`), not missing a
+     * program: the window says the computer's own words, never an install
+     * sentence of its own. A computer built before it
+     * (`unavailable-coming-soon.md`) sends none.
+     */
+    comingSoon: literal(true).optional()
+  });
+  const providerViewSchema = object({
+    id: string(),
+    name: string(),
+    /**
+     * Catalog placement. `key` is an API-key sign-in. `escape_hatch` remains
+     * so an older view still parses; nothing in the catalog uses it, and the
+     * chip labels both as "API key".
+     */
+    tier: _enum(["subscription", "key", "escape_hatch"]),
+    /** Auth methods Pi offers for this provider. */
+    authTypes: array(_enum(["oauth", "api_key"])),
+    /**
+     * Why there is no way in right now, when the provider's backend has a
+     * sentence for it and `authTypes` is empty: `note` is the short line on the
+     * chip, `detail` the sentence behind it. A Claude account runs the Claude
+     * Code the person installed (F14), so a Mac without it says so here.
+     * `link` is where the person installs what is missing, drawn beside the
+     * chip; `appFound` says the provider's own desktop app is there without
+     * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
+     * the home can say so in its own words for another computer. A computer
+     * built before either (`unavailable-install-link.md`) sends neither.
+     */
+    unavailable: unavailableSchema$1.optional(),
+    connected: boolean(),
+    activeAuthType: _enum(["oauth", "api_key"]).optional(),
+    billedPerToken: boolean(),
+    /**
+     * The provider keeps one account on this computer, on the sign-in its own
+     * program keeps (Antigravity while `antigravityMultiAccount` is off): once
+     * a row is there the chip adds no other, and rows offer no Make active and
+     * no sign-in with another account. A computer built before it
+     * (`provider-one-account.md`) sends none.
+     */
+    oneAccount: literal(true).optional()
+  });
+  const authPromptSchema = object({
+    promptId: string(),
+    providerId: string(),
+    /** Which account row this prompt belongs to, when a login is account-scoped. */
+    accountId: string().optional(),
+    kind: _enum(["text", "secret", "select", "manual_code"]),
+    message: string(),
+    placeholder: string().optional(),
+    /**
+     * What a text prompt's field starts with, such as a value read from the
+     * person's own settings. Absent, the field starts empty.
+     */
+    value: string().optional(),
+    options: array(object({ id: string(), label: string(), description: string().optional() })).optional()
+  });
+  const authNoticeSchema = object({
+    providerId: string(),
+    /** Which account row this notice belongs to, when a login is account-scoped. */
+    accountId: string().optional(),
+    kind: _enum(["info", "auth_url", "device_code", "progress"]),
+    message: string(),
+    url: string().optional(),
+    userCode: string().optional(),
+    /**
+     * When a device code stops working, in epoch milliseconds, from the
+     * provider's own answer (`expires_in`): the code step says the code
+     * expired once a sign-in ends past it.
+     */
+    expiresAt: number().optional(),
+    /** Set when the system opener could not launch a browser for this address. */
+    openFailed: boolean().optional(),
+    /** Set when this sign-in flow offered Pi's headless device_code method. */
+    deviceCodeOption: boolean().optional()
+  });
+  _enum(["pi", "claude", "antigravity"]);
+  const SEARCH_SERVICES = ["brave", "exa-key"];
+  const searchServiceSchema = _enum(SEARCH_SERVICES);
+  const WEB_SEARCH_ROWS = ["codex", "claude", ...SEARCH_SERVICES, "exa"];
+  const webSearchRowSchema = _enum(WEB_SEARCH_ROWS);
+  object({
+    codex: boolean(),
+    claude: boolean(),
+    brave: boolean(),
+    "exa-key": boolean(),
+    exa: boolean(),
+    added: array(searchServiceSchema)
+  }).partial();
+  const webSearchViewSchema = object({
+    rows: array(
+      object({
+        id: webSearchRowSchema,
+        allowed: boolean(),
+        refused: literal(true).optional()
+      })
+    ),
+    addable: array(searchServiceSchema).optional()
+  });
+  object({
+    searched: boolean(),
+    sources: array(
+      object({
+        title: string().max(2e3),
+        url: string().max(8e3),
+        excerpt: string().max(8e3)
+      })
+    ).max(20),
+    limited: literal(true).optional(),
+    refused: literal(true).optional(),
+    failure: string().max(500).optional()
+  });
+  const webSearchAddProblemSchema = _enum(["empty", "no-secrets", "secrets-locked"]);
+  discriminatedUnion("added", [
+    object({ added: literal(true), view: webSearchViewSchema }),
+    object({ added: literal(false), problem: webSearchAddProblemSchema })
+  ]);
+  const consentSwitchSchema = discriminatedUnion("kind", [
+    strictObject({ kind: literal("hooks") }),
+    strictObject({ kind: literal("hook"), id: string().min(1).max(128) }),
+    strictObject({ kind: literal("web-search"), row: webSearchRowSchema }),
+    strictObject({ kind: literal("image-generation"), row: imageGenerationRowSchema }),
+    strictObject({ kind: literal("diagnostics") }),
+    strictObject({ kind: literal("panels") }),
+    strictObject({ kind: literal("private-site"), site: privateSiteSchema })
+  ]);
+  const CONSENT_SWITCH_OP = "set-switch";
+  strictObject({
+    switch: consentSwitchSchema,
+    from: boolean()
+  });
+  strictObject({
+    id: string().min(1).max(128).optional(),
+    off: literal(true).optional(),
+    row: literal(true).optional()
+  });
+  strictObject({ row: webSearchRowSchema });
+  strictObject({ row: imageGenerationRowSchema });
+  strictObject({ site: string().min(1).max(2048) });
   const HOOK_EVENTS = ["PreToolUse", "PostToolUse"];
   const hookEventSchema = _enum(HOOK_EVENTS);
   const HOOK_SOURCES = ["user", "project", "project-local", "settings"];
@@ -270560,7 +271345,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     HOOK_TURN_ON_OP,
     // Run it on a computer and Stop on the same card (`arg` = `TerminalStepRunPress` / `TerminalStepStopPress` as JSON).
     TERMINAL_RUN_HERE_OP,
-    TERMINAL_STOP_OP
+    TERMINAL_STOP_OP,
+    // A consent switch's Turn on or Turn off on its card (`arg` = `ConsentSwitchArg` as JSON; docs/consent-switch-cards.md).
+    CONSENT_SWITCH_OP
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),
@@ -270772,66 +271559,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fileId: string().min(1).max(128)
   });
   _enum(["opened", "revealed", "missing", "failed"]);
-  const saidTimeSchema = strictObject({ time: number() });
-  const leafFillSchema = union([string(), number(), saidTimeSchema]);
-  const saidPartSchema = strictObject({
-    m: string(),
-    a: record(string(), leafFillSchema).optional()
-  });
-  const saidSchema = strictObject({
-    m: string(),
-    a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
-  });
-  const SAID_LIST = "[list]";
-  function wordList(fills) {
-    const given = fills ?? {};
-    const items = [];
-    for (let at = 0; at < Object.keys(given).length; at++) {
-      const name = given[String(at)];
-      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
-      if (item === void 0) return void 0;
-      items.push(item);
-    }
-    return items.length ? formatList(items) : void 0;
-  }
-  const SAID_WORDS = "[words]";
-  // @__NO_SIDE_EFFECTS__
-  function saidPart(m, ...args) {
-    const [a] = args;
-    return a && Object.keys(a).length ? { m, a } : { m };
-  }
-  function isMessage(name) {
-    return Object.hasOwn(MESSAGES, name);
-  }
-  function fillOf(value) {
-    if (typeof value === "string" || typeof value === "number") return value;
-    if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
-    if (value.m === SAID_LIST) return wordList(value.a);
-    return wordSaid(value);
-  }
-  function wordSaid(fact) {
-    if (fact.m === SAID_WORDS) {
-      const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
-      return typeof words2 === "string" ? words2 : void 0;
-    }
-    if (!isMessage(fact.m)) return void 0;
-    const given = fact.a ?? {};
-    const input2 = {};
-    for (const blank of MESSAGE_FILLS[fact.m]) {
-      const value = given[blank];
-      if (value === void 0) return void 0;
-      const filled = fillOf(value);
-      if (filled === void 0) return void 0;
-      input2[blank] = filled;
-    }
-    const word = MESSAGES[fact.m];
-    return word(input2);
-  }
-  function wordedLine(line2) {
-    if (!line2.said) return line2.text;
-    return wordSaid(line2.said) ?? line2.text;
-  }
-  array(strictObject({ text: string(), said: saidSchema }));
   function formatDurationShort(ms) {
     const totalMinutes = Math.max(0, Math.round(ms / 6e4));
     const days = Math.floor(totalMinutes / (60 * 24));
@@ -271862,7 +272589,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const QUERY_MAX = 200;
   const scopeSchema = string().min(1).max(64);
   const entryIdSchema = string().regex(/^[cf]-[a-z0-9]{6}$/);
-  const unavailableSchema$1 = object({ state: literal("unavailable"), reason: string() });
+  const unavailableSchema = object({ state: literal("unavailable"), reason: string() });
   const knowledgeNamedSchema = object({
     id: string(),
     kind: _enum(["concept", "finding"]),
@@ -271894,7 +272621,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   });
   discriminatedUnion("state", [
     object({ state: literal("ready"), collections: array(knowledgeCollectionSchema) }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const knowledgeGraphArgsSchema = strictObject({
     scope: scopeSchema,
@@ -271948,7 +272675,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       shown: graphCountsSchema,
       total: graphCountsSchema
     }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const knowledgeConceptsArgsSchema = strictObject({
     scope: scopeSchema,
@@ -271970,7 +272697,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       total: number().int().nonnegative(),
       page: number().int().nonnegative()
     }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const knowledgeFindingFilterSchema = _enum(["all", "recheck", "differing"]);
   const knowledgeFindingsArgsSchema = strictObject({
@@ -272006,7 +272733,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       total: number().int().nonnegative(),
       page: number().int().nonnegative()
     }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const knowledgeDirectionHeardSchema = strictObject({
     from: _enum(["turn", "card", "crewmate-tab", "standing", "window"]),
@@ -272044,7 +272771,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       total: number().int().nonnegative(),
       page: number().int().nonnegative()
     }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const knowledgeDirectionArgsSchema = strictObject({
     id: string().min(1).max(64),
@@ -272072,7 +272799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   discriminatedUnion("state", [
     object({ state: literal("ready"), direction: knowledgeDirectionSchema }),
     object({ state: literal("missing") }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const directionChangeIdSchema = string().regex(/^(d:)?[a-z0-9][a-z0-9-]{0,63}$/);
   const directionChangeReasonSchema = string().min(1).max(400);
@@ -272258,7 +272985,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   discriminatedUnion("state", [
     object({ state: literal("ready"), entry: knowledgeEntrySchema }),
     object({ state: literal("missing") }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const KNOWLEDGE_ID_IN_TEXT = "(?<![A-Za-z0-9_-])[cf]-[a-z0-9]{6}(?![A-Za-z0-9_-])";
   const KNOWLEDGE_ID_EXACT = /^[cf]-[a-z0-9]{6}$/;
@@ -272279,7 +273006,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   });
   discriminatedUnion("state", [
     object({ state: literal("ready"), refs: array(knowledgeRefSchema) }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const knowledgeUsesArgsSchema = strictObject({ task: string().min(1).max(64) });
   const knowledgeTaskUseSchema = object({
@@ -272304,7 +273031,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       uses: array(knowledgeTaskUseSchema),
       total: number().int().nonnegative()
     }),
-    unavailableSchema$1
+    unavailableSchema
   ]);
   const FRAME_LINK_HREF_MAX = 2048;
   const URL_IN_TEXT = "https?:\\/\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]+";
@@ -277201,148 +277928,6 @@ ${FRAME_KEYBOARD_SCRIPT}
   ]);
   const USE_ON_MAX = 200;
   const useOnSchema = array(string().min(1).max(128)).min(1).max(USE_ON_MAX);
-  const HERE = {
-    this: "this computer"
-  };
-  const HERE_IN = {
-    en: [HERE.this],
-    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
-    es: ["esta computadora", "este ordenador", "este equipo"],
-    fr: ["cet ordinateur"],
-    ja: ["このコンピューター", "このコンピュータ"],
-    ko: ["이 컴퓨터"],
-    "pt-BR": [
-      "este computador",
-      "esse computador",
-      ["neste computador", "em {name}"],
-      ["nesse computador", "em {name}"],
-      ["deste computador", "de {name}"],
-      ["desse computador", "de {name}"]
-    ],
-    ru: [
-      "этот компьютер",
-      "этом компьютере",
-      "этого компьютера",
-      "этому компьютеру",
-      "этим компьютером"
-    ],
-    vi: ["máy tính này"],
-    "zh-Hans": ["这台电脑", "此电脑"],
-    "zh-Hant": ["這台電腦", "此電腦"],
-    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
-    pl: [
-      ["ten komputer", "komputer {name}"],
-      ["tego komputera", "komputera {name}"],
-      ["temu komputerowi", "komputerowi {name}"],
-      ["tym komputerze", "komputerze {name}"],
-      ["tym komputerem", "komputerem {name}"]
-    ]
-  };
-  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  const HERE_FORMS = new Map(
-    Object.values(HERE_IN).flat().flatMap((form) => {
-      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
-      return [
-        [said, around],
-        [capitalized(said), capitalized(around)]
-      ];
-    }).sort(([a], [b]) => b.length - a.length)
-  );
-  new RegExp(
-    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
-    "g"
-  );
-  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
-  object({
-    requested: crewSpeedSchema,
-    sent: crewSpeedSchema,
-    /** Only a provider reply can confirm service. */
-    confirmed: string().optional(),
-    reason: string().optional()
-  });
-  const unavailableSchema = object({
-    note: string(),
-    detail: string(),
-    link: object({ label: string(), url: string() }).optional(),
-    appFound: boolean().optional(),
-    /**
-     * The provider is off for now (`isComingSoonProvider`), not missing a
-     * program: the window says the computer's own words, never an install
-     * sentence of its own. A computer built before it
-     * (`unavailable-coming-soon.md`) sends none.
-     */
-    comingSoon: literal(true).optional()
-  });
-  const providerViewSchema = object({
-    id: string(),
-    name: string(),
-    /**
-     * Catalog placement. `key` is an API-key sign-in. `escape_hatch` remains
-     * so an older view still parses; nothing in the catalog uses it, and the
-     * chip labels both as "API key".
-     */
-    tier: _enum(["subscription", "key", "escape_hatch"]),
-    /** Auth methods Pi offers for this provider. */
-    authTypes: array(_enum(["oauth", "api_key"])),
-    /**
-     * Why there is no way in right now, when the provider's backend has a
-     * sentence for it and `authTypes` is empty: `note` is the short line on the
-     * chip, `detail` the sentence behind it. A Claude account runs the Claude
-     * Code the person installed (F14), so a Mac without it says so here.
-     * `link` is where the person installs what is missing, drawn beside the
-     * chip; `appFound` says the provider's own desktop app is there without
-     * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
-     * the home can say so in its own words for another computer. A computer
-     * built before either (`unavailable-install-link.md`) sends neither.
-     */
-    unavailable: unavailableSchema.optional(),
-    connected: boolean(),
-    activeAuthType: _enum(["oauth", "api_key"]).optional(),
-    billedPerToken: boolean(),
-    /**
-     * The provider keeps one account on this computer, on the sign-in its own
-     * program keeps (Antigravity while `antigravityMultiAccount` is off): once
-     * a row is there the chip adds no other, and rows offer no Make active and
-     * no sign-in with another account. A computer built before it
-     * (`provider-one-account.md`) sends none.
-     */
-    oneAccount: literal(true).optional()
-  });
-  const authPromptSchema = object({
-    promptId: string(),
-    providerId: string(),
-    /** Which account row this prompt belongs to, when a login is account-scoped. */
-    accountId: string().optional(),
-    kind: _enum(["text", "secret", "select", "manual_code"]),
-    message: string(),
-    placeholder: string().optional(),
-    /**
-     * What a text prompt's field starts with, such as a value read from the
-     * person's own settings. Absent, the field starts empty.
-     */
-    value: string().optional(),
-    options: array(object({ id: string(), label: string(), description: string().optional() })).optional()
-  });
-  const authNoticeSchema = object({
-    providerId: string(),
-    /** Which account row this notice belongs to, when a login is account-scoped. */
-    accountId: string().optional(),
-    kind: _enum(["info", "auth_url", "device_code", "progress"]),
-    message: string(),
-    url: string().optional(),
-    userCode: string().optional(),
-    /**
-     * When a device code stops working, in epoch milliseconds, from the
-     * provider's own answer (`expires_in`): the code step says the code
-     * expired once a sign-in ends past it.
-     */
-    expiresAt: number().optional(),
-    /** Set when the system opener could not launch a browser for this address. */
-    openFailed: boolean().optional(),
-    /** Set when this sign-in flow offered Pi's headless device_code method. */
-    deviceCodeOption: boolean().optional()
-  });
-  _enum(["pi", "claude", "antigravity"]);
   const STATUS_PATTERNS = [
     // formatProviderError "<status>: <body>"; SDK messages leading with the status.
     /^\s*40[13]\b/,
@@ -286628,15 +287213,6 @@ ${FRAME_KEYBOARD_SCRIPT}
   function changesFeed(event) {
     return isFeedEvent(event) && writesFeedLine(event) || feedRunOf(event)?.withdrawn === true;
   }
-  const privateSiteSchema = string().min(1).max(253);
-  object({
-    available: boolean(),
-    sites: array(privateSiteSchema)
-  });
-  discriminatedUnion("ok", [
-    object({ ok: literal(true), sites: array(privateSiteSchema) }),
-    object({ ok: literal(false), text: string() })
-  ]);
   const MESSAGE_PICTURES_MAX_BYTES = 25 * 1024 * 1024;
   const MESSAGE_FILES_MAX_BYTES = 25 * 1024 * 1024;
   const turnKeptFileSchema = object({
