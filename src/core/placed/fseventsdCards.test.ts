@@ -324,7 +324,7 @@ describe("file change service restart card", () => {
         "later",
       ]);
       expect(cards[0]?.body).toContain("Keep it in check from now on");
-      expect(cards[0]?.body).toContain("passes 2 GB, at most once a day");
+      expect(cards[0]?.body).toContain("past 2 GB, once a day at most");
       await notices.start(cards[0]?.id, true);
       expect(requests).toEqual([["work-mac", true]]);
       notices.observe(view({ ...after, automatic: { on: true } }));
