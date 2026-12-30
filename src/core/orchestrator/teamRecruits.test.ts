@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import {
   type FakeCrewmate,
@@ -21,6 +22,7 @@ import { recoverAtBoot } from "../bootRecovery";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { openInMemoryDatabase } from "../storage/db";
 import { InboxStore } from "../storage/inboxStore";
+import { registerViewFunctions } from "../storage/views";
 import { keptRefFor } from "../workspace/workspaceService";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -201,31 +203,42 @@ describe("team_recruit", () => {
     expect(h.recruits()).toHaveLength(3);
   });
 
-  it("files a saved request a restart left with room, once, without another team call", async () => {
+  it("leaves a saved request alone until the ordinary launch's boot recovery, then files it once", async () => {
     const h = await lead();
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 1 });
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
     // The raise was recorded and the home quit before the held request filed.
     h.tasks.teams.setBound(h.taskId, 2);
-    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toHaveLength(1);
-    // The production boot path, with no worker call.
+    const saved = h.db.serialize();
+
+    // The same saved home, relaunched with a new supervisor and no worker call.
+    const db = new Database(saved);
+    registerViewFunctions(db);
+    const again = setup(fakeCrewmate(), { db });
+    const recruits = () =>
+      again.tasks.list().filter((row) => row.shape?.team_member?.team === h.taskId);
+    const held = () => again.tasks.get(h.taskId)?.shape?.team?.held;
+    // A launch stopped for a move builds the supervisor and never runs boot recovery.
+    expect(recruits()).toHaveLength(1);
+    expect(held()).toHaveLength(1);
+
     const boot = () =>
       recoverAtBoot({
         enteredSafeMode: false,
         jobs: { recover: () => {} },
-        supervisor: h.supervisor,
+        supervisor: again.supervisor,
         inbox: new InboxStore(openInMemoryDatabase()),
         now: () => Date.now(),
         broadcastEvent: () => {},
       });
     boot();
-    expect(h.recruits().map((row) => row.title)).toEqual([
+    expect(recruits().map((row) => row.title)).toEqual([
       expect.stringContaining("Cap the result"),
       expect.stringContaining("Two"),
     ]);
-    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toBeUndefined();
+    expect(held()).toBeUndefined();
     boot();
-    expect(h.recruits()).toHaveLength(2);
+    expect(recruits()).toHaveLength(2);
   });
 
   it("files a held request under its recruiter after that recruiter retires", async () => {
