@@ -7,6 +7,7 @@ import {
   type ReviewerChoiceModels,
   readReviewerPick,
   reviewerChoiceOptions,
+  reviewerChoiceState,
 } from "./reviewerChoice";
 
 // INF-5021's approved plan: the decision model's answer becomes a pick only
@@ -140,5 +141,35 @@ describe("askReviewerChoice", () => {
       await askReviewerChoice(reader, "t1", pressed, new AbortController().signal),
     ).toBeUndefined();
     expect(decide).not.toHaveBeenCalled();
+  });
+});
+
+describe("reviewerChoiceState", () => {
+  it("words each window as read and after work already started, with the reading's age", () => {
+    const now = 1_000_000_000;
+    const codex: ReviewerChoiceModel = {
+      ...sol,
+      allowance: {
+        windows: [
+          { id: "five_hour", percentRead: 92, percentAfterPlaced: 20 },
+          { id: "weekly", percentRead: 62, percentAfterPlaced: 62 },
+        ],
+        measuredAt: now - 120_000,
+      },
+    };
+    const state = reviewerChoiceState(
+      {
+        builder: { title: "t", goal: "g", delivers: "change", project: "p" },
+        started: "first-mate",
+        usual: null,
+        directions: [],
+        models: [codex, opus],
+      },
+      now,
+    );
+    expect(state.facts.model_1).toBe(
+      "GPT-6.2 Sol, a Codex model (openai-codex/gpt-6.2-sol); placed at high; can review now; allowance 5-hour 92% left, about 20% after work already started; weekly 62% left, read 2 minutes ago",
+    );
+    expect(state.facts.model_2).not.toContain("% left");
   });
 });

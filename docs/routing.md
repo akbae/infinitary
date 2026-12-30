@@ -21,6 +21,8 @@ With the builder's side at or below the floor too, the review goes to another pr
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
 The same rule serves this Mac's pool, a computer's own pool, a reopen's route and the repair assessment.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
+`Router.reviewerModels` also returns, for each placed model, each allowance window's percent left as read, the percent left after the work already placed on it (`RankedModel.charge.windows`) and the reading's time; the reviewer question reads them so a direction's allowance condition, such as "Review on Claude while Codex is under 25%", can act.
+They change no band and add no hold: the placed-work rules above stay as they are.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 
 On upgrade from Dynamic routing Off, saved pins remain inactive until restored in Settings → Intelligence → Models.
