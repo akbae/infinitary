@@ -1150,6 +1150,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Chạy trên</string>
     <string name="cardRecordSpend">Chi phí</string>
+    <string name="cardRecordSpendOwn">riêng %1$s · %2$s</string>
     <string name="cardRecordStillStarting">Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.</string>
     <string name="cardRecordVerdict">Thuyền phó: %1$s</string>
     <string name="cardRecordWaitsOn">Đang chờ</string>

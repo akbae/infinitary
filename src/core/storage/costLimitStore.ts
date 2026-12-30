@@ -125,6 +125,7 @@ export class CostLimitStore {
   ownSpend(taskId: string): number {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       "SELECT COALESCE(SUM(CASE WHEN cost > 0 THEN cost END), 0) AS usd FROM usage_events WHERE task_id = ?",
     ).get(taskId) as { usd: number };
     return row.usd;

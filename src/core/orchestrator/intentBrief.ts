@@ -892,6 +892,7 @@ export function renderTeamMemberSection(
   handoff: string,
   inherits: boolean,
 ): string {
+  // i18n-exempt: served to a crewmate model
   return [
     `Team member: ${recruiter.key} "${recruiter.title}" recruited you as a peer. Its handoff note: ${handoff}`,
     inherits

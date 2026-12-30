@@ -564,6 +564,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "Działa na",
   "cardRecordSpend": "Wydatki",
+  "cardRecordSpendOwn": "własne {own} · {total}",
   "cardRecordStillStarting": "Nadal się uruchamia. Możesz pracować dalej.",
   "cardRecordVerdict": "Pierwszy oficer: {verdict}",
   "cardRecordWaitsOn": "Czeka na",

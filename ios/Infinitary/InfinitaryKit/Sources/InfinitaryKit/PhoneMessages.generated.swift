@@ -1040,6 +1040,7 @@ public enum PhoneMessages {
     public static func `cardRecordProjectRepository`(`project`: String, `repository`: String) -> String { PhoneWords.format("cardRecordProjectRepository", [`project`, `repository`]) }
     public static func `cardRecordRunsOn`() -> String { PhoneWords.format("cardRecordRunsOn", []) }
     public static func `cardRecordSpend`() -> String { PhoneWords.format("cardRecordSpend", []) }
+    public static func `cardRecordSpendOwn`(`own`: String, `total`: String) -> String { PhoneWords.format("cardRecordSpendOwn", [`own`, `total`]) }
     public static func `cardRecordStillStarting`() -> String { PhoneWords.format("cardRecordStillStarting", []) }
     public static func `cardRecordVerdict`(`verdict`: String) -> String { PhoneWords.format("cardRecordVerdict", [`verdict`]) }
     public static func `cardRecordWaitsOn`() -> String { PhoneWords.format("cardRecordWaitsOn", []) }
@@ -9318,6 +9319,7 @@ extension PhoneWords {
         "cardRecordProjectRepository": ["project", "repository"],
         "cardRecordRunsOn": [],
         "cardRecordSpend": [],
+        "cardRecordSpendOwn": ["own", "total"],
         "cardRecordStillStarting": [],
         "cardRecordVerdict": ["verdict"],
         "cardRecordWaitsOn": [],

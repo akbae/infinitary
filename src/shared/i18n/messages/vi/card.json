@@ -486,6 +486,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "Chạy trên",
   "cardRecordSpend": "Chi phí",
+  "cardRecordSpendOwn": "riêng {own} · {total}",
   "cardRecordStillStarting": "Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.",
   "cardRecordVerdict": "Thuyền phó: {verdict}",
   "cardRecordWaitsOn": "Đang chờ",

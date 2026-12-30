@@ -99,7 +99,7 @@ export type TaskCostView = z.infer<typeof taskCostViewSchema>;
 /** The record states what its estimate counts, never presenting unpriced work as free. */
 export function taskCostWords(cost: TaskCostView): { amount: string; detail: string } {
   return {
-    amount: `${cost.own === undefined ? "" : `${formatUsd(cost.own)} own · `}${formatUsd(cost.usd)}${"usd" in cost.limit ? ` of ${formatUsd(cost.limit.usd)}` : " · No limit"}`,
+    amount: `${formatUsd(cost.usd)}${"usd" in cost.limit ? ` of ${formatUsd(cost.limit.usd)}` : " · No limit"}`,
     detail: `Estimated · Includes all parts · ${cost.source === "app" ? "App" : cost.source === "project" ? "Project" : "Task"} limit${cost.unpriced ? ` · ${cost.unpriced} unpriced ${cost.unpriced === 1 ? "response" : "responses"}` : ""}`,
   };
 }

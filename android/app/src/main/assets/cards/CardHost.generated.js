@@ -39141,6 +39141,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Spend`;
   }
+  function cardRecordSpendOwn(input2) {
+    const own2 = input2.own;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${own2} خاص · ${total}`;
+      case "de":
+        return `${own2} eigene · ${total}`;
+      case "es":
+        return `${own2} propios · ${total}`;
+      case "fr":
+        return `${own2} en propre · ${total}`;
+      case "ja":
+        return `自分の分 ${own2} · ${total}`;
+      case "ko":
+        return `자체 ${own2} · ${total}`;
+      case "pl":
+        return `własne ${own2} · ${total}`;
+      case "pt-BR":
+        return `${own2} próprios · ${total}`;
+      case "ru":
+        return `свои ${own2} · ${total}`;
+      case "vi":
+        return `riêng ${own2} · ${total}`;
+      case "zh-Hans":
+        return `自身 ${own2} · ${total}`;
+      case "zh-Hant":
+        return `自身 ${own2} · ${total}`;
+      case "en-XA":
+        return `[${own2} öŵñ · ${total} ~~~]`;
+      case "ar-XB":
+        return `${own2}‮ own · ‬${total}`;
+    }
+    return `${own2} own · ${total}`;
+  }
   function cardRecordStillStarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -255322,6 +255357,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordProjectRepository,
     cardRecordRunsOn,
     cardRecordSpend,
+    cardRecordSpendOwn,
     cardRecordStillStarting,
     cardRecordVerdict,
     cardRecordWaitsOn,
@@ -262216,6 +262252,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordProjectRepository": ["project", "repository"],
     "cardRecordRunsOn": [],
     "cardRecordSpend": [],
+    "cardRecordSpendOwn": ["own", "total"],
     "cardRecordStillStarting": [],
     "cardRecordVerdict": ["verdict"],
     "cardRecordWaitsOn": [],
@@ -285190,7 +285227,9 @@ ${startersHtml()}`;
     usd: number().nonnegative(),
     unpriced: number().int().nonnegative(),
     limit: costLimitSchema,
-    source: _enum(["task", "project", "app"])
+    source: _enum(["task", "project", "app"]),
+    /** A team member's own spend, apart from the recruits under it that `usd` includes. */
+    own: number().nonnegative().optional()
   });
   const bytes$1 = number().int().nonnegative();
   const growth = number().int().positive();
@@ -289808,6 +289847,24 @@ ${startersHtml()}`;
       intelligence: intelligenceBucketSchema.optional(),
       /** The model the captain named for the part; the pin itself is `override_model_id`. */
       model: string().optional()
+    }).optional(),
+    /**
+     * A team's bound: the most recruits the team a worker leads will ever have,
+     * retired ones counted, proposed by that worker and raised only on the
+     * captain's words (`team_recruit`, primitives/team.md). Written by the host.
+     */
+    team: object({ bound: number().int().positive() }).optional(),
+    /**
+     * What makes a task a recruit: the team (its lead's task id), the worker that
+     * recruited it and the note it was handed. Written by the host when it files
+     * the recruit; the team's count reads it. `context` says whether its brief carries the
+     * recruiter's captain words and constraints (inherit) or only its goal (fresh).
+     */
+    team_member: object({
+      team: string(),
+      recruiter: string(),
+      handoff: string(),
+      context: _enum(["inherit", "fresh"])
     }).optional(),
     /** Firstmate's stated reason for skipping a plan; the host does not judge it. */
     skipped_plan_because: string().optional(),

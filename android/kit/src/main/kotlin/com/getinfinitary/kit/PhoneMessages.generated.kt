@@ -1040,6 +1040,7 @@ object PhoneMessages {
     fun `cardRecordProjectRepository`(`project`: String, `repository`: String): String = PhoneWords.format("cardRecordProjectRepository", listOf(`project`, `repository`))
     fun `cardRecordRunsOn`(): String = PhoneWords.format("cardRecordRunsOn", listOf())
     fun `cardRecordSpend`(): String = PhoneWords.format("cardRecordSpend", listOf())
+    fun `cardRecordSpendOwn`(`own`: String, `total`: String): String = PhoneWords.format("cardRecordSpendOwn", listOf(`own`, `total`))
     fun `cardRecordStillStarting`(): String = PhoneWords.format("cardRecordStillStarting", listOf())
     fun `cardRecordVerdict`(`verdict`: String): String = PhoneWords.format("cardRecordVerdict", listOf(`verdict`))
     fun `cardRecordWaitsOn`(): String = PhoneWords.format("cardRecordWaitsOn", listOf())

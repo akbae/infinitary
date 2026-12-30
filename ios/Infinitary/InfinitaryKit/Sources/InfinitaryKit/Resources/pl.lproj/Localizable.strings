@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Działa na";
 "cardRecordSpend" = "Wydatki";
+"cardRecordSpendOwn" = "własne %1$@ · %2$@";
 "cardRecordStillStarting" = "Nadal się uruchamia. Możesz pracować dalej.";
 "cardRecordVerdict" = "Pierwszy oficer: %1$@";
 "cardRecordWaitsOn" = "Czeka na";

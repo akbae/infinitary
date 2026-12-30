@@ -512,6 +512,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "Läuft auf",
   "cardRecordSpend": "Kosten",
+  "cardRecordSpendOwn": "{own} eigene · {total}",
   "cardRecordStillStarting": "Startet noch. Du kannst weiterarbeiten.",
   "cardRecordVerdict": "Erster Offizier: {verdict}",
   "cardRecordWaitsOn": "Wartet auf",

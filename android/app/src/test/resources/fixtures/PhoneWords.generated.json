@@ -989,6 +989,7 @@
   {"said":{"m":"cardRecordProjectRepository","a":{"project":"‹project›","repository":"‹repository›"}},"words":"‹project› · ‹repository›"},
   {"said":{"m":"cardRecordRunsOn"},"words":"Runs on"},
   {"said":{"m":"cardRecordSpend"},"words":"Spend"},
+  {"said":{"m":"cardRecordSpendOwn","a":{"own":"‹own›","total":"‹total›"}},"words":"‹own› own · ‹total›"},
   {"said":{"m":"cardRecordStillStarting"},"words":"Still starting. You can keep working."},
   {"said":{"m":"cardRecordVerdict","a":{"verdict":"‹verdict›"}},"words":"Brain: ‹verdict›"},
   {"said":{"m":"cardRecordWaitsOn"},"words":"Waits on"},

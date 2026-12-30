@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "실행 위치";
 "cardRecordSpend" = "사용 비용";
+"cardRecordSpendOwn" = "자체 %1$@ · %2$@";
 "cardRecordStillStarting" = "아직 시작하는 중이에요. 계속 작업해도 돼요.";
 "cardRecordVerdict" = "일등항해사: %1$@";
 "cardRecordWaitsOn" = "기다리는 작업";

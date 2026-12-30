@@ -1430,6 +1430,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">تعمل على</string>
     <string name="cardRecordSpend">الإنفاق</string>
+    <string name="cardRecordSpendOwn">%1$s خاص · %2$s</string>
     <string name="cardRecordStillStarting">لا تزال قيد البدء. يمكنك متابعة العمل.</string>
     <string name="cardRecordVerdict">نائب القبطان: %1$s</string>
     <string name="cardRecordWaitsOn">تنتظر</string>

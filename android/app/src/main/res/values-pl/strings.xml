@@ -1318,6 +1318,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Działa na</string>
     <string name="cardRecordSpend">Wydatki</string>
+    <string name="cardRecordSpendOwn">własne %1$s · %2$s</string>
     <string name="cardRecordStillStarting">Nadal się uruchamia. Możesz pracować dalej.</string>
     <string name="cardRecordVerdict">Pierwszy oficer: %1$s</string>
     <string name="cardRecordWaitsOn">Czeka na</string>

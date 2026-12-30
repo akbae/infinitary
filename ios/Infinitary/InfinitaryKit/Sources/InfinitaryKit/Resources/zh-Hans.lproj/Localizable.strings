@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "运行于";
 "cardRecordSpend" = "花费";
+"cardRecordSpendOwn" = "自身 %1$@ · %2$@";
 "cardRecordStillStarting" = "仍在启动。你可以继续工作。";
 "cardRecordVerdict" = "大副：%1$@";
 "cardRecordWaitsOn" = "等待";

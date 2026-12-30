@@ -1206,6 +1206,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Runs on</string>
     <string name="cardRecordSpend">Spend</string>
+    <string name="cardRecordSpendOwn">%1$s own · %2$s</string>
     <string name="cardRecordStillStarting">Still starting. You can keep working.</string>
     <string name="cardRecordVerdict">Brain: %1$s</string>
     <string name="cardRecordWaitsOn">Waits on</string>

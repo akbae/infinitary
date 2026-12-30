@@ -564,6 +564,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "Работает на",
   "cardRecordSpend": "Расходы",
+  "cardRecordSpendOwn": "свои {own} · {total}",
   "cardRecordStillStarting": "Всё ещё запускается. Можно продолжать работу.",
   "cardRecordVerdict": "Старпом: {verdict}",
   "cardRecordWaitsOn": "Ждёт",

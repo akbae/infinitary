@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "実行先";
 "cardRecordSpend" = "費用";
+"cardRecordSpendOwn" = "自分の分 %1$@ · %2$@";
 "cardRecordStillStarting" = "まだ開始中です。作業を続けられます。";
 "cardRecordVerdict" = "一等航海士：%1$@";
 "cardRecordWaitsOn" = "待機対象";

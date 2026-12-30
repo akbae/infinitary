@@ -1262,6 +1262,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Se ejecuta en</string>
     <string name="cardRecordSpend">Gasto</string>
+    <string name="cardRecordSpendOwn">%1$s propios · %2$s</string>
     <string name="cardRecordStillStarting">Todavía se está iniciando. Puedes seguir trabajando.</string>
     <string name="cardRecordVerdict">Primer oficial: %1$s</string>
     <string name="cardRecordWaitsOn">Espera a</string>

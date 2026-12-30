@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Roda em";
 "cardRecordSpend" = "Gasto";
+"cardRecordSpendOwn" = "%1$@ próprios · %2$@";
 "cardRecordStillStarting" = "Ainda começando. Você pode continuar trabalhando.";
 "cardRecordVerdict" = "Imediato: %1$@";
 "cardRecordWaitsOn" = "Aguarda";

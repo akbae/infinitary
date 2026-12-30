@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Chạy trên";
 "cardRecordSpend" = "Chi phí";
+"cardRecordSpendOwn" = "riêng %1$@ · %2$@";
 "cardRecordStillStarting" = "Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.";
 "cardRecordVerdict" = "Thuyền phó: %1$@";
 "cardRecordWaitsOn" = "Đang chờ";

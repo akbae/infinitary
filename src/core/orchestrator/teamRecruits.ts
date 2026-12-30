@@ -21,9 +21,6 @@ import { withDeliverable, workShape } from "./workShape";
  * worker's own judgment.
  */
 export class TeamRecruits {
-  /** The bound each team last told of reaching, so its lead's timeline says it once per bound. */
-  private readonly boundTold = new Map<string, number>();
-
   constructor(private readonly core: CrewCore) {}
 
   /** Served to any worker that could build in a working copy of its own; a program's part and the personal workspace's tasks are not. */
@@ -72,7 +69,6 @@ export class TeamRecruits {
       return "Nothing was filed. Propose bound, the most recruits your team will ever have, retired ones counted; when it is large, ask the captain on a card first.";
     const counts = tasks.teams.counts(teamId);
     if (counts.recruits >= bound) {
-      this.told(teamId, bound);
       // i18n-exempt: served to the worker's tool, never shown to a person
       return `Nothing was filed: the team is held at its bound of ${bound} recruits, retired ones counted. Ask the captain on a card; on his answer, call ${appTool("team_recruit")} with a larger bound in the turn it starts.`;
     }
@@ -118,12 +114,6 @@ export class TeamRecruits {
       startPolicy: "when-ready",
       status: "open",
     });
-    tasks.note(recruit.id, `recruited by "${origin.title}" (${keyOf(origin)})`, {
-      news: true,
-      actor: "crewmate",
-      feed: false,
-      about: [origin.id],
-    });
     this.core.intake.announcePlanned([recruit]);
     this.core.intake.graphChanged();
     // i18n-exempt: served to the worker's tool, never shown to a person
@@ -143,13 +133,13 @@ export class TeamRecruits {
     // i18n-exempt: served to the worker's tool, never shown to a person
     if (TaskService.isClosed(target)) return `${keyOf(target)} has already ended.`;
     const stale = tasks.board.markStale(target.id);
-    this.close(target.id, task.id === target.id ? "itself" : keyOf(tasks.get(task.id) ?? target));
+    this.close(target.id);
     // i18n-exempt: served to the worker's tool, never shown to a person
     return `Retired ${keyOf(target)}: its work is saved and its task closes${task.id === target.id ? " when this turn ends" : ""}; ${stale} of its board notes are marked stale. It still counts against the team's bound.`;
   }
 
   /** After the turn's own boundary: a retire of oneself stops the very session that asked. */
-  private close(memberId: string, by: string): void {
+  private close(memberId: string): void {
     setTimeout(() => {
       const member = this.core.options.tasks.get(memberId);
       if (!member || TaskService.isClosed(member)) return;
@@ -158,20 +148,9 @@ export class TeamRecruits {
           status: "done",
           reason: "finished",
           actor: "crewmate",
-          text: `retired by ${by}`,
         })
         .catch((caught: unknown) => console.warn("[team] a retired member did not close:", caught));
     }, 0);
-  }
-
-  private told(teamId: string, bound: number): void {
-    if (this.boundTold.get(teamId) === bound) return;
-    this.boundTold.set(teamId, bound);
-    this.core.options.tasks.note(teamId, `team held at its bound of ${bound} recruits`, {
-      news: false,
-      actor: "host",
-      feed: false,
-    });
   }
 }
 

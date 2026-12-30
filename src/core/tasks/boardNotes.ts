@@ -166,6 +166,7 @@ export class BoardNotes {
 export function boardNoteLine(note: BoardNote, authorKey: string | undefined): string {
   // i18n-exempt: served to the crew in English
   const stale = note.stale ? " (stale: its author is retired)" : "";
+  // i18n-exempt: served to the crew in English
   return `${note.id} v${note.version} by ${authorKey ?? note.author}${stale}: ${note.body}`;
 }
 

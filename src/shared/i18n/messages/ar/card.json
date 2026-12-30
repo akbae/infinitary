@@ -616,6 +616,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "تعمل على",
   "cardRecordSpend": "الإنفاق",
+  "cardRecordSpendOwn": "{own} خاص · {total}",
   "cardRecordStillStarting": "لا تزال قيد البدء. يمكنك متابعة العمل.",
   "cardRecordVerdict": "نائب القبطان: {verdict}",
   "cardRecordWaitsOn": "تنتظر",
