@@ -157,6 +157,7 @@ export const REVIEW_HANDOFF_STAGES = [
   "ship",
   "reread",
   "card",
+  "ask",
   "decision",
   "decided",
 ] as const;

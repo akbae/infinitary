@@ -8,6 +8,8 @@ import type { FmEvent } from "@shared/events";
 import type { IntegrationApprovalChoice, IntegrationRule } from "@shared/integrations";
 import type { LoadRun } from "@shared/load";
 import type { RepoView } from "@shared/repos";
+import type { ReviewDepth } from "@shared/reviewDepth";
+import type { Rigor } from "@shared/rigor";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
 import type {
   OfferedSignIn,
@@ -482,6 +484,12 @@ export type CrewSupervisorOptions = {
    * in tests that open sessions with no real git, the shell carries none.
    */
   commitName?: (cwd: string, taskId: string) => Promise<CommitName>;
+  /**
+   * The depth a review opens at when its ask names none (`reviewDepthFor`).
+   * Absent keeps the care default; a harness that plays recorded worker
+   * reviews names `session`.
+   */
+  reviewDepth?: (care: Rigor) => ReviewDepth;
   workspace: WorkspaceService;
   repos: RepoRegistry;
   /** Resolve a project's contribution destination before starting code work, on either computer. */

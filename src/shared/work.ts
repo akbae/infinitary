@@ -309,6 +309,10 @@ export const placedSpecSchema = z.object({
    * that lists `fenced-reader.md`, and keeps a reader at the home otherwise.
    */
   fenced: z.literal(true).optional(),
+  /** Folders a fenced session may also read, as the home sends them (a review pass's evidence folder). */
+  readRoots: z.array(z.string().min(1).max(4096)).max(8).optional(),
+  /** The most model requests one turn may make before it ends (`bounds.request.maxModelTurns`). */
+  maxModelTurns: z.number().int().positive().max(1000).optional(),
   /** The conversation to reopen, as the computer named it in an earlier state. */
   resume: z.string().min(1).max(4096).optional(),
   /** The provider's retries before a turn fails. */

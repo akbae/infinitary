@@ -1241,10 +1241,15 @@ export function basisSectionParts(
  * a reproduction the captain never saw, so whether it is an approved plan
  * is the reviewer's to judge from the card and the choice.
  */
-export function renderReviewedPlanSection(builderKey: string, facts: ApprovalFacts): string {
+export function renderReviewedPlanSection(
+  builderKey: string,
+  facts: ApprovalFacts,
+  /** A review pass has no tasks tool: it reads the saved card file. */
+  fromFile = false,
+): string {
   // i18n-exempt: served to the reviewer crewmate in its brief, stays English
   return approvalSection(
-    `${builderKey} is built on ${facts.key} "${facts.title}". When it is a plan the captain approved, a finding it answers for this very case is settled. Read it with ${appTool("tasks")}, key ${facts.key}, when a finding turns on it.`,
+    `${builderKey} is built on ${facts.key} "${facts.title}". When it is a plan the captain approved, a finding it answers for this very case is settled. ${fromFile ? "Read its card file below" : `Read it with ${appTool("tasks")}, key ${facts.key}`}, when a finding turns on it.`,
     facts,
     "The captain's latest submitted settings/answers on it:",
     BRIEF_CARRIED_LEAD,

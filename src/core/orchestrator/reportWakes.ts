@@ -625,6 +625,8 @@ export const REVIEW_HANDOFF_NEXT = {
   get card() {
     return reviewCardRules();
   },
+  // i18n-exempt: served to the crewmate in its handoff, stays English
+  ask: "Your reviewer read the change in one pass and has no card tool, so it cannot ask the captain. Put the findings above to the captain on ONE decision card with the emit_card tool, each finding a question with its ways forward and your recommendation. Settle yourself, and raise no card for, a finding the user's own words, the approved plan or the decisions above already answer. Then report once the captain answers; the host returns that report to your reviewer once, and a new pass reads the answer and any new head. Do not ask the first mate to relay it.",
   decision: `The captain answered your reviewer's question; the history carries the answer word for word, and it governs. Make the change it chose, if it chose one, under the review's fix rules; commit and report without pushing. The host returns your report to your reviewer, who reads the answer and any new head. Do not ask the first mate to relay it. ${REVIEW_PAUSE_RULE}`,
   decided:
     "The captain answered your reviewer's question after its review closed; the history carries the answer word for word, and it governs. If it chose a change, make it under the review's fix rules, commit it, then push and follow your brief's delivery for the new version: a new merge card, with a new review as your rigor asks. If it kept the code as built, nothing more is needed. Do not ask the first mate to relay it.",
@@ -661,7 +663,7 @@ export const REPORT_WORDS: KindWords<ReportFacts> = {
   "review-handoff": (facts) => {
     const grown = facts.stage === "fix" ? grownFrom(facts.history, facts.lines) : undefined;
     // i18n-exempt: served to the crewmate in its handoff, stays English
-    return `Host handoff from ${facts.from} at ${facts.head}: ${facts.excerpt}${facts.lines ? `\nThe host counted the whole change at ${facts.head}: ${roundLinesWords(facts.lines)}.` : ""}${facts.findings?.length ? `\n${facts.stage === "card" ? "Findings for the captain" : "Auto-fix findings"}:\n${facts.findings.map((line) => `- ${line}`).join("\n")}` : ""}${facts.history?.length ? `\n${renderReviewHistory(facts.history)}\n` : ""}\n${REVIEW_HANDOFF_NEXT[facts.stage]}${grown ? `\n${outgrownFixRule(grown)}` : ""}`;
+    return `Host handoff from ${facts.from} at ${facts.head}: ${facts.excerpt}${facts.lines ? `\nThe host counted the whole change at ${facts.head}: ${roundLinesWords(facts.lines)}.` : ""}${facts.findings?.length ? `\n${facts.stage === "card" || facts.stage === "ask" ? "Findings for the captain" : "Auto-fix findings"}:\n${facts.findings.map((line) => `- ${line}`).join("\n")}` : ""}${facts.history?.length ? `\n${renderReviewHistory(facts.history)}\n` : ""}\n${REVIEW_HANDOFF_NEXT[facts.stage]}${grown ? `\n${outgrownFixRule(grown)}` : ""}`;
   },
   "requested-response": (facts) =>
     `${REQUESTED_RESPONSE_OPENING}${facts.responseId} to request ${facts.requestId} for task ${facts.taskId}, submitted by task ${facts.contributorTask} (${facts.status}). Request: ${facts.question}\nResponse: ${facts.excerpt}\nThis is a saved response, independent of later reports and continuing work. Handling acknowledges delivery, not correctness. ${requestedResponseNext(facts)}`,

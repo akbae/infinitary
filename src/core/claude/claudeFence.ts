@@ -17,7 +17,12 @@ function stringField(input: unknown, key: string): string | undefined {
  * path it names stays in the working copy. Glob's pattern is a path too: an
  * absolute one, or one that climbs, searches outside.
  */
-export function claudeFenceRefusal(cwd: string, tool: string, input: unknown): string | undefined {
+export function claudeFenceRefusal(
+  cwd: string,
+  tool: string,
+  input: unknown,
+  roots: readonly string[] = [],
+): string | undefined {
   const paths =
     tool === "Read"
       ? [stringField(input, "file_path")]
@@ -25,7 +30,7 @@ export function claudeFenceRefusal(cwd: string, tool: string, input: unknown): s
         ? [stringField(input, "path")]
         : [];
   for (const path of paths) {
-    const refused = path === undefined ? undefined : outsideWorkingCopy(cwd, path);
+    const refused = path === undefined ? undefined : outsideWorkingCopy(cwd, path, roots);
     if (refused) return refused;
   }
   if (tool === "Glob") {
@@ -40,10 +45,10 @@ export function claudeFenceRefusal(cwd: string, tool: string, input: unknown): s
 }
 
 /** The fenced session's gate, asked by the client before each call it would run. */
-export function claudeFenceHook(cwd: string): HookCallback {
+export function claudeFenceHook(cwd: string, roots: readonly string[] = []): HookCallback {
   return async (input) => {
     if (input.hook_event_name !== "PreToolUse") return {};
-    const refused = claudeFenceRefusal(cwd, input.tool_name, input.tool_input);
+    const refused = claudeFenceRefusal(cwd, input.tool_name, input.tool_input, roots);
     return refused
       ? {
           hookSpecificOutput: {

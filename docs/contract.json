@@ -191497,6 +191497,20 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "readRoots": {
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "maxModelTurns": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000
+                    },
                     "resume": {
                       "type": "string",
                       "minLength": 1,

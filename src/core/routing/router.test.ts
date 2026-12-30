@@ -1213,6 +1213,15 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
       router.preview("summarize the notes", { ...UNCLEAR, unsafe_data_reader: true }, { placed })
         ?.result.choice,
     ).toBeUndefined();
+    // A review pass is fenced as well, so it too finds nothing when only Antigravity serves.
+    expect(
+      router.preview("review the change", { ...UNCLEAR, review_depth: "pass" }, { placed })?.result
+        .choice,
+    ).toBeUndefined();
+    expect(
+      router.preview("review the change", { ...UNCLEAR, review_depth: "session" }, { placed })
+        ?.result.choice,
+    ).toEqual({ provider: "google-antigravity", id: "gemini-3-pro" });
   });
 
   it("routes a task among the pool it is given - another computer's own sign-ins - and never this Mac's", () => {

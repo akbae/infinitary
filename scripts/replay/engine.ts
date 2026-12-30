@@ -567,6 +567,8 @@ class Replay {
     const cardStore = new CardStore(this.db);
     const crewOptions: ConstructorParameters<typeof CrewSupervisor>[0] = {
       sessions: { pi: sessions },
+      // The replay plays each recorded review as the worker session it was.
+      reviewDepth: () => "session",
       bind: async () => ({ backend: "pi", runtime: {} as ModelRuntime }),
       // The crewmate preset, keeping each crewmate's callbacks for its
       // recorded tool calls to play into.

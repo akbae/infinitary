@@ -23,6 +23,7 @@ import {
   placementWaitSchema,
 } from "./placement";
 import { repoDeliverySchema } from "./repos";
+import { reviewDepthSchema } from "./reviewDepth";
 import { rigorSchema } from "./rigor";
 import { taskPolicyStateSchema } from "./taskPolicies";
 
@@ -194,6 +195,8 @@ export const workShapeSchema = z.object({
    * why; nothing ever waits for it.
    */
   review_model: z.string().optional(),
+  /** How deep a review reads, set at its commission (`review_of`; docs/review-pass.md). */
+  review_depth: reviewDepthSchema.optional(),
   /** Only the captain requests a faster speed; absent inherits the model default. */
   override_speed: crewSpeedSchema.optional(),
   /**
@@ -613,6 +616,7 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "program_part",
   "built_on",
   "review_model",
+  "review_depth",
 ] as const satisfies readonly (keyof WorkShape)[];
 
 /** Derived at every read and never stored. */
@@ -687,6 +691,8 @@ export const workShapeAskSchema = workShapeSchema
      * carries a builder pointer beyond `basis`.
      */
     review_of: z.string().optional(),
+    /** With `review_of`: `session` asks a full worker session for this review instead of one pass. */
+    review_depth: reviewDepthSchema.optional(),
     /**
      * The first mate's declaration that this task works in its project's
      * own folder, not a working copy (INF-567): the host stamps

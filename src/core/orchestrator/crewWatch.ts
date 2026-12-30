@@ -2,6 +2,7 @@ import { resolve as resolvePath } from "node:path";
 import type { FmEvent } from "@shared/events";
 import { reportSummary } from "@shared/feed";
 import { formatDurationShort } from "@shared/quotaSignals";
+import { opensWithoutConversation } from "@shared/reviewDepth";
 import { cutText } from "@shared/textCut";
 import { interruptedJobNote } from "../bootRecovery";
 import { OrderTooLongError } from "../connection/orderFrame";
@@ -602,11 +603,12 @@ export class CrewWatch {
     // A missing local conversation is not a closed task. A new wake can make
     // this lane due beside older, escalated guidance; keep both until the
     // unfinished task can resume, rather than orphaning its entire lane.
-    if (record.kind !== "work" || !TaskService.isResumable(record) || !record.sessionFile) {
+    const unsaved = !record.sessionFile && !opensWithoutConversation(record);
+    if (record.kind !== "work" || !TaskService.isResumable(record) || unsaved) {
       this.core.restarts.recordRestartOutcome(
         taskId,
         "stopped",
-        !record.sessionFile ? "its saved conversation is unavailable" : "its task is not resumable",
+        unsaved ? "its saved conversation is unavailable" : "its task is not resumable",
       );
       return;
     }

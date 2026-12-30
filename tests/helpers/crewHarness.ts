@@ -239,6 +239,7 @@ export function reboot(
     cardStore: given.cardStore ?? over.cardStore ?? new CardStore(over.db),
     inbox: given.inbox ?? over.inbox ?? new InboxStore(over.db, now ? { now } : undefined),
     paths: over.paths,
+    reviewDepth: () => "session",
     broadcastEvent: () => {},
     broadcastCards: () => {},
     ...given,
@@ -285,6 +286,8 @@ export type SetupExtras = {
    * decision model's pick from the standing directions, answered here.
    */
   reviewerChooser?: import("@core/orchestrator/reviewerChoice").ReviewerChooser;
+  /** Leave the review depth to its policy default, a pass, instead of the worker session most journeys drive. */
+  reviewDepthDefault?: true;
   /** The models placed where a review would run, as the stand-in router lists them for that question. */
   reviewerModels?: import("@core/orchestrator/reviewerChoice").ReviewerModelsReading["models"];
   /** Spies on every router.decide() call, to check what commission() passed it. */
@@ -547,6 +550,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     listTaskBranches: vi.fn(async () => [] as { branch: string; taskId: string }[]),
     retireTaskBranch: vi.fn(async () => ({ outcome: "removed" as const })),
     branchHead: vi.fn(async () => null as string | null),
+    reviewDiff: vi.fn(async () => null),
     reviewChangedFiles: vi.fn(async () => ["src/meter.ts", "tests/meter.test.ts"]),
     reviewChangeReading: vi.fn(async () => "a".repeat(64)),
     // A task that follows its project's branch has no own base to measure from.
@@ -698,6 +702,8 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     cardStore,
     inbox,
     paths,
+    // A journey of a worker review drives it as a session; the pass has its own tests.
+    ...(extras.reviewDepthDefault ? {} : { reviewDepth: () => "session" as const }),
     ...(extras.knowledge ? { knowledge: extras.knowledge(repos) } : {}),
     ...(extras.reviewerChooser ? { reviewerChooser: extras.reviewerChooser } : {}),
     ...(router ? { router: router as unknown as import("@core/routing/router").Router } : {}),

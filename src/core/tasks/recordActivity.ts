@@ -623,6 +623,7 @@ function handoffStepSaid(
     case "reread":
       return saidPart("recordHandoffReread", { round: count, head: version, change: from });
     case "card":
+    case "ask":
       return saidPart("recordHandoffCard", { round: count, head: version, count: findings });
     case "decision":
       return saidPart("recordHandoffDecision");

@@ -9,6 +9,7 @@ import { NO_POLICY } from "@shared/managedPolicy";
 import { ridingAndMore } from "@shared/pictureSets";
 import { isHostAssessment } from "@shared/planCritique";
 import { deliveryForRecord, opensPullRequest } from "@shared/repos";
+import { opensWithoutConversation } from "@shared/reviewDepth";
 import type { Rigor } from "@shared/rigor";
 import type { RunbookFacts } from "@shared/runbooks";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
@@ -581,8 +582,9 @@ export class CrewBrief {
       sections.push([renderIntoLine({ into, alone })]);
     }
     if (deliverable === "change") sections.push([CHANGE_AUDIENCE]);
+    const forPass = record !== undefined && opensWithoutConversation(record);
     if (deliverable === "change") {
-      if (record?.delivery?.publicationOrigin && record.branch)
+      if (!forPass && record?.delivery?.publicationOrigin && record.branch)
         sections.push([
           "This task's branch has its own saved Git remote. Use git fetch and git push without a remote argument. Its branch.<branch>.remote setting names the saved remote; use that remote's default-branch tracking ref when bringing this branch up to date. Origin belongs to the project folder and may change.",
         ]);
@@ -602,14 +604,16 @@ export class CrewBrief {
           builder && record?.intent && facts.carried
             ? withApprovalWords(base, record.intent.userWords, facts.carried)
             : base;
-        sections.push(
-          basisSectionParts(
-            withWords === base ? facts : { ...facts, carried: undefined },
-            "basis",
-            builder,
-            !builder && !isHostAssessment(record?.shape),
-          ),
-        );
+        // A review pass is handed the builder's words, goal and report in its assignment.
+        if (!forPass)
+          sections.push(
+            basisSectionParts(
+              withWords === base ? facts : { ...facts, carried: undefined },
+              "basis",
+              builder,
+              !builder && !isHostAssessment(record?.shape),
+            ),
+          );
         base = withWords;
       }
       // A review's basis is the builder it reads; the task that builder is
@@ -624,6 +628,7 @@ export class CrewBrief {
           renderReviewedPlanSection(
             reviewed.key || reviewed.id,
             await this.withCardFile(taskId, plan, "context"),
+            forPass,
           ),
         ]);
       // A filing's discovered-from links are truthful provenance, not an
@@ -667,7 +672,7 @@ export class CrewBrief {
     // data for an unsafe data reader, which can read no hand-over file.
     const notes = await this.host.ruleNotesSection?.(taskId);
     if (notes) sections.push([notes]);
-    const knowledge = this.host.knowledgeFor(taskId);
+    const knowledge = forPass ? undefined : this.host.knowledgeFor(taskId);
     if (knowledge) {
       // Only how much is saved, never a saved word (docs/knowledge.md,
       // "Knowledge as needed"): the crewmate searches when its work needs it.

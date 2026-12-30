@@ -30,8 +30,16 @@ function realOf(path: string): string {
  * the working copy that points out of it is outside. A `~` path is refused
  * whole: each backend expands it its own way.
  */
-export function outsideWorkingCopy(cwd: string, path: string): string | undefined {
-  return workingCopyPath(cwd, path) === undefined ? outsideWorkingCopyText(path) : undefined;
+export function outsideWorkingCopy(
+  cwd: string,
+  path: string,
+  /** Folders read like the working copy (`SessionSpec.readRoots`): a review pass's builder evidence. */
+  roots: readonly string[] = [],
+): string | undefined {
+  // A relative path is the tool's own, read from the working copy, never from a root.
+  const absolute = isAbsolute(path) || path.startsWith("~") ? path : resolve(cwd, path);
+  const inside = [cwd, ...roots].some((root) => workingCopyPath(root, absolute) !== undefined);
+  return inside ? undefined : outsideWorkingCopyText(path);
 }
 
 /**

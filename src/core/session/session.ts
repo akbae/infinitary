@@ -281,6 +281,11 @@ export type SessionSpec = {
    */
   fenced?: true;
   /**
+   * With `fenced`: further folders its reads may open, read like the working
+   * copy: a review pass's view of its builder's evidence folder.
+   */
+  readRoots?: readonly string[];
+  /**
    * The provider's own web search with the coding set (Claude's client
    * WebSearch, the Pi factory's Codex `web_search`): false takes it away, as
    * when its row of the Web search list is off or the app's routed

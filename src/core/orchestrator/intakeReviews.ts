@@ -5,6 +5,7 @@ import {
   PLAN_CRITIQUE_SOURCE,
   PLAN_CRITIQUE_VERDICT_SCHEMA,
 } from "@shared/planCritique";
+import { type ReviewDepth, reviewDepthFor } from "@shared/reviewDepth";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { keepAppToolMentions, renderKeptAppToolMentions } from "../axi/appToolWords";
 import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
@@ -122,6 +123,11 @@ export class IntakeReviews {
        * answered with that pass and no review starts (INF-8988).
        */
       passAnswers?: boolean;
+      /**
+       * How deep the review reads (`docs/review-pass.md`): absent takes the
+       * builder's care default, `reviewDepthFor`.
+       */
+      depth?: ReviewDepth;
     },
     reviewOf: string,
   ): Promise<{
@@ -178,11 +184,20 @@ export class IntakeReviews {
     // record, so its later turns keep the same scope.
     const passedHead =
       builder.delivery?.reviewVerdict === "pass" ? builder.delivery.reviewSha : undefined;
-    // Kept for its reader: the reviewer's conversation names the app's tools
-    // in its own words, known only once it opens (docs/axi-commands.md).
-    const brief = keepAppToolMentions(() =>
-      renderReviewBrief(intent, delivery, passedHead ? { ...facts, passedHead } : facts),
-    );
+    const depth =
+      input.depth ??
+      (this.options.reviewDepth ?? reviewDepthFor)(builder.shape?.rigor ?? "standard");
+    // A pass is given its assignment by the host on every turn (`ReviewPasses.plan`), so its
+    // minted brief is a line and the worker's assignment is never served beside it.
+    const brief =
+      depth === "pass"
+        ? // i18n-exempt: served to the review pass, stays English
+          `Review the change for "${builder.title}" in one bounded pass. The host gives you its assignment.`
+        : // Kept for its reader: the reviewer's conversation names the app's tools
+          // in its own words, known only once it opens (docs/axi-commands.md).
+          keepAppToolMentions(() =>
+            renderReviewBrief(intent, delivery, passedHead ? { ...facts, passedHead } : facts),
+          );
     const told = renderKeptAppToolMentions(brief, "tools");
     const taskId = randomUUID().slice(0, 8);
     const title = shortTaskTitle(`Review: ${builder.title}`);
@@ -193,6 +208,7 @@ export class IntakeReviews {
       kind: "review",
       kind_source: "host:review",
       basis: builder.id,
+      review_depth: depth,
       // The model the captain named is pinned, as for any other start.
       ...(input.named ? { override_model_id: input.named } : {}),
     });
