@@ -17,7 +17,10 @@ import {
   setup,
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+import { recoverAtBoot } from "../bootRecovery";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { openInMemoryDatabase } from "../storage/db";
+import { InboxStore } from "../storage/inboxStore";
 import { keptRefFor } from "../workspace/workspaceService";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -205,13 +208,23 @@ describe("team_recruit", () => {
     // The raise was recorded and the home quit before the held request filed.
     h.tasks.teams.setBound(h.taskId, 2);
     expect(h.tasks.get(h.taskId)?.shape?.team?.held).toHaveLength(1);
-    h.supervisor.toolHooks.resumeHeldRecruits();
+    // The production boot path, with no worker call.
+    const boot = () =>
+      recoverAtBoot({
+        enteredSafeMode: false,
+        jobs: { recover: () => {} },
+        supervisor: h.supervisor,
+        inbox: new InboxStore(openInMemoryDatabase()),
+        now: () => Date.now(),
+        broadcastEvent: () => {},
+      });
+    boot();
     expect(h.recruits().map((row) => row.title)).toEqual([
       expect.stringContaining("Cap the result"),
       expect.stringContaining("Two"),
     ]);
     expect(h.tasks.get(h.taskId)?.shape?.team?.held).toBeUndefined();
-    h.supervisor.toolHooks.resumeHeldRecruits();
+    boot();
     expect(h.recruits()).toHaveLength(2);
   });
 
