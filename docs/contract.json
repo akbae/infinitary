@@ -150661,12 +150661,7 @@
                   "bound": {
                     "type": "number"
                   }
-                },
-                "required": [
-                  "goal",
-                  "handoff",
-                  "context"
-                ]
+                }
               }
             },
             "required": [

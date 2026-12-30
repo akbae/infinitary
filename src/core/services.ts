@@ -708,6 +708,7 @@ export async function createServices(
       records: recordReader,
     });
   taskFacts.cost = usage.taskCostOf;
+  taskFacts.ownSpend = usage.memberSpendOf;
   const homeName = (): string => devices.names.own() ?? sourceComputer;
   const { notifier, someoneHere } = startHomeNotifier({
     host,

@@ -121,14 +121,18 @@ export class CostLimitStore {
     return { usd: row.usd, unpriced: row.unpriced };
   }
 
-  /** What one task spent itself, leaving out the tasks under it: a team member's own cost. */
-  ownSpend(taskId: string): number {
+  /**
+   * What one task spent itself, leaving out the tasks under it: a team member's own cost. None
+   * when it has only unpriced records, which is not the same as free work (docs/usage.md).
+   */
+  ownSpend(taskId: string): number | undefined {
     const row = prepared(
       this.db,
-      // i18n-exempt: SQL, never shown to a person
-      "SELECT COALESCE(SUM(CASE WHEN cost > 0 THEN cost END), 0) AS usd FROM usage_events WHERE task_id = ?",
-    ).get(taskId) as { usd: number };
-    return row.usd;
+      `SELECT COALESCE(SUM(CASE WHEN cost > 0 THEN cost END), 0) AS usd,
+              COALESCE(SUM(CASE WHEN ${PRICED_RECORD} THEN 0 ELSE 1 END), 0) AS unpriced
+       FROM usage_events WHERE task_id = ?`,
+    ).get(taskId) as { usd: number; unpriced: number };
+    return row.usd === 0 && row.unpriced > 0 ? undefined : row.usd;
   }
 
   /**

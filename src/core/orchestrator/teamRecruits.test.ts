@@ -192,6 +192,46 @@ describe("team_recruit", () => {
     expect(h.recruits().filter((row) => row.title.includes("Three"))).toHaveLength(1);
     expect(h.recruits()).toHaveLength(3);
   });
+
+  it("lets a bound alone raise the team and file what was held, and a repeat of it files nothing more", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 1 });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, two.", "captain");
+    expect(await h.spec?.onTeamRecruit?.({ bound: 2 })).toContain("(2 of 2)");
+    expect(h.recruits()).toHaveLength(2);
+    expect(await h.spec?.onTeamRecruit?.({ bound: 2 })).toContain("0 requests are held");
+    expect(h.recruits()).toHaveLength(2);
+    expect(await h.spec?.onTeamRecruit?.({ goal: "No note." })).toContain("Nothing was filed");
+  });
+
+  it("keeps two requests that share a goal and a handoff when their context differs", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 1 });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Same.", context: "fresh" });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Same.", context: "inherit" });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Same.", context: "inherit" });
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held?.map((call) => call.context)).toEqual([
+      "fresh",
+      "inherit",
+    ]);
+  });
+
+  it("keeps a held request when filing it fails, and files it on the next try", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 1 });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, two.", "captain");
+    const create = vi.spyOn(h.tasks, "create").mockImplementationOnce(() => {
+      throw new Error("the home quit while filing");
+    });
+    expect(() => h.spec?.onTeamRecruit?.({ bound: 2 })).toThrow("quit while filing");
+    create.mockRestore();
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toHaveLength(1);
+    expect(h.recruits()).toHaveLength(1);
+    expect(await h.spec?.onTeamRecruit?.({ bound: 2 })).toContain("(2 of 2)");
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toBeUndefined();
+  });
 });
 
 describe("team_retire", () => {

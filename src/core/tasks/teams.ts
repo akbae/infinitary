@@ -38,6 +38,11 @@ export class Teams {
     return this.get(teamId)?.shape?.team?.told;
   }
 
+  /** Runs `change` as one write: a held request leaves the queue only with the child that replaces it. */
+  atomic<T>(change: () => T): T {
+    return this.writer.write(change)();
+  }
+
   setBound(teamId: string, bound: number): void {
     this.update(teamId, (team) => ({ ...team, bound }));
   }

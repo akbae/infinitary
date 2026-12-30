@@ -60,6 +60,14 @@ describe("CostLimitStore", () => {
     db.close();
   });
 
+  it("reads a member with only unpriced records as no figure, not as free work", () => {
+    const { db, store, spend, task } = ledger();
+    task("member");
+    spend("member", undefined);
+    expect(store.ownSpend("member")).toBeUndefined();
+    db.close();
+  });
+
   it("counts a free custom model's turns as priced at nothing, and an unknown zero as unpriced", () => {
     // INF-6581's plan: a model stated as free reads as priced at $0, so a limit counts it complete.
     const { db, store, task } = ledger();

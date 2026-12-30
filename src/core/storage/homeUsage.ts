@@ -73,6 +73,8 @@ export type HomeUsage = {
   costLimitStore: CostLimitStore;
   /** A task record's live family spend and the effective limit it follows. */
   taskCostOf(record: TaskRecord): TaskCostView;
+  /** A team member's own priced spend, read alone for its row; none for a task that is no member. */
+  memberSpendOf(record: TaskRecord): number | undefined;
   /** The app's own limit as Settings → Intelligence shows it, with its recent tasks. */
   appCostLimitView(): Promise<AppCostLimitView>;
   /** Record one response's usage now. */
@@ -107,15 +109,20 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
     usageReporter,
     usageStore,
     costLimitStore,
-    taskCostOf: (record) => ({
-      ...costLimitStore.familySpend(record.id),
-      ...(record.shape?.team_member ? { own: costLimitStore.ownSpend(record.id) } : {}),
-      ...effectiveCostLimit({
-        task: costLimitStore.taskLimit(record.id)?.limit,
-        project: record.repoId ? facts.projectLimit(record.repoId) : null,
-        app: facts.appLimit(),
-      }),
-    }),
+    memberSpendOf: (record) =>
+      record.shape?.team_member ? costLimitStore.ownSpend(record.id) : undefined,
+    taskCostOf: (record) => {
+      const own = record.shape?.team_member ? costLimitStore.ownSpend(record.id) : undefined;
+      return {
+        ...costLimitStore.familySpend(record.id),
+        ...(own !== undefined ? { own } : {}),
+        ...effectiveCostLimit({
+          task: costLimitStore.taskLimit(record.id)?.limit,
+          project: record.repoId ? facts.projectLimit(record.repoId) : null,
+          app: facts.appLimit(),
+        }),
+      };
+    },
     appCostLimitView: async () => {
       const limit = facts.appLimit();
       const input = {

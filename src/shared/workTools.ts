@@ -245,9 +245,9 @@ export const WORK_TOOL_REQUESTS = {
     effect: "change",
     request: asked({
       input: z.object({
-        goal: z.string(),
-        handoff: z.string(),
-        context: z.enum(["inherit", "fresh"]),
+        goal: z.string().optional(),
+        handoff: z.string().optional(),
+        context: z.enum(["inherit", "fresh"]).optional(),
         title: z.string().optional(),
         shortTitle: z.string().optional(),
         bound: z.number().optional(),

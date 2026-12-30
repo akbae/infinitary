@@ -340,9 +340,10 @@ export type StartProgramInput = {
 
 /** A worker's recruit call (primitives/team.md). */
 export type TeamRecruitInput = {
-  goal: string;
-  handoff: string;
-  context: "inherit" | "fresh";
+  /** A call with a bound alone files nothing new: it proposes or raises the bound and files what it held. */
+  goal?: string;
+  handoff?: string;
+  context?: "inherit" | "fresh";
   title?: string;
   shortTitle?: string;
   /** The team's most recruits ever: proposed with the first recruit, raised only on the captain's words. */

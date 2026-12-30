@@ -749,11 +749,11 @@ export const TEAM_RECRUIT_TOOL = crewmateTool({
   name: "team_recruit",
   label: "Recruit peer",
   description:
-    "Recruit a peer worker: a new task of your own project that works beside you, delivers no pull request and reads the task board. Give its goal, a handoff note saying what you know and what you want back, and context: inherit passes it the captain's words and constraints your task was filed with, fresh passes only the goal and the note. Before your first recruit, propose bound, the most recruits your team will ever have, retired ones counted; ask the captain on a card first when it is large. A call past the bound is held and files nothing; raise it with a larger bound in a turn that holds the captain's words. Only as many recruits as your computer has processors stay open at once; retire one to make room.",
+    "Recruit a peer worker: a new task of your own project that works beside you, delivers no pull request and reads the task board. Give its goal, a handoff note saying what you know and what you want back, and context: inherit passes it the captain's words and constraints your task was filed with, fresh passes only the goal and the note. Before your first recruit, propose bound, the most recruits your team will ever have, retired ones counted; ask the captain on a card first when it is large. A call past the bound is held and files nothing; raise it with a larger bound in a turn that holds the captain's words; that call may give the bound alone, and it files the held requests. Only as many recruits as your computer has processors stay open at once; retire one to make room.",
   parameters: Type.Object({
-    goal: Type.String(),
-    handoff: Type.String(),
-    context: stringEnum(["inherit", "fresh"]),
+    goal: Type.Optional(Type.String()),
+    handoff: Type.Optional(Type.String()),
+    context: Type.Optional(stringEnum(["inherit", "fresh"])),
     title: Type.Optional(Type.String()),
     short_title: Type.Optional(Type.String({ description: SHORT_TITLE_DESCRIPTION })),
     bound: Type.Optional(Type.Integer()),
@@ -765,9 +765,9 @@ export const TEAM_RECRUIT_TOOL = crewmateTool({
         onTeamRecruit,
         [
           {
-            goal: params.goal,
-            handoff: params.handoff,
-            context: params.context,
+            ...(params.goal !== undefined ? { goal: params.goal } : {}),
+            ...(params.handoff !== undefined ? { handoff: params.handoff } : {}),
+            ...(params.context !== undefined ? { context: params.context } : {}),
             ...(params.title !== undefined ? { title: params.title } : {}),
             ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
             ...(params.bound !== undefined ? { bound: params.bound } : {}),

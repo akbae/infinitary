@@ -45,10 +45,13 @@ export class TeamRecruits {
     const tasks = this.core.options.tasks;
     const origin = tasks.get(task.id);
     if (!origin) throw new Error(`Task ${task.id} no longer exists.`);
-    const goal = input.goal.trim();
-    const handoff = input.handoff.trim();
+    const goal = input.goal?.trim() ?? "";
+    const handoff = input.handoff?.trim() ?? "";
+    const boundOnly = !goal && !handoff && input.bound !== undefined;
     // i18n-exempt: served to the worker's tool, never shown to a person
-    if (!goal || !handoff) return "Nothing was filed. Give the recruit a goal and a handoff note.";
+    if (!boundOnly && (!goal || !handoff || !input.context))
+      // i18n-exempt: served to the worker's tool, never shown to a person
+      return "Nothing was filed. Give the recruit a goal, a handoff note and its context; or give a bound alone to propose or raise it.";
     const teamId = tasks.teams.teamOf(origin.id);
     let bound = tasks.teams.bound(teamId);
     if (input.bound !== undefined) {
@@ -71,6 +74,12 @@ export class TeamRecruits {
       return "Nothing was filed. Propose bound, the most recruits your team will ever have, retired ones counted; when it is large, ask the captain on a card first.";
 
     const { lines, filed } = drainHeld(this.core, teamId);
+    if (boundOnly || !input.context)
+      // i18n-exempt: served to the worker's tool, never shown to a person
+      return [
+        ...lines,
+        `The team bound is ${bound}; ${tasks.teams.held(teamId).length} requests are held.`,
+      ].join("\n");
     const request: HeldRequest = {
       recruiter: origin.id,
       goal,
@@ -79,8 +88,8 @@ export class TeamRecruits {
       ...(input.title ? { title: input.title } : {}),
       ...(input.shortTitle ? { shortTitle: input.shortTitle } : {}),
     };
-    // The raising call repeats a request the bound held: it filed above, or waits for room, never twice.
-    const repeats = (call: HeldRequest) => call.goal === goal && call.handoff === handoff;
+    // A repeat is the same whole request, so two workers' like goals stay two requests.
+    const repeats = (call: HeldRequest) => sameRequest(call, request);
     if (lines.length > 0 && filed.some(repeats)) return lines.join("\n");
     if (tasks.teams.held(teamId).some(repeats))
       return [...lines, this.heldText(teamId, bound)].join("\n");
@@ -139,6 +148,10 @@ export class TeamRecruits {
   }
 }
 
+function sameRequest(a: HeldRequest, b: HeldRequest): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 /** Files held requests in order while the bound and the open limit leave room. */
 function drainHeld(core: CrewCore, teamId: string): { lines: string[]; filed: HeldRequest[] } {
   const teams = core.options.tasks.teams;
@@ -149,19 +162,27 @@ function drainHeld(core: CrewCore, teamId: string): { lines: string[]; filed: He
     const counts = teams.counts(teamId);
     const [next, ...rest] = teams.held(teamId);
     if (!next || counts.recruits >= bound || counts.open >= PROGRAM_PARTS_CAP) break;
-    teams.setHeld(teamId, rest);
     filed.push(next);
     try {
-      lines.push(createRecruit(core, next, teamId, bound));
+      lines.push(createRecruit(core, next, teamId, bound, rest));
     } catch (caught) {
       if (!(caught instanceof TaskGraphRefusal)) throw caught;
       lines.push(caught.message);
     }
+    // A refused request leaves the queue too, or it would block every later one.
+    if (teams.held(teamId).length > rest.length) teams.setHeld(teamId, rest);
   }
   return { lines, filed };
 }
 
-function createRecruit(core: CrewCore, call: HeldRequest, teamId: string, bound: number): string {
+/** `rest` is the queue without this request; it is saved in the same transaction as the child, so a quit never loses the request. */
+function createRecruit(
+  core: CrewCore,
+  call: HeldRequest,
+  teamId: string,
+  bound: number,
+  rest?: HeldRequest[],
+): string {
   const tasks = core.options.tasks;
   const origin = tasks.get(call.recruiter);
   // i18n-exempt: a refusal served to the worker, never shown to a person
@@ -178,19 +199,22 @@ function createRecruit(core: CrewCore, call: HeldRequest, teamId: string, bound:
     },
     intent,
   );
-  const recruit = tasks.create({
-    id: randomUUID().slice(0, 8),
-    kind: "work",
-    title,
-    ...(call.shortTitle ? { shortTitle: call.shortTitle } : {}),
-    prompt: renderIntentBrief(intent, placement.delivery, undefined, undefined),
-    intent,
-    repoId: placement.repoId,
-    difficulty: tierFor(shape).bucket ?? null,
-    shape,
-    parentId: origin.id,
-    startPolicy: "when-ready",
-    status: "open",
+  const recruit = tasks.teams.atomic(() => {
+    if (rest) tasks.teams.setHeld(teamId, rest);
+    return tasks.create({
+      id: randomUUID().slice(0, 8),
+      kind: "work",
+      title,
+      ...(call.shortTitle ? { shortTitle: call.shortTitle } : {}),
+      prompt: renderIntentBrief(intent, placement.delivery, undefined, undefined),
+      intent,
+      repoId: placement.repoId,
+      difficulty: tierFor(shape).bucket ?? null,
+      shape,
+      parentId: origin.id,
+      startPolicy: "when-ready",
+      status: "open",
+    });
   });
   core.intake.announcePlanned([recruit]);
   core.intake.graphChanged();
