@@ -289851,9 +289851,23 @@ ${startersHtml()}`;
     /**
      * A team's bound: the most recruits the team a worker leads will ever have,
      * retired ones counted, proposed by that worker and raised only on the
-     * captain's words (`team_recruit`, primitives/team.md). Written by the host.
+     * captain's words (`team_recruit`, primitives/team.md). `held` keeps the requests that found
+     * no room, in order, and `told` the bound the lead was last told about. Written by the host.
      */
-    team: object({ bound: number().int().positive() }).optional(),
+    team: object({
+      bound: number().int().positive(),
+      held: array(
+        object({
+          recruiter: string(),
+          goal: string(),
+          handoff: string(),
+          context: _enum(["inherit", "fresh"]),
+          title: string().optional(),
+          shortTitle: string().optional()
+        })
+      ).optional(),
+      told: number().int().positive().optional()
+    }).optional(),
     /**
      * What makes a task a recruit: the team (its lead's task id), the worker that
      * recruited it and the note it was handed. Written by the host when it files
