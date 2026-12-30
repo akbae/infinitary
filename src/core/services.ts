@@ -706,8 +706,12 @@ export async function createServices(
       appLimit: () => settings.getTaskCostLimit(),
       projectLimit: (repoId) => repos.get(repoId)?.costLimit,
       records: recordReader,
+      usageRecorded: (taskId) => {
+        if (tasks.get(taskId)?.shape?.team_member) tasks.refreshPresentation([taskId]);
+      },
     });
   taskFacts.cost = usage.taskCostOf;
+  taskFacts.ownSpend = (record) => costLimitStore.ownSpend(record.id);
   const homeName = (): string => devices.names.own() ?? sourceComputer;
   const { notifier, someoneHere } = startHomeNotifier({
     host,

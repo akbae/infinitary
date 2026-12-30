@@ -3753,6 +3753,7 @@
         <item quantity="other">%1$s новые</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">не берёт новую работу</string>
+    <string name="nowPanelRowOwnSpend">свои расходы %1$s</string>
     <string name="nowPanelRowPutOff">отложено</string>
     <string name="nowPanelRowRestarting">перезапускается</string>
     <string name="nowPanelRowStart">Запустить</string>

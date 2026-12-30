@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "held";
 "nowPanelRowMaintainers" = "maintainers";
 "nowPanelRowNoNewWork" = "takes no new work";
+"nowPanelRowOwnSpend" = "%1$@ own spend";
 "nowPanelRowPutOff" = "put off";
 "nowPanelRowRestarting" = "restarting";
 "nowPanelRowStart" = "Start";

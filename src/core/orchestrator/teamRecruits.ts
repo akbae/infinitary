@@ -22,9 +22,6 @@ import { withDeliverable, workShape } from "./workShape";
  * worker's own judgment.
  */
 export class TeamRecruits {
-  /** Requests held past a team's bound, kept until the captain raises it; a restart loses them and the worker asks again. */
-  private readonly held = new Map<string, { bound: number; calls: HeldCall[] }>();
-
   constructor(private readonly core: CrewCore) {}
 
   /** Served to any worker that could build in a working copy of its own; a program's part and the personal workspace's tasks are not. */
@@ -66,52 +63,51 @@ export class TeamRecruits {
           return `Nothing was changed. The team bound is ${bound}; raise it only on the captain's words: ask the captain on a card first, and raise it in the turn his answer starts.`;
         tasks.teams.setBound(teamId, input.bound);
         bound = input.bound;
-        const released = this.release(teamId);
-        return [...released, this.file(task, withoutBound(input))].join("\n");
       }
     }
     if (bound === undefined)
       // i18n-exempt: served to the worker's tool, never shown to a person
       return "Nothing was filed. Propose bound, the most recruits your team will ever have, retired ones counted; when it is large, ask the captain on a card first.";
-    const counts = tasks.teams.counts(teamId);
-    if (counts.recruits >= bound) return this.hold(task, input, teamId, bound);
-    if (counts.open >= PROGRAM_PARTS_CAP)
-      // i18n-exempt: served to the worker's tool, never shown to a person
-      return `Nothing was filed: ${counts.open} recruits are open, the most this computer keeps at once. Retire one with ${appTool("team_retire")}, or wait for one to finish.`;
 
-    const intent = parseSpawnIntent({ goal });
-    const ask: WorkShapeAsk = { internal_step: true, delivery_ask: "local-only" };
-    const placement = this.core.intake.resolveGraphPlacement({
-      parent: origin.id,
-      intent,
-      shape: ask,
+    const lines = drainHeld(this.core, teamId);
+    const held = heldOf(this.core).get(teamId);
+    const request = { task, input: { ...input, goal, handoff } };
+    // The raising call repeats a request the bound held: it filed above, or waits for room, never twice.
+    const repeats = (call: HeldCall) => call.input.goal === goal && call.input.handoff === handoff;
+    if (lines.length > 0 && held?.filed.some(repeats)) return lines.join("\n");
+    if (held?.calls.some(repeats)) return [...lines, this.heldText(teamId, bound)].join("\n");
+    const counts = tasks.teams.counts(teamId);
+    if (counts.recruits >= bound || counts.open >= PROGRAM_PARTS_CAP) {
+      this.hold(request, teamId, bound);
+      return [...lines, this.heldText(teamId, bound)].join("\n");
+    }
+    return [...lines, createRecruit(this.core, request, teamId, bound)].join("\n");
+  }
+
+  /** Keeps a call that finds no room and tells the team's lead once per bound; room, or the captain's raise, files it. */
+  private hold(call: HeldCall, teamId: string, bound: number): void {
+    const held = heldOf(this.core);
+    const entry = held.get(teamId) ?? { told: undefined, calls: [], filed: [] };
+    entry.calls.push(call);
+    held.set(teamId, entry);
+    if (entry.told === bound) return;
+    if (this.core.options.tasks.teams.counts(teamId).recruits < bound) return;
+    entry.told = bound;
+    // i18n-exempt: a timeline line the first mate reads
+    this.core.options.tasks.note(teamId, `held at its team bound of ${bound} recruits`, {
+      news: true,
+      actor: "host",
+      feed: true,
     });
-    const title = shortTaskTitle(input.title?.trim() || goal);
-    const shape = withDeliverable(
-      {
-        ...workShape(tasks, ask),
-        team_member: { team: teamId, recruiter: origin.id, handoff, context: input.context },
-      },
-      intent,
-    );
-    const recruit = tasks.create({
-      id: randomUUID().slice(0, 8),
-      kind: "work",
-      title,
-      ...(input.shortTitle ? { shortTitle: input.shortTitle } : {}),
-      prompt: renderIntentBrief(intent, placement.delivery, undefined, undefined),
-      intent,
-      repoId: placement.repoId,
-      difficulty: tierFor(shape).bucket ?? null,
-      shape,
-      parentId: origin.id,
-      startPolicy: "when-ready",
-      status: "open",
-    });
-    this.core.intake.announcePlanned([recruit]);
-    this.core.intake.graphChanged();
-    // i18n-exempt: served to the worker's tool, never shown to a person
-    return `Recruited ${keyOf(recruit)} "${title}" (${counts.recruits + 1} of ${bound}). ${firstStartTakesGo(recruit) ? "Its first start waits for the first mate's go, or begins by itself when the first mate cannot answer." : "It starts when the sweep next runs."} It reads the board and reports its own results; retire it with ${appTool("team_retire")} when it is done.`;
+  }
+
+  private heldText(teamId: string, bound: number): string {
+    const counts = this.core.options.tasks.teams.counts(teamId);
+    return counts.recruits >= bound
+      ? // i18n-exempt: served to the worker's tool, never shown to a person
+        `Held, not filed: the team is at its bound of ${bound} recruits, retired ones counted. Ask the captain on a card. This request is kept and files itself when the captain raises the bound: call ${appTool("team_recruit")} with a larger bound in the turn his answer starts.`
+      : // i18n-exempt: served to the worker's tool, never shown to a person
+        `Held, not filed: ${counts.open} recruits are open, the most this computer keeps at once. This request is kept and files itself when one retires; retire one with ${appTool("team_retire")}.`;
   }
 
   async retire(task: TaskRuntime, input: { member?: string }): Promise<string> {
@@ -135,55 +131,101 @@ export class TeamRecruits {
     // i18n-exempt: served to the worker's tool, never shown to a person
     return `Retired ${keyOf(target)}: its work is saved and its task is closed; ${stale} of its board notes are marked stale. It still counts against the team's bound.`;
   }
+}
 
-  /** Keeps a call past the bound and tells the team's lead once per bound; the captain's raise files it. */
-  private hold(task: TaskRuntime, input: TeamRecruitInput, teamId: string, bound: number): string {
-    const earlier = this.held.get(teamId);
-    const entry = earlier?.bound === bound ? earlier : { bound, calls: [] };
-    entry.calls.push({ task, input });
-    this.held.set(teamId, entry);
-    if (entry !== earlier)
-      // i18n-exempt: a timeline line the first mate reads
-      this.core.options.tasks.note(teamId, `held at its team bound of ${bound} recruits`, {
-        news: true,
-        actor: "host",
-        feed: true,
-      });
-    // i18n-exempt: served to the worker's tool, never shown to a person
-    return `Held, not filed: the team is at its bound of ${bound} recruits, retired ones counted. Ask the captain on a card. This request is kept and files itself when the captain raises the bound: call ${appTool("team_recruit")} with a larger bound in the turn his answer starts.`;
-  }
+/** Requests held for room, by team, in memory: after a restart the worker asks again. */
+const HELD = new WeakMap<CrewCore, Map<string, Held>>();
 
-  /** Files what the bound held, now that the captain raised it. */
-  private release(teamId: string): string[] {
-    const held = this.held.get(teamId);
-    this.held.delete(teamId);
-    return (held?.calls ?? []).map((call) =>
-      this.recruit(call.task, { ...call.input, bound: undefined }),
-    );
+function heldOf(core: CrewCore): Map<string, Held> {
+  let held = HELD.get(core);
+  if (!held) HELD.set(core, (held = new Map()));
+  return held;
+}
+
+/** Files held requests in order while the bound and the open limit leave room. */
+function drainHeld(core: CrewCore, teamId: string): string[] {
+  const entry = heldOf(core).get(teamId);
+  const bound = core.options.tasks.teams.bound(teamId);
+  const lines: string[] = [];
+  while (entry && bound !== undefined) {
+    const counts = core.options.tasks.teams.counts(teamId);
+    const next = entry.calls[0];
+    if (!next || counts.recruits >= bound || counts.open >= PROGRAM_PARTS_CAP) break;
+    entry.calls.shift();
+    entry.filed.push(next);
+    try {
+      lines.push(createRecruit(core, next, teamId, bound));
+    } catch (caught) {
+      if (!(caught instanceof TaskGraphRefusal)) throw caught;
+      lines.push(caught.message);
+    }
   }
+  return lines;
+}
+
+function createRecruit(core: CrewCore, call: HeldCall, teamId: string, bound: number): string {
+  const tasks = core.options.tasks;
+  const origin = tasks.get(call.task.id);
+  if (!origin || TaskService.isClosed(origin)) return "Nothing was filed. Its recruiter has ended.";
+  const { goal, handoff, context } = call.input;
+  const intent = parseSpawnIntent({ goal });
+  const ask: WorkShapeAsk = { internal_step: true, delivery_ask: "local-only" };
+  const placement = core.intake.resolveGraphPlacement({ parent: origin.id, intent, shape: ask });
+  const title = shortTaskTitle(call.input.title?.trim() || goal);
+  const shape = withDeliverable(
+    {
+      ...workShape(tasks, ask),
+      team_member: { team: teamId, recruiter: origin.id, handoff, context },
+    },
+    intent,
+  );
+  const recruit = tasks.create({
+    id: randomUUID().slice(0, 8),
+    kind: "work",
+    title,
+    ...(call.input.shortTitle ? { shortTitle: call.input.shortTitle } : {}),
+    prompt: renderIntentBrief(intent, placement.delivery, undefined, undefined),
+    intent,
+    repoId: placement.repoId,
+    difficulty: tierFor(shape).bucket ?? null,
+    shape,
+    parentId: origin.id,
+    startPolicy: "when-ready",
+    status: "open",
+  });
+  core.intake.announcePlanned([recruit]);
+  core.intake.graphChanged();
+  // i18n-exempt: served to the worker's tool, never shown to a person
+  return `Recruited ${keyOf(recruit)} "${title}" (${tasks.teams.counts(teamId).recruits} of ${bound}). ${firstStartTakesGo(recruit) ? "Its first start waits for the first mate's go, or begins by itself when the first mate cannot answer." : "It starts when the sweep next runs."} It reads the board and reports its own results; retire it with ${appTool("team_retire")} when it is done.`;
 }
 
 /**
- * Closes a retired member and then marks its board claims stale, so a note is stale only once the
- * close is recorded and the member's work is saved on its kept ref. Returns how many notes it marked.
+ * Closes a retired member and marks its board claims stale in the close's own transaction, after
+ * its session stopped, so a claim is never fresh on a closed member whatever cleanup does next.
+ * Then files what its room lets in. Returns how many notes it marked.
  */
 export async function retireMember(core: CrewCore, memberId: string): Promise<number> {
   const member = core.options.tasks.get(memberId);
   if (!member || TaskService.isClosed(member)) return 0;
-  await core.settling.closing.closeTask(memberId, {
-    status: "done",
-    reason: "finished",
-    actor: "crewmate",
-  });
-  const closed = core.options.tasks.get(memberId);
-  return closed && TaskService.isClosed(closed) ? core.options.tasks.board.markStale(memberId) : 0;
-}
-
-function withoutBound({ bound: _bound, ...rest }: TeamRecruitInput): TeamRecruitInput {
-  return rest;
+  let stale = 0;
+  try {
+    await core.settling.closing.closeTask(memberId, {
+      status: "done",
+      reason: "finished",
+      actor: "crewmate",
+      alongside: () => {
+        stale = core.options.tasks.board.markStale(memberId);
+      },
+    });
+  } finally {
+    const team = member.shape?.team_member?.team;
+    if (team) drainHeld(core, team);
+  }
+  return stale;
 }
 
 type HeldCall = { task: TaskRuntime; input: TeamRecruitInput };
+type Held = { told: number | undefined; calls: HeldCall[]; filed: HeldCall[] };
 
 function keyOf(record: Pick<TaskRecord, "key" | "id">): string {
   return record.key || record.id;

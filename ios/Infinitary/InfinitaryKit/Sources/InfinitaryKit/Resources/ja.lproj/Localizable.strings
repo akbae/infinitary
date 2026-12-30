@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "保留中";
 "nowPanelRowMaintainers" = "メンテナー";
 "nowPanelRowNoNewWork" = "新しい作業は受けません";
+"nowPanelRowOwnSpend" = "自分の支出 %1$@";
 "nowPanelRowPutOff" = "後回し";
 "nowPanelRowRestarting" = "再起動中";
 "nowPanelRowStart" = "開始";

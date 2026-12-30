@@ -3175,6 +3175,7 @@ object PhoneMessages {
     fun `nowPanelRowMaintainers`(): String = PhoneWords.format("nowPanelRowMaintainers", listOf())
     fun `nowPanelRowNewCount`(`count`: Int): String = PhoneWords.format("nowPanelRowNewCount", listOf(`count`), count = `count`)
     fun `nowPanelRowNoNewWork`(): String = PhoneWords.format("nowPanelRowNoNewWork", listOf())
+    fun `nowPanelRowOwnSpend`(`amount`: String): String = PhoneWords.format("nowPanelRowOwnSpend", listOf(`amount`))
     fun `nowPanelRowPutOff`(): String = PhoneWords.format("nowPanelRowPutOff", listOf())
     fun `nowPanelRowRestarting`(): String = PhoneWords.format("nowPanelRowRestarting", listOf())
     fun `nowPanelRowStart`(): String = PhoneWords.format("nowPanelRowStart", listOf())

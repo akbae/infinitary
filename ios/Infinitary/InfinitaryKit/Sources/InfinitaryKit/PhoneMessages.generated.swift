@@ -3175,6 +3175,7 @@ public enum PhoneMessages {
     public static func `nowPanelRowMaintainers`() -> String { PhoneWords.format("nowPanelRowMaintainers", []) }
     public static func `nowPanelRowNewCount`(`count`: Int) -> String { PhoneWords.format("nowPanelRowNewCount", [`count`]) }
     public static func `nowPanelRowNoNewWork`() -> String { PhoneWords.format("nowPanelRowNoNewWork", []) }
+    public static func `nowPanelRowOwnSpend`(`amount`: String) -> String { PhoneWords.format("nowPanelRowOwnSpend", [`amount`]) }
     public static func `nowPanelRowPutOff`() -> String { PhoneWords.format("nowPanelRowPutOff", []) }
     public static func `nowPanelRowRestarting`() -> String { PhoneWords.format("nowPanelRowRestarting", []) }
     public static func `nowPanelRowStart`() -> String { PhoneWords.format("nowPanelRowStart", []) }
@@ -11454,6 +11455,7 @@ extension PhoneWords {
         "nowPanelRowMaintainers": [],
         "nowPanelRowNewCount": ["count"],
         "nowPanelRowNoNewWork": [],
+        "nowPanelRowOwnSpend": ["amount"],
         "nowPanelRowPutOff": [],
         "nowPanelRowRestarting": [],
         "nowPanelRowStart": [],

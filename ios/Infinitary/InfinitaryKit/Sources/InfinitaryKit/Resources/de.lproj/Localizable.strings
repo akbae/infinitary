@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "zurückgehalten";
 "nowPanelRowMaintainers" = "Maintainer";
 "nowPanelRowNoNewWork" = "nimmt keine neue Arbeit an";
+"nowPanelRowOwnSpend" = "%1$@ eigene Ausgaben";
 "nowPanelRowPutOff" = "verschoben";
 "nowPanelRowRestarting" = "wird neu gestartet";
 "nowPanelRowStart" = "Starten";

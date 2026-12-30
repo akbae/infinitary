@@ -3405,6 +3405,7 @@
         <item quantity="other">새 작업 %1$s개</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">새 작업을 받지 않음</string>
+    <string name="nowPanelRowOwnSpend">자체 지출 %1$s</string>
     <string name="nowPanelRowPutOff">미룸</string>
     <string name="nowPanelRowRestarting">다시 시작하는 중</string>
     <string name="nowPanelRowStart">시작</string>

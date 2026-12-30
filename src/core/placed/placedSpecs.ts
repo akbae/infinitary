@@ -32,6 +32,11 @@ const WEB_SEARCH_LIST = contractChange("web-search-list");
 const TEAM_RECRUIT_RETIRE = contractChange("team-recruit-retire");
 const TEAM_TOOLS = new Set(["team_recruit", "team_retire"]);
 
+/** Whether a computer is asked to serve a tool: the team tools only where its hello lists their change. */
+export function servesTool(takes: OpenTakes, deviceId: string, name: string): boolean {
+  return !TEAM_TOOLS.has(name) || takes.listsChange(deviceId, TEAM_RECRUIT_RETIRE);
+}
+
 const BROWSER_POLICY = contractChange("task-browser-policy");
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
 export const FENCED_READER = contractChange("fenced-reader");
@@ -255,7 +260,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     // Served commands, it binds the bridged tools there too, for its shell alone.
     tools: [...spec.tools, ...(spec.appCommands ?? [])]
       .map((tool) => tool.name)
-      .filter((name) => !TEAM_TOOLS.has(name) || takes.listsChange(deviceId, TEAM_RECRUIT_RETIRE)),
+      .filter((name) => servesTool(takes, deviceId, name)),
     ...(spec.appCommands ? { appCommands: true } : {}),
     ...(spec.providerSearch !== undefined && takes.listsChange(deviceId, WEB_SEARCH_LIST)
       ? { providerSearch: placedProviderSearch(spec.providerSearch) }
@@ -324,10 +329,14 @@ const HOSTED_TOOLS: ReadonlySet<string> = new Set([ROUTED_SEARCH.tool, GENERATE_
  * them, and a Claude conversation whose tools changed starts over
  * (`renewIfChanged`). The other tool names are what the supervisor binds now.
  */
-export function withToolsNow(spec: PlacedSpec, names: readonly string[] | undefined): PlacedSpec {
+export function withToolsNow(
+  spec: PlacedSpec,
+  names: readonly string[] | undefined,
+  serves: (name: string) => boolean = () => true,
+): PlacedSpec {
   if (!names) return spec;
   const tools = [
-    ...names.filter((name) => !HOSTED_TOOLS.has(name)),
+    ...names.filter((name) => !HOSTED_TOOLS.has(name) && serves(name)),
     ...spec.tools.filter((name) => HOSTED_TOOLS.has(name)),
   ];
   return sameNames(tools, spec.tools) ? spec : { ...spec, tools };

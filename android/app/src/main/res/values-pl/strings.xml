@@ -3753,6 +3753,7 @@
         <item quantity="other">%1$s nowego</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">nie przyjmuje nowej pracy</string>
+    <string name="nowPanelRowOwnSpend">własne wydatki %1$s</string>
     <string name="nowPanelRowPutOff">odroczone</string>
     <string name="nowPanelRowRestarting">ponowne uruchamianie</string>
     <string name="nowPanelRowStart">Uruchom</string>

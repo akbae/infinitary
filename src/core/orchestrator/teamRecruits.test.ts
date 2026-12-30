@@ -155,7 +155,7 @@ describe("team_recruit", () => {
     ).toEqual([expect.stringContaining("third"), expect.stringContaining("fourth")]);
   });
 
-  it("keeps no more recruits open at once than the parts limit", async () => {
+  it("keeps no more recruits open at once than the parts limit and files the held request when one retires", async () => {
     const h = await lead();
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 5 });
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
@@ -163,6 +163,26 @@ describe("team_recruit", () => {
       "2 recruits are open",
     );
     expect(h.recruits()).toHaveLength(2);
+    await h.spec?.onTeamRetire?.({ member: h.recruits()[0]?.key });
+    expect(h.recruits()).toHaveLength(3);
+    expect(h.recruits()[2]?.title).toContain("Three");
+  });
+
+  it("keeps a held request through a raise at the open limit and files it once when a slot opens", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 2 });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
+    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Three." })).toContain("Held");
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, one more.", "captain");
+    // The raise repeats the held goal: it files nothing new while both slots are open.
+    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Three.", bound: 3 })).toContain(
+      "Held",
+    );
+    expect(h.tasks.get(h.taskId)?.shape?.team?.bound).toBe(3);
+    expect(h.recruits()).toHaveLength(2);
+    await h.spec?.onTeamRetire?.({ member: h.recruits()[0]?.key });
+    expect(h.recruits().filter((row) => row.title.includes("Three"))).toHaveLength(1);
+    expect(h.recruits()).toHaveLength(3);
   });
 });
 
@@ -193,6 +213,19 @@ describe("team_retire", () => {
       WAIT,
     );
     expect(await h.spec?.onTeamRetire?.({ member: recruit?.key })).toContain("has already ended");
+  });
+
+  it("marks the claims stale in the close even when the worktree cleanup fails", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 3 });
+    const [recruit] = h.recruits();
+    const mine = await h.member(0);
+    await mine?.onBoardPost?.({ body: "Claimed src/gauge.ts" });
+    vi.spyOn(h.workspace, "retireTaskWorktree").mockRejectedValue(new Error("disk is full"));
+
+    await h.spec?.onTeamRetire?.({ member: recruit?.key }).catch(() => undefined);
+    expect(h.tasks.get(recruit?.id ?? "")?.status).toBe("done");
+    expect(await h.spec?.onBoardSearch?.({})).toContain("(stale: its author is retired)");
   });
 
   it("lets a recruit retire itself but not a peer another worker recruited, and refuses a task that is no recruit", async () => {

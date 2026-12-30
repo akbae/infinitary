@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "معلّقة";
 "nowPanelRowMaintainers" = "المشرفون";
 "nowPanelRowNoNewWork" = "لا يقبل عملًا جديدًا";
+"nowPanelRowOwnSpend" = "إنفاق خاص %1$@";
 "nowPanelRowPutOff" = "مؤجَّلة";
 "nowPanelRowRestarting" = "قيد إعادة التشغيل";
 "nowPanelRowStart" = "بدء";

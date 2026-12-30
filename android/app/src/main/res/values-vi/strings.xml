@@ -3405,6 +3405,7 @@
         <item quantity="other">%1$s mới</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">không nhận việc mới</string>
+    <string name="nowPanelRowOwnSpend">chi tiêu riêng %1$s</string>
     <string name="nowPanelRowPutOff">đã hoãn</string>
     <string name="nowPanelRowRestarting">đang khởi chạy lại</string>
     <string name="nowPanelRowStart">Bắt đầu</string>

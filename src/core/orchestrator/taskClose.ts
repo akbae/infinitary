@@ -85,6 +85,8 @@ export type TaskClose = {
    * could not be saved: the one close that removes that copy (`TaskDrop`).
    */
   removeKept?: boolean;
+  /** Runs in the close's own transaction, once the record closes and the runtime has stopped. */
+  alongside?: () => void;
 };
 
 type ClosingReason = TaskClose["reason"] | "failed";
@@ -465,6 +467,7 @@ export class TaskClosing {
             // so is the first mate's sentence on a close of its own.
             ...(data ? { data } : {}),
           });
+          close.alongside?.();
           if (close.answerHandoff) {
             answerHandoffQueued =
               this.host.inbox.enqueueWake(

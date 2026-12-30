@@ -3521,6 +3521,7 @@
         <item quantity="other">%1$s new</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">takes no new work</string>
+    <string name="nowPanelRowOwnSpend">%1$s own spend</string>
     <string name="nowPanelRowPutOff">put off</string>
     <string name="nowPanelRowRestarting">restarting</string>
     <string name="nowPanelRowStart">Start</string>

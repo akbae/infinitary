@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "z blokadą";
 "nowPanelRowMaintainers" = "opiekunowie projektu";
 "nowPanelRowNoNewWork" = "nie przyjmuje nowej pracy";
+"nowPanelRowOwnSpend" = "własne wydatki %1$@";
 "nowPanelRowPutOff" = "odroczone";
 "nowPanelRowRestarting" = "ponowne uruchamianie";
 "nowPanelRowStart" = "Uruchom";

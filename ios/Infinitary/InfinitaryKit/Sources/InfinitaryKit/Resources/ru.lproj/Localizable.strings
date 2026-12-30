@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "задержана";
 "nowPanelRowMaintainers" = "сопровождающие";
 "nowPanelRowNoNewWork" = "не берёт новую работу";
+"nowPanelRowOwnSpend" = "свои расходы %1$@";
 "nowPanelRowPutOff" = "отложено";
 "nowPanelRowRestarting" = "перезапускается";
 "nowPanelRowStart" = "Запустить";

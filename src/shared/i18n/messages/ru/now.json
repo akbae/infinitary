@@ -178,6 +178,7 @@
     "other": "{count} новые"
   },
   "nowPanelRowNoNewWork": "не берёт новую работу",
+  "nowPanelRowOwnSpend": "свои расходы {amount}",
   "nowPanelRowPutOff": "отложено",
   "nowPanelRowRestarting": "перезапускается",
   "nowPanelRowStart": "Запустить",

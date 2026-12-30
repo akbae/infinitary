@@ -171,6 +171,7 @@
     "other": "{count} nouvelles"
   },
   "nowPanelRowNoNewWork": "n’accepte rien de nouveau",
+  "nowPanelRowOwnSpend": "{amount} de dépense propre",
   "nowPanelRowPutOff": "reporté",
   "nowPanelRowRestarting": "en cours de redémarrage",
   "nowPanelRowStart": "Démarrer",

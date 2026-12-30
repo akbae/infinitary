@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "đang tạm giữ";
 "nowPanelRowMaintainers" = "người bảo trì";
 "nowPanelRowNoNewWork" = "không nhận việc mới";
+"nowPanelRowOwnSpend" = "chi tiêu riêng %1$@";
 "nowPanelRowPutOff" = "đã hoãn";
 "nowPanelRowRestarting" = "đang khởi chạy lại";
 "nowPanelRowStart" = "Bắt đầu";

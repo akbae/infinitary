@@ -906,7 +906,7 @@ export function renderTeamMemberSection(
       : "You have only your goal and that note.",
     `Read the task board with ${appTool("board_search")} before you start and post what other members need to know with ${appTool("board_post")}.`,
     "Commit what you change on your branch but push nothing, open no pull request and show no merge card: you deliver your branch and your report. When your work is done, report it, then retire yourself with " +
-      `${appTool("team_retire")}; your work is saved.`,
+      `${appTool("team_retire")}; your work is saved. If you have no such tool, your report is enough: ${recruiter.key} retires you.`,
   ].join(" ");
 }
 

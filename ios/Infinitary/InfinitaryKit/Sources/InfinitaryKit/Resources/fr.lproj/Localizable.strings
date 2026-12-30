@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "retenue";
 "nowPanelRowMaintainers" = "mainteneurs";
 "nowPanelRowNoNewWork" = "n’accepte rien de nouveau";
+"nowPanelRowOwnSpend" = "%1$@ de dépense propre";
 "nowPanelRowPutOff" = "reporté";
 "nowPanelRowRestarting" = "en cours de redémarrage";
 "nowPanelRowStart" = "Démarrer";

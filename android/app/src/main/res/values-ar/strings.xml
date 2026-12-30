@@ -3985,6 +3985,7 @@
         <item quantity="other">%1$s جديد</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">لا يقبل عملًا جديدًا</string>
+    <string name="nowPanelRowOwnSpend">إنفاق خاص %1$s</string>
     <string name="nowPanelRowPutOff">مؤجَّلة</string>
     <string name="nowPanelRowRestarting">قيد إعادة التشغيل</string>
     <string name="nowPanelRowStart">بدء</string>

@@ -157,6 +157,7 @@
     "other": "新規{count}件"
   },
   "nowPanelRowNoNewWork": "新しい作業は受けません",
+  "nowPanelRowOwnSpend": "自分の支出 {amount}",
   "nowPanelRowPutOff": "後回し",
   "nowPanelRowRestarting": "再起動中",
   "nowPanelRowStart": "開始",

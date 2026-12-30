@@ -91,7 +91,7 @@ describe("the task protocol (task-system P3)", () => {
 
   it("carries a team member's own spend on its board row and no other row's", () => {
     const { tasks, protocol } = taskProtocolFixture({
-      cost: () => ({ spent: 3, own: 0.42, limit: undefined }) as never,
+      ownSpend: () => 0.42,
     });
     seedTask(tasks, {
       id: "member",
@@ -106,6 +106,27 @@ describe("the task protocol (task-system P3)", () => {
     const board = Object.fromEntries(protocol.board().tasks.map((task) => [task.id, task]));
     expect(board.member?.ownSpend).toBe(0.42);
     expect(board.ordinary).not.toHaveProperty("ownSpend");
+  });
+
+  it("republishes a member's row when only its usage changed, closed or not", () => {
+    let spent = 0.42;
+    const { tasks, protocol } = taskProtocolFixture({ ownSpend: () => spent });
+    seedTask(tasks, {
+      id: "member",
+      title: "Member",
+      shape: {
+        kind: "unclear",
+        team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" },
+      },
+      status: "done",
+      closedAt: 1,
+    });
+    const spend = () => protocol.board().tasks.find((task) => task.id === "member")?.ownSpend;
+    expect(spend()).toBe(0.42);
+    spent = 0.9;
+    expect(spend()).toBe(0.42);
+    tasks.refreshPresentation(["member"]);
+    expect(spend()).toBe(0.9);
   });
 
   // Same choice: a handed task is under Working, so its tile must not read

@@ -3405,6 +3405,7 @@
         <item quantity="other">%1$s 个新的</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">不接新工作</string>
+    <string name="nowPanelRowOwnSpend">自身支出 %1$s</string>
     <string name="nowPanelRowPutOff">已推迟</string>
     <string name="nowPanelRowRestarting">正在重启</string>
     <string name="nowPanelRowStart">开始</string>

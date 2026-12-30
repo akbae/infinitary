@@ -3405,6 +3405,7 @@
         <item quantity="other">新規%1$s件</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">新しい作業は受けません</string>
+    <string name="nowPanelRowOwnSpend">自分の支出 %1$s</string>
     <string name="nowPanelRowPutOff">後回し</string>
     <string name="nowPanelRowRestarting">再起動中</string>
     <string name="nowPanelRowStart">開始</string>

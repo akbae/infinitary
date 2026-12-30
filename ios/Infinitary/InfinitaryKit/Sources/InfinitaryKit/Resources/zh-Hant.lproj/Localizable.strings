@@ -3054,6 +3054,7 @@
 "nowPanelRowHeld" = "暫緩";
 "nowPanelRowMaintainers" = "維護者";
 "nowPanelRowNoNewWork" = "不接新工作";
+"nowPanelRowOwnSpend" = "自身支出 %1$@";
 "nowPanelRowPutOff" = "已延後";
 "nowPanelRowRestarting" = "正在重新啟動";
 "nowPanelRowStart" = "開始";

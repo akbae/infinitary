@@ -171,6 +171,7 @@
     "other": "{count} novas"
   },
   "nowPanelRowNoNewWork": "não recebe trabalho novo",
+  "nowPanelRowOwnSpend": "{amount} de gasto próprio",
   "nowPanelRowPutOff": "adiado",
   "nowPanelRowRestarting": "reiniciando",
   "nowPanelRowStart": "Iniciar",

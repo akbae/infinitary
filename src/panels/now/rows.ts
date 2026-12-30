@@ -154,7 +154,11 @@ export function backlogOrder(a: PanelTaskRow, b: PanelTaskRow): number {
 
 /** A team member's own spend, shown dim beside its title. */
 export function ownSpendOf(task: PanelTaskRow): string | undefined {
-  return task.ownSpend === undefined ? undefined : `$${task.ownSpend.toFixed(2)}`;
+  if (task.ownSpend === undefined) return undefined;
+  const language = (typeof document === "undefined" ? "" : document.documentElement.lang) || "en";
+  return new Intl.NumberFormat(language, { style: "currency", currency: "USD" }).format(
+    task.ownSpend,
+  );
 }
 
 /**

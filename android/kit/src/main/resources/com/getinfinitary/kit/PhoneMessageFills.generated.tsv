@@ -3169,6 +3169,7 @@ nowPanelRowHeld
 nowPanelRowMaintainers		
 nowPanelRowNewCount	count	count
 nowPanelRowNoNewWork		
+nowPanelRowOwnSpend	amount	
 nowPanelRowPutOff		
 nowPanelRowRestarting		
 nowPanelRowStart		

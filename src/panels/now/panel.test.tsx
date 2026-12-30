@@ -254,6 +254,7 @@ describe("a team member's own spend (INFI-96)", () => {
   it("is on its row beside the title, and a row with no spend shows none", () => {
     const html = group("earlier", true, task({ id: "t4", ownSpend: 0.42 }));
     expect(html).toContain('data-now-spend="$0.42"');
+    expect(html).toContain("$0.42 own spend");
     expect(group("earlier", true, task({ id: "t5" }))).not.toContain("data-now-spend");
   });
 });

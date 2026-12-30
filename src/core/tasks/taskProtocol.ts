@@ -763,7 +763,7 @@ export class TaskProtocol {
         startAttempt:
           this.options.startAttempt?.(record.id) ??
           this.options.tasks.starts.startAttemptOf(record.id),
-        ownSpend: record.shape?.team_member ? this.options.cost?.(record)?.own : undefined,
+        ownSpend: record.shape?.team_member ? this.options.ownSpend?.(record) : undefined,
       }),
       [record],
     );

@@ -34,6 +34,8 @@ export type HomeUsageFacts = {
   /** A project's own limit, or null when it follows the app's. */
   projectLimit(repoId: string): CostLimit | null | undefined;
   isTask(taskId: string): boolean;
+  /** A task's usage was just written, so a row that shows its spend can refresh. */
+  usageRecorded?(taskId: string): void;
   /** Hands the usage report every broadcast event (`EventSeam.attachUsageReport`). */
   hearEvents(hear: (event: FmEvent) => void): void;
   /**
@@ -144,6 +146,7 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
     recordUsage: (input) => {
       const rows = usageStore.record({ ...input, at: Date.now() });
       reporting(() => usageReporter.recorded(rows));
+      facts.usageRecorded?.(input.taskId);
     },
   };
 }
