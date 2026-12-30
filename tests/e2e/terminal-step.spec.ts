@@ -26,7 +26,7 @@ import { clickInBody, shownCard } from "./stack";
  * plan; docs/required-actions.md, "A step that runs in your terminal"). The
  * card shows the command whole with Copy, Run in Terminal opens it through
  * the system's opener - here a stand-in that plays the person's terminal,
- * running the shipped wrapper under /bin/sh and pressing Return - and how it
+ * running the shipped wrapper under /bin/sh with nothing typed - and how it
  * ended comes back to the step's thread. Exit 0 completes the step; exit 3
  * offers it again. A window in front of none of its computers gets no button,
  * and the card names where to press it. Every window offers I ran it myself,
@@ -37,11 +37,9 @@ const TITLE = "Rebuild this Mac's system";
 
 function standInOpener(root: string): string {
   const program = join(root, "open-terminal");
-  const typed = join(root, "typed");
-  writeFileSync(typed, "\n");
   writeFileSync(
     program,
-    `#!/bin/sh\n( SHELL=/bin/sh /bin/sh "$1" < '${typed}' > /dev/null 2>&1 & )\n`,
+    `#!/bin/sh\n( SHELL=/bin/sh /bin/sh "$1" < /dev/null > /dev/null 2>&1 & )\n`,
     { mode: 0o700 },
   );
   return program;
@@ -62,7 +60,7 @@ function seed(userDataDir: string, command: string, on: string[]): { key: string
       title: TITLE,
       consequence: "Until then this Mac keeps its old system.",
       whyOnlyYou: "It needs your administrator password",
-      instructions: ["Read the command in your terminal, then press Return."],
+      instructions: ["Read the command in your terminal."],
       criterion: "darwin-rebuild exits with status 0.",
       prerequisites: [],
       completion: { kind: "terminal" },
@@ -113,7 +111,7 @@ const thread = (page: import("@playwright/test").Page, taskId: string) =>
     stepCard(taskId),
   );
 
-test("Run in Terminal runs the step's command after Return and completes it on exit 0", async () => {
+test("Run in Terminal runs the step's command at once and completes it on exit 0", async () => {
   const { launched, page, card, row } = await open("printf 'switched\\n'", ["this-mac"]);
   try {
     const body = cardBody(page, TITLE);
@@ -135,7 +133,7 @@ test("Run in Terminal runs the step's command after Return and completes it on e
       .toEqual(
         expect.arrayContaining([
           expect.stringMatching(
-            /^Opened in your terminal on .+\. Nothing runs until you press Return there\.$/,
+            /^Opened in your terminal on .+\. The command runs there at once\.$/,
           ),
           expect.stringMatching(
             /^It ran in your terminal on .+ and exited with status 0\.\n\nswitched$/,
@@ -191,7 +189,7 @@ test("a window in front of none of the step's computers names where to press Run
     await expect(body.locator("pre")).toHaveText("printf 'switched\\n'");
     await expect(
       body.getByText(
-        "Press Run in Terminal in Infinitary's window on build-box. Your terminal shows this command again and runs it only when you press Return.",
+        "Press Run in Terminal in Infinitary's window on build-box. Your terminal shows this command and runs it at once.",
       ),
     ).toBeVisible();
     // A press this window cannot see is refused before the card closes, naming where to press.

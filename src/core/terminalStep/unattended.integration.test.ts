@@ -7,7 +7,7 @@ import { runUnattended, stopUnattended } from "./opener";
 vi.setConfig({ testTimeout: 20_000 });
 
 // The captain's "let me run terminal commands from mobile" (docs/required-actions.md, "Run it on a
-// computer"): the shipped wrapper runs with no terminal, its Return fed on standard input.
+// computer"): the shipped wrapper runs with no terminal and its standard input closed, with no Return fed.
 
 const run = (command: string, extra: Partial<TerminalStepRun> = {}): TerminalStepRun => ({
   runId: `run-${Math.random().toString(36).slice(2)}`,
@@ -21,7 +21,7 @@ const run = (command: string, extra: Partial<TerminalStepRun> = {}): TerminalSte
 const options = { platform: process.platform, pollMs: 20 } as const;
 
 describe.skipIf(process.platform === "win32")("a run with no terminal", () => {
-  it("runs the command after the fed Return and reports its exit and output", async () => {
+  it("runs the command with no Return fed and reports its exit and output", async () => {
     expect(await runUnattended(run("printf 'switched\\n'; exit 3"), options)).toEqual({
       status: "ran",
       exit: 3,

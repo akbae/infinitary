@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "4c890d5b1a7051f9"
+    "ae4c2d0717650a37"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Thẻ và quyết định
@@ -334,7 +334,10 @@ Khi bạn hoãn một bước cho đến khi có điều gì xảy ra, như mộ
 
 Một bước cần quyền quản trị, chẳng hạn dựng lại hệ thống của một máy Mac, hiện nguyên vẹn lệnh chính xác của nó, kèm **Sao chép**.
 Trong cửa sổ Infinitary trên một máy tính mà bước đó nêu, **Chạy trong Terminal** mở lệnh trong terminal của chính bạn ở đó.
-Terminal hiện lại lệnh và chỉ chạy khi bạn nhấn Return; đóng cửa sổ thì không có gì chạy.
+Trên Mac, lệnh mở trong Ghostty nếu bạn có, và trong terminal quen dùng của bạn nếu không.
+Terminal hiện lệnh và chạy ngay, không cần bạn nhấn Return; lần bấm **Chạy trong Terminal** là lần xem lệnh cuối cùng của bạn.
+Khi lệnh kết thúc với trạng thái 0, cửa sổ tự đóng; sau mọi kết quả khác, cửa sổ vẫn mở cho đến khi bạn nhấn Return.
+Linux và Windows mở terminal riêng của chúng, và đóng cửa sổ theo cách riêng.
 Kết quả quay về luồng của thẻ cùng phần cuối đầu ra, và một bước hoàn tất khi lệnh thành công sẽ tự hoàn tất.
 Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, **Chạy trên** một máy tính mà bước nêu tên sẽ chạy lệnh ở đó khi bạn bấm, không cần terminal và không cần bạn nhấn Return; bước hoàn tất khi lệnh kết thúc với trạng thái 0.
 Đầu vào terminal của lần chạy đóng ngay, nên nó không thể trả lời lời nhắc, và lời nhắc hiện trên màn hình của máy đó nằm ngoài tầm với.

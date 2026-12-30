@@ -1,7 +1,7 @@
 import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { chmod, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
@@ -27,22 +27,29 @@ export function wrapperWords(
     folderVersion: m.terminalStepFolderVersion(),
     folderEdits: m.terminalStepFolderEdits(),
     command: m.terminalStepCommand(),
-    press: m.terminalStepPress(),
-    notRun: m.terminalStepNotRun(),
     exited: m.terminalStepExited(),
     close: m.terminalStepClose(),
   };
 }
 
 /** A program and its arguments that open `file` in the person's own terminal. */
-export type OpenCommand = { program: string; args: string[] };
+export type OpenCommand = {
+  program: string;
+  args: string[];
+  /** Run next when this one exits non-zero: a Mac with no Ghostty. */
+  fallback?: OpenCommand;
+};
+
+const GHOSTTY = "com.mitchellh.ghostty";
 
 /**
  * How each system opens the wrapper (docs/required-actions.md, "A step that
  * runs in your terminal"), through the system's own file opener or terminal,
- * never Apple Events or typed keys: a Mac hands the `.command` file to
- * LaunchServices, which opens it in the person's terminal for that kind of
- * file; Linux starts `$TERMINAL` or the first terminal it finds while a
+ * never Apple Events or typed keys: a Mac opens a new Ghostty instance in
+ * front, started in the home folder with no saved window state, which runs the
+ * file and quits when it ends (`open` exits 1 when no app has Ghostty's bundle
+ * id, and then the file goes to LaunchServices, which opens it in the
+ * person's terminal for that kind of file); Linux starts `$TERMINAL` or the first terminal it finds while a
  * display is there; a Windows PC opens PowerShell in Windows Terminal, or in
  * a console window of its own when Windows Terminal is missing. Undefined:
  * no terminal here (`terminalEnv` has already left out the work mode's own
@@ -54,7 +61,24 @@ export function openCommand(
   env: NodeJS.ProcessEnv,
   found: (program: string) => string | undefined,
 ): OpenCommand | undefined {
-  if (platform === "darwin") return { program: "/usr/bin/open", args: [file] };
+  if (platform === "darwin") {
+    return {
+      program: "/usr/bin/open",
+      // Never -g: on Ghostty 1.4.0 it opened a second shell window and the instance did not quit. Runtime 0 stops a command that ends within 250 ms, whatever its status, from keeping the window open as a failed launch.
+      args: [
+        "-n",
+        "-b",
+        GHOSTTY,
+        "--args",
+        `--working-directory=${env.HOME ?? homedir()}`,
+        "--window-save-state=never",
+        "--abnormal-command-exit-runtime=0",
+        "-e",
+        file,
+      ],
+      fallback: { program: "/usr/bin/open", args: [file] },
+    };
+  }
   if (platform === "win32") {
     // i18n-exempt: PowerShell arguments, not words
     const powershell = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file];
@@ -128,7 +152,7 @@ const DAY_MS = 86_400_000;
  * Opens one step in the person's own terminal and waits for how it ended:
  * a fresh private folder holds the wrapper and, once the person acts, its
  * result; the folder goes once the result is read. Nothing here runs the
- * command: only the wrapper does, after the person's Return.
+ * command: only the wrapper does, in the terminal it opened.
  */
 export async function runInTerminal(
   run: TerminalStepRun,
@@ -148,7 +172,7 @@ export async function runInTerminal(
       ? { program: options.standIn, args: [file] }
       : openCommand(file, options.platform, env, onPath(env));
     if (!open) return { status: "no-terminal" };
-    if (!(await started(open, env))) return { status: "no-terminal" };
+    if (!(await startTerminal(open, env))) return { status: "no-terminal" };
     return await waitForResult(dir, options);
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
@@ -183,10 +207,9 @@ const RUN_FOLDER = "infinitary-step-";
  * not in front of this computer (docs/required-actions.md, "Run it on a
  * computer"): the same wrapper, folder and version checks and result files
  * as `runInTerminal`, started as a program of its own in the person's
- * environment with the Return fed on its standard input. Its input ends
- * after that line and no terminal is there, so a terminal read gets the end
- * of input and the run cannot answer a prompt, except `sudo`'s through
- * `options.askpass`.
+ * environment. Its input is closed and no terminal is there, so a terminal
+ * read gets the end of input and the run cannot answer a prompt, except
+ * `sudo`'s through `options.askpass`.
  */
 export async function runUnattended(
   run: TerminalStepRun,
@@ -225,17 +248,15 @@ export async function runUnattended(
       ? spawn(
           onPath(env)("powershell.exe") ?? "powershell.exe",
           ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", file], // i18n-exempt: PowerShell arguments, not words
-          { env, stdio: ["pipe", "ignore", "ignore"], windowsHide: true },
+          { env, stdio: "ignore", windowsHide: true },
         )
       : spawn("/bin/sh", [file], {
           env,
-          stdio: ["pipe", "ignore", "ignore"],
+          stdio: "ignore",
           // Its own process group, so Stop ends the command with the wrapper.
           detached: true,
         });
     const started = child;
-    started.stdin?.on("error", () => undefined);
-    started.stdin?.end("\n");
     started.once("error", () => stop.abort());
     // A wrapper that ends before it writes its pid would otherwise look active until the deadline.
     started.once("exit", () => {
@@ -360,6 +381,11 @@ export async function stopUnattended(runId: string): Promise<boolean> {
     return ended;
   }
   return true;
+}
+
+/** Whether the terminal started: `open`, or its fallback when `open` did not. */
+export async function startTerminal(open: OpenCommand, env: NodeJS.ProcessEnv): Promise<boolean> {
+  return (await started(open, env)) || (!!open.fallback && (await started(open.fallback, env)));
 }
 
 /**

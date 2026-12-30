@@ -4,52 +4,34 @@ import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { POWERSHELL_7_MODULE_PATH } from "../../../tests/fixtures/powershell7ModulePath";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { runInTerminal } from "./opener";
+import { runInTerminal, startTerminal } from "./opener";
 
 // The #399 plan's opener (docs/required-actions.md, "Opening it"): the
 // wrapper goes into a fresh private folder, the system's opener gets its
 // path, the result comes back from the folder, and the folder is removed
 // once the result is read. A stand-in opener plays the person's terminal: it
-// runs the wrapper under /bin/sh with what the person typed.
+// runs the wrapper under /bin/sh with nothing typed.
 
-function opener(answer: string | undefined): { program: string; record: string } {
+function opener(): { program: string; record: string } {
   const root = scratchDir("infinitary-terminal-opener-");
   const record = join(root, "opened");
   const program = join(root, "open");
-  const typed = answer === undefined ? "/dev/null" : join(root, "typed");
-  if (answer !== undefined) writeFileSync(typed, answer);
   writeFileSync(
     program,
-    `#!/bin/sh\nprintf '%s' "$1" > '${record}'\n( SHELL=/bin/sh /bin/sh "$1" < '${typed}' > /dev/null 2>&1 & )\n`,
+    `#!/bin/sh\nprintf '%s' "$1" > '${record}'\n( SHELL=/bin/sh /bin/sh "$1" < /dev/null > /dev/null 2>&1 & )\n`,
     { mode: 0o700 },
   );
   return { program, record };
 }
 
 /**
- * A stand-in terminal whose input stays open after `typed`, so the wrapper
- * waits as it would in a window, until the test ends its process.
+ * Ends the wrapper's process with no word of its own, once the command is
+ * running, and gives back the process group the opener started it in.
  */
-function heldOpener(typed: string): { program: string; record: string } {
-  const root = scratchDir("infinitary-terminal-opener-");
-  const record = join(root, "opened");
-  const program = join(root, "open");
-  writeFileSync(
-    program,
-    `#!/bin/sh\nprintf '%s' "$1" > '${record}'\n( { printf '${typed}'; sleep 5; } | SHELL=/bin/sh /bin/sh "$1" > /dev/null 2>&1 & )\n`,
-    { mode: 0o700 },
-  );
-  return { program, record };
-}
-
-/**
- * Ends the wrapper's process with no word of its own, once `mark` is in its
- * folder, and gives back the process group the opener started it in.
- */
-async function killWrapper(record: string, mark: "pid" | "running"): Promise<number> {
+async function killWrapper(record: string): Promise<number> {
   for (;;) {
     const wrapper = existsSync(record) ? readFileSync(record, "utf8") : undefined;
-    if (wrapper && existsSync(join(dirname(wrapper), mark))) {
+    if (wrapper && existsSync(join(dirname(wrapper), "running"))) {
       const pid = Number(readFileSync(join(dirname(wrapper), "pid"), "utf8"));
       const group = Number(
         execFileSync("ps", ["-o", "pgid=", "-p", String(pid)], { encoding: "utf8" }),
@@ -95,8 +77,8 @@ const RUN = {
 };
 
 describe.skipIf(process.platform === "win32")("opening a step in a terminal", () => {
-  it("hears the exit status and output, then removes the private folder", async () => {
-    const { program, record } = opener("\n");
+  it("runs the command with nothing typed, hears its exit status and output, then removes the private folder", async () => {
+    const { program, record } = opener();
     const result = await runInTerminal(RUN, {
       platform: process.platform,
       standIn: program,
@@ -108,14 +90,18 @@ describe.skipIf(process.platform === "win32")("opening a step in a terminal", ()
     expect(existsSync(dirname(wrapper))).toBe(false);
   });
 
-  it("hears that nothing ran when the terminal closed before Return", async () => {
-    const { program } = opener(undefined);
+  it("hears that nothing ran when the terminal's process ended before the command started", async () => {
+    const root = scratchDir("infinitary-terminal-opener-");
+    const program = join(root, "open");
+    // A wrapper that wrote its pid and ended with no word: the pid names a process that is gone.
+    writeFileSync(
+      program,
+      `#!/bin/sh\n(exit 0) & wait $!\nprintf '%s\\n' "$!" > "$(dirname "$1")/pid"\n`,
+      { mode: 0o700 },
+    );
     expect(
       await runInTerminal(RUN, { platform: process.platform, standIn: program, pollMs: 50 }),
-    ).toEqual({
-      status: "not-run",
-      reason: "closed",
-    });
+    ).toEqual({ status: "not-run", reason: "closed" });
   });
 
   // A Windows terminal is Windows PowerShell, which cannot load a module Windows ships when it is
@@ -141,6 +127,32 @@ describe.skipIf(process.platform === "win32")("opening a step in a terminal", ()
     expect(readFileSync(record, "utf8")).toBe("none");
   });
 
+  it("runs the fallback opener only when the first one exits non-zero", async () => {
+    const root = scratchDir("infinitary-terminal-opener-");
+    const record = join(root, "fallback");
+    const fallback = join(root, "open");
+    writeFileSync(fallback, `#!/bin/sh\nprintf '%s' "$1" > '${record}'\n`, { mode: 0o700 });
+    const env = { PATH: "/usr/bin:/bin" };
+
+    expect(
+      await startTerminal(
+        { program: "/usr/bin/true", args: [], fallback: { program: fallback, args: ["first"] } },
+        env,
+      ),
+    ).toBe(true);
+    expect(existsSync(record)).toBe(false);
+
+    expect(
+      await startTerminal(
+        { program: "/usr/bin/false", args: [], fallback: { program: fallback, args: ["second"] } },
+        env,
+      ),
+    ).toBe(true);
+    expect(readFileSync(record, "utf8")).toBe("second");
+
+    expect(await startTerminal({ program: "/usr/bin/false", args: [] }, env)).toBe(false);
+  });
+
   it("says no terminal opened when the opener fails", async () => {
     expect(
       await runInTerminal(RUN, {
@@ -155,21 +167,13 @@ describe.skipIf(process.platform === "win32")("opening a step in a terminal", ()
 
   // Review finding F3: a terminal that ends with no word of its own, such as a
   // killed one, must not leave the step waiting a day for a result.
-  it("hears that nothing ran when the terminal ended before Return with no word", async () => {
-    const { program, record } = heldOpener("");
-    const result = runInTerminal(RUN, { platform: process.platform, standIn: program, pollMs: 50 });
-    const group = await killWrapper(record, "pid");
-    expect(await result).toEqual({ status: "not-run", reason: "closed" });
-    await endGroup(group);
-  });
-
   it("calls the outcome unknown when the terminal ended while the command ran", async () => {
-    const { program, record } = heldOpener("\\n");
+    const { program, record } = opener();
     const result = runInTerminal(
       { ...RUN, command: "sleep 3" },
       { platform: process.platform, standIn: program, pollMs: 50 },
     );
-    const group = await killWrapper(record, "running");
+    const group = await killWrapper(record);
     expect(await result).toEqual({ status: "unknown" });
     await endGroup(group);
   });

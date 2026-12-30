@@ -167,9 +167,9 @@ function expected(channel: string, state: YesState, required: boolean): boolean 
   return true;
 }
 
-function runs(yes: LocalYes, channel: string, args?: unknown): boolean {
+function runs(yes: LocalYes, channel: string): boolean {
   try {
-    gateHomeOrder(yes, channel, { ...HOME, versions: VERSIONS }, args);
+    gateHomeOrder(yes, channel, { ...HOME, versions: VERSIONS });
     return true;
   } catch (caught) {
     if (!localYesRefusalOf(caught)) throw caught;
@@ -197,14 +197,12 @@ describe("no order that drives a computer runs there without its person's yes", 
     expect(cases).toBe(2 * STATES.length * EVERY_ORDER.length);
   });
 
-  it("holds a step run with no terminal for the yes, as a session, and never a terminal's opening or Stop", () => {
-    const unattended = [{ runId: "run-1", unattended: true }];
-    const terminal = [{ runId: "run-1" }];
-    expect(runs(reach("none", true), TERMINAL_STEP_ORDER, unattended)).toBe(false);
-    expect(runs(reach("yes", true), TERMINAL_STEP_ORDER, unattended)).toBe(true);
-    expect(runs(reach("none", false), TERMINAL_STEP_ORDER, unattended)).toBe(true);
-    expect(runs(reach("none", true), TERMINAL_STEP_ORDER, terminal)).toBe(true);
-    expect(runs(reach("none", true), TERMINAL_STEP_STOP_ORDER, ["run-1"])).toBe(true);
+  // The captain's "auto-run, rather than requiring me to press Return": a step's start runs its command at once, in a terminal or with none.
+  it("holds every start of a step for the yes, as a session, and never Stop", () => {
+    expect(runs(reach("none", true), TERMINAL_STEP_ORDER)).toBe(false);
+    expect(runs(reach("yes", true), TERMINAL_STEP_ORDER)).toBe(true);
+    expect(runs(reach("none", false), TERMINAL_STEP_ORDER)).toBe(true);
+    expect(runs(reach("none", true), TERMINAL_STEP_STOP_ORDER)).toBe(true);
   });
 
   it("knows every file order a home can send", () => {

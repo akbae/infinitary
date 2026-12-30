@@ -1072,7 +1072,7 @@ public enum PhoneMessages {
     public static func `cardRequiredActionTerminalStopped`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalStopped", [`computer`]) }
     public static func `cardRequiredActionTerminalUnknown`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionTerminalUnknown", [`computer`]) }
     public static func `cardRequiredActionTerminalVersion`(`version`: String) -> String { PhoneWords.format("cardRequiredActionTerminalVersion", [`version`]) }
-    public static func `cardRequiredActionTerminalWhere`(`computers`: String) -> String { PhoneWords.format("cardRequiredActionTerminalWhere", [`computers`]) }
+    public static func `cardRequiredActionTerminalWhereAtOnce`(`computers`: String) -> String { PhoneWords.format("cardRequiredActionTerminalWhereAtOnce", [`computers`]) }
     public static func `cardRequiredActionTerminalWho`() -> String { PhoneWords.format("cardRequiredActionTerminalWho", []) }
     public static func `cardRequiredActionWaits`(`task`: String) -> String { PhoneWords.format("cardRequiredActionWaits", [`task`]) }
     public static func `cardRequiredActionsLead`() -> String { PhoneWords.format("cardRequiredActionsLead", []) }
@@ -7938,8 +7938,6 @@ public enum PhoneMessages {
     public static func `terminalStepFolderMissing`() -> String { PhoneWords.format("terminalStepFolderMissing", []) }
     public static func `terminalStepFolderVersion`() -> String { PhoneWords.format("terminalStepFolderVersion", []) }
     public static func `terminalStepFrom`(`title`: String) -> String { PhoneWords.format("terminalStepFrom", [`title`]) }
-    public static func `terminalStepNotRun`() -> String { PhoneWords.format("terminalStepNotRun", []) }
-    public static func `terminalStepPress`() -> String { PhoneWords.format("terminalStepPress", []) }
     public static func `terminalStepVersion`(`version`: String) -> String { PhoneWords.format("terminalStepVersion", [`version`]) }
     public static func `trayOpen`() -> String { PhoneWords.format("trayOpen", []) }
     public static func `trayQuit`() -> String { PhoneWords.format("trayQuit", []) }
@@ -9350,7 +9348,7 @@ extension PhoneWords {
         "cardRequiredActionTerminalStopped": ["computer"],
         "cardRequiredActionTerminalUnknown": ["computer"],
         "cardRequiredActionTerminalVersion": ["version"],
-        "cardRequiredActionTerminalWhere": ["computers"],
+        "cardRequiredActionTerminalWhereAtOnce": ["computers"],
         "cardRequiredActionTerminalWho": [],
         "cardRequiredActionWaits": ["task"],
         "cardRequiredActionsLead": [],
@@ -16216,8 +16214,6 @@ extension PhoneWords {
         "terminalStepFolderMissing": [],
         "terminalStepFolderVersion": [],
         "terminalStepFrom": ["title"],
-        "terminalStepNotRun": [],
-        "terminalStepPress": [],
         "terminalStepVersion": ["version"],
         "trayOpen": [],
         "trayQuit": [],

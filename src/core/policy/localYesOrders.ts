@@ -13,13 +13,15 @@ import { type LocalYes, LocalYesRefusal } from "./localYes";
  * Which of a home's orders wait for a yes at a computer that runs work
  * (docs/managed-policy.md, "A yes on this computer"), and as what: opening a
  * conversation and giving it words, every file order but letting a copy go,
- * and each way of replacing Infinitary there. Every other order runs as it
+ * the start of a step (its command runs at once, in a terminal or with none;
+ * Stop needs no yes), and each way of replacing Infinitary there. Every other order runs as it
  * did: what it does stays on this computer or only reads its state.
  */
 export const LOCAL_YES_ORDERS: Readonly<Record<string, LocalYesKind>> = {
   "inf:session:open": "session",
   "inf:session:prompt": "session",
   "inf:session:steer": "session",
+  [TERMINAL_STEP_ORDER]: "session",
   ...Object.fromEntries(
     FILE_ORDER_CHANNELS.filter((channel) => channel !== "inf:files:release").map((channel) => [
       channel,
@@ -32,14 +34,7 @@ export const LOCAL_YES_ORDERS: Readonly<Record<string, LocalYesKind>> = {
   [WORK_PACKAGE_ORDER]: "update",
 };
 
-/** A step run with no terminal drives the computer with nobody there, so it asks as a session does; opening a terminal and Stop need no yes. */
-export function localYesKindOf(channel: string, args?: unknown): LocalYesKind | null {
-  if (channel === TERMINAL_STEP_ORDER) {
-    const run: unknown = Array.isArray(args) ? args[0] : undefined;
-    const unattended =
-      typeof run === "object" && run !== null && "unattended" in run && run.unattended === true;
-    return unattended ? "session" : null;
-  }
+export function localYesKindOf(channel: string): LocalYesKind | null {
   return Object.hasOwn(LOCAL_YES_ORDERS, channel) ? (LOCAL_YES_ORDERS[channel] ?? null) : null;
 }
 
@@ -53,9 +48,8 @@ export function gateHomeOrder(
   yes: LocalYes,
   channel: string,
   home: { deviceId: string; name: string; versions: LocalYesVersions },
-  args?: unknown,
 ): void {
-  const kind = localYesKindOf(channel, args);
+  const kind = localYesKindOf(channel);
   if (!kind) return;
   const verdict = yes.gate({
     deviceId: home.deviceId,
