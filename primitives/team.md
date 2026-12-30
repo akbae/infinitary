@@ -25,7 +25,7 @@ A program's script is the better fit when the slices need nothing from each othe
 - The bound is the most recruits a team will ever have, retired ones counted.
   The lead proposes it with its first `team_recruit`, and asks the captain on a card first when it is large, as a program's bound is asked.
   A call past it files nothing yet is kept, and the lead's timeline says so once per bound; it is raised only with a larger `bound` in a turn that holds the captain's words (`CrewSteer.carriesCaptainWords`), and a call that repeats a kept request files it once, never twice.
-  The kept calls live in memory, so after a restart the worker asks again.
+  The kept calls are saved on the lead's `team` fact (`team.held`), so a restart keeps them and the captain's raise or a freed slot files the same request without the worker entering it again.
 - Recruits open at once follow `PROGRAM_PARTS_CAP`, this computer's processors; a call past it is kept too, and files itself, oldest first, when a retire frees a slot or a later call finds room.
 - A worker retires itself or a worker it recruited.
   A peer's task closes done and its work is saved as any closed task's is; its board notes whose latest version it wrote are marked stale (`BoardNotes.markStale`) in the close's own transaction (`TaskClose.alongside`), after its session stopped and whatever cleanup does next, and search says so.

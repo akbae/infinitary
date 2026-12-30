@@ -1,3 +1,4 @@
+import type { WorkShape } from "@shared/routingPolicy";
 import type { TaskRecord } from "../storage/taskRecords";
 import { type TaskWriter, withShapeKey } from "./taskWriter";
 
@@ -27,13 +28,39 @@ export class Teams {
     return this.writer.store.teamMemberCounts(teamId);
   }
 
+  /** The requests that found no room, oldest first; they survive a restart on the lead's shape. */
+  held(teamId: string): HeldRequest[] {
+    return this.get(teamId)?.shape?.team?.held ?? [];
+  }
+
+  /** The bound the lead was last told it was held at. */
+  told(teamId: string): number | undefined {
+    return this.get(teamId)?.shape?.team?.told;
+  }
+
   setBound(teamId: string, bound: number): void {
+    this.update(teamId, (team) => ({ ...team, bound }));
+  }
+
+  setHeld(teamId: string, held: HeldRequest[], told?: number): void {
+    this.update(teamId, (team) => {
+      const { held: _held, told: _told, ...rest } = team;
+      const next = told ?? team.told;
+      return { ...rest, ...(held.length ? { held } : {}), ...(next ? { told: next } : {}) };
+    });
+  }
+
+  private update(teamId: string, change: (team: TeamFact) => TeamFact): void {
     this.writer.write(() => {
       const lead = this.writer.mustGet(teamId);
+      const team = lead.shape?.team ?? { bound: 1 };
       this.writer.patch(teamId, {
-        shape: withShapeKey(lead.shape, "team", { bound }),
+        shape: withShapeKey(lead.shape, "team", change(team)),
         updatedAt: this.writer.now(),
       });
     })();
   }
 }
+
+type TeamFact = NonNullable<WorkShape["team"]>;
+export type HeldRequest = NonNullable<TeamFact["held"]>[number];

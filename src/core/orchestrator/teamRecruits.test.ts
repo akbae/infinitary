@@ -131,6 +131,10 @@ describe("team_recruit", () => {
     // Nothing is open, yet both recruits ever made count; the call is kept, and the lead hears once.
     const held = (goal: string) => h.spec?.onTeamRecruit?.({ ...RECRUIT, goal });
     expect(await held("A third.")).toContain("Held, not filed");
+    // The request is saved on the lead's record, so a restart keeps what the captain will approve.
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toEqual([
+      expect.objectContaining({ recruiter: h.taskId, goal: "A third.", handoff: RECRUIT.handoff }),
+    ]);
     expect(await held("A fourth.")).toContain("Held, not filed");
     expect(h.recruits()).toHaveLength(2);
     expect(
@@ -153,6 +157,10 @@ describe("team_recruit", () => {
         .map((row) => row.goal ?? row.title)
         .slice(2),
     ).toEqual([expect.stringContaining("third"), expect.stringContaining("fourth")]);
+    // Only the fifth, which found the open limit full, stays kept.
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held?.map((call) => call.goal)).toEqual([
+      "A fifth.",
+    ]);
   });
 
   it("keeps no more recruits open at once than the parts limit and files the held request when one retires", async () => {

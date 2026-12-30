@@ -8,6 +8,7 @@ import type { TeamRecruitInput } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskGraphRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
+import type { HeldRequest } from "../tasks/teams";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
 import { parseSpawnIntent, renderIntentBrief } from "./intentBrief";
@@ -69,13 +70,20 @@ export class TeamRecruits {
       // i18n-exempt: served to the worker's tool, never shown to a person
       return "Nothing was filed. Propose bound, the most recruits your team will ever have, retired ones counted; when it is large, ask the captain on a card first.";
 
-    const lines = drainHeld(this.core, teamId);
-    const held = heldOf(this.core).get(teamId);
-    const request = { task, input: { ...input, goal, handoff } };
+    const { lines, filed } = drainHeld(this.core, teamId);
+    const request: HeldRequest = {
+      recruiter: origin.id,
+      goal,
+      handoff,
+      context: input.context,
+      ...(input.title ? { title: input.title } : {}),
+      ...(input.shortTitle ? { shortTitle: input.shortTitle } : {}),
+    };
     // The raising call repeats a request the bound held: it filed above, or waits for room, never twice.
-    const repeats = (call: HeldCall) => call.input.goal === goal && call.input.handoff === handoff;
-    if (lines.length > 0 && held?.filed.some(repeats)) return lines.join("\n");
-    if (held?.calls.some(repeats)) return [...lines, this.heldText(teamId, bound)].join("\n");
+    const repeats = (call: HeldRequest) => call.goal === goal && call.handoff === handoff;
+    if (lines.length > 0 && filed.some(repeats)) return lines.join("\n");
+    if (tasks.teams.held(teamId).some(repeats))
+      return [...lines, this.heldText(teamId, bound)].join("\n");
     const counts = tasks.teams.counts(teamId);
     if (counts.recruits >= bound || counts.open >= PROGRAM_PARTS_CAP) {
       this.hold(request, teamId, bound);
@@ -85,16 +93,14 @@ export class TeamRecruits {
   }
 
   /** Keeps a call that finds no room and tells the team's lead once per bound; room, or the captain's raise, files it. */
-  private hold(call: HeldCall, teamId: string, bound: number): void {
-    const held = heldOf(this.core);
-    const entry = held.get(teamId) ?? { told: undefined, calls: [], filed: [] };
-    entry.calls.push(call);
-    held.set(teamId, entry);
-    if (entry.told === bound) return;
-    if (this.core.options.tasks.teams.counts(teamId).recruits < bound) return;
-    entry.told = bound;
+  private hold(call: HeldRequest, teamId: string, bound: number): void {
+    const tasks = this.core.options.tasks;
+    const told = tasks.teams.told(teamId);
+    const tell = told !== bound && tasks.teams.counts(teamId).recruits >= bound;
+    tasks.teams.setHeld(teamId, [...tasks.teams.held(teamId), call], tell ? bound : undefined);
+    if (!tell) return;
     // i18n-exempt: a timeline line the first mate reads
-    this.core.options.tasks.note(teamId, `held at its team bound of ${bound} recruits`, {
+    tasks.note(teamId, `held at its team bound of ${bound} recruits`, {
       news: true,
       actor: "host",
       feed: true,
@@ -133,28 +139,18 @@ export class TeamRecruits {
   }
 }
 
-/** Requests held for room, by team, in memory: after a restart the worker asks again. */
-const HELD = new WeakMap<CrewCore, Map<string, Held>>();
-
-function heldOf(core: CrewCore): Map<string, Held> {
-  let held = HELD.get(core);
-  if (held) return held;
-  held = new Map();
-  HELD.set(core, held);
-  return held;
-}
-
 /** Files held requests in order while the bound and the open limit leave room. */
-function drainHeld(core: CrewCore, teamId: string): string[] {
-  const entry = heldOf(core).get(teamId);
-  const bound = core.options.tasks.teams.bound(teamId);
+function drainHeld(core: CrewCore, teamId: string): { lines: string[]; filed: HeldRequest[] } {
+  const teams = core.options.tasks.teams;
+  const bound = teams.bound(teamId);
   const lines: string[] = [];
-  while (entry && bound !== undefined) {
-    const counts = core.options.tasks.teams.counts(teamId);
-    const next = entry.calls[0];
+  const filed: HeldRequest[] = [];
+  while (bound !== undefined) {
+    const counts = teams.counts(teamId);
+    const [next, ...rest] = teams.held(teamId);
     if (!next || counts.recruits >= bound || counts.open >= PROGRAM_PARTS_CAP) break;
-    entry.calls.shift();
-    entry.filed.push(next);
+    teams.setHeld(teamId, rest);
+    filed.push(next);
     try {
       lines.push(createRecruit(core, next, teamId, bound));
     } catch (caught) {
@@ -162,18 +158,18 @@ function drainHeld(core: CrewCore, teamId: string): string[] {
       lines.push(caught.message);
     }
   }
-  return lines;
+  return { lines, filed };
 }
 
-function createRecruit(core: CrewCore, call: HeldCall, teamId: string, bound: number): string {
+function createRecruit(core: CrewCore, call: HeldRequest, teamId: string, bound: number): string {
   const tasks = core.options.tasks;
-  const origin = tasks.get(call.task.id);
+  const origin = tasks.get(call.recruiter);
   if (!origin || TaskService.isClosed(origin)) return "Nothing was filed. Its recruiter has ended.";
-  const { goal, handoff, context } = call.input;
+  const { goal, handoff, context } = call;
   const intent = parseSpawnIntent({ goal });
   const ask: WorkShapeAsk = { internal_step: true, delivery_ask: "local-only" };
   const placement = core.intake.resolveGraphPlacement({ parent: origin.id, intent, shape: ask });
-  const title = shortTaskTitle(call.input.title?.trim() || goal);
+  const title = shortTaskTitle(call.title?.trim() || goal);
   const shape = withDeliverable(
     {
       ...workShape(tasks, ask),
@@ -185,7 +181,7 @@ function createRecruit(core: CrewCore, call: HeldCall, teamId: string, bound: nu
     id: randomUUID().slice(0, 8),
     kind: "work",
     title,
-    ...(call.input.shortTitle ? { shortTitle: call.input.shortTitle } : {}),
+    ...(call.shortTitle ? { shortTitle: call.shortTitle } : {}),
     prompt: renderIntentBrief(intent, placement.delivery, undefined, undefined),
     intent,
     repoId: placement.repoId,
@@ -225,9 +221,6 @@ export async function retireMember(core: CrewCore, memberId: string): Promise<nu
   }
   return stale;
 }
-
-type HeldCall = { task: TaskRuntime; input: TeamRecruitInput };
-type Held = { told: number | undefined; calls: HeldCall[]; filed: HeldCall[] };
 
 function keyOf(record: Pick<TaskRecord, "key" | "id">): string {
   return record.key || record.id;
