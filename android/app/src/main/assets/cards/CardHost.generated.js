@@ -291613,6 +291613,8 @@ ${startersHtml()}`;
      * home, so the stage draws a constellation only for a program.
      */
     program: literal(true).optional(),
+    /** A team member's own spend in estimated US dollars (primitives/team.md); absent on every other task and on an older home. */
+    ownSpend: number().optional(),
     /**
      * The task is assigned to the first mate (`WorkShape.doer`): `handed` once
      * a start or its filing handed it over (docs/task-graph.md, "A task

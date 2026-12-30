@@ -81597,6 +81597,9 @@
                   "type": "boolean",
                   "const": true
                 },
+                "ownSpend": {
+                  "type": "number"
+                },
                 "firstmate": {
                   "type": "string",
                   "enum": [
@@ -84029,6 +84032,9 @@
             "type": "boolean",
             "const": true
           },
+          "ownSpend": {
+            "type": "number"
+          },
           "firstmate": {
             "type": "string",
             "enum": [
@@ -86369,6 +86375,9 @@
                   "type": "boolean",
                   "const": true
                 },
+                "ownSpend": {
+                  "type": "number"
+                },
                 "firstmate": {
                   "type": "string",
                   "enum": [
@@ -88680,6 +88689,9 @@
                 "program": {
                   "type": "boolean",
                   "const": true
+                },
+                "ownSpend": {
+                  "type": "number"
                 },
                 "firstmate": {
                   "type": "string",
@@ -96368,6 +96380,9 @@
               "type": "boolean",
               "const": true
             },
+            "ownSpend": {
+              "type": "number"
+            },
             "firstmate": {
               "type": "string",
               "enum": [
@@ -98701,6 +98716,9 @@
             "program": {
               "type": "boolean",
               "const": true
+            },
+            "ownSpend": {
+              "type": "number"
             },
             "firstmate": {
               "type": "string",
@@ -173099,6 +173117,9 @@
                   "type": "boolean",
                   "const": true
                 },
+                "ownSpend": {
+                  "type": "number"
+                },
                 "firstmate": {
                   "type": "string",
                   "enum": [
@@ -175481,6 +175502,9 @@
                 "program": {
                   "type": "boolean",
                   "const": true
+                },
+                "ownSpend": {
+                  "type": "number"
                 },
                 "firstmate": {
                   "type": "string",
