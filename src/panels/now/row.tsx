@@ -22,7 +22,15 @@ import {
 } from "react";
 import * as m from "./messages.generated";
 import { barSegments, PartsBar, useBarRest } from "./partsBar";
-import { isPinned, type NowGroup, type PanelGroup, rowTrailing, rowWaitLine, wordOf } from "./rows";
+import {
+  isPinned,
+  type NowGroup,
+  ownSpendOf,
+  type PanelGroup,
+  rowTrailing,
+  rowWaitLine,
+  wordOf,
+} from "./rows";
 import { foldLabel, partsCountWords, ROW_COLLAPSED_WORDS } from "./words";
 
 /**
@@ -118,6 +126,7 @@ export const Row = memo(function Row({
     onPress: () => onPeek?.(null),
   });
   const word = wordOf(task);
+  const spend = ownSpendOf(task);
   const trailing = rowTrailing(task);
   const waitLine = rowWaitLine(task, group, home);
   const place = task.place ? ` · ${task.place.where}` : "";
@@ -171,6 +180,11 @@ export const Row = memo(function Row({
         {word && (
           <span className="word" data-now-word={word}>
             {` · ${word}`}
+          </span>
+        )}
+        {spend && (
+          <span className="word" data-now-spend={spend}>
+            {` · ${spend}`}
           </span>
         )}
       </span>

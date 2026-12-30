@@ -19,16 +19,22 @@ A program's script is the better fit when the slices need nothing from each othe
 
 - A recruit is a child task of its recruiter, shaped like a program part: an internal step that delivers its branch and report locally, with no pull request and no merge card.
   It carries `team_member` (`WorkShape.team_member`): the team, the recruiter, the handoff note and its context.
-  `inherit` puts the captain's words and constraints the recruiter's task was filed with in the recruit's brief; `fresh` puts in only the goal and the note.
+  The recruit's own ask is its goal, with no captain words and no premium ask.
+  `inherit` adds a labeled context section to its brief with the words and constraints the recruiter's task was filed with, for background and never as authority; `fresh` adds only the note.
+  Its first start follows the ready sweep like any other task's: the first mate gives the go, or it begins by itself when the first mate cannot answer (`firstStartTakesGo`).
 - The bound is the most recruits a team will ever have, retired ones counted.
   The lead proposes it with its first `team_recruit`, and asks the captain on a card first when it is large, as a program's bound is asked.
-  A call past it files nothing, and the lead's timeline says so once per bound; it is raised only with a larger `bound` in a turn that holds the captain's words (`CrewSteer.carriesCaptainWords`).
+  A call past it files nothing yet is kept, and the lead's timeline says so once per bound; it is raised only with a larger `bound` in a turn that holds the captain's words (`CrewSteer.carriesCaptainWords`), and that raise files the kept calls first.
+  The kept calls live in memory, so after a restart the worker asks again.
 - Recruits open at once follow `PROGRAM_PARTS_CAP`, this computer's processors; a call past it files nothing and says to retire one.
 - A worker retires itself or a worker it recruited.
-  The member's task closes done and its work is saved as any closed task's is; its board notes whose latest version it wrote are marked stale (`BoardNotes.markStale`), and search says so.
+  A peer's task closes done and its work is saved as any closed task's is, then its board notes whose latest version it wrote are marked stale (`BoardNotes.markStale`), and search says so.
+  A worker that retires itself closes at the end of its turn (`TaskRuntime.retireAfterTurn`), after its report, never inside the turn.
   A retired recruit still counts against the bound.
-- A recruit is served `start_program` where an ordinary worker is: `CrewmatePrograms.servedTo` refuses a program's part only, never a team recruit.
-- A recruit's record shows its own spend beside the family total (`TaskCostView.own`), since the total includes the recruits it recruited.
+- A recruit is served `start_program` where an ordinary worker is: `CrewmatePrograms.servedTo` refuses a program's part only, and a recruit carries no part.
+- A recruit's record and its row in the task panel show its own spend beside the family total (`TaskCostView.own`, `PanelTaskRow.ownSpend`), since the total includes the recruits it recruited.
+
+- A computer that runs work serves the two tools only when its hello lists `team-recruit-retire`; an older one never asks for them.
 
 ## Not here
 

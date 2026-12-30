@@ -5,11 +5,11 @@
       "kind": "feature",
       "area": "crewmates",
       "title": "Workers recruit and retire peers under a cap",
-      "body": "A worker can recruit peer workers for its own project and retire itself or a worker it recruited. Before its first recruit it proposes the most recruits its team will ever have, retired ones counted, and asks you first when that is large; a call past it files nothing until you raise it. A retired worker's work is saved and its board notes are marked stale. A recruit's record shows its own cost beside the family total.",
+      "body": "A worker can recruit peer workers for its own project and retire itself or a worker it recruited. Before its first recruit it proposes the most recruits its team will ever have, retired ones counted, and asks you first when that is large; a call past it files nothing until you raise it. A retired worker's work is saved and its board notes are marked stale. A recruit's record and its row show its own cost.",
       "provenance": {
         "origin": "change"
       },
-      "noPicture": "The only visible change is a recruit's own-cost prefix on its record, which appears once a worker recruits; the tools themselves change nothing on screen.",
+      "noPicture": "The visible change is a recruit's own cost on its record and row, which appears once a worker recruits; the tools themselves change nothing on screen.",
       "noDocsSite": "The docs site does not describe worker tools; the primitive page covers the team."
     }
   ],

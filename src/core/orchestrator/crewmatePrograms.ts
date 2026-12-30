@@ -26,19 +26,14 @@ export class CrewmatePrograms {
 
   /**
    * Whether this task's crewmate may start a program: it is not a program's
-   * part, unless it is a team recruit (primitives/team.md), the app has a program
-   * process, and `programsWithheld` names no reason. A task with no project starts one too, its parts in working
+   * part, the app has a program process, and `programsWithheld` names no
+   * reason. A task with no project starts one too, its parts in working
    * copies of the default workspace (INF-8592 finding 3). Elsewhere the tool
    * is not served at all.
    */
   servedTo(taskId: string): boolean {
     const record = this.core.options.tasks.get(taskId);
-    if (
-      !record ||
-      !this.core.options.programProcess ||
-      (record.shape?.program_part && !record.shape.team_member)
-    )
-      return false;
+    if (!record || !this.core.options.programProcess || record.shape?.program_part) return false;
     return programsWithheld(this.core.options, record) === undefined;
   }
 

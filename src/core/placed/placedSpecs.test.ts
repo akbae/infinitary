@@ -316,3 +316,39 @@ it("carries the policy's skill switches, and asks an older computer for no perso
   expect(unset.personalResources).toBe(true);
   expect(unset).not.toHaveProperty("noRepositorySkills");
 });
+
+// Peer recruiting (team-recruit-retire.md): a computer whose hello lacks the change is never
+// asked to serve tools it would forward to a home request it cannot know.
+it("asks a computer for the team tools only when it lists team-recruit-retire", () => {
+  const held = {
+    binding: { backend: "pi", runtime: {} },
+    thinking: { level: "medium" },
+    instructions: { base: "Fix the footer." },
+    tools: [{ name: "report" }, { name: "team_recruit" }, { name: "team_retire" }],
+    shape: { turns: "rolling", record: {} },
+  } as unknown as HeldSpec;
+  const there = (changes: readonly string[]) => ({
+    deviceId: "mac",
+    resume: undefined,
+    speed: false,
+    roster: { browsers: false },
+    takes: {
+      takesStops: () => false,
+      takesKeeps: () => undefined,
+      takesIntegrations: () => false,
+      takesFiles: () => false,
+      takesSecrets: () => false,
+      takesSecretUses: () => false,
+      takesSecretAsks: () => false,
+      takesSecretBrings: () => false,
+      listsChange: (_machine: string, change: string) => changes.includes(change),
+    } satisfies OpenTakes,
+    project: null,
+  });
+  expect(askedSpec("pi", held, there(["team-recruit-retire"])).tools).toEqual([
+    "report",
+    "team_recruit",
+    "team_retire",
+  ]);
+  expect(askedSpec("pi", held, there([])).tools).toEqual(["report"]);
+});

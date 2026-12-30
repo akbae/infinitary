@@ -295,6 +295,8 @@ export type TaskRuntime = {
    * it is not asked again until a turn begins and reattaches it.
    */
   clientLetGo?: true;
+  /** A team member asked to retire itself: it closes at the end of this turn, never inside it (primitives/team.md). */
+  retireAfterTurn?: true;
   /** When its last turn ended: a turn can settle well after its last event. */
   turnEndedAt?: number;
   /**

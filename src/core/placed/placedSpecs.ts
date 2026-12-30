@@ -29,6 +29,8 @@ export const POLICY_SKILL_SWITCHES = contractChange("policy-skill-switches");
 const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
 /** A computer that serves the routed `web_search` and takes `providerSearch` (`web-search-list.md`). */
 const WEB_SEARCH_LIST = contractChange("web-search-list");
+const TEAM_RECRUIT_RETIRE = contractChange("team-recruit-retire");
+const TEAM_TOOLS = new Set(["team_recruit", "team_retire"]);
 
 const BROWSER_POLICY = contractChange("task-browser-policy");
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
@@ -251,7 +253,9 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     // Only to a computer that builds the fence, refused above for any other.
     ...(spec.fenced ? { fenced: true } : {}),
     // Served commands, it binds the bridged tools there too, for its shell alone.
-    tools: [...spec.tools, ...(spec.appCommands ?? [])].map((tool) => tool.name),
+    tools: [...spec.tools, ...(spec.appCommands ?? [])]
+      .map((tool) => tool.name)
+      .filter((name) => !TEAM_TOOLS.has(name) || takes.listsChange(deviceId, TEAM_RECRUIT_RETIRE)),
     ...(spec.appCommands ? { appCommands: true } : {}),
     ...(spec.providerSearch !== undefined && takes.listsChange(deviceId, WEB_SEARCH_LIST)
       ? { providerSearch: placedProviderSearch(spec.providerSearch) }

@@ -50,6 +50,8 @@ export type LiveFacts = {
     | Pick<TaskView, "movable" | "computerMove" | "modelSwitch" | "modelSwitchable">
     | undefined;
   startAttempt: { phase: "preparing" | "checking"; since: number } | undefined;
+  /** What a team member's own session spent, in estimated US dollars (`TaskCostView.own`); read for team members only. */
+  ownSpend: number | undefined;
 };
 
 export type Graph = {
@@ -86,6 +88,7 @@ export function factsKey(facts: LiveFacts): string {
     facts.place,
     facts.computerMove,
     facts.startAttempt,
+    facts.ownSpend,
   ]);
 }
 
@@ -332,6 +335,7 @@ export function viewOf(
     parentId: record.parentId,
     ...(record.kind === "work" ? { reviewOf, executionDeviceId: record.deviceId } : {}),
     ...(record.shape?.program ? { program: true as const } : {}),
+    ...(facts.ownSpend !== undefined ? { ownSpend: facts.ownSpend } : {}),
     ...(assignedToFirstmate(record)
       ? {
           firstmate: options.tasks.starts.handedToFirstmate(record.id)

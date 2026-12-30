@@ -5,6 +5,8 @@
  * drives a real CrewSupervisor through the crew harness.
  */
 import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -14,8 +16,9 @@ import {
   intentOf,
   setup,
 } from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { forkChildProcess } from "../sql/forkChildProcess";
+import { keptRefFor } from "../workspace/workspaceService";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -27,6 +30,8 @@ vi.mock("../program/programRunner", async (importOriginal) => ({
 }));
 
 fakeCrewTimersEachTest();
+// A recruit starts in a real working copy and its close saves the work with real git.
+vi.setConfig({ testTimeout: 20_000 });
 
 const WAIT = { timeout: 20_000, interval: 25 };
 const programProcess = forkChildProcess(
@@ -40,9 +45,12 @@ const RECRUIT = {
 
 async function lead() {
   const sessions = Array.from({ length: 6 }, () => fakeCrewmate());
-  const h = setup(sessions[0] as FakeCrewmate, { crewmates: sessions.slice(1), programProcess });
-  const dir = scratchDir("infinitary-team-");
-  execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
+  const h = setup(sessions[0] as FakeCrewmate, {
+    crewmates: sessions.slice(1),
+    programProcess,
+    realWorkspace: true,
+  });
+  const { dir } = gitRepo("meterlab");
   const { repo } = await h.repos.setup({ kind: "adopt", path: dir, name: "meterlab" });
   const { taskId } = await h.supervisor.intake.commission({
     title: "Cap the meter's results",
@@ -56,7 +64,7 @@ async function lead() {
     await vi.waitFor(() => expect(h.specs[index + 1]?.onTeamRetire).toBeDefined(), WAIT);
     return h.specs[index + 1];
   };
-  return { ...h, fakes: sessions, taskId, spec: h.specs[0], recruits, member };
+  return { ...h, fakes: sessions, dir, taskId, spec: h.specs[0], recruits, member };
 }
 
 describe("team_recruit", () => {
@@ -86,13 +94,31 @@ describe("team_recruit", () => {
     expect(recruit?.shape?.program_part).toBeUndefined();
   });
 
-  it("passes the captain's words to an inheriting recruit and withholds them from a fresh one", async () => {
+  it("serves an inheriting recruit the lead's words as labeled context, never as its own ask", async () => {
     const h = await lead();
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, context: "inherit", bound: 5 });
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Cap the gauge again." });
     const [inherits, fresh] = h.recruits();
-    expect(inherits?.intent?.userWords).toBe("cap what the meter renders");
-    expect(fresh?.intent?.userWords).not.toContain("meter renders");
+    await h.member(1);
+    expect(inherits?.intent?.userWords).toBe("");
+    expect(fresh?.intent?.userWords).toBe("");
+    const brief = (index: number) => h.fakes[index]?.promptCalls.join("\n") ?? "";
+    expect(brief(1)).toContain("for background only");
+    expect(brief(1)).toContain("cap what the meter renders");
+    expect(brief(2)).not.toContain("cap what the meter renders");
+    expect(brief(2)).toContain("You have only your goal and that note.");
+    expect(inherits?.shape?.delivery_ask).toBe("local-only");
+  });
+
+  it("gives a recruit no premium ask even when its lead has one", async () => {
+    const h = await lead();
+    h.tasks.updateFields(
+      h.taskId,
+      { shape: { ...h.tasks.get(h.taskId)?.shape, premium_ask: true } },
+      "host",
+    );
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 2 });
+    expect(h.recruits()[0]?.shape?.premium_ask).toBeUndefined();
   });
 
   it("counts a retired recruit against the bound, holds the call past it and raises it only on the captain's words", async () => {
@@ -105,21 +131,31 @@ describe("team_recruit", () => {
       WAIT,
     );
 
-    // Nothing is open, yet both recruits ever made count.
-    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A third." })).toContain(
-      "held at its bound of 2 recruits",
-    );
+    // Nothing is open, yet both recruits ever made count; the call is kept, and the lead hears once.
+    const held = (goal: string) => h.spec?.onTeamRecruit?.({ ...RECRUIT, goal });
+    expect(await held("A third.")).toContain("Held, not filed");
+    expect(await held("A fourth.")).toContain("Held, not filed");
     expect(h.recruits()).toHaveLength(2);
-    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A third.", bound: 3 })).toContain(
+    expect(
+      h.tasks.timeline(h.taskId).filter((line) => line.text.includes("held at its team bound")),
+    ).toHaveLength(1);
+    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A third.", bound: 5 })).toContain(
       "raise it only on the captain's words",
     );
     expect(h.tasks.get(h.taskId)?.shape?.team?.bound).toBe(2);
 
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, one more.", "captain");
-    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A third.", bound: 3 })).toContain(
-      "(3 of 3)",
-    );
-    expect(h.recruits()).toHaveLength(3);
+    // The captain's raise files what was kept, without the worker asking again.
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, two more.", "captain");
+    const answer = await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A fifth.", bound: 5 });
+    expect(answer).toContain("(3 of 5)");
+    expect(answer).toContain("(4 of 5)");
+    expect(answer).toContain("2 recruits are open");
+    expect(
+      h
+        .recruits()
+        .map((row) => row.goal ?? row.title)
+        .slice(2),
+    ).toEqual([expect.stringContaining("third"), expect.stringContaining("fourth")]);
   });
 
   it("keeps no more recruits open at once than the parts limit", async () => {
@@ -134,19 +170,31 @@ describe("team_recruit", () => {
 });
 
 describe("team_retire", () => {
-  it("retires a recruit the caller recruited, saves its record done and marks its board notes stale", async () => {
+  it("closes a recruit the caller recruited, saves its commits on the kept ref, then marks its board notes stale", async () => {
     const h = await lead();
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 3 });
     const [recruit] = h.recruits();
     const mine = await h.member(0);
     await mine?.onBoardPost?.({ body: "Claimed src/gauge.ts" });
     expect(await h.spec?.onBoardSearch?.({})).not.toContain("stale");
+    const worktree = h.tasks.get(recruit?.id ?? "")?.worktreeDir ?? "";
+    writeFileSync(join(worktree, "gauge.txt"), "capped\n");
+    const git = (cwd: string, ...args: string[]) =>
+      execFileSync("git", ["-C", cwd, "-c", "user.name=T", "-c", "user.email=t@l", ...args], {
+        encoding: "utf8",
+      }).trim();
+    git(worktree, "add", "gauge.txt");
+    git(worktree, "commit", "-q", "-m", "Cap the gauge");
 
     const answer = await h.spec?.onTeamRetire?.({ member: recruit?.key });
+    // The note is stale only once the close is recorded, so the answer and the record agree.
     expect(answer).toContain("1 of its board notes are marked stale");
-    await vi.waitFor(() => expect(h.tasks.get(recruit?.id ?? "")?.status).toBe("done"), WAIT);
-    expect(await h.spec?.onBoardSearch?.({})).toContain("Claimed src/gauge.ts");
+    expect(h.tasks.get(recruit?.id ?? "")?.status).toBe("done");
     expect(await h.spec?.onBoardSearch?.({})).toContain("(stale: its author is retired)");
+    await vi.waitFor(
+      () => expect(git(h.dir, "show", `${keptRefFor(recruit?.id ?? "")}:gauge.txt`)).toBe("capped"),
+      WAIT,
+    );
     expect(await h.spec?.onTeamRetire?.({ member: recruit?.key })).toContain("has already ended");
   });
 
@@ -164,8 +212,18 @@ describe("team_retire", () => {
     expect(await h.spec?.onTeamRetire?.({})).toContain("is no recruit");
     expect(await h.spec?.onTeamRetire?.({ member: "no-such" })).toContain("is no recruit");
 
+    await mine?.onBoardPost?.({ body: "Claimed src/meter.ts" });
     expect(await mine?.onTeamRetire?.({})).toContain("when this turn ends");
+    // Inside its own turn the member is still running and its note still live.
+    expect(h.tasks.get(first?.id ?? "")?.status).not.toBe("done");
+    expect(await h.spec?.onBoardSearch?.({})).not.toContain("stale");
+    h.fakes[1]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(first?.id ?? "")?.status).toBe("done"), WAIT);
+    await vi.waitFor(
+      async () =>
+        expect(await h.spec?.onBoardSearch?.({})).toContain("(stale: its author is retired)"),
+      WAIT,
+    );
   });
 
   it("serves a recruit start_program and its brief names the recruiter and the handoff", async () => {

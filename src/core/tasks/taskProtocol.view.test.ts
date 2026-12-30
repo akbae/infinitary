@@ -89,6 +89,22 @@ describe("the task protocol (task-system P3)", () => {
     });
   });
 
+  it("carries a team member's own spend on its board row and no other row's", () => {
+    const { tasks, protocol } = taskProtocolFixture({
+      cost: () => ({ spent: 3, own: 0.42, limit: undefined }) as never,
+    });
+    seedTask(tasks, {
+      id: "member",
+      title: "Member",
+      shape: { team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" } },
+      status: "queued",
+    });
+    seedTask(tasks, { id: "ordinary", title: "Ordinary", status: "queued" });
+    const board = Object.fromEntries(protocol.board().tasks.map((task) => [task.id, task]));
+    expect(board.member?.ownSpend).toBe(0.42);
+    expect(board.ordinary).not.toHaveProperty("ownSpend");
+  });
+
   // Same choice: a handed task is under Working, so its tile must not read
   // "Waiting for Start"; an assigned one still waits for the Start that hands it.
   it("lists no Start wait on a task handed to the first mate", () => {

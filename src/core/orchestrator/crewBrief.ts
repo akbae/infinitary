@@ -529,7 +529,9 @@ export class CrewBrief {
         renderTeamMemberSection(
           { key: recruiter.key || recruiter.id, title: recruiter.title },
           member.handoff,
-          member.context === "inherit",
+          member.context === "inherit" && recruiter.intent
+            ? { userWords: recruiter.intent.userWords, constraints: recruiter.intent.constraints }
+            : undefined,
         ),
       ]);
     const withheld =
