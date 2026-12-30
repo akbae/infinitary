@@ -118,8 +118,7 @@ describe("the task protocol (task-system P3)", () => {
         kind: "unclear",
         team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" },
       },
-      status: "done",
-      closedAt: 1,
+      status: "failed",
     });
     const spend = () => protocol.board().tasks.find((task) => task.id === "member")?.ownSpend;
     expect(spend()).toBe(0.42);

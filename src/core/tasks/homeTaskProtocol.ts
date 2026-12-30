@@ -32,7 +32,6 @@ export type LateTaskFacts = Partial<
     | "browserDisabled"
     | "browser"
     | "cost"
-    | "ownSpend"
     | "runsOn"
     | "place"
     | "computerMove"
@@ -136,7 +135,7 @@ export function startHomeTaskProtocol({
     },
     // And where a task runs, which the crew supervisor decides.
     cost: (record) => late.cost?.(record),
-    ownSpend: (record) => late.ownSpend?.(record),
+    ownSpend: (record) => late.cost?.(record)?.own,
     time: (record, events) => timeOf(record, events),
     runsOn: (record) => late.runsOn?.(record),
     place: (record) => late.place?.(record),

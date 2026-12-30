@@ -223,7 +223,7 @@ describe("team_retire", () => {
     await mine?.onBoardPost?.({ body: "Claimed src/gauge.ts" });
     vi.spyOn(h.workspace, "retireTaskWorktree").mockRejectedValue(new Error("disk is full"));
 
-    await h.spec?.onTeamRetire?.({ member: recruit?.key }).catch(() => undefined);
+    await Promise.resolve(h.spec?.onTeamRetire?.({ member: recruit?.key })).catch(() => undefined);
     expect(h.tasks.get(recruit?.id ?? "")?.status).toBe("done");
     expect(await h.spec?.onBoardSearch?.({})).toContain("(stale: its author is retired)");
   });

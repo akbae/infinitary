@@ -138,7 +138,9 @@ const HELD = new WeakMap<CrewCore, Map<string, Held>>();
 
 function heldOf(core: CrewCore): Map<string, Held> {
   let held = HELD.get(core);
-  if (!held) HELD.set(core, (held = new Map()));
+  if (held) return held;
+  held = new Map();
+  HELD.set(core, held);
   return held;
 }
 
