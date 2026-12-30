@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "4c890d5b1a7051f9"
+    "ae4c2d0717650a37"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartões e decisões
@@ -334,7 +334,10 @@ Quando você adia um passo até que algo aconteça, como uma versão, seu imedia
 
 Uma etapa que precisa de permissões de administrador, como reconstruir o sistema de um Mac, mostra o comando exato por inteiro, com **Copiar**.
 Na janela do Infinitary em um computador que a etapa indica, **Executar no Terminal** abre o comando no seu próprio terminal lá.
-Seu terminal mostra o comando de novo e só o executa quando você pressiona Return; fechar a janela não executa nada.
+No Mac, ele abre no Ghostty se você o tiver, e no seu terminal de costume se não.
+Seu terminal mostra o comando e o executa na hora, sem Return de sua parte; o toque em **Executar no Terminal** é sua última olhada nele.
+Quando o comando termina com status 0, a janela fecha; depois de qualquer outro resultado, ela fica aberta até você pressionar Return.
+Linux e Windows abrem seus próprios terminais, que fecham a janela do seu jeito.
 Como terminou volta para a conversa do cartão com o final da saída, e uma etapa concluída pelo sucesso do comando se conclui sozinha.
 Em uma janela de outro computador, ou no telefone, **Executar em** um computador que a etapa nomeia executa o comando lá quando você pressiona, sem terminal e sem Return de sua parte; a etapa é concluída quando o comando termina com status 0.
 A entrada de terminal da execução termina na hora, então ela não consegue responder a uma pergunta, e uma pergunta mostrada na tela desse computador fica fora de alcance.

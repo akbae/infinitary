@@ -185,7 +185,13 @@ The press is checked again before the card closes (`TerminalSteps.check`): the s
 The home opens the step itself when `this-mac` was pressed, and sends a computer that runs work the `inf:computer:terminal-step` order with the step's generation and a fresh run id (`startTerminalSteps`).
 The opener writes a fixed wrapper, the command embedded as data, into a fresh private folder only the person can read, and hands it to the system's own opener, with no Apple Events, typed keys or administrator prompt of its own (`runInTerminal`, `src/core/terminalStep/opener.ts`):
 
-- A Mac opens the `.command` file through `/usr/bin/open`, which LaunchServices hands to the person's terminal for that kind of file.
+- A Mac opens a new Ghostty instance in front with `/usr/bin/open -n -b com.mitchellh.ghostty --args --working-directory=<home> --window-save-state=never --abnormal-command-exit-runtime=0 -e <step.command>`.
+  The instance starts in the home folder with no saved window, runs the file and quits when its window closes.
+  `--abnormal-command-exit-runtime=0` keeps Ghostty from treating a command that ends within 250 ms as a failed launch and leaving its window and instance open, whatever its exit status.
+  Never `-g`: on Ghostty 1.4.0 a background launch opened a second shell window and the instance did not quit.
+  `open` exits 1 when no app has that bundle id, and the opener then runs `/usr/bin/open <step.command>`, which LaunchServices hands to the person's terminal for that kind of file.
+  Ghostty's own `ghostty +new-window` is Linux only, and opening the file as a document would make Ghostty ask "Allow Ghostty to execute" first, which is why the file goes in `-e`.
+- Linux and Windows keep their own openers below: each starts a terminal that runs the wrapper, and a Mac's choice of Ghostty is no rule for them.
 - A Linux computer with a display of the person's own starts `$TERMINAL`, then the first of `x-terminal-emulator`, `gnome-terminal`, `konsole`, `xfce4-terminal`, `kitty`, `alacritty` and `xterm` it finds.
   A computer that runs work opens it on the display and key file it started with, never on the hidden display it draws its own windows on (`terminalEnv`).
 - A Windows PC opens the PowerShell wrapper in Windows Terminal, or in a console window of its own when Windows Terminal is missing.
@@ -194,12 +200,14 @@ The opener writes a fixed wrapper, the command embedded as data, into a fresh pr
   The wrapper starts with a UTF-8 byte-order mark, sets its console to UTF-8 and appends the output as UTF-8, since Windows PowerShell 5.1 reads a script without the mark in the system's code page.
 
 The wrapper is one function called on its last line, so the shell has read all of it before anything runs (`posixWrapper`, `powershellWrapper`).
-It prints the step's title, folder and version, refuses a folder that is missing, at another commit or with uncommitted edits before asking anything, prints the command and runs exactly that text in the person's login shell only after Return.
-End of input, a closed window or anything typed before Return runs nothing.
+It prints the step's title, folder and version, refuses a folder that is missing, at another commit or with uncommitted edits before printing the command, prints the command and runs exactly that text in the person's login shell at once, with no read.
+The press on Run in Terminal and the card's own command are the person's only look at it, so the home accepts that press only from its own window or a paired view, never from a program a worker started.
+After the command the wrapper skips its closing prompt when the exit status was 0, so the window closes and a Ghostty instance quits; after any other result, and after a folder that was not ready, it keeps the prompt so the person can read what happened.
+`sudo` still asks for its password in the terminal and Control-C still stops the command.
 The thread hears that it opened, then how it ended: the exit status and the last 200 lines of output, or why nothing ran; the private folder goes once the result is read.
 Exit 0 completes a step with completion `terminal`, as "Ran in your terminal" (`TaskDeliveries.completeCaptainAction`); a card shown again during the run, by Show the card or once a wait set and cleared during it, comes down with it, as an observed completion's does.
-Any other outcome offers the step again, as It failed does; a non-zero exit and a folder that was not ready also wake the first mate once with the outcome (the `terminal-step` wake), while the captain's own no, a closed window or typed text, wakes no one.
-A terminal that ends with no word of its own, such as a killed one or a window closed without a hang-up signal, reads as a closed window before Return and as unknown once the command started; the wrapper's process number and a mark it leaves before the command tell the two apart.
+Any other outcome offers the step again, as It failed does; a non-zero exit and a folder that was not ready also wake the first mate once with the outcome (the `terminal-step` wake), while the captain's own no or a closed window wakes no one.
+A terminal that ends with no word of its own, such as a killed one or a window closed without a hang-up signal, reads as a closed window before the command started and as unknown once the command started; the wrapper's process number and a mark it leaves before the command tell the two apart.
 A run whose result can no longer arrive, because the app restarted while it waited, is offered again at the next start with an unknown outcome.
 I ran it myself pressed while a run is still out, on the card Show the card puts up again, finishes the step on the captain's word, as "Confirmed by you", and the step keeps no run (`TaskDeliveries.completeCaptainAction`).
 When that run ends, a command that ran, or one the captain or its folder stopped before it ran, still says so in the thread, and nothing else happens: the step stays finished on the captain's word, its card stays down and no one is woken (`TerminalSteps.heard`).
@@ -217,13 +225,13 @@ A step's card that an earlier Infinitary put up takes the buttons the step offer
 
 The press runs the step on that computer through the same function Run in Terminal uses (`TerminalSteps.startHere`), with these differences:
 
-- The home accepts it only from its own window or a paired view, never the command line or a program a worker started (`TerminalSteps.checkHere`).
+- Like Run in Terminal (`TerminalSteps.check`), the home accepts it only from its own window or a paired view, never the command line or a program a worker started (`TerminalSteps.checkHere`).
   The window is told by who is at the local door, as for a yes at a computer (`crewAtDoor`, `loopbackCaller`): a caller no worker started, whether the window shares the first mate's process or opens beside a first mate started by a command.
   Another program of the account that is no worker's passes that check too, as it could pair a view of its own through the same door.
   A paired view that may only read cannot send it.
-- The wrapper (`src/core/terminalStep/wrapper.ts`) runs as a program of its own in the person's environment (`personEnv`), with no terminal and the Return fed on its standard input (`runUnattended`, `src/core/terminalStep/opener.ts`).
+- The wrapper (`src/core/terminalStep/wrapper.ts`) runs as a program of its own in the person's environment (`personEnv`), with no terminal and its standard input closed (`runUnattended`, `src/core/terminalStep/opener.ts`).
   The folder and version checks, the `pid`, `status` and `output` files, and the 200 lines and 16,000 characters the thread keeps are the same.
-- Its input ends after that one line and no terminal is there, so a terminal read gets the end of input and the run cannot answer a prompt; the card says so.
+- Its input is closed and no terminal is there, so a terminal read gets the end of input and the run cannot answer a prompt; the card says so.
   A prompt a program shows on the computer's own screen, such as a system dialog, stays out of reach, and the card says that too.
   The one prompt it can answer is `sudo`'s, on the home computer: the run gives `SUDO_ASKPASS` an app-owned helper and sets `DISPLAY`, and the administrator password comes from Secrets on the captain's approval ([The administrator password for a step run from a phone](secrets.md#the-administrator-password-for-a-step-run-from-a-phone)).
   A run on another computer that runs work, and a Windows run, get no helper, so their `sudo` fails as before.
@@ -238,7 +246,7 @@ The press runs the step on that computer through the same function Run in Termin
   Stop ends a `sudo` command through `sudo` itself, which relays the signal to its command.
   A root process left after `sudo` ends, such as one that ignores the first signal, may not be signalled by the person's user; it counts as still running, so the thread says the Stop could not be confirmed and the folder stays.
   After a restart, Stop signals the number in the run's `pid` file only while that process still runs this run's wrapper, and a wait that ran out on a live wrapper keeps the run's folder so Stop can still end it.
-  A computer whose own policy asks for a yes at it holds the start of a run with no terminal for that yes, as for a session (`docs/managed-policy.md`); Stop waits for nothing.
+  A computer whose own policy asks for a yes at it holds every start of a step, in a terminal or with none, for that yes, as for a session (`docs/managed-policy.md`); Stop waits for nothing.
 - A run whose result never came back, or one a restart found still out, stays on the step with Stop and no second Run it on until Stop reaches its computer: a computer that holds no such run lets the step be offered again.
 
 ## Confirmation and deferral
@@ -319,4 +327,4 @@ The observer consumes only a fresh authenticated connection hello through `WorkD
 Every requirement must match that device and version, the connection must take work, and prerequisites must already be satisfied.
 Unreachable, incompatible or stale facts leave the action unconfirmed.
 Observed results read “Checked by your first mate”.
-There is no arbitrary remote check or command runner: a terminal step runs only at the captain's press, after their Return in their own terminal or, from Run it on a computer, with the Return fed by the app.
+There is no arbitrary remote check or command runner: a terminal step runs only at the captain's press, in their own terminal or, from Run it on a computer, with no terminal.

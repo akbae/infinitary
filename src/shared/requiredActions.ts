@@ -28,7 +28,7 @@ export const requiredActionWhenSchema: z.ZodType<RequiredActionWhen> = z.object(
 export type RequiredActionCompletion =
   | { kind: "manual"; label: string }
   | { kind: "device-version"; deviceId: string; minVersion: string }
-  /** Exit 0 of the step's `terminal` command, run on the captain's Return, completes it. */
+  /** Exit 0 of the step's `terminal` command, run at the captain's press, completes it. */
   | { kind: "terminal" };
 const requiredActionCompletionSchema: z.ZodType<RequiredActionCompletion> = z.discriminatedUnion(
   "kind",
@@ -98,7 +98,7 @@ export const requiredActionSchema: z.ZodObject<RequiredActionShape, z.core.$stri
   waits_for: (planEventSchema as z.ZodType<PlanEvent>).optional(),
   /**
    * The exact command the step runs in the captain's own terminal, on their
-   * press and Return (docs/required-actions.md, "A step that runs in your terminal").
+   * press (docs/required-actions.md, "A step that runs in your terminal").
    */
   terminal: requiredActionTerminalSchema.optional(),
   /**

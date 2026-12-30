@@ -49,8 +49,8 @@ type Order = "press, end" | "end, press";
 type Outcome =
   | "exit 0"
   | "exit 3"
-  | "closed before Return"
-  | "typed before Return"
+  | "closed before the command"
+  | "typed first on an older computer"
   | "folder missing"
   | "no terminal"
   | "lost to a restart";
@@ -58,8 +58,8 @@ const ORDERS: readonly Order[] = ["press, end", "end, press"];
 const RESULTS: Record<Exclude<Outcome, "lost to a restart">, TerminalStepResult> = {
   "exit 0": { status: "ran", exit: 0, output: "switched" },
   "exit 3": { status: "ran", exit: 3, output: "error: flake input missing" },
-  "closed before Return": { status: "not-run", reason: "closed" },
-  "typed before Return": { status: "not-run", reason: "declined" },
+  "closed before the command": { status: "not-run", reason: "closed" },
+  "typed first on an older computer": { status: "not-run", reason: "declined" },
   "folder missing": { status: "not-run", reason: "folder-missing" },
   "no terminal": { status: "no-terminal" },
 };

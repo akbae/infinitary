@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "4c890d5b1a7051f9"
+    "ae4c2d0717650a37"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones
@@ -334,7 +334,10 @@ Cuando pospones un paso hasta que pase algo, como una versión, tu primer oficia
 
 Un paso que necesita permisos de administrador, como reconstruir el sistema de un Mac, muestra su comando exacto completo, con **Copiar**.
 En la ventana de Infinitary en un ordenador que nombra el paso, **Ejecutar en Terminal** abre el comando en tu propia terminal allí.
-Tu terminal vuelve a mostrar el comando y solo lo ejecuta cuando pulsas Return; cerrar la ventana no ejecuta nada.
+En un Mac se abre en Ghostty si lo tienes, y en tu terminal habitual si no.
+Tu terminal muestra el comando y lo ejecuta de inmediato, sin Return de tu parte; la pulsación en **Ejecutar en Terminal** es tu última mirada al comando.
+Cuando el comando termina con estado 0 la ventana se cierra; tras cualquier otro resultado queda abierta hasta que pulses Return.
+Linux y Windows abren sus propios terminales, que cierran la ventana a su manera.
 Cómo terminó vuelve al hilo de la tarjeta con el final de su salida, y un paso que se completa cuando su comando tiene éxito se completa solo.
 En una ventana de otro ordenador, o en el teléfono, **Ejecutar en** un ordenador que nombra el paso ejecuta allí el comando con su pulsación, sin terminal y sin que pulse Retorno; el paso se completa cuando el comando termina con estado 0.
 La entrada de terminal de la ejecución termina de inmediato, así que no puede responder a una pregunta, y una pregunta en la pantalla de ese ordenador queda fuera de su alcance.

@@ -6,10 +6,12 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
 import { posixWrapper, powershellQuote, powershellWrapper, type WrapperWords } from "./wrapper";
 
-// The #399 plan's two rules for a step that runs in the captain's terminal
+// The #399 plan's rule for a step that runs in the captain's terminal
 // (docs/required-actions.md, "A step that runs in your terminal"): what the
-// terminal shows before Return is byte for byte what runs, and nothing runs
-// without Return. Each case runs the shipped wrapper under the real /bin/sh,
+// terminal shows is byte for byte what runs. The captain's "auto-run, rather
+// than requiring me to press Return" removes the Return, so the command runs
+// at once, after every folder and version refusal, and the closing prompt
+// follows only a result other than exit status 0. Each case runs the shipped wrapper under the real /bin/sh,
 // with a stand-in for the person's login shell that records the one
 // argument it was asked to run.
 
@@ -19,8 +21,6 @@ const WORDS: WrapperWords = {
   folderVersion: "The folder is at another version. Nothing ran. It is at:",
   folderEdits: "The folder has uncommitted edits. Nothing ran.",
   command: "The command, exactly as it will run:",
-  press: "Press Return to run it, or close this window to cancel.",
-  notRun: "Nothing ran.",
   exited: "Done. Exit status:",
   close: "Press Return to close this window.",
 };
@@ -35,7 +35,6 @@ function stepFolder() {
 
 function run(
   command: string,
-  input: string,
   extra: { folder?: string; version?: string } = {},
 ): { shown: string; ran: string | undefined; status: string; stdout: string } {
   const { root, recorder, record } = stepFolder();
@@ -44,14 +43,14 @@ function run(
     mode: 0o700,
   });
   const result = spawnSync("/bin/sh", [wrapper], {
-    input,
+    input: "",
     env: hostEnv({ SHELL: recorder, RECORD: record }),
     encoding: "utf8",
   });
   const stdout = result.stdout;
   const lead = `\n${WORDS.command}\n\n`;
   const start = stdout.indexOf(lead);
-  const end = stdout.lastIndexOf(`\n\n${WORDS.press} `);
+  const end = stdout.lastIndexOf(`\n\n${WORDS.exited} `);
   return {
     shown: start >= 0 && end >= 0 ? stdout.slice(start + lead.length, end) : "",
     ran: existsSync(record) ? readFileSync(record, "utf8") : undefined,
@@ -130,30 +129,36 @@ const SEED = 399;
 const CASES = 120;
 
 describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () => {
-  it("shows the command byte for byte and runs exactly what it showed, only after Return", {
+  it("shows the command byte for byte and runs exactly what it showed, with nothing typed", {
     timeout: 60_000,
   }, () => {
     const next = random(SEED);
     for (let index = 0; index < CASES; index++) {
       const text = command(next);
-      const returned = run(text, "\n");
-      expect(returned.shown, `case ${index}: ${JSON.stringify(text)}`).toBe(text);
-      expect(returned.ran, `case ${index}: ${JSON.stringify(text)}`).toBe(text);
-      expect(returned.status).toBe("ran 7\n");
-      const closed = run(text, "");
-      expect(closed.ran, `case ${index}: ${JSON.stringify(text)}`).toBeUndefined();
-      expect(closed.status).toBe("not-run closed\n");
+      const result = run(text);
+      expect(result.shown, `case ${index}: ${JSON.stringify(text)}`).toBe(text);
+      expect(result.ran, `case ${index}: ${JSON.stringify(text)}`).toBe(text);
+      expect(result.status).toBe("ran 7\n");
     }
   });
 
-  it("runs nothing when anything but Return is typed first", () => {
-    const declined = run("echo hi", "y\n");
-    expect(declined.ran).toBeUndefined();
-    expect(declined.status).toBe("not-run declined\n");
-    expect(declined.stdout).toContain(WORDS.notRun);
+  it("closes after exit status 0 and keeps the closing prompt after any other result", () => {
+    const { root } = stepFolder();
+    const wrapper = join(root, "step.command");
+    const output = (command: string) => {
+      writeFileSync(wrapper, posixWrapper({ dir: root, command, words: WORDS }), { mode: 0o700 });
+      return spawnSync("/bin/sh", [wrapper], {
+        input: "",
+        env: hostEnv({ SHELL: "/bin/sh" }),
+        encoding: "utf8",
+      }).stdout;
+    };
+    expect(output("exit 0")).toContain(`${WORDS.exited} 0\n`);
+    expect(output("exit 0")).not.toContain(WORDS.close);
+    expect(output("exit 3")).toContain(`${WORDS.exited} 3\n\n${WORDS.close}`);
   });
 
-  it("refuses a folder off its version or with uncommitted edits before asking for Return", () => {
+  it("refuses a folder off its version or with uncommitted edits before it prints the command", () => {
     const repo = scratchDir("infinitary-terminal-step-repo-");
     const git = (...args: string[]) =>
       execFileSync("git", ["-C", repo, ...args], {
@@ -174,21 +179,22 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
     git("commit", "-q", "-am", "second");
     const second = git("rev-parse", "HEAD");
 
-    const atVersion = run("echo ok", "\n", { folder: repo, version: second });
+    const atVersion = run("echo ok", { folder: repo, version: second });
     expect(atVersion.ran).toBe("echo ok");
 
-    const offVersion = run("echo ok", "\n", { folder: repo, version: first });
+    const offVersion = run("echo ok", { folder: repo, version: first });
     expect(offVersion.ran).toBeUndefined();
     expect(offVersion.status).toBe(`not-run folder-version ${second}\n`);
-    expect(offVersion.stdout).not.toContain(WORDS.press);
+    expect(offVersion.stdout).not.toContain(WORDS.command);
+    expect(offVersion.stdout).toContain(WORDS.close);
 
     writeFileSync(join(repo, "flake.nix"), "{ inputs = { evil = 1; }; }\n");
-    const edited = run("echo ok", "\n", { folder: repo, version: second });
+    const edited = run("echo ok", { folder: repo, version: second });
     expect(edited.ran).toBeUndefined();
     expect(edited.status).toBe("not-run folder-edits\n");
-    expect(edited.stdout).not.toContain(WORDS.press);
+    expect(edited.stdout).not.toContain(WORDS.command);
 
-    const missing = run("echo ok", "\n", { folder: join(repo, "gone") });
+    const missing = run("echo ok", { folder: join(repo, "gone") });
     expect(missing.ran).toBeUndefined();
     expect(missing.status).toBe("not-run folder-missing\n");
   });
@@ -202,7 +208,7 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
       { mode: 0o700 },
     );
     spawnSync("/bin/sh", [wrapper], {
-      input: "\n",
+      input: "",
       env: hostEnv({ SHELL: "/bin/sh" }),
       encoding: "utf8",
     });
@@ -246,7 +252,7 @@ function windowsText(next: () => number): string {
 const WINDOWS_CASES = 12;
 
 describe.runIf(process.platform === "win32")("a terminal step's PowerShell wrapper", () => {
-  it("shows the command as it is and runs exactly what it showed, after Return", {
+  it("shows the command as it is and runs exactly what it showed, with nothing typed", {
     timeout: 240_000,
   }, () => {
     const next = random(SEED);
@@ -259,12 +265,12 @@ describe.runIf(process.platform === "win32")("a terminal step's PowerShell wrapp
       const result = spawnSync(
         "powershell.exe",
         ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", wrapper],
-        { input: "\r\n", env: hostEnv(), encoding: "utf8" },
+        { input: "", env: hostEnv(), encoding: "utf8" },
       );
       const stdout = result.stdout.replaceAll("\r\n", "\n");
       const lead = `\n${WORDS.command}\n\n`;
       const start = stdout.indexOf(lead);
-      const end = stdout.lastIndexOf(`\n\n${WORDS.press} `);
+      const end = stdout.indexOf("\n\n", start + lead.length);
       const label = `case ${index}: ${JSON.stringify(text)}\n${stdout}\n${result.stderr}`;
       expect(start >= 0 && end >= 0 ? stdout.slice(start + lead.length, end) : "", label).toBe(
         command,
@@ -272,5 +278,21 @@ describe.runIf(process.platform === "win32")("a terminal step's PowerShell wrapp
       expect(readFileSync(join(root, "status"), "utf8"), label).toBe("ran 0\n");
       expect(readFileSync(join(root, "output"), "utf8"), label).toBe(`${text}\n`);
     }
+  });
+
+  it("closes after exit status 0 and keeps the closing prompt after any other result", () => {
+    const output = (command: string) => {
+      const root = scratchDir("infinitary-terminal-step-");
+      const wrapper = join(root, "step.ps1");
+      writeFileSync(wrapper, powershellWrapper({ dir: root, command, words: WORDS }));
+      return spawnSync(
+        "powershell.exe",
+        ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", wrapper],
+        { input: "", env: hostEnv(), encoding: "utf8" },
+      ).stdout;
+    };
+    expect(output("exit 0")).toContain(WORDS.exited);
+    expect(output("exit 0")).not.toContain(WORDS.close);
+    expect(output("exit 3")).toContain(WORDS.close);
   });
 });

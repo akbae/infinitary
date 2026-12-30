@@ -49,19 +49,19 @@ const REBUILD: RequiredAction = {
 
 type Wait = "linked work" | "tag" | "outside event";
 type Order = "end, put, clear" | "put, end, clear" | "put, clear, end";
-type Outcome = "exit 0" | "exit 3" | "closed before Return" | "lost to a restart";
+type Outcome = "exit 0" | "exit 3" | "closed before the command" | "lost to a restart";
 const WAITS: readonly Wait[] = ["linked work", "tag", "outside event"];
 const ORDERS: readonly Order[] = ["end, put, clear", "put, end, clear", "put, clear, end"];
 const OUTCOMES: readonly Outcome[] = [
   "exit 0",
   "exit 3",
-  "closed before Return",
+  "closed before the command",
   "lost to a restart",
 ];
 const RESULTS: Record<Exclude<Outcome, "lost to a restart">, TerminalStepResult> = {
   "exit 0": { status: "ran", exit: 0, output: "done" },
   "exit 3": { status: "ran", exit: 3, output: "error: flake input missing" },
-  "closed before Return": { status: "not-run", reason: "closed" },
+  "closed before the command": { status: "not-run", reason: "closed" },
 };
 
 /** The rule above, worked out from the case alone: the run completes the step only if nothing held it then. */
