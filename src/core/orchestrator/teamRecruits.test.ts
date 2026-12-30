@@ -43,7 +43,7 @@ const RECRUIT = {
   context: "fresh",
 } as const;
 
-async function lead() {
+async function lead(shape: { premium_ask?: true } = {}) {
   const sessions = Array.from({ length: 6 }, () => fakeCrewmate());
   const h = setup(sessions[0] as FakeCrewmate, {
     crewmates: sessions.slice(1),
@@ -56,6 +56,7 @@ async function lead() {
     title: "Cap the meter's results",
     intent: intentOf("cap what the meter renders"),
     repoId: repo.id,
+    shape,
   });
   await vi.waitFor(() => expect(sessions[0]?.promptCalls).toHaveLength(1), WAIT);
   const recruits = () => h.tasks.list().filter((row) => row.shape?.team_member?.team === taskId);
@@ -111,12 +112,8 @@ describe("team_recruit", () => {
   });
 
   it("gives a recruit no premium ask even when its lead has one", async () => {
-    const h = await lead();
-    h.tasks.updateFields(
-      h.taskId,
-      { shape: { ...h.tasks.get(h.taskId)?.shape, premium_ask: true } },
-      "host",
-    );
+    const h = await lead({ premium_ask: true });
+    expect(h.tasks.get(h.taskId)?.shape?.premium_ask).toBe(true);
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 2 });
     expect(h.recruits()[0]?.shape?.premium_ask).toBeUndefined();
   });

@@ -96,7 +96,10 @@ describe("the task protocol (task-system P3)", () => {
     seedTask(tasks, {
       id: "member",
       title: "Member",
-      shape: { team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" } },
+      shape: {
+        kind: "unclear",
+        team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" },
+      },
       status: "queued",
     });
     seedTask(tasks, { id: "ordinary", title: "Ordinary", status: "queued" });
