@@ -164,6 +164,7 @@ function drainHeld(core: CrewCore, teamId: string): { lines: string[]; filed: He
 function createRecruit(core: CrewCore, call: HeldRequest, teamId: string, bound: number): string {
   const tasks = core.options.tasks;
   const origin = tasks.get(call.recruiter);
+  // i18n-exempt: a refusal served to the worker, never shown to a person
   if (!origin || TaskService.isClosed(origin)) return "Nothing was filed. Its recruiter has ended.";
   const { goal, handoff, context } = call;
   const intent = parseSpawnIntent({ goal });
