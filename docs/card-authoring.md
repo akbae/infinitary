@@ -1424,7 +1424,7 @@ The marks above compare revisions of one card lifecycle; this compares merge car
 - **What the crewmate is told.**
   A merge card of the task's own change at another version or story revision than the one seen hands its crewmate the facts in the `emit_card` answer: what the captain last did on the earlier card and when, its version, story revision and lines, and this card's (`sinceSeenNotice`, `src/core/orchestrator/sinceSeen.ts`).
   The answer asks for the summary by showing the card again with the same id and `since_seen`.
-  A crewmate's card waits off the stage until its turn ends, so the revision reaches the captain first.
+  A crewmate's new card waits off the stage until its turn ends; a revision of a card on the stage reaches the captain when its thread line lands.
 - **What the captain sees.**
   The host draws `since_seen` first in the body, above the story, under its own label naming the captain's last act on the earlier card and when (`.inf-since-seen`, an `h6` label and the words as plain paragraphs).
   The label is "You approved an earlier version · Nov 18, 4:50 PM" after their merge click, "You chose “Not now” · Nov 18, 4:50 PM" after another button, and "Since the card you saw · Nov 18, 4:50 PM" after a sighting alone (`sinceSeenSaid`); it is a saved fact, worded where the card is drawn (`docs/i18n.md`, "Saved facts").

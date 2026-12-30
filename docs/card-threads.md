@@ -98,11 +98,13 @@ A task that closes done keeps its crewmate's notes, the first mate's notes (card
 A note asks nothing, so the close does not answer it, and an unread note must not vanish (FI3-419, FI3-1581).
 A question card still comes down with the close, and a dropped or cancelled task still retires everything.
 The crewmate is gone, so a captain reply on its kept note goes to the first mate, as on its own cards: its closing words land in the note's thread (`recordFirstmateThreadAnswer`), its reply naming the captain's message answers it, its turn's end after that answer releases the wait (`closeOut`), and the WI-12 refusal does not send it to steer a crewmate that is gone, so a card of its own on that task shows.
-A captain reply keeps the card on the stage, in its place, until the answer and close-out.
+A captain reply keeps the card on the stage, in its place, until the crewmate's answer lands.
 Every reply stamps `Card.sentBackAt`, retaining the shown version until close-out; the stamp survives reload and restart, and a later arrival does not dismiss the card.
 The optional fourth `inf:cards:reply` argument an older view sends, whether the card was leaving, is read no more.
-Every write in between lands on the record and paints the thread; the card does not redraw.
-A card already on the stage that its crewmate revises keeps showing what it showed and redraws in place at its crewmate's turn end.
+Interim lines and a revision made while the reply waits land on the record and paint the thread; the card does not redraw.
+The answer (`emit_card` with `reply`, or `reply` alone) and any later revision of a card on the stage whose line shows in the thread reach the stage at once (`CardRelease.landed`, the per-card idle close-out `show-card` runs).
+A reworked merge card still waits for its checks, a story note for its merge, and another writer's held write for that writer; `StageHold.answering` lasts until the turn's close-out.
+A card put aside comes back with the answer.
 A card awaiting an answer never collapses into its task record while it waits.
 
 **The first mate's own cards** keep working as they did (the captain's Q3 A): they go up and redraw at once, and its turn's end is its close-out.
@@ -543,7 +545,7 @@ In the window, following writes the list's scroll only when the list stands shor
 Task waiting follows the version the stage shows, not the durable head (`docs/task-record.md`, "Ready waiting is a presentation projection").
 New crewmate cards still release at report or idle, whichever comes first, or when `show-card` shows them; report can release a decision while its author keeps working.
 A reply hides it at once.
-Acknowledgement or an unreleased revision does not redraw it, and neither does a later report: the crewmate's turn end does (INF-926), or `show-card` on a card in no wait of its own ("When a card reaches the stage").
+Acknowledgement or an unreleased revision does not redraw it, and neither does a later report: the crewmate's answer or later revision with a thread line does, or `show-card` on a card in no wait of its own ("When a card reaches the stage").
 An unanswered reply keeps its send-time visibility across restart; restart releases close-out.
 These release and durable-gate policies are unchanged.
 

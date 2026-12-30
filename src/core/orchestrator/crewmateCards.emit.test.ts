@@ -797,27 +797,21 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       }),
     );
     await tick();
-    expect(staged(harness, cardId)).toBeUndefined();
+    expect(staged(harness, cardId)?.title).toBe("General idle crew recovery · round 2");
+    const back = stageMoments(harness, taskId, cardId).at(-1);
+    expect(back?.data).toEqual(expect.objectContaining({ closeOut: "idle", returned: true }));
+    expect(back?.at).toBeGreaterThanOrEqual(replied + 167 * S);
 
     await at(replied, 185 * S);
     spec?.onReport?.("Intent: assess a general catch-all for all idle crewmates.");
     await tick();
-    expect(staged(harness, cardId)).toBeUndefined();
-    expect(harness.cards().find((card) => card.id === cardId)).toMatchObject({
-      title: "Idle crew recovery",
-      awaiting: "close-out",
-    });
-    const raised = stageMoments(harness, taskId, cardId).length;
+    expect(staged(harness, cardId)?.title).toBe("General idle crew recovery · round 2");
     crewmate.finishPrompt();
     await tick();
     expect(staged(harness, cardId)?.title).toBe("General idle crew recovery · round 2");
-    expect(stageMoments(harness, taskId, cardId)).toHaveLength(raised + 1);
-    const back = stageMoments(harness, taskId, cardId).at(-1);
-    expect(back?.data).toEqual(expect.objectContaining({ closeOut: "idle", returned: true }));
-    expect(back?.at).toBeGreaterThan(replied + 185 * S);
   });
 
-  it("a click on a card waiting at the back chooses from the version it showed", async () => {
+  it("a click after the answer chooses from the version the answer redrew", async () => {
     const crewmate = fakeCrewmate();
     const harness = setup(crewmate);
     const { cardId, stable } = await onTheStage(harness, crewmate, {
@@ -842,13 +836,13 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       ],
     });
     await tick();
-    expect(() => harness.supervisor.cardActions.act(cardId, "middle")).toThrow();
-    expect(() => harness.supervisor.cardActions.act(cardId, "right")).not.toThrow();
+    expect(() => harness.supervisor.cardActions.act(cardId, "right")).toThrow();
+    expect(() => harness.supervisor.cardActions.act(cardId, "middle")).not.toThrow();
     await tick();
     expect(harness.cards().some((card) => card.id === cardId)).toBe(false);
   });
 
-  it("B: the answer lands at the turn's end, not the report", async () => {
+  it("B: the answer and the revision after it redraw the card when they land, not at the report", async () => {
     const crewmate = fakeCrewmate();
     const harness = setup(crewmate);
     const { cardId, stable } = await onTheStage(harness, crewmate, {
@@ -874,7 +868,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       answersMessage: askedOn(harness.supervisor, cardId),
     });
     await tick();
-    expect(staged(harness, cardId)).toBeUndefined();
+    expect(staged(harness, cardId)).toBeDefined();
 
     const oneAtATime = {
       id: stable,
@@ -890,20 +884,20 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     await at(replied, 70 * S);
     syncCardId(spec?.onCard?.(oneAtATime));
     await tick();
-    expect(staged(harness, cardId)).toBeUndefined();
+    expect(staged(harness, cardId)?.title).toBe(oneAtATime.title);
 
     await at(replied, 79 * S);
     spec?.onReport?.(
       "Captain asked for clickable choices; I answered yes in the thread and revised the card.",
     );
     await tick();
-    expect(staged(harness, cardId)).toBeUndefined();
+    expect(staged(harness, cardId)?.title).toBe(oneAtATime.title);
     crewmate.finishPrompt();
     await tick();
     expect(staged(harness, cardId)?.title).toBe(oneAtATime.title);
   });
 
-  it("C: two revisions, an answer and five reports come back once, settled, at the turn's end", async () => {
+  it("C: two revisions and an answer redraw the card as they land, and five reports change nothing", async () => {
     const crewmate = fakeCrewmate();
     const harness = setup(crewmate);
     const { taskId, cardId, stable } = await onTheStage(harness, crewmate, {
@@ -974,11 +968,9 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       sample(offset * S);
     }
 
-    expect(shownAfter).toEqual([]);
+    expect(shownAfter).toEqual([13, 24, 49, 110, 186, 576, 793, 819].map((offset) => offset * S));
     crewmate.finishPrompt();
     await tick();
-    // Never the half-drawn decision: the card came back once, as the note
-    // its last write made it, when its turn ended.
     expect(staged(harness, cardId)).toMatchObject({
       title: "Why Always Allow did not survive",
       actions: [],
@@ -986,10 +978,9 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     const returns = stageMoments(harness, taskId, cardId).filter(
       (moment) => moment.data?.returned === true,
     );
-    expect(returns).toEqual([
-      { at: expect.any(Number), data: expect.objectContaining({ closeOut: "idle" }) },
-    ]);
-    expect(returns[0]?.at).toBeGreaterThan(replied + 819 * S);
+    expect(returns).toHaveLength(1);
+    expect(returns[0]?.data).toEqual(expect.objectContaining({ closeOut: "idle" }));
+    expect(returns[0]?.at).toBeLessThan(replied + 110 * S);
   });
 
   // INF-1623: INF-1595's exchange. The captain asked under the card, the
@@ -1047,7 +1038,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       ["host", "Changed “What changed” and “Checked”"],
       ["crewmate", answer],
     ]);
-    expect(awaiting()).toBe("close-out");
+    expect(awaiting()).toBeUndefined();
   });
 
   // INF-1623, the captain's "every": each revision made while answering
@@ -1180,7 +1171,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       }),
     );
     await tick();
-    expect(aside()).toBe(true);
+    expect(aside()).toBeUndefined();
     crewmate.finishPrompt();
     await tick();
     expect(aside()).toBeUndefined();
@@ -1230,7 +1221,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       answersMessage: askedOn(harness.supervisor, cardId),
     });
     await tick();
-    expect(shown()?.minimized).toBe(true);
+    expect(shown()?.minimized).toBeUndefined();
     crewmate.finishPrompt();
     await tick();
     expect(shown()?.minimized).toBeUndefined();
@@ -1239,7 +1230,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
 
   // INF-797: a card the captain put aside must not come back "while the
   // crewmate is still working and hasn't finished updating the card content".
-  it("a card put aside that its crewmate answers and revises mid-turn comes back at its turn's end, with the last write", async () => {
+  it("a card put aside that its crewmate answers and revises mid-turn comes back with each write", async () => {
     const crewmate = fakeCrewmate();
     const harness = setup(crewmate);
     const actions = [
@@ -1275,7 +1266,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
     );
     spec?.onReport?.("Moving the release plan to Saturday.");
     await tick();
-    expect(aside()).toBe(true);
+    expect(aside()).toBeUndefined();
     syncCardId(
       spec?.onCard?.({
         id: stable,
@@ -1286,7 +1277,7 @@ describe("CrewSupervisor: a card reaches the stage at its author's close-out", (
       }),
     );
     await tick();
-    expect(aside()).toBe(true);
+    expect(aside()).toBeUndefined();
 
     crewmate.finishPrompt();
     await tick();

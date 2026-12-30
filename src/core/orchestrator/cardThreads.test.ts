@@ -316,7 +316,7 @@ describe("revision link publication", () => {
       "model",
     );
     const pending = cards.thread(id).messages.filter((m) => m.revision);
-    expect(pending.map((m) => m.revision?.released)).toEqual([false, false]);
+    expect(pending.map((m) => m.revision?.released)).toEqual([true, true]);
     expect(pending.map((m) => m.revision?.previousOfferId)).toEqual([first, second]);
     expect(pending.map((m) => m.revision?.targets.map((t) => t.label))).toEqual([
       ["Sign-in"],

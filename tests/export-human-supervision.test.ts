@@ -54,7 +54,7 @@ const scopeQuestion: CardQuestion = {
 };
 
 /** A userData whose card evidence came from a real journey through the card service. */
-function buildUserData(dir: string): { first: Card; revisedTitle: string } {
+function buildUserData(dir: string): { first: Card; shown: Card; revisedTitle: string } {
   const db = openDatabase(dir);
   // A card resolved before the capture existed: only its final row remains.
   const legacy = new CardStore(db);
@@ -134,7 +134,7 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
     answersMessage: asked.id,
   });
   cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
-  // The author revises while the answered version is on the stage.
+  // The author revises after its answer, and the revision reaches the stage at once.
   const revisedTitle = "Pick the reach, archived excluded";
   cards.emitCrewmateCard("t1", { ...decision, id, title: revisedTitle }, "Build it");
   const shown = cards.shown(id) as Card;
@@ -170,7 +170,7 @@ function buildUserData(dir: string): { first: Card; revisedTitle: string } {
   mkdirSync(pictures, { recursive: true });
   writeFileSync(join(pictures, cardPictureFileName(PICTURE_ID, "png")), "png-bytes");
   writeFileSync(join(pictures, cardMediaFileName(RECORDING_ID, "mp4")), "mp4-bytes");
-  return { first, revisedTitle };
+  return { first, shown, revisedTitle };
 }
 
 function exported(result: CorpusExportResult): Extract<CorpusExportResult, { status: "exported" }> {
@@ -200,7 +200,7 @@ function episodesIn(out: string): Episode[] {
 describe("corpus export - the human-supervision view", () => {
   it("writes one episode per lifecycle, naming the offer the captain chose from", () => {
     const dir = scratchDir("infinitary-hs-");
-    const { first, revisedTitle } = buildUserData(dir);
+    const { first, shown, revisedTitle } = buildUserData(dir);
     const out = join(dir, "pack");
     exported(exportInto(dir, out));
     const episodes = episodesIn(out);
@@ -212,13 +212,13 @@ describe("corpus export - the human-supervision view", () => {
 
     const [choice] = episodes as [Episode];
     expect(choice.episode_id).toBe(first.lifecycleId);
-    // Two offers; the stage still showed the first when the captain chose.
+    // Two offers; the stage showed the revised one when the captain chose.
     expect(choice.offers.map((offer) => offer.title)).toEqual(["Pick the reach", revisedTitle]);
     expect(choice.offers[0]?.offer_id).toBe(first.offerId);
     const [interaction] = choice.interactions;
     expect(interaction).toMatchObject({
       interaction_id: "gesture-choice",
-      offer_id: first.offerId,
+      offer_id: shown.offerId,
       actor: "captain",
       source: "chrome",
       actionId: "wide",
@@ -326,11 +326,10 @@ describe("corpus export - the human-supervision view", () => {
       `assets/pictures/${RECORDING_ID}.mp4`,
     ]);
     expect(readFileSync(join(out, "human-supervision-labels.jsonl"), "utf8")).toBe("");
-    // The choice card's first offer and the side note's; the revision never
-    // reached the stage. The choice and the side note's Got it are both the
+    // The choice card's two offers and the side note's. The choice and the side note's Got it are both the
     // captain's clicks on host controls.
     expect(section?.funnel).toEqual({
-      offers_available: 2,
+      offers_available: 3,
       host_control_interactions: 2,
       matched_offers: 1,
       question_and_context_complete: 1,

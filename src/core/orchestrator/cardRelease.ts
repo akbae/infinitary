@@ -254,6 +254,22 @@ export class CardRelease {
     this.broadcastReleased(released);
   }
 
+  /**
+   * A worker's line landed on its own card on the stage with no captain
+   * reply waiting: its answer, or the host's line for a later revision. The
+   * write reaches the stage now, as the per-card idle close-out. Another
+   * writer's hold and `answering` wait for their own close-out.
+   */
+  landed(cardId: string): void {
+    const card = this.cards.get(cardId);
+    if (card?.author !== "crewmate" || !onStage(card) || card.awaiting === "answer") return;
+    if (this.stage.of(card).writer !== undefined) return;
+    const released: string[] = [];
+    const aside = this.stage.release(card, "aside");
+    this.releaseWrites(card, "idle", released, aside);
+    this.broadcastReleased(released);
+  }
+
   /** Keep a reworked merge card off the stage for what holds it. */
   private holdRework(card: Card, { hold, checking }: ReworkVerdict): void {
     this.stage.hold(card, { forChecks: hold });

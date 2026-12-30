@@ -276,7 +276,7 @@ describe("shared cards", () => {
         answersMessage: asked.id,
       }),
     ).toContain(`It answers the captain's message ${asked.id}.`);
-    expect(f.cards.get(id)?.awaiting).toBe("close-out");
+    expect(f.cards.get(id)?.awaiting).toBeUndefined();
     const answers = f.cards.thread(id).messages.filter((line) => line.answersMessage === asked.id);
     expect(answers.map((line) => line.text)).toEqual([`It is at ${REMOVER}.`]);
   });
@@ -374,7 +374,7 @@ describe("shared cards", () => {
       { actor: "crewmate", taskId: "t1" },
       { cardId: id, text: "The shell PC.", answersMessage: asked.id },
     );
-    expect(f.cards.get(id)?.awaiting).toBe("close-out");
+    expect(f.cards.get(id)?.awaiting).toBeUndefined();
     f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBeUndefined();
   });
