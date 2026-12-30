@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "reviewer-allowance-facts",
+      "reason": "Gives the reviewer-choice decision model each model's allowance percentages so a standing allowance rule can apply; no new screen, hold or routing band."
+    }
+  ]
+}

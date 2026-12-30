@@ -30,6 +30,11 @@ export type ReviewerChoiceModel = {
   levels: readonly Slot[];
   /** Why it cannot take this review now, by the ladder's own checks; absent when it can. */
   miss?: string;
+  /** Each allowance window's percent left as read and after work already placed, and when it was read. */
+  allowance?: {
+    windows: { id: string; percentRead?: number; percentAfterPlaced?: number }[];
+    measuredAt?: number;
+  };
 };
 
 export type ReviewStart = "first-mate" | "click" | "repair" | "critique";
@@ -64,7 +69,7 @@ export type ReviewerPick =
   | { mode: "prefer"; key: string; why?: string; source?: string }
   | { mode: "wait"; key: string; why: string; source?: string };
 
-export const REVIEWER_QUESTION_VERSION = "rv5";
+export const REVIEWER_QUESTION_VERSION = "rv6";
 
 const UNSURE = "unsure";
 
@@ -140,8 +145,9 @@ export function reviewerChoiceOptions(
   }));
 }
 
+// i18n-exempt: served to the model that answers the reviewer question
 const WHICH =
-  "A direction calls for a model when it says which model reviews, or independently reviews, work like this, by its name, a shortened name or its provider and line (for example GPT-6.2 Sol, Sol, Opus 5.5 or Claude Opus). Check each condition it sets against the facts: the project against project, plans, answers or code changes against task_delivers, how carefully it ships (Quick, Default or Careful) against care, a press of the Review carefully button against review_started only, never against care, which model or provider built it against built_on_model, and how the review started against review_started. When every condition holds, the direction calls for its model even though the usual pick is another, and even when it says other reviews use the usual model. A direction that keeps a review off the model or provider that built the work never calls for that model.";
+  "A direction calls for a model when it says which model reviews, or independently reviews, work like this, by its name, a shortened name or its provider and line (for example GPT-6.2 Sol, Sol, Opus 5.5 or Claude Opus). Check each condition it sets against the facts: the project against project, plans, answers or code changes against task_delivers, how carefully it ships (Quick, Default or Careful) against care, a press of the Review carefully button against review_started only, never against care, which model or provider built it against built_on_model, and how the review started against review_started. When every condition holds, the direction calls for its model even though the usual pick is another, and even when it says other reviews use the usual model. A direction that keeps a review off the model or provider that built the work never calls for that model. When a direction sets an allowance condition, such as a model's allowance being under some percent, check it against the allowance numbers on that model's line: use the percent left after work already started when the direction counts started work, else the percent as read, and the window the direction names, or the lowest window when it names none.";
 // i18n-exempt: served to the model that answers the reviewer question
 const PRESS_WORDS =
   "4. The person pressed Critique with words (words_sent_with_press). When those words name a listed model, by its name, a shortened name or its provider and line, as the one to critique, review or look at the plan, they call for that model as a direction does, and the answer names it even with no standing direction. Words that only say what to look at, or ask for care or thoroughness, name no model.";
@@ -213,16 +219,40 @@ export function modelWords(name: string, key: string): string {
   return `${name}, a ${providerLabel(provider)} model (${key})`;
 }
 
-function modelLine(model: ReviewerChoiceModel): string {
+const WINDOW_WORDS: Record<string, string> = { five_hour: "5-hour", weekly: "weekly" };
+
+function allowanceWords(model: ReviewerChoiceModel, now: number): string | undefined {
+  const allowance = model.allowance;
+  const windows = allowance?.windows.filter((window) => window.percentRead !== undefined) ?? [];
+  if (!allowance || windows.length === 0) return undefined;
+  const each = windows.map((window) => {
+    const read = Math.round(window.percentRead as number);
+    const after = Math.round(window.percentAfterPlaced as number);
+    const name = WINDOW_WORDS[window.id] ?? window.id.replace(/_/g, " ");
+    // i18n-exempt: served to the model that answers the reviewer question
+    return `${name} ${read}% left${after < read ? `, about ${after}% after work already started` : ""}`;
+  });
+  const age =
+    allowance.measuredAt === undefined
+      ? ""
+      : `, read ${Math.max(0, Math.round((now - allowance.measuredAt) / 60_000))} minutes ago`;
+  // i18n-exempt: served to the model that answers the reviewer question
+  return `allowance ${each.join("; ")}${age}`;
+}
+
+function modelLine(model: ReviewerChoiceModel, now: number): string {
   const levels = model.levels.map((level) => LEVEL_WORDS[level]).join(" and ");
   return [
     modelWords(model.name, model.key),
     `placed at ${levels}`,
     model.miss ? `cannot review now: ${model.miss}` : "can review now",
-  ].join("; ");
+    allowanceWords(model, now),
+  ]
+    .filter(Boolean)
+    .join("; ");
 }
 
-export function reviewerChoiceState(input: ReviewerChoiceInput): DecisionState {
+export function reviewerChoiceState(input: ReviewerChoiceInput, now = Date.now()): DecisionState {
   const { kept, leftOut } = directionsThatFit(input.directions);
   return {
     facts: {
@@ -238,7 +268,7 @@ export function reviewerChoiceState(input: ReviewerChoiceInput): DecisionState {
       standing_directions: kept.length ? kept.map((text) => `- ${text}`).join("\n") : "None.",
       ...(leftOut ? { directions_left_out: leftOut } : {}),
       ...Object.fromEntries(
-        input.models.map((model, index) => [`model_${index + 1}`, modelLine(model)]),
+        input.models.map((model, index) => [`model_${index + 1}`, modelLine(model, now)]),
       ),
     },
   };
@@ -334,7 +364,12 @@ export function reviewerChooser(
 /** The models a review start reads before it asks: `TaskPlacement.reviewerModels`. */
 export type ReviewerModelsReading = {
   usual: { result: { choice?: { provider: string; id: string } } };
-  models: { ref: { provider: string; id: string }; slots: Slot[]; miss?: string }[];
+  models: {
+    ref: { provider: string; id: string };
+    slots: Slot[];
+    miss?: string;
+    allowance?: ReviewerChoiceModel["allowance"];
+  }[];
 };
 
 /**
@@ -360,6 +395,7 @@ export async function chooseReviewModel(args: {
     name: args.name(model.ref),
     levels: model.slots,
     ...(model.miss ? { miss: model.miss } : {}),
+    ...(model.allowance ? { allowance: model.allowance } : {}),
   }));
   const choice = reading.usual.result.choice;
   const usual = choice ? args.name(choice) : null;
