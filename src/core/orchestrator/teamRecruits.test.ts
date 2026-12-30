@@ -147,10 +147,12 @@ describe("team_recruit", () => {
 
     // The captain's raise files what was kept, without the worker asking again.
     await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, two more.", "captain");
-    const answer = await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A fifth.", bound: 5 });
+    const answer = await h.spec?.onTeamRecruit?.({ bound: 5 });
     expect(answer).toContain("(3 of 5)");
     expect(answer).toContain("(4 of 5)");
-    expect(answer).toContain("2 recruits are open");
+    expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "A fifth." })).toContain(
+      "2 recruits are open",
+    );
     expect(
       h
         .recruits()
@@ -182,15 +184,32 @@ describe("team_recruit", () => {
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
     expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Three." })).toContain("Held");
     await h.supervisor.steer.steerCrewmate(h.taskId, "Yes, one more.", "captain");
-    // The raise repeats the held goal: it files nothing new while both slots are open.
+    // A raise that carries a recruit payload changes the cap alone, so it files nothing new.
     expect(await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Three.", bound: 3 })).toContain(
-      "Held",
+      "files no new recruit",
     );
     expect(h.tasks.get(h.taskId)?.shape?.team?.bound).toBe(3);
     expect(h.recruits()).toHaveLength(2);
     await h.spec?.onTeamRetire?.({ member: h.recruits()[0]?.key });
     expect(h.recruits().filter((row) => row.title.includes("Three"))).toHaveLength(1);
     expect(h.recruits()).toHaveLength(3);
+    // The same payload with room now files nothing a second time through a bound.
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Three.", bound: 4 });
+    expect(h.recruits()).toHaveLength(3);
+  });
+
+  it("files a held request under its recruiter after that recruiter retires", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 5 });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
+    const [first] = h.recruits();
+    const mine = await h.member(0);
+    expect(await mine?.onTeamRecruit?.({ ...RECRUIT, goal: "Under the first." })).toContain("Held");
+    await h.spec?.onTeamRetire?.({ member: first?.key });
+    const filedUnder = h.recruits().find((row) => row.title.includes("Under the first"));
+    expect(filedUnder?.parentId).toBe(first?.id);
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toBeUndefined();
+    expect(first && h.tasks.get(first.id)?.status).toBe("done");
   });
 
   it("lets a bound alone raise the team and file what was held, and a repeat of it files nothing more", async () => {

@@ -24,7 +24,11 @@ A program's script is the better fit when the slices need nothing from each othe
   Its first start follows the ready sweep like any other task's: the first mate gives the go, or it begins by itself when the first mate cannot answer (`firstStartTakesGo`).
 - The bound is the most recruits a team will ever have, retired ones counted.
   The lead proposes it with its first `team_recruit`, and asks the captain on a card first when it is large, as a program's bound is asked.
-  A call past it files nothing yet is kept, and the lead's timeline says so once per bound; it is raised only with a larger `bound` in a turn that holds the captain's words (`CrewSteer.carriesCaptainWords`), and the raise may give the bound alone, which files what was kept. A call that repeats a whole kept request, recruiter, goal, handoff and context alike, files it once, never twice. A request leaves the saved queue in the same write that files its recruit.
+  A call past it files nothing yet is kept, and the lead's timeline says so once per bound; it is raised only with a larger `bound` in a turn that holds the captain's words (`CrewSteer.carriesCaptainWords`), and a call with a `bound` on a team that has one changes the cap alone and files what was kept, never a new recruit.
+  A kept request whose recruiter has retired files under that recruiter; one that cannot file leaves the queue with a line on the lead's timeline.
+  A quit after a raise is recorded leaves the request kept, and the next bound call or retire files it.
+  A call that repeats a whole kept request, recruiter, goal, handoff and context alike, files it once, never twice.
+  A request leaves the saved queue in the same write that files its recruit.
   The kept calls are saved on the lead's `team` fact (`team.held`), so a restart keeps them and the captain's raise or a freed slot files the same request without the worker entering it again.
 - Recruits open at once follow `PROGRAM_PARTS_CAP`, this computer's processors; a call past it is kept too, and files itself, oldest first, when a retire frees a slot or a later call finds room.
 - A worker retires itself or a worker it recruited.

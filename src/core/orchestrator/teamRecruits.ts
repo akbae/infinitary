@@ -54,6 +54,8 @@ export class TeamRecruits {
       return "Nothing was filed. Give the recruit a goal, a handoff note and its context; or give a bound alone to propose or raise it.";
     const teamId = tasks.teams.teamOf(origin.id);
     let bound = tasks.teams.bound(teamId);
+    // A bound on a team that has one changes the cap alone, so a retry can never file another recruit.
+    const capUpdate = boundOnly || (bound !== undefined && input.bound !== undefined);
     if (input.bound !== undefined) {
       if (!Number.isInteger(input.bound) || input.bound < 1)
         // i18n-exempt: served to the worker's tool, never shown to a person
@@ -74,11 +76,11 @@ export class TeamRecruits {
       return "Nothing was filed. Propose bound, the most recruits your team will ever have, retired ones counted; when it is large, ask the captain on a card first.";
 
     const { lines, filed } = drainHeld(this.core, teamId);
-    if (boundOnly || !input.context)
+    if (capUpdate || !input.context)
       // i18n-exempt: served to the worker's tool, never shown to a person
       return [
         ...lines,
-        `The team bound is ${bound}; ${tasks.teams.held(teamId).length} requests are held.`,
+        `The team bound is ${bound}; ${tasks.teams.held(teamId).length} requests are held.${boundOnly ? "" : " A call with a bound files no new recruit; call again without bound to recruit."}`,
       ].join("\n");
     const request: HeldRequest = {
       recruiter: origin.id,
@@ -169,8 +171,16 @@ function drainHeld(core: CrewCore, teamId: string): { lines: string[]; filed: He
       if (!(caught instanceof TaskGraphRefusal)) throw caught;
       lines.push(caught.message);
     }
-    // A refused request leaves the queue too, or it would block every later one.
-    if (teams.held(teamId).length > rest.length) teams.setHeld(teamId, rest);
+    // A request that cannot file leaves the queue too, or it would block every later one; the lead's timeline says so.
+    if (teams.held(teamId).length > rest.length) {
+      teams.setHeld(teamId, rest);
+      // i18n-exempt: a timeline line the first mate reads
+      core.options.tasks.note(teamId, `a held recruit request was not filed: ${lines.at(-1)}`, {
+        news: true,
+        actor: "host",
+        feed: true,
+      });
+    }
   }
   return { lines, filed };
 }
@@ -186,7 +196,7 @@ function createRecruit(
   const tasks = core.options.tasks;
   const origin = tasks.get(call.recruiter);
   // i18n-exempt: a refusal served to the worker, never shown to a person
-  if (!origin || TaskService.isClosed(origin)) return "Nothing was filed. Its recruiter has ended.";
+  if (!origin) return "Nothing was filed. Its recruiter no longer exists.";
   const { goal, handoff, context } = call;
   const intent = parseSpawnIntent({ goal });
   const ask: WorkShapeAsk = { internal_step: true, delivery_ask: "local-only" };

@@ -128,6 +128,7 @@ export class CostLimitStore {
   ownSpend(taskId: string): number | undefined {
     const row = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `SELECT COALESCE(SUM(CASE WHEN cost > 0 THEN cost END), 0) AS usd,
               COALESCE(SUM(CASE WHEN ${PRICED_RECORD} THEN 0 ELSE 1 END), 0) AS unpriced
        FROM usage_events WHERE task_id = ?`,
