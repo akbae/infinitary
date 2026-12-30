@@ -32,6 +32,18 @@ export class TeamRecruits {
     return !record.repoId || this.core.options.repos.get(record.repoId)?.kind !== "personal";
   }
 
+  /** At start: files each saved request the bound and the open limit already have room for, once, as a call would have. */
+  resumeHeld(): void {
+    for (const record of this.core.options.tasks.listLive()) {
+      if (!record.shape?.team?.held?.length) continue;
+      try {
+        drainHeld(this.core, record.id);
+      } catch (caught) {
+        console.warn("[crew] a saved recruit request could not be filed:", caught);
+      }
+    }
+  }
+
   recruit(task: TaskRuntime, input: TeamRecruitInput): string {
     try {
       return this.file(task, input);

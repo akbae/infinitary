@@ -198,6 +198,23 @@ describe("team_recruit", () => {
     expect(h.recruits()).toHaveLength(3);
   });
 
+  it("files a saved request a restart left with room, once, without another team call", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 1 });
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, goal: "Two." });
+    // The raise was recorded and the home quit before the held request filed.
+    h.tasks.teams.setBound(h.taskId, 2);
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toHaveLength(1);
+    h.supervisor.toolHooks.resumeHeldRecruits();
+    expect(h.recruits().map((row) => row.title)).toEqual([
+      expect.stringContaining("Cap the result"),
+      expect.stringContaining("Two"),
+    ]);
+    expect(h.tasks.get(h.taskId)?.shape?.team?.held).toBeUndefined();
+    h.supervisor.toolHooks.resumeHeldRecruits();
+    expect(h.recruits()).toHaveLength(2);
+  });
+
   it("files a held request under its recruiter after that recruiter retires", async () => {
     const h = await lead();
     await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 5 });

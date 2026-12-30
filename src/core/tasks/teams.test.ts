@@ -38,9 +38,12 @@ describe("Teams across a home restart", () => {
       seedTask(tasks, {
         id: "m1",
         title: "Two.",
-        status: "open",
+        status: "idle",
         parentId: "lead",
-        shape: { team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" } },
+        shape: {
+          kind: "implement",
+          team_member: { team: "lead", recruiter: "lead", handoff: "h", context: "fresh" },
+        },
       });
     });
     expect(tasks.teams.held("lead")).toEqual([request("Three.")]);

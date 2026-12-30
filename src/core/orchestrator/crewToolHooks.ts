@@ -154,6 +154,11 @@ export class CrewToolHooks {
   /** The home's limit on each request a crewmate's own tool asks (INF-7527 part B). */
   readonly requests: RequestLimit;
 
+  /** Files the recruit requests a restart left saved with room for them. */
+  resumeHeldRecruits(): void {
+    this.teams.resumeHeld();
+  }
+
   constructor(private readonly core: CrewCore) {
     this.programs = new CrewmatePrograms(core);
     this.teams = new TeamRecruits(core);
