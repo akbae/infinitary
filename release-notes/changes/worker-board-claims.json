@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "worker-board-claims",
+      "reason": "One sentence in the worker prompt tells workers to claim a part on the task board before starting it; no screen or setting changes."
+    }
+  ]
+}
