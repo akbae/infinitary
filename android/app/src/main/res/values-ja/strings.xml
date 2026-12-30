@@ -5042,6 +5042,10 @@
         <item quantity="other">%1$s 分間許可</item>
     </plurals>
     <string name="secretsAllowTask">このタスクで許可</string>
+    <string name="secretsAlwaysActivity">%1$s が %3$s の「常に許可」を保存しました: %2$s</string>
+    <string name="secretsAlwaysRecipient">常に許可: %1$s</string>
+    <string name="secretsAlwaysRemove">設定の「シークレット」にある保存済みの判断から削除できます。</string>
+    <string name="secretsAlwaysTitle">%2$s を %1$s に常に許可しますか？</string>
     <string name="secretsApprovalAllowed">許可しました。この実行は保存された判断になりました。</string>
     <string name="secretsApprovalAlways">この実行そのもの。どのタスクからでも、設定で削除するまで</string>
     <string name="secretsApprovalAlwaysOn">%1$s でのこの実行そのもの。どのタスクからでも、設定で削除するまで</string>

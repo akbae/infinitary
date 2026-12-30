@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "3dce8486fa6fc6a7"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -178,7 +178,9 @@ Vous pouvez autoriser une utilisation depuis votre iPhone ou votre iPad quand vo
 
 Dès lors, la carte d’une demande sur le téléphone propose **Seulement cette fois** et **Pas maintenant**, ainsi que **Autoriser pour cette tâche** quand la carte le propose.
 Chaque autorisation demande Face ID, Touch ID ou le code du téléphone.
-Une décision qui autorise toujours une exécution, ou l’autorise pendant 10 minutes, ne se prend que sur votre ordinateur.
+Après avoir autorisé l’exécution d’un programme ou la saisie d’un mot de passe avec **Seulement cette fois**, le téléphone peut afficher une seconde carte, **Toujours autoriser**, qui enregistre cette exécution exacte quand vous la confirmez aussi.
+Elle n’est pas proposée pour sudo, pour une carte de plusieurs exécutions ni pour une exécution que vous avez réglée sur demander ou refuser.
+Une décision qui autorise une exécution pendant 10 minutes ne se prend que sur votre ordinateur.
 Un Mac qui contrôle votre second depuis ailleurs peut aussi approuver des utilisations, configuré de la même façon depuis sa ligne.
 Un PC Windows le peut aussi, avec Windows Hello pour chaque autorisation.
 Si Windows Hello n’est pas configuré sur ce PC, sa ligne indique de le configurer d’abord là-bas ; votre mot de passe Windows n’approuve jamais à sa place.

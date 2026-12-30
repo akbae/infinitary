@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "3dce8486fa6fc6a7"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -178,7 +178,9 @@ Bạn có thể cho phép một lần dùng từ iPhone hoặc iPad khi bạn kh
 
 Từ đó trở đi, thẻ của một yêu cầu trên điện thoại sẽ có **Chỉ lần này** và **Để sau**, và **Cho phép trong tác vụ này** khi thẻ có lựa chọn đó.
 Mỗi lần Cho phép đều yêu cầu Face ID, Touch ID hoặc mật mã của điện thoại.
-Quyết định luôn cho phép một lần chạy, hoặc cho phép nó trong 10 phút, chỉ được đưa ra trên máy tính của bạn.
+Sau khi bạn cho phép một lần chạy chương trình hoặc việc điền mật khẩu bằng **Chỉ lần này**, điện thoại có thể hiện thẻ thứ hai, **Luôn cho phép**, lưu đúng lần chạy đó khi bạn xác nhận thẻ này nữa.
+Thẻ này không có với sudo, với thẻ gồm nhiều lần chạy, hay với lần chạy bạn đã đặt là hỏi hoặc chặn.
+Quyết định cho phép một lần chạy trong 10 phút chỉ được đưa ra trên máy tính của bạn.
 Một máy Mac điều khiển thuyền phó của bạn từ nơi khác cũng có thể duyệt các lần dùng, được thiết lập theo cùng cách từ hàng của nó.
 Một PC Windows cũng vậy, với Windows Hello cho mỗi lần Cho phép.
 Nếu Windows Hello chưa được thiết lập trên PC đó, hàng của nó sẽ bảo bạn thiết lập ở đó trước; mật khẩu Windows của bạn không bao giờ duyệt thay cho nó.

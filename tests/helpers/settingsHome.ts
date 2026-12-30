@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import type { Said } from "@shared/i18n/said";
 import { type SecretEntryInput, type SecretsView, secretsNamed } from "@shared/secrets";
 import type { HostSecretsRecovery } from "../../src/core/host";
 import type { SecretClipboard } from "../../src/core/secrets/clipboard";
@@ -35,12 +36,14 @@ export function fixture() {
   const cards: Raised[] = [];
   const openCards = new Map<string, Raised>();
   const withdrawn: string[] = [];
+  const withdrawnWhy = new Map<string, string>();
   const ended: { task: string; receipt: EndedUseReceipt }[] = [];
   let confirmation: () => boolean | Promise<boolean> = () => true;
   let confirms = 0;
   let canConfirm = true;
   let now = 1000;
   const sent: string[] = [];
+  const said: Said[] = [];
   const broker = httpSecretBroker({
     id: "calendar",
     label: "Google Calendar",
@@ -92,9 +95,10 @@ export function fixture() {
         openCards.set(card.id, card);
       },
       openCard: (id) => openCards.get(id),
-      withdraw: (id) => {
+      withdraw: (id, reason) => {
         openCards.delete(id);
         withdrawn.push(id);
+        withdrawnWhy.set(id, reason);
       },
       settled: (task, receipt) => {
         ended.push({ task, receipt });
@@ -102,6 +106,9 @@ export function fixture() {
       changed: () => {},
       taskTitle: (task) => TASK_TITLES[task],
       now: () => now,
+      alwaysSaved: (line) => {
+        said.push(line);
+      },
     });
     if (register) controller.registerBroker(broker);
     return controller;
@@ -148,11 +155,13 @@ export function fixture() {
     broker,
     cards,
     withdrawn,
+    withdrawnWhy,
     ended,
     click,
     answer,
     request,
     sent,
+    said,
     custody,
     dir,
     owner: async () => {

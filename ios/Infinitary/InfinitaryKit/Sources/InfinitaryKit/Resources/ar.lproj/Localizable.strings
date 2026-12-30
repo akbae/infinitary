@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "السماح لكل مهمة";
 "secretsAllowOnce" = "هذه المرة فقط";
 "secretsAllowTask" = "السماح لهذه المهمة";
+"secretsAlwaysActivity" = "حفظ %1$@ «السماح دائمًا» لـ %3$@: %2$@";
+"secretsAlwaysRecipient" = "السماح دائمًا: %1$@";
+"secretsAlwaysRemove" = "يمكنك إزالته في الإعدادات ضمن الأسرار والقرارات المحفوظة.";
+"secretsAlwaysTitle" = "هل تسمح دائمًا بـ %2$@ لـ %1$@؟";
 "secretsApprovalAllowed" = "تم السماح. صار هذا التشغيل نفسه قرارًا محفوظًا.";
 "secretsApprovalAlways" = "هذا التشغيل نفسه، من أي مهمة، حتى تزيله من الإعدادات";
 "secretsApprovalAlwaysOn" = "هذا التشغيل نفسه على %1$@، من أي مهمة، حتى تزيله من الإعدادات";

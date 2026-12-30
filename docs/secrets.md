@@ -12,6 +12,7 @@ The Google integration's sign-in, the keys and sign-ins of MCP servers a person 
 
 Ordinary shells remain unrestricted.
 Task and project context can organize discovery, requests and history, but cannot authenticate a requester.
+A device-signed Always allow saves one rule by the enrolled device's signature over the exact next revision, with no confirmation at this computer; it adds Allow rules only and removes nothing ("Always allow from a phone").
 It widens secret authority in one place only: the task record's project and working copy decide which copies a saved Always allow covers ("A decision that follows the project"), so a same-user program in another copy of that project, on this computer or on any computer that runs work, can run the same unchanged program, files and arguments; each of those computers binds the program's path and content, as it already must for Only this time.
 One task-sized grant exists, Allow for this task ("Allow for this task"): the person, in the first mate's computer's own window under its fresh system confirmation, or on an approving phone, Mac or Windows PC under that device's confirmation and signature, lets one program use exactly these secrets for one task, with any arguments or script, on the computer the program runs on: the first mate's computer, or one computer that runs work.
 Its task is the app's own channel's word for who asked, never an authenticated identity, so a same-user program holding that task's channel file can use the allowance while it lasts; the person accepts that when they press it.
@@ -209,7 +210,7 @@ This binds an edit or use to its record; it does not turn the value files into a
 The authority record (`<userData>/secrets/authority.json`) holds the rules, the enrolled approval devices and the home they bind to, under a revision number.
 Its check is keyed by the root, and its head (revision and digest) lives in custody, so an agent-written, edited or older valid record is refused.
 A refused record makes the rules `tampered`, and every use answers unavailable until the captain restores a recovery backup or starts over ("Starting over"), each under fresh authentication.
-Saving needs a fresh local confirmation of that exact revision; it writes the next record, moves the head in custody, then renames, so an interruption leaves one record that matches the head.
+Saving needs a fresh local confirmation of that exact revision, or, for an Always allow of a program run or password fill, an enrolled device's signature over it ("Always allow from a phone"); it writes the next record, moves the head in custody, then renames, so an interruption leaves one record that matches the head.
 A rejected native write keeps its pending record and retires the live owner; reopening reconciles a matching head without repeating the write.
 Since no unlock reconciles that write, the owner says so (`needsRestart`), the Secrets view carries `restart`, and Settings names only restarting Infinitary, with no Unlock or check again; an Unlock sent anyway, such as from an older window, opens no prompt and answers with the same words.
 An old or absent head beside a pending record remains unavailable while the process that attempted its native write is still running, even after reopening the owner.
@@ -219,7 +220,7 @@ Restart recovery never retries the discarded proposal, needs no backup and permi
 Rules apply to every required secret together: Never precedes Ask, then Allow, and no match asks.
 An Allow rule always names one operation key; there is no wildcard Allow.
 The crew's `check` evaluates a run against the rules without journaling, approving or running anything (see "The crew's pre-check").
-A person calls a rule a saved decision, and makes one only on a use's approval card (see "Saved decisions").
+A person calls a rule a saved decision, and makes one only on a use's approval card, or on the second card an approving device's Only this time raises (see "Saved decisions", "Always allow from a phone").
 
 ## Trusted controller
 
@@ -476,6 +477,24 @@ A save whose write throws has an unknown outcome, so Settings says the run was a
 A card listing several uses saves nothing while a ticked row still waits, and comes back with that row.
 The rule's note holds the run in words (`runWords`), and the page and its cards say a decision in one sentence (`decisionWords`), such as "Always give Website deployment to /bin/sh deploy.sh --staging."
 Not now denies the use without a confirmation and raises no other card; it saves nothing, so the next run asks again.
+
+#### Always allow from a phone
+
+An enrolled approving device that signs Only this time on a card of one use can also save Always allow, by a second signature (`PhoneAlways`, `phoneAlways.ts`).
+The home raises a second card only when the Mac's own card for that use offers Always allow, so only while this computer can confirm the person.
+The scope is a task browser's password fill or a program run; a sudo run, a card of several uses, Allow for 10 minutes, a use after Allow for this task and a use approved in this computer's window raise none, and neither does a use that a Never or Ask rule covers.
+The second card's request is `always:<uuid>`, kept in the protected owner's memory only (`ProtectedSecrets.offerAlways`), so a restart drops it.
+Its digest is the SHA-256 of the exact next authority revision: the current rules plus one Allow rule per secret for the run's operation key, removing nothing.
+It has its own nonce and lives `SECRET_REQUEST_LIFETIME_MS`.
+The home lists it in `approvals.waiting` beside the use, with the recipient words "Always allow" and no task; its pass starts `allow-once`, the one one-use pass the phone signs, and Not now is `deny`.
+The home saves only when the device, at its current generation, signed that digest, nonce and expiry, and the revision built again still matches (`ProtectedSecrets.saveAlways`); the use's own signature never saves, and a stale revision, a spent nonce or an expiry answers `waiting` and saves nothing.
+The save writes one rule per secret, with the run in words as its note, and keeps every device and other rule.
+The Mac's own press on that card takes the ordinary local confirmation of the same revision.
+The home records one Activity line naming the device, the secret and the run, and for a password fill the site.
+The first settled choice stands: a device's save, this computer's press and Not now share one reservation, so whichever starts first settles the offer and the others are not taken (Not now answers `waiting`).
+The offer also ends when any secret it names is replaced or forgotten (`secretWrites`), since a vault change does not move the authority revision; both saves check it again inside the write queue.
+The second card follows only the device's own approval that launched the use, and a failed read of it never stops that approval.
+The card ends with the save's actual result, so a stale, locked or unconfirmed write says so; a signed write that throws has an unknown outcome, so the card closes as unconfirmed and the device answer is `unavailable`.
 Removing a decision from Settings asks on its row, naming it in the same sentence, and saves the remaining rules under fresh confirmation; a question asked against an older revision saves nothing.
 Settings can only remove: a `save-rules` request that adds or changes a rule, or removes more than one, asks nothing and saves nothing.
 The command facade exposes the agent-visible entries' metadata, injection, status and cancellation, not this controller or a broker result reader.
@@ -648,7 +667,7 @@ The home answers through the registered `sudo-password` broker (`sudoBroker.ts`,
   If no password is kept, the ask card (docs/secrets.md, "Asking to keep a secret") asks once, with its masked field, for "Administrator password", and the person's Keep makes it an ordinary kept secret; the next run finds it and asks nothing more there.
 - The use's facts bind the computer, the step and its generation, and the SHA-256 of the exact command and folder, with the administrator password as the one secret.
   The Secrets approval card shows the exact command.
-  The run's id is not bound, so a saved decision from the Mac's own card names the same command each time; a phone signs Only this time after Face ID and never offers Always allow.
+  The run's id is not bound, so a saved decision from the Mac's own card names the same command each time; a phone signs Only this time after Face ID, and its Always allow never covers a sudo run ("Always allow from a phone").
 - One approval answers every `sudo` prompt of that one run and nothing later: the broker holds the password until the run ends, then the owner zero-fills it.
   Each `sudo` process is answered once, so a wrong password fails the step with `sudo`'s own words (`sudo: no password was provided`) and is never retried; once any `sudo` asks a second time its password was wrong, and nothing more is answered in that run.
   A denied, expired or never answered approval, or a run that ends first, gives the helper the end of its pipe, and `sudo` fails.
@@ -944,7 +963,8 @@ Each Allow evaluates a fresh `LAContext` with no reuse, naming exactly what it g
 A use's approval card on the phone shows every choice the computer's card carries, in its footer order, and reads which answer each gives from the start of its pass (`allow-once:<id>`, `SECRET_USE_ANSWERS`).
 Only this time confirms and signs on an enrolled phone holding the use's challenge; on a phone that is not enrolled it stays drawn, sends nothing, and its press says to turn on Approves secret uses or allow on the computer, as the note above the choices does; while the computer cannot confirm the person, both name the devices in its `approvers` instead (`PhoneSecrets.note`).
 Allow for this task confirms and signs the same way, as a task yes over the card's rows, for a computer whose `formats` lists the task kind; from an older computer it stays a choice made on the computer.
-A saved decision or a short read allowance is made only on the computer: Always allow and Allow for 10 minutes stay on the phone as a small link after the card's note, so the choices made here keep one row; they send nothing, and their press says to do it on the computer, as the phone's other computer-only choices do.
+A short read allowance is made only on the computer: Allow for 10 minutes stays on the phone as a small link after the card's note, so the choices made here keep one row; it sends nothing, and its press says to do it on the computer, as the phone's other computer-only choices do.
+A saved decision is the phone's second card: after the phone signs Only this time on a card of one program run or password fill, the home lists an Always allow card, which the phone signs as it does Only this time ("Always allow from a phone"); the phone's own code is unchanged.
 Not now refuses from any phone.
 Only an executing or completed Allow, or a denied Not now, marks the phone's choice accepted; waiting, refusal and uncertain outcomes retain their explanation instead.
 A later successful key read clears an earlier locked-store problem without replacing the key.
@@ -966,7 +986,7 @@ Each use card's action passes name their answer (`allow-once:`, `deny:`, `allow-
 An Only this time pressed in that Mac's window never reaches the home as a press: the Mac reads the use's challenge, asks its own LocalAuthentication (Touch ID or its password), signs, and sends `inf:secrets:decide`.
 Allow for this task goes the same way as a task yes over the card's rows, offered only by a home whose `formats` lists the task kind; an older home's card shows only Only this time and Not now there.
 A Bring into Secrets on a bring that hands kept keys to its program goes the same way: the Mac reads that bring's challenge, confirms, signs and sends its decision with the Bring (`MacApprover.bring`), and while it does not approve, that bring's card says where to set it up, as a use card's does, or, while the home cannot confirm the person, names the devices that can allow, and adds nothing when there are none.
-A Mac never set up, or one whose key the home does not hold, refuses with where to set it up, or, while the home cannot confirm the person, with the devices that can allow; Always allow and Allow for 10 minutes are refused with words that send the captain to the home, and Not now goes to the home as pressed.
+A Mac never set up, or one whose key the home does not hold, refuses with where to set it up, or, while the home cannot confirm the person, with the devices that can allow; Always allow and Allow for 10 minutes are refused with words that send the captain to the home, except the second card's Always allow, which the Mac signs as an Only this time and which carries no line sending the person to the home, and Not now goes to the home as pressed.
 The home leaves any Allow pass a paired view presses unspent (`askingView`), so its own confirmation never rises for a press made elsewhere.
 The phone check's `testSecretsApprovals` enrolls the simulator, allows one brokered read with its Face ID and denies another, against the real controller with disposable custody; before enrolling it presses Bring on a bring that hands a kept key to its program and reads that nothing ran, and after enrolling it brings one with Face ID and reads the key's use as the phone's approval.
 It then has three tasks run a script with a key at once, so their uses share one Secrets card, and allows all three with one Face ID (`tests/helpers/phoneSecretUses.ts`).

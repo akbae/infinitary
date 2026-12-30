@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "iphone-always-allow",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Save Always allow from your iPhone when a task runs a program or fills a password",
+      "body": "After you allow a program run or a password fill once with Face ID, your iPhone now shows a second card, Always allow. Confirm it and the same run no longer asks. It is not offered for sudo, for cards with several runs, or for a run you set to Ask or Never.",
+      "picture": {
+        "dark": "iphone-always-allow-dark.webp",
+        "light": "iphone-always-allow-light.webp",
+        "alt": "The Mac's Always allow card for a program run, naming the secret, the command and its reason, with Always allow and Not now buttons"
+      },
+      "docsSite": ["secrets"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

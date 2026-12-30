@@ -10,6 +10,7 @@ import {
 } from "./approvals";
 import type { SecretEnrollments } from "./enrollments";
 import { SECRET_APPROVER_FROM_CONTROLLER } from "./fromAWindow";
+import { ALWAYS_REQUEST, type PhoneAlways } from "./phoneAlways";
 import type { ProtectedSecrets } from "./protected";
 import { receiptView } from "./receiptView";
 import type { SecretRequests, UseReceipt } from "./requests";
@@ -39,6 +40,8 @@ export type RemoteDecisionsHost = {
   enrollments: Pick<SecretEnrollments, "isAsked" | "confirmHere">;
   /** Uses whose approval card is up. */
   useCards: UseCards;
+  /** The Always allow card an Only this time from a device raises. */
+  always: PhoneAlways;
   /** Who asks and what runs, from the use's checked facts. */
   ask: (owner: Owner, request: string) => SecretAsk;
   /** Takes down a use's card once it no longer waits. */
@@ -75,38 +78,41 @@ export class SecretRemoteDecisions {
     const nonceFor: ChallengeNonce = (request, digest, expires) =>
       (enrolled && owner?.protected.challenge(request, digest, expires)?.nonce) || null;
     const waiting = owner
-      ? owner.requests.receipts().flatMap((receipt) => {
-          const pending = owner.requests.pending(receipt.request);
-          if (!pending) return [];
-          const use = receiptView(owner, receipt);
-          const identities = withUse(saved, use.secrets);
-          const challenge = enrolled
-            ? owner.protected.challenge(receipt.request, pending.digest, pending.expires)
-            : undefined;
-          return [
-            {
-              request: receipt.request,
-              card: this.host.useCards.has(receipt.request)
-                ? this.host.useCards.card(receipt.request)
-                : null,
-              digest: pending.digest,
-              // The expiry the device signs is its challenge's own.
-              expires: challenge?.expires ?? pending.expires,
-              nonce: challenge?.nonce ?? null,
-              reason: use.reason,
-              recipient: use.recipient,
-              task: this.host.ask(owner, receipt.request).task,
-              secrets: use.secrets.map(({ ref, label, version, environment }) => ({
-                ref,
-                label,
-                version,
-                environment,
-                name: nameOf(identities, ref),
-              })),
-              facts: use.facts,
-            },
-          ];
-        })
+      ? owner.requests
+          .receipts()
+          .flatMap((receipt) => {
+            const pending = owner.requests.pending(receipt.request);
+            if (!pending) return [];
+            const use = receiptView(owner, receipt);
+            const identities = withUse(saved, use.secrets);
+            const challenge = enrolled
+              ? owner.protected.challenge(receipt.request, pending.digest, pending.expires)
+              : undefined;
+            return [
+              {
+                request: receipt.request,
+                card: this.host.useCards.has(receipt.request)
+                  ? this.host.useCards.card(receipt.request)
+                  : null,
+                digest: pending.digest,
+                // The expiry the device signs is its challenge's own.
+                expires: challenge?.expires ?? pending.expires,
+                nonce: challenge?.nonce ?? null,
+                reason: use.reason,
+                recipient: use.recipient,
+                task: this.host.ask(owner, receipt.request).task,
+                secrets: use.secrets.map(({ ref, label, version, environment }) => ({
+                  ref,
+                  label,
+                  version,
+                  environment,
+                  name: nameOf(identities, ref),
+                })),
+                facts: use.facts,
+              },
+            ];
+          })
+          .concat(owner ? this.host.always.listed(owner, !!enrolled) : [])
       : [];
     return {
       availability: owner
@@ -136,6 +142,8 @@ export class SecretRemoteDecisions {
   async decideRemotely(input: SecretDecisionInput): Promise<SecretDecision> {
     const owner = await this.host.ready().catch(() => undefined);
     if (!owner) return { state: "unavailable" };
+    if (input.kind !== "allow-rows" && input.request.startsWith(ALWAYS_REQUEST))
+      return this.host.always.decide(owner, input);
     if (input.kind === "deny") {
       return { state: (await owner.requests.deny(input.request))?.state ?? "unavailable" };
     }
@@ -147,10 +155,18 @@ export class SecretRemoteDecisions {
       nonce: input.nonce,
       signature: input.signature,
     };
+    // What an Always allow would add is read now: the approval ends the use and its card.
+    // The second card is optional: a failed read of it never stops this approval.
+    const always = await this.host.always.plan(owner, input.request).catch(() => undefined);
+    let started = false;
     // The remote approval does not go through the window's card action.
-    const receipt = await owner.requests.approve(input.request, decision, "started", (started) =>
-      this.host.withdrawUseCard(started),
-    );
+    const receipt = await owner.requests.approve(input.request, decision, "launched", (begun) => {
+      started = true;
+      this.host.withdrawUseCard(begun);
+    });
+    // Only this signature's own approval, once its use launched, raises the second card.
+    if (always && started && (receipt?.state === "executing" || receipt?.state === "completed"))
+      await this.host.always.raise(owner, always).catch(() => undefined);
     return { state: receipt?.state ?? "unavailable" };
   }
 

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { appTool } from "../axi/appToolWords";
-import type { BrokeredUse, SecretBroker } from "../secrets/brokers";
+import { type BrokeredUse, FILL_BROKER, type SecretBroker } from "../secrets/brokers";
 import { SECRETS_COMMAND } from "../secrets/commandWords";
 import { canonical, sha256 } from "../secrets/custody";
 import type { UseState } from "../secrets/requests";
@@ -22,7 +22,7 @@ import type { RefBook, RefEntry } from "./outline";
 import { clip } from "./pageNotices";
 import { sameSignInSite } from "./webSignIns";
 
-export const FILL_BROKER = "browser-password-fill";
+export { FILL_BROKER };
 
 export type FillKeys = {
   listed: (ref: string) => Promise<boolean>;

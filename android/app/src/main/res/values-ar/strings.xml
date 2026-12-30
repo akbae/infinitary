@@ -5967,6 +5967,10 @@
         <item quantity="other">السماح لمدة %1$s دقيقة</item>
     </plurals>
     <string name="secretsAllowTask">السماح لهذه المهمة</string>
+    <string name="secretsAlwaysActivity">حفظ %1$s «السماح دائمًا» لـ %3$s: %2$s</string>
+    <string name="secretsAlwaysRecipient">السماح دائمًا: %1$s</string>
+    <string name="secretsAlwaysRemove">يمكنك إزالته في الإعدادات ضمن الأسرار والقرارات المحفوظة.</string>
+    <string name="secretsAlwaysTitle">هل تسمح دائمًا بـ %2$s لـ %1$s؟</string>
     <string name="secretsApprovalAllowed">تم السماح. صار هذا التشغيل نفسه قرارًا محفوظًا.</string>
     <string name="secretsApprovalAlways">هذا التشغيل نفسه، من أي مهمة، حتى تزيله من الإعدادات</string>
     <string name="secretsApprovalAlwaysOn">هذا التشغيل نفسه على %1$s، من أي مهمة، حتى تزيله من الإعدادات</string>

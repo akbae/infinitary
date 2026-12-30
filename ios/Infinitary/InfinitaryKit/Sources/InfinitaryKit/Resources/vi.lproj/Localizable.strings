@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "Cho phép trong từng tác vụ";
 "secretsAllowOnce" = "Chỉ lần này";
 "secretsAllowTask" = "Cho phép trong tác vụ này";
+"secretsAlwaysActivity" = "%1$@ đã lưu Luôn cho phép cho %3$@: %2$@";
+"secretsAlwaysRecipient" = "Luôn cho phép: %1$@";
+"secretsAlwaysRemove" = "Bạn gỡ bỏ trong Cài đặt, ở mục Bí mật và Quyết định đã lưu.";
+"secretsAlwaysTitle" = "Luôn cho phép %2$@ cho %1$@?";
 "secretsApprovalAllowed" = "Đã cho phép. Lần chạy chính xác này hiện là một quyết định đã lưu.";
 "secretsApprovalAlways" = "Lần chạy chính xác này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";
 "secretsApprovalAlwaysOn" = "Lần chạy chính xác này trên %1$@, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";

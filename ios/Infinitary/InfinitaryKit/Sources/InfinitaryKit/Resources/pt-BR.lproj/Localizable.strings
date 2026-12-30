@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "Permitir em cada tarefa";
 "secretsAllowOnce" = "Só desta vez";
 "secretsAllowTask" = "Permitir nesta tarefa";
+"secretsAlwaysActivity" = "%1$@ salvou Sempre permitir para %3$@: %2$@";
+"secretsAlwaysRecipient" = "Sempre permitir: %1$@";
+"secretsAlwaysRemove" = "Você remove nos Ajustes, em Segredos e Decisões salvas.";
+"secretsAlwaysTitle" = "Sempre permitir %2$@ para %1$@?";
 "secretsApprovalAllowed" = "Permitido. Esta execução exata agora é uma decisão salva.";
 "secretsApprovalAlways" = "Esta execução exata, de qualquer tarefa, até você remover nos Ajustes";
 "secretsApprovalAlwaysOn" = "Esta execução exata em %1$@, de qualquer tarefa, até você remover nos Ajustes";

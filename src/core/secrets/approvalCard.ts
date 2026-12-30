@@ -281,6 +281,7 @@ export function secretApprovalBody(
   confirms: SecretAllowsWhere = "here",
   approvers: readonly string[] = [],
   noPassword = false,
+  alwaysOnly = false,
 ): string {
   const text = escapeCardText;
   const words = SECRET_APPROVAL_CARD_WORDS;
@@ -325,8 +326,8 @@ export function secretApprovalBody(
   const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
   const lasting = confirms === "here";
   const choices = [
-    choice(SECRETS_WORDS.once, words.once, "once"),
-    forTask && run.kind === "program"
+    alwaysOnly ? "" : choice(SECRETS_WORDS.once, words.once, "once"),
+    !alwaysOnly && forTask && run.kind === "program"
       ? choice(
           SECRETS_WORDS.task,
           run.computer ? words.taskOn(runner, many, run.computer) : words.task(runner, many),
@@ -335,7 +336,7 @@ export function secretApprovalBody(
       : "",
     !lasting
       ? ""
-      : use.shortReadEligible
+      : use.shortReadEligible && !alwaysOnly
         ? choice(SECRETS_WORDS.short, words.read, "lasting")
         : choice(
             SECRETS_WORDS.always,
@@ -346,7 +347,8 @@ export function secretApprovalBody(
                 : run.computer
                   ? words.alwaysOn(run.computer)
                   : words.always,
-            "lasting",
+            // A device signs this card's one answer, so no window hides its line.
+            alwaysOnly ? "once" : "lasting",
           ),
   ].join("");
   return `<style>
@@ -397,7 +399,7 @@ export function secretApprovalBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="inf-muted">${text(`${words.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${words.keep(many)} ${alwaysOnly ? words.alwaysRemove : confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

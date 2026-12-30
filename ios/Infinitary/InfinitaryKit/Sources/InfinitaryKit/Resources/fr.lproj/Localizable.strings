@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "Autoriser pour chaque tâche";
 "secretsAllowOnce" = "Seulement cette fois";
 "secretsAllowTask" = "Autoriser pour cette tâche";
+"secretsAlwaysActivity" = "%1$@ a enregistré Toujours autoriser pour %3$@ : %2$@";
+"secretsAlwaysRecipient" = "Toujours autoriser : %1$@";
+"secretsAlwaysRemove" = "Vous la retirez dans les Réglages, sous Secrets et Décisions enregistrées.";
+"secretsAlwaysTitle" = "Toujours autoriser %2$@ pour %1$@ ?";
 "secretsApprovalAllowed" = "Autorisé. Cette exécution exacte est désormais une décision enregistrée.";
 "secretsApprovalAlways" = "Cette exécution exacte, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages";
 "secretsApprovalAlwaysOn" = "Cette exécution exacte sur %1$@, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages";

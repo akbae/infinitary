@@ -184,6 +184,7 @@ export function startSecrets(options: {
     ...(options.controller ? { controller: options.controller } : {}),
     ...(options.computerName ? { computerName: options.computerName } : {}),
     ...(options.homeName ? { homeName: options.homeName } : {}),
+    ...(options.note ? { alwaysSaved: options.note } : {}),
     changedElsewhere: (change) =>
       options.note?.(
         secretChangeLine(change, options.computerName?.(change.window) ?? change.window),

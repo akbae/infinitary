@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "在各自任务中允许";
 "secretsAllowOnce" = "仅此一次";
 "secretsAllowTask" = "在此任务中允许";
+"secretsAlwaysActivity" = "%1$@ 已为 %3$@ 保存“始终允许”：%2$@";
+"secretsAlwaysRecipient" = "始终允许：%1$@";
+"secretsAlwaysRemove" = "可在设置的“机密”和“已保存的决定”中移除。";
+"secretsAlwaysTitle" = "始终允许 %2$@ 用于 %1$@？";
 "secretsApprovalAllowed" = "已允许。这次完全相同的运行现在是一个已保存的决定。";
 "secretsApprovalAlways" = "完全相同的这次运行，来自任何任务，直到在设置中移除";
 "secretsApprovalAlwaysOn" = "%1$@ 上完全相同的这次运行，来自任何任务，直到在设置中移除";

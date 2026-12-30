@@ -382,7 +382,7 @@ It is the one way a crewmate signs in with a password the captain keeps in Secre
   An Always allow from the captain's card therefore covers later tasks at the same site.
   On a page this computer serves (a loopback address) the bound facts also hold the task, and the card says the task's program can read the value.
 - The captain's card is the Secrets approval card of an exact use: "Sends to" names the site and "Request for" says it fills its password field.
-  Only this time, Always allow and Not now are the choices; the phone signs Only this time.
+  Only this time, Always allow and Not now are the choices; the phone signs Only this time, then a second Always allow card that saves the decision (docs/secrets.md, "Always allow from a phone").
 - Under a saved decision the fill happens within the command and the answer says the field was filled.
   Otherwise the command answers waiting and fills nothing; when the captain answers, the task's inbox hears how the use ended (`secrets-use-ended`).
   The browser does not stop for idleness while a fill waits (`Browser.fills`).

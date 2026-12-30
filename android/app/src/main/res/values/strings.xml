@@ -5227,6 +5227,10 @@
         <item quantity="other">Allow for %1$s minutes</item>
     </plurals>
     <string name="secretsAllowTask">Allow for this task</string>
+    <string name="secretsAlwaysActivity">%1$s saved Always allow for %3$s: %2$s</string>
+    <string name="secretsAlwaysRecipient">Always allow: %1$s</string>
+    <string name="secretsAlwaysRemove">Remove it in Settings, under Secrets and Saved decisions.</string>
+    <string name="secretsAlwaysTitle">Always allow %2$s for %1$s?</string>
     <string name="secretsApprovalAllowed">Allowed. This exact run is now a saved decision.</string>
     <string name="secretsApprovalAlways">This exact run, from any task, until removed in Settings</string>
     <string name="secretsApprovalAlwaysOn">This exact run on %1$s, from any task, until removed in Settings</string>

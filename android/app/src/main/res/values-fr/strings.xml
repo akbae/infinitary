@@ -5412,6 +5412,10 @@
         <item quantity="other">Autoriser pendant %1$s minutes</item>
     </plurals>
     <string name="secretsAllowTask">Autoriser pour cette tâche</string>
+    <string name="secretsAlwaysActivity">%1$s a enregistré Toujours autoriser pour %3$s : %2$s</string>
+    <string name="secretsAlwaysRecipient">Toujours autoriser : %1$s</string>
+    <string name="secretsAlwaysRemove">Vous la retirez dans les Réglages, sous Secrets et Décisions enregistrées.</string>
+    <string name="secretsAlwaysTitle">Toujours autoriser %2$s pour %1$s ?</string>
     <string name="secretsApprovalAllowed">Autorisé. Cette exécution exacte est désormais une décision enregistrée.</string>
     <string name="secretsApprovalAlways">Cette exécution exacte, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages</string>
     <string name="secretsApprovalAlwaysOn">Cette exécution exacte sur %1$s, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages</string>

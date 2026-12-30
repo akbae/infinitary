@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "Zezwalaj dla każdego zadania";
 "secretsAllowOnce" = "Tylko tym razem";
 "secretsAllowTask" = "Zezwól dla tego zadania";
+"secretsAlwaysActivity" = "%1$@ zapisało Zawsze zezwalaj dla %3$@: %2$@";
+"secretsAlwaysRecipient" = "Zawsze zezwalaj: %1$@";
+"secretsAlwaysRemove" = "Usuniesz to w Ustawieniach, w sekcji Sekrety i Zapisane decyzje.";
+"secretsAlwaysTitle" = "Zawsze zezwalać na %2$@ dla %1$@?";
 "secretsApprovalAllowed" = "Zezwolono. To dokładne uruchomienie jest teraz zapisaną decyzją.";
 "secretsApprovalAlways" = "To dokładne uruchomienie, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
 "secretsApprovalAlwaysOn" = "To dokładne uruchomienie na komputerze %1$@, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
