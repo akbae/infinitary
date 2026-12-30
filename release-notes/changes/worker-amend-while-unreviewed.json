@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "worker-amend-while-unreviewed",
+      "reason": "Two lines in the worker prompt now tell workers to amend while a branch's MR is unreviewed; no screen or setting changes."
+    }
+  ]
+}
