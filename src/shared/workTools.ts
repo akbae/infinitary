@@ -204,6 +204,39 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: requiredActionRevisionInputSchema }),
     response: toolTextSchema,
   },
+  /** The task board (primitives/task-board.md): the home holds the notes, whichever computer the worker runs on. */
+  "inf:work:board-post": {
+    tool: "board_post",
+    slot: "onBoardPost",
+    carries: ["input"],
+    effect: "change",
+    request: asked({ input: z.object({ body: z.string() }) }),
+    response: toolTextSchema,
+  },
+  "inf:work:board-search": {
+    tool: "board_search",
+    slot: "onBoardSearch",
+    carries: ["input"],
+    effect: "read",
+    request: asked({ input: z.object({ query: z.string().optional() }) }),
+    response: toolTextSchema,
+  },
+  "inf:work:board-edit": {
+    tool: "board_edit",
+    slot: "onBoardEdit",
+    carries: ["input"],
+    effect: "change",
+    request: asked({ input: z.object({ id: z.string(), body: z.string() }) }),
+    response: toolTextSchema,
+  },
+  "inf:work:board-delete": {
+    tool: "board_delete",
+    slot: "onBoardDelete",
+    carries: ["input"],
+    effect: "change",
+    request: asked({ input: z.object({ id: z.string() }) }),
+    response: toolTextSchema,
+  },
   /** Read one card before revising or answering it (major 15); an older home lacks it. */
   "inf:work:read-card": {
     tool: "tasks",

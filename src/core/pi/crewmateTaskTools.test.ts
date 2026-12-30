@@ -135,6 +135,13 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     },
     callback: "onReviseRequiredAction",
   },
+  board_post: { params: { body: "Claimed src/meter.ts" }, callback: "onBoardPost" },
+  board_search: { params: { query: "meter" }, callback: "onBoardSearch" },
+  board_edit: {
+    params: { id: "bn-1a2b3c4d", body: "Released src/meter.ts" },
+    callback: "onBoardEdit",
+  },
+  board_delete: { params: { id: "bn-1a2b3c4d" }, callback: "onBoardDelete" },
   tasks: { params: { status: "live", limit: 5 }, callback: "onQueryTasks" },
   knowledge: { params: { action: "search", query: "wake queue" }, callback: "knowledge.read" },
   record_knowledge: {

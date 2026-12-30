@@ -77,6 +77,10 @@ export const APP_TOOL_COMMANDS = [
       },
       { verb: "followup", tool: "file_followup", does: "file follow-ups", shows: ["short_title"] },
       { verb: "program", tool: "start_program", does: "start programs" },
+      { verb: "board-post", tool: "board_post", does: "post a task board note" },
+      { verb: "board-search", tool: "board_search", does: "search the task board" },
+      { verb: "board-edit", tool: "board_edit", does: "edit a task board note" },
+      { verb: "board-delete", tool: "board_delete", does: "delete a task board note" },
       {
         verb: "tasks",
         tool: "tasks",

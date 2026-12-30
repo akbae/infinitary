@@ -1,5 +1,6 @@
 import { addCardLinks } from "../cardLinks/cardLinkStore";
 import { addColumn } from "./addColumn";
+import { BOARD_TABLES } from "./boardTables";
 import {
   addCardAfterMerge,
   addCardAnswerer,
@@ -1727,4 +1728,6 @@ export const MIGRATIONS: readonly Migration[] = [
   (db) => addColumn(db, "captain_asks", "spoken", "INTEGER"),
   // Cards shared as links and the share fingerprint; its own comment says what and how to undo it.
   addCardLinks,
+  // The task board (primitives/task-board.md): `BoardNotes` is the only writer; no published view reads it. Dropping the table reverses it.
+  BOARD_TABLES,
 ];

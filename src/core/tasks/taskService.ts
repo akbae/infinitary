@@ -56,6 +56,7 @@ import {
   selectTasks,
   type TaskSelectionInput,
 } from "../storage/taskSelection";
+import { BoardNotes } from "./boardNotes";
 import { compactBrief, expandBrief, reportHash } from "./briefReceipt";
 import { admitUnderParent, type ContainerLoop, reopenHeldContainers } from "./containerParents";
 import { CrewFilings, type FileFollowupInput, type FileFollowupResult } from "./crewFilings";
@@ -346,12 +347,15 @@ export class TaskService {
   /** A crewmate's own progress lines and follow-ups (crewFilings.ts). */
   private readonly filings: CrewFilings;
   readonly projects: ProjectStore;
+  /** The notes the workers of one task tree share (boardNotes.ts). */
+  readonly board: BoardNotes;
   private readonly writer: TaskWriter;
   private readonly moves: ProjectMoveContext;
 
   constructor(private readonly options: TaskServiceOptions) {
     this.writer = new TaskWriter(options);
     this.projects = this.writer.projects;
+    this.board = new BoardNotes(this.writer.db, (id) => this.get(id)?.parentId ?? undefined);
     this.graph = new TaskGraph(this.writer, this);
     this.moves = { writer: this.writer, graph: this.graph, repos: options.repos };
     this.capture = new TaskCapture(this.writer, this);

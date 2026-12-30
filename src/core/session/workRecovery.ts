@@ -60,6 +60,24 @@ export const CHANGE_RECOVERY: Partial<
     "the correction may already be saved",
     "Read the card with {{tool:tasks}} card before correcting it again; the same operation identity returns its earlier result.",
   ],
+  // i18n-exempt: words served to the crew, which stay English
+  "inf:work:board-post": [
+    "posting this board note",
+    "the note may already be posted",
+    "Search the board with {{tool:board_search}} before posting it again.",
+  ],
+  // i18n-exempt: words served to the crew, which stay English
+  "inf:work:board-edit": [
+    "editing this board note",
+    "the edit may already be saved",
+    "Search the board with {{tool:board_search}} before editing it again.",
+  ],
+  // i18n-exempt: words served to the crew, which stay English
+  "inf:work:board-delete": [
+    "deleting this board note",
+    "the note may already be deleted",
+    "Search the board with {{tool:board_search}} before deleting it again.",
+  ],
   "inf:work:speed-note": [
     "recording the model selection",
     "the selection may already be recorded",

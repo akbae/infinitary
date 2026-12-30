@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "task-board-notes",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "Workers in one task tree share a board of notes",
+      "body": "The workers of a program, or of tasks under one parent, can now post short notes to a shared board, search them, edit any note and delete any note. An edit keeps the earlier versions and a delete only hides the note. Another tree's board stays separate.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "No screen changes: the board is four tools workers call, and nothing new appears in a window.",
+      "noDocsSite": "The docs site does not describe worker tools; the primitive page covers the board."
+    }
+  ],
+  "exclusions": []
+}
