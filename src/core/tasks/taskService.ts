@@ -103,6 +103,7 @@ import {
   type TaskChangeListener,
   TaskWriter,
 } from "./taskWriter";
+import { Teams } from "./teams";
 import { liveWaitCycle, waitCycleWords } from "./waitCycles";
 
 export { type FileFollowupInput, type FileFollowupResult, normalizeTestPath } from "./crewFilings";
@@ -349,12 +350,15 @@ export class TaskService {
   readonly projects: ProjectStore;
   /** The notes the workers of one task tree share (boardNotes.ts). */
   readonly board: BoardNotes;
+  /** The peer teams workers recruit (teams.ts). */
+  readonly teams: Teams;
   private readonly writer: TaskWriter;
   private readonly moves: ProjectMoveContext;
 
   constructor(private readonly options: TaskServiceOptions) {
     this.writer = new TaskWriter(options);
     this.projects = this.writer.projects;
+    this.teams = new Teams(this.writer, (id) => this.get(id));
     this.board = new BoardNotes(this.writer.db, (id) => this.get(id)?.parentId ?? undefined);
     this.graph = new TaskGraph(this.writer, this);
     this.moves = { writer: this.writer, graph: this.graph, repos: options.repos };

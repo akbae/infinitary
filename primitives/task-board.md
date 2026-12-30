@@ -25,9 +25,10 @@ Another tree's board never shows, and a tree's notes stay readable after the wor
   An edit adds a version and keeps the older ones.
 - A delete sets a flag on the note's versions.
   Search skips it and an edit of it is refused; its versions stay.
+- Retiring a worker marks stale the notes whose latest version it wrote ([`team.md`](team.md)); search says so, and an edit by anyone else adds a fresh version.
 - A search returns the latest version of each note not deleted, newest first, as one appended tool result.
 
 ## Not here
 
 - No phone or card shows the board; only workers read it.
-- Waking a worker, recruiting peers and the worker contract that tells workers to use the board belong to later parts of the plan.
+- Waking a worker and the worker contract that tells workers to use the board belong to later parts of the plan.

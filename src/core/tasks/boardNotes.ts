@@ -10,6 +10,8 @@ export type BoardNote = {
   version: number;
   author: string;
   body: string;
+  /** Its latest version was posted or edited by a worker since retired, so its claim may no longer hold. */
+  stale: boolean;
   createdAt: number;
 };
 
@@ -20,6 +22,7 @@ type Row = {
   author: string;
   body: string;
   deleted: number;
+  stale: number;
   created_at: number;
 };
 
@@ -28,6 +31,7 @@ const toNote = (row: Row): BoardNote => ({
   version: row.version,
   author: row.author,
   body: row.body,
+  stale: row.stale === 1,
   createdAt: row.created_at,
 });
 
@@ -59,7 +63,7 @@ export class BoardNotes {
     const text = this.checked(body);
     const id = `bn-${randomUUID().slice(0, 8)}`;
     this.insert(id, 1, this.scopeOf(author), author, text);
-    return { id, version: 1, author, body: text, createdAt: this.now() };
+    return { id, version: 1, author, body: text, stale: false, createdAt: this.now() };
   }
 
   /** Adds a version by any worker in the note's tree and keeps the earlier ones. */
@@ -69,7 +73,7 @@ export class BoardNotes {
     const latest = this.latestOf(id, scope);
     const version = latest.version + 1;
     this.insert(id, version, scope, author, text);
-    return { id, version, author, body: text, createdAt: this.now() };
+    return { id, version, author, body: text, stale: false, createdAt: this.now() };
   }
 
   /** Hides the note from search; its versions stay. */
@@ -80,6 +84,20 @@ export class BoardNotes {
       // i18n-exempt: SQL, never shown to a person
       "UPDATE board_notes SET deleted = 1 WHERE id = ?",
     ).run(id);
+  }
+
+  /**
+   * Marks stale the notes whose latest version a retired worker wrote; a later edit by anyone
+   * else adds a fresh version. Returns how many it marked.
+   */
+  markStale(author: string): number {
+    return prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `UPDATE board_notes AS b SET stale = 1
+       WHERE b.author = ? AND b.deleted = 0 AND b.stale = 0
+         AND b.version = (SELECT MAX(version) FROM board_notes WHERE id = b.id)`,
+    ).run(author).changes;
   }
 
   /**
@@ -147,7 +165,8 @@ export class BoardNotes {
 
 export function boardNoteLine(note: BoardNote, authorKey: string | undefined): string {
   // i18n-exempt: served to the crew in English
-  return `${note.id} v${note.version} by ${authorKey ?? note.author}: ${note.body}`;
+  const stale = note.stale ? " (stale: its author is retired)" : "";
+  return `${note.id} v${note.version} by ${authorKey ?? note.author}${stale}: ${note.body}`;
 }
 
 /** The board as one tool result: each note's latest version, with how many more matched past the limit. */

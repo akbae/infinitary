@@ -142,6 +142,11 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     callback: "onBoardEdit",
   },
   board_delete: { params: { id: "bn-1a2b3c4d" }, callback: "onBoardDelete" },
+  team_recruit: {
+    params: { goal: "Cap the meter output", handoff: "Start from src/meter.ts", context: "fresh" },
+    callback: "onTeamRecruit",
+  },
+  team_retire: { params: { member: "INFI-97" }, callback: "onTeamRetire" },
   tasks: { params: { status: "live", limit: 5 }, callback: "onQueryTasks" },
   knowledge: { params: { action: "search", query: "wake queue" }, callback: "knowledge.read" },
   record_knowledge: {

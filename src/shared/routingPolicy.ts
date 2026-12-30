@@ -424,6 +424,26 @@ export const workShapeSchema = z.object({
       model: z.string().optional(),
     })
     .optional(),
+  /**
+   * A team's bound: the most recruits the team a worker leads will ever have,
+   * retired ones counted, proposed by that worker and raised only on the
+   * captain's words (`team_recruit`, primitives/team.md). Written by the host.
+   */
+  team: z.object({ bound: z.number().int().positive() }).optional(),
+  /**
+   * What makes a task a recruit: the team (its lead's task id), the worker that
+   * recruited it and the note it was handed. Written by the host when it files
+   * the recruit; the team's count reads it. `context` says whether its brief carries the
+   * recruiter's captain words and constraints (inherit) or only its goal (fresh).
+   */
+  team_member: z
+    .object({
+      team: z.string(),
+      recruiter: z.string(),
+      handoff: z.string(),
+      context: z.enum(["inherit", "fresh"]),
+    })
+    .optional(),
   /** Firstmate's stated reason for skipping a plan; the host does not judge it. */
   skipped_plan_because: z.string().optional(),
   /**
@@ -611,6 +631,8 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "home_copy",
   "away_copies",
   "program_part",
+  "team",
+  "team_member",
   "built_on",
   "review_model",
 ] as const satisfies readonly (keyof WorkShape)[];

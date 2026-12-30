@@ -107,6 +107,7 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
     costLimitStore,
     taskCostOf: (record) => ({
       ...costLimitStore.familySpend(record.id),
+      ...(record.shape?.team_member ? { own: costLimitStore.ownSpend(record.id) } : {}),
       ...effectiveCostLimit({
         task: costLimitStore.taskLimit(record.id)?.limit,
         project: record.repoId ? facts.projectLimit(record.repoId) : null,

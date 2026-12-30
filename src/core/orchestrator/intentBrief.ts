@@ -884,6 +884,26 @@ export function renderProgramPartSection(program: { key: string; title: string }
 }
 
 /**
+ * What a recruit reads first (primitives/team.md): who recruited it, the note it was handed and
+ * how it ships, which is as a program's part does, with its report going to the first mate.
+ */
+export function renderTeamMemberSection(
+  recruiter: { key: string; title: string },
+  handoff: string,
+  inherits: boolean,
+): string {
+  return [
+    `Team member: ${recruiter.key} "${recruiter.title}" recruited you as a peer. Its handoff note: ${handoff}`,
+    inherits
+      ? "Your brief carries the captain's words and constraints its task was filed with."
+      : "Your brief carries only your goal and that note.",
+    `Read the task board with ${appTool("board_search")} before you start and post what other members need to know with ${appTool("board_post")}.`,
+    "Commit what you change on your branch but push nothing, open no pull request and show no merge card: you deliver your branch and your report. When your work is done, report it, then retire yourself with " +
+      `${appTool("team_retire")}; your work is saved.`,
+  ].join(" ");
+}
+
+/**
  * Where a task's working copy began when it branches from another task
  * (INF-799 piece 1): that task's last commit, so its work is already on
  * this task's branch.

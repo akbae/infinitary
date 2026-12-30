@@ -253,6 +253,14 @@ describe("the head above the goal", () => {
     expect(amount?.attribs?.role).toBe("img");
   });
 
+  it("shows a team member's own spend before the family total it is part of", () => {
+    const cost = { usd: 42.5, own: 12.5, unpriced: 0, limit: { usd: 50 }, source: "task" as const };
+    expect(taskCostWords(cost).amount).toBe("$12.50 own · $42.50 of $50");
+    expect(textOf(find(renderToStaticMarkup(<RecordCost cost={cost} />), "data-record-cost"))).toBe(
+      "$12.50 own · $42.50 of $50",
+    );
+  });
+
   it("names a parent, what it waits on and holds up, and its parts as rows", () => {
     const html = renderToStaticMarkup(
       <RecordRelations

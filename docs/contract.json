@@ -86308,6 +86308,10 @@
                   "project",
                   "app"
                 ]
+              },
+              "own": {
+                "type": "number",
+                "minimum": 0
               }
             },
             "required": [
@@ -150571,6 +150575,130 @@
                 "required": [
                   "id"
                 ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "input"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    "inf:work:team-recruit": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "goal": {
+                    "type": "string"
+                  },
+                  "handoff": {
+                    "type": "string"
+                  },
+                  "context": {
+                    "type": "string",
+                    "enum": [
+                      "inherit",
+                      "fresh"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "shortTitle": {
+                    "type": "string"
+                  },
+                  "bound": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "goal",
+                  "handoff",
+                  "context"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "input"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    "inf:work:team-retire": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "member": {
+                    "type": "string"
+                  }
+                }
               }
             },
             "required": [

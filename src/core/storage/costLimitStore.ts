@@ -121,6 +121,15 @@ export class CostLimitStore {
     return { usd: row.usd, unpriced: row.unpriced };
   }
 
+  /** What one task spent itself, leaving out the tasks under it: a team member's own cost. */
+  ownSpend(taskId: string): number {
+    const row = prepared(
+      this.db,
+      "SELECT COALESCE(SUM(CASE WHEN cost > 0 THEN cost END), 0) AS usd FROM usage_events WHERE task_id = ?",
+    ).get(taskId) as { usd: number };
+    return row.usd;
+  }
+
   /**
    * Of the task families - a task with nothing above it, and everything
    * under it - that spent anything since `since`, how many spent `limitUsd`

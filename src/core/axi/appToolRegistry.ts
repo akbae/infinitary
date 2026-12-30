@@ -81,6 +81,8 @@ export const APP_TOOL_COMMANDS = [
       { verb: "board-search", tool: "board_search", does: "search the task board" },
       { verb: "board-edit", tool: "board_edit", does: "edit a task board note" },
       { verb: "board-delete", tool: "board_delete", does: "delete a task board note" },
+      { verb: "team-recruit", tool: "team_recruit", does: "recruit a peer worker" },
+      { verb: "team-retire", tool: "team_retire", does: "retire a team member" },
       {
         verb: "tasks",
         tool: "tasks",

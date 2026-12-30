@@ -338,6 +338,17 @@ export type StartProgramInput = {
   stop?: boolean;
 };
 
+/** A worker's recruit call (primitives/team.md). */
+export type TeamRecruitInput = {
+  goal: string;
+  handoff: string;
+  context: "inherit" | "fresh";
+  title?: string;
+  shortTitle?: string;
+  /** The team's most recruits ever: proposed with the first recruit, raised only on the captain's words. */
+  bound?: number;
+};
+
 type Awaitable<T> = T | Promise<T>;
 
 export type KnowledgeReadInput = {
@@ -530,6 +541,9 @@ export type CrewmateToolDelegate = {
   onBoardSearch?: (input: { query?: string }, signal?: AbortSignal) => Awaitable<string>;
   onBoardEdit?: (input: { id: string; body: string }, signal?: AbortSignal) => Awaitable<string>;
   onBoardDelete?: (input: { id: string }, signal?: AbortSignal) => Awaitable<string>;
+  /** Peer recruiting (primitives/team.md); each returns the tool text, refusals included. */
+  onTeamRecruit?: (input: TeamRecruitInput, signal?: AbortSignal) => Awaitable<string>;
+  onTeamRetire?: (input: { member?: string }, signal?: AbortSignal) => Awaitable<string>;
   /**
    * One card as it stands, to read before revising or answering it
    * (docs/card-threads.md, "Shared cards"): its words, revision, lifecycle,

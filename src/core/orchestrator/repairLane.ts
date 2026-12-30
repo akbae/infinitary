@@ -324,6 +324,7 @@ export function repairShape(shape: WorkShape, taskId: string): WorkShape {
   const {
     intelligence: _intelligence,
     program_part: _part,
+    team_member: _member,
     deliverable: _deliverable,
     ...kept
   } = shape;

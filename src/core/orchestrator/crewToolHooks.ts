@@ -70,6 +70,7 @@ import type { CrewmateSpec } from "./crewSession";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
 import { readerReport, readerReportRefusal } from "./readerData";
 import { servedNewestBody, servedNewestWords, servedResolutionForTask } from "./readerResolution";
+import { TeamRecruits } from "./teamRecruits";
 import { deliverableOf } from "./workShape";
 
 const SECRET_USE_CONFIRMATION = contractChange("secret-use-confirmation");
@@ -149,11 +150,13 @@ const MODEL_OUTPUT: ReadonlySet<FmEvent["type"]> = new Set([
  */
 export class CrewToolHooks {
   private readonly programs: CrewmatePrograms;
+  private readonly teams: TeamRecruits;
   /** The home's limit on each request a crewmate's own tool asks (INF-7527 part B). */
   readonly requests: RequestLimit;
 
   constructor(private readonly core: CrewCore) {
     this.programs = new CrewmatePrograms(core);
+    this.teams = new TeamRecruits(core);
     this.requests = new RequestLimit({
       now: () => core.now(),
       onLimit: (limited) => this.requestLimited(limited),
@@ -319,6 +322,12 @@ export class CrewToolHooks {
           this.core.cards.reviseRequiredAction({ actor: "crewmate", taskId: task.id }, input),
         ),
       ...(reader ? {} : this.boardHooks(task)),
+      ...(!reader && this.teams.servedTo(task.id)
+        ? {
+            onTeamRecruit: (input) => this.teams.recruit(task, input),
+            onTeamRetire: (input) => this.teams.retire(task, input),
+          }
+        : {}),
       ...(reader
         ? {}
         : {

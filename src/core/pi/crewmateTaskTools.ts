@@ -742,6 +742,62 @@ export const BOARD_DELETE_TOOL = crewmateTool({
 });
 
 /**
+ * Peer recruiting (primitives/team.md): a worker recruits other workers into its team and retires
+ * them. The bound is the team's consent, proposed before the first recruit as `start_program`'s is.
+ */
+export const TEAM_RECRUIT_TOOL = crewmateTool({
+  name: "team_recruit",
+  label: "Recruit peer",
+  description:
+    "Recruit a peer worker: a new task of your own project that works beside you, delivers no pull request and reads the task board. Give its goal, a handoff note saying what you know and what you want back, and context: inherit passes it the captain's words and constraints your task was filed with, fresh passes only the goal and the note. Before your first recruit, propose bound, the most recruits your team will ever have, retired ones counted; ask the captain on a card first when it is large. A call past the bound is held and files nothing; raise it with a larger bound in a turn that holds the captain's words. Only as many recruits as your computer has processors stay open at once; retire one to make room.",
+  parameters: Type.Object({
+    goal: Type.String(),
+    handoff: Type.String(),
+    context: stringEnum(["inherit", "fresh"]),
+    title: Type.Optional(Type.String()),
+    short_title: Type.Optional(Type.String({ description: SHORT_TITLE_DESCRIPTION })),
+    bound: Type.Optional(Type.Integer()),
+  }),
+  bind: ({ onTeamRecruit }) =>
+    onTeamRecruit &&
+    (async (params, signal) => ({
+      text: await callWithSignal(
+        onTeamRecruit,
+        [
+          {
+            goal: params.goal,
+            handoff: params.handoff,
+            context: params.context,
+            ...(params.title !== undefined ? { title: params.title } : {}),
+            ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
+            ...(params.bound !== undefined ? { bound: params.bound } : {}),
+          },
+        ],
+        signal,
+      ),
+    })),
+});
+
+export const TEAM_RETIRE_TOOL = crewmateTool({
+  name: "team_retire",
+  label: "Retire peer",
+  description:
+    "Retire a recruit of your team: yourself, or a worker you recruited. Its work is saved, its task closes and its open board notes are marked stale. Retired recruits still count against the team's bound. Give no member to retire yourself.",
+  parameters: Type.Object({
+    member: Type.Optional(Type.String({ description: "The recruit's task key" })),
+  }),
+  bind: ({ onTeamRetire }) =>
+    onTeamRetire &&
+    (async (params, signal) => ({
+      text: await callWithSignal(
+        onTeamRetire,
+        [params.member === undefined ? {} : { member: params.member }],
+        signal,
+      ),
+    })),
+});
+
+/**
  * Every tool a crewmate can hold, in the order both runtimes serve them:
  * the card pair, the record pair, the report, the thread answer, the
  * read-only backlog, the knowledge pair (only a crewmate whose task has a
@@ -770,6 +826,8 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     BOARD_SEARCH_TOOL,
     BOARD_EDIT_TOOL,
     BOARD_DELETE_TOOL,
+    TEAM_RECRUIT_TOOL,
+    TEAM_RETIRE_TOOL,
     TASKS_QUERY_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,

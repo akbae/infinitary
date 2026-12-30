@@ -237,6 +237,32 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: z.object({ id: z.string() }) }),
     response: toolTextSchema,
   },
+  /** Peer recruiting (primitives/team.md): the home files and closes recruits, whichever computer the worker runs on. */
+  "inf:work:team-recruit": {
+    tool: "team_recruit",
+    slot: "onTeamRecruit",
+    carries: ["input"],
+    effect: "change",
+    request: asked({
+      input: z.object({
+        goal: z.string(),
+        handoff: z.string(),
+        context: z.enum(["inherit", "fresh"]),
+        title: z.string().optional(),
+        shortTitle: z.string().optional(),
+        bound: z.number().optional(),
+      }),
+    }),
+    response: toolTextSchema,
+  },
+  "inf:work:team-retire": {
+    tool: "team_retire",
+    slot: "onTeamRetire",
+    carries: ["input"],
+    effect: "change",
+    request: asked({ input: z.object({ member: z.string().optional() }) }),
+    response: toolTextSchema,
+  },
   /** Read one card before revising or answering it (major 15); an older home lacks it. */
   "inf:work:read-card": {
     tool: "tasks",

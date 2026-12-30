@@ -962,6 +962,8 @@ describe("ipc contract", () => {
       "inf:work:tailscale",
       "inf:work:task-command-facts",
       "inf:work:tasks",
+      "inf:work:team-recruit",
+      "inf:work:team-retire",
       "inf:work:typeface",
       "inf:work:use-integration",
       "inf:work:web-read",

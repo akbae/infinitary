@@ -78,6 +78,18 @@ export const CHANGE_RECOVERY: Partial<
     "the note may already be deleted",
     "Search the board with {{tool:board_search}} before deleting it again.",
   ],
+  // i18n-exempt: words served to the crew, which stay English
+  "inf:work:team-recruit": [
+    "recruiting this peer",
+    "the recruit may already be filed",
+    "Search the task record with {{tool:tasks}} for your team's recruits before recruiting again.",
+  ],
+  // i18n-exempt: words served to the crew, which stay English
+  "inf:work:team-retire": [
+    "retiring this member",
+    "the member may already be retired",
+    "Read the member's task with {{tool:tasks}} before retiring it again.",
+  ],
   "inf:work:speed-note": [
     "recording the model selection",
     "the selection may already be recorded",

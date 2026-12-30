@@ -46,6 +46,20 @@ describe("CostLimitStore", () => {
     db.close();
   });
 
+  it("sums one task's own spend without the tasks under it, for a team member's row", () => {
+    const { db, store, spend, task } = ledger();
+    task("lead");
+    task("member", "lead");
+    task("recruit", "member");
+    spend("lead", 5);
+    spend("member", 12.5);
+    spend("member", undefined);
+    spend("recruit", 30);
+    expect(store.ownSpend("member")).toBe(12.5);
+    expect(store.familySpend("member").usd).toBe(42.5);
+    db.close();
+  });
+
   it("counts a free custom model's turns as priced at nothing, and an unknown zero as unpriced", () => {
     // INF-6581's plan: a model stated as free reads as priced at $0, so a limit counts it complete.
     const { db, store, task } = ledger();

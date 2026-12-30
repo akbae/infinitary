@@ -72,6 +72,8 @@ export function crewmateToolDelegate(): Required<
     onBoardSearch: answer("onBoardSearch", "searched"),
     onBoardEdit: answer("onBoardEdit", "edited"),
     onBoardDelete: answer("onBoardDelete", "deleted"),
+    onTeamRecruit: answer("onTeamRecruit", "recruited"),
+    onTeamRetire: answer("onTeamRetire", "retired"),
     onReadCard: answer("onReadCard", "read"),
     onQueryTasks: (input) => {
       calls.push({ callback: "onQueryTasks", input });
