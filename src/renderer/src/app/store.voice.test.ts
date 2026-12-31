@@ -1,6 +1,7 @@
+import * as m from "@shared/i18n/messages.generated";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { offerDictationField } from "../voice/dictationFields";
-import { voiceController } from "../voice/voiceController";
+import { type Listening, voiceController } from "../voice/voiceController";
 import { TRANSCRIBE_FAILED } from "./composer";
 import { useShellStore } from "./store";
 import { resetShell, settle } from "./storeTestKit";
@@ -122,12 +123,12 @@ describe('a recording that ends (docs/composer.md, "Voice")', () => {
     expect(state().recording).toBe(true);
   };
 
-  it("puts a released recording's words at the caret and gives the box focus", async () => {
+  it("puts a stopped recording's words at the caret and gives the box focus", async () => {
     useShellStore.setState({ inputText: "Fix the  please", inputCaret: 8, focusRequest: 4 });
     await record();
 
-    state().acceptRecording(true);
-    expect(finish).toHaveBeenCalledWith(true);
+    state().acceptRecording();
+    expect(finish).toHaveBeenCalledWith(false);
     expect(state()).toMatchObject({ recording: false, transcribing: true });
     transcribed.resolve("reply row");
     await settle();
@@ -140,6 +141,36 @@ describe('a recording that ends (docs/composer.md, "Voice")', () => {
       focusCaret: { request: 5, at: 17 },
     });
     expect(send).not.toHaveBeenCalled();
+  });
+
+  // The captain's ask: "I want to hold to record and release to submit".
+  it.each([
+    { heard: "the failing check", sent: ["Look at the failing check"], left: "" },
+    { heard: null, sent: [], left: "Look at" },
+  ])("a hold's release that heard $heard sends $sent", async ({ heard, sent, left }) => {
+    useShellStore.setState({ inputText: "Look at", inputCaret: 7 });
+    await record();
+
+    state().acceptRecording(true);
+    transcribed.resolve(heard);
+    await settle();
+
+    expect(send.mock.calls.map(([turn]) => turn)).toEqual(sent);
+    expect(state()).toMatchObject({ transcribing: false, inputText: left });
+  });
+
+  // The captain's "holding right option to talk does not seem to be working": a closed
+  // Mac's own microphone sent only zeros, and the recording went without a word.
+  it("says the microphone sent no sound", async () => {
+    let listening: Listening | undefined;
+    vi.mocked(voiceController.start).mockImplementation(async (opened) => {
+      listening = opened;
+    });
+    await record();
+
+    listening?.onNoSignal();
+
+    expect(state().voiceNotice).toEqual({ kind: "error", message: m.shellVoiceNoSignal() });
   });
 
   it("says a recording it could not transcribe could not be, and keeps what was typed", async () => {

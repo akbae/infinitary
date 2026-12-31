@@ -13,7 +13,7 @@ source:
   "#add-pictures-and-files":
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "173b5b8005162c70"
   "#call-your-first-mate":
     "46c8283e108c757a"
   "#answer-it-on-a-card":
@@ -98,7 +98,9 @@ Son nombre de lignes et sa taille s’affichent en haut, avec **Retirer du messa
 Appuyez sur la touche de dictée, ou maintenez-la, pour parler.
 L’indication dans la zone de message la nomme : « tapez, ou appuyez/maintenez ⌥ droite pour parler ».
 Sous Linux et Windows, la touche est Ctrl droite.
-Ce que vous dites est transformé en texte sur votre ordinateur, et vous pouvez le modifier avant de l’envoyer.
+Ce que vous dites est transformé en texte sur votre ordinateur.
+Appuyez sur la touche pour commencer et appuyez de nouveau pour arrêter : vos mots attendent dans la zone de message, et vous pouvez les modifier avant de les envoyer.
+Si vous maintenez plutôt la touche, votre message est envoyé quand vous la relâchez.
 Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant qu'Infinitary continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
 Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [Réglages → Général](/fr/settings/#general).
 

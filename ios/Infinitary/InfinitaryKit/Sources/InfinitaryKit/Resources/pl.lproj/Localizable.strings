@@ -7501,6 +7501,7 @@
 "shellVoiceMicOffWindows" = "Dostęp do mikrofonu jest wyłączony dla Infinitary. Włącz go w Ustawieniach systemu Windows, w sekcji Prywatność i zabezpieczenia, Mikrofon.";
 "shellVoiceMicUnavailable" = "Mikrofon jest niedostępny. Nadal możesz pisać.";
 "shellVoiceModelSize" = "1,6 GB";
+"shellVoiceNoSignal" = "Mikrofon nie przesłał żadnego dźwięku. Sprawdź wejście w ustawieniach dźwięku swojego komputera.";
 "shellVoiceNotNow" = "Nie teraz";
 "shellVoiceOpenSettings" = "Otwórz Ustawienia systemowe";
 "shellVoiceOpenWindowsSettings" = "Otwórz Ustawienia systemu Windows";

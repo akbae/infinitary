@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "hold-to-talk-sends-on-release",
+      "kind": "improvement",
+      "area": "message-box",
+      "title": "Hold the dictation key and your message is sent when you let go",
+      "body": "Hold the dictation key, say your message and let go: Infinitary now sends it, after anything you had typed. Before, the words waited in the message box for Enter. To read or edit your words first, press the key once to start and once more to stop. A hold into a card's reply or another field still leaves the words there. A hold cut short by a system prompt or a switch to another app is dropped, so nothing is sent later by surprise.",
+      "noPicture": "No view changes: the message is sent at the moment the key comes up.",
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "silent-microphone-says-so",
+      "kind": "fix",
+      "area": "message-box",
+      "title": "A microphone that sends no sound now says so",
+      "body": "When a recording holds no sound at all, as from a muted microphone or a laptop's own microphone while its lid is closed, a line under the message box now says \"The microphone sent no sound. Check the input in your computer's sound settings.\" Before, the recording went away without a word.",
+      "noPicture": "The line under the message box looks as its other lines do; only its words are new, and the note quotes them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -7769,6 +7769,7 @@ public enum PhoneMessages {
     public static func `shellVoiceMicOffWindows`() -> String { PhoneWords.format("shellVoiceMicOffWindows", []) }
     public static func `shellVoiceMicUnavailable`() -> String { PhoneWords.format("shellVoiceMicUnavailable", []) }
     public static func `shellVoiceModelSize`() -> String { PhoneWords.format("shellVoiceModelSize", []) }
+    public static func `shellVoiceNoSignal`() -> String { PhoneWords.format("shellVoiceNoSignal", []) }
     public static func `shellVoiceNotNow`() -> String { PhoneWords.format("shellVoiceNotNow", []) }
     public static func `shellVoiceOpenSettings`() -> String { PhoneWords.format("shellVoiceOpenSettings", []) }
     public static func `shellVoiceOpenWindowsSettings`() -> String { PhoneWords.format("shellVoiceOpenWindowsSettings", []) }
@@ -16045,6 +16046,7 @@ extension PhoneWords {
         "shellVoiceMicOffWindows": [],
         "shellVoiceMicUnavailable": [],
         "shellVoiceModelSize": [],
+        "shellVoiceNoSignal": [],
         "shellVoiceNotNow": [],
         "shellVoiceOpenSettings": [],
         "shellVoiceOpenWindowsSettings": [],

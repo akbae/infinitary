@@ -59,6 +59,7 @@ export type VoiceSlice = {
    */
   recheckMicAccess: () => void;
   startRecording: () => void;
+  /** `held`: a hold's release, which sends what it said into the main message. */
   acceptRecording: (held?: boolean) => void;
   abandonRecording: () => void;
   /**
@@ -70,6 +71,8 @@ export type VoiceSlice = {
 };
 
 export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
+  // A field that leaves the page clears `voiceField`, and its words must still not be sent.
+  let beganInMain = true;
   return {
     recording: false,
     dictation: null,
@@ -144,6 +147,7 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
         }
         return;
       }
+      beganInMain = voiceField === null;
       set((s) => ({
         voiceField,
         // A newer recording replaces one still transcribing: its words are
@@ -178,6 +182,10 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
               if (current())
                 set({ voiceNotice: { kind: "error", message: m.shellTranscribeFailed() } });
             },
+            onNoSignal: () => {
+              if (current())
+                set({ voiceNotice: { kind: "error", message: m.shellVoiceNoSignal() } });
+            },
             // The guard finishes the capture like a release, and says so.
             onLimit: () => {
               if (!current() || !get().recording) return;
@@ -205,8 +213,11 @@ export function voiceSlice(set: ShellSet, get: ShellGet): VoiceSlice {
     },
     acceptRecording: (held = false) => {
       if (!get().recording) return;
+      const sends = held && beganInMain;
       transcribeRecording(set, get, held, (text) => {
-        if (text) insertWords(set, get, text);
+        if (!text) return;
+        insertWords(set, get, text);
+        if (sends) get().submit();
       });
     },
     abandonRecording: () => {

@@ -186,6 +186,7 @@
   "shellVoiceMicOffWindows": "Der Mikrofonzugriff ist für Infinitary aus. Schalte ihn in den Windows-Einstellungen unter Datenschutz und Sicherheit, Mikrofon ein.",
   "shellVoiceMicUnavailable": "Das Mikrofon ist nicht verfügbar. Du kannst trotzdem tippen.",
   "shellVoiceModelSize": "1,6 GB",
+  "shellVoiceNoSignal": "Das Mikrofon hat keinen Ton gesendet. Prüfe den Eingang in den Toneinstellungen deines Computers.",
   "shellVoiceNotNow": "Nicht jetzt",
   "shellVoiceOpenSettings": "Systemeinstellungen öffnen",
   "shellVoiceOpenWindowsSettings": "Windows-Einstellungen öffnen"

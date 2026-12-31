@@ -8556,6 +8556,7 @@
     <string name="shellVoiceMicOffWindows">Der Mikrofonzugriff ist für Infinitary aus. Schalte ihn in den Windows-Einstellungen unter Datenschutz und Sicherheit, Mikrofon ein.</string>
     <string name="shellVoiceMicUnavailable">Das Mikrofon ist nicht verfügbar. Du kannst trotzdem tippen.</string>
     <string name="shellVoiceModelSize">1,6 GB</string>
+    <string name="shellVoiceNoSignal">Das Mikrofon hat keinen Ton gesendet. Prüfe den Eingang in den Toneinstellungen deines Computers.</string>
     <string name="shellVoiceNotNow">Nicht jetzt</string>
     <string name="shellVoiceOpenSettings">Systemeinstellungen öffnen</string>
     <string name="shellVoiceOpenWindowsSettings">Windows-Einstellungen öffnen</string>

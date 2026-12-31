@@ -8556,6 +8556,7 @@
     <string name="shellVoiceMicOffWindows">Microphone access is off for Infinitary. Turn it on in Windows Settings, under Privacy &amp; security, Microphone.</string>
     <string name="shellVoiceMicUnavailable">The microphone is unavailable. You can still type.</string>
     <string name="shellVoiceModelSize">1.6 GB</string>
+    <string name="shellVoiceNoSignal">The microphone sent no sound. Check the input in your computer\'s sound settings.</string>
     <string name="shellVoiceNotNow">Not now</string>
     <string name="shellVoiceOpenSettings">Open System Settings</string>
     <string name="shellVoiceOpenWindowsSettings">Open Windows Settings</string>

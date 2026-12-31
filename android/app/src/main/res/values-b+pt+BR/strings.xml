@@ -8819,6 +8819,7 @@
     <string name="shellVoiceMicOffWindows">O acesso ao microfone está desativado para o Infinitary. Ative-o nas Configurações do Windows, em Privacidade e segurança, Microfone.</string>
     <string name="shellVoiceMicUnavailable">O microfone está indisponível. Você ainda pode digitar.</string>
     <string name="shellVoiceModelSize">1,6 GB</string>
+    <string name="shellVoiceNoSignal">O microfone não enviou nenhum som. Verifique a entrada nos ajustes de som do seu computador.</string>
     <string name="shellVoiceNotNow">Agora não</string>
     <string name="shellVoiceOpenSettings">Abrir Ajustes do Sistema</string>
     <string name="shellVoiceOpenWindowsSettings">Abrir Configurações do Windows</string>

@@ -8293,6 +8293,7 @@
     <string name="shellVoiceMicOffWindows">Quyền dùng micro cho Infinitary đang tắt. Hãy bật trong Cài đặt Windows, mục Quyền riêng tư &amp; bảo mật, Micro.</string>
     <string name="shellVoiceMicUnavailable">Micro không khả dụng. Bạn vẫn có thể gõ.</string>
     <string name="shellVoiceModelSize">1,6 GB</string>
+    <string name="shellVoiceNoSignal">Micro không gửi âm thanh nào. Hãy kiểm tra đầu vào trong cài đặt âm thanh của máy tính.</string>
     <string name="shellVoiceNotNow">Để sau</string>
     <string name="shellVoiceOpenSettings">Mở Cài đặt hệ thống</string>
     <string name="shellVoiceOpenWindowsSettings">Mở Cài đặt Windows</string>

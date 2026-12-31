@@ -13,7 +13,7 @@ source:
   "#add-pictures-and-files":
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
-    "3adc744187b46873"
+    "173b5b8005162c70"
   "#call-your-first-mate":
     "46c8283e108c757a"
   "#answer-it-on-a-card":
@@ -98,7 +98,9 @@ As linhas e o tamanho aparecem no topo, com **Remover da mensagem**, e Esc fecha
 Pressione ou segure a tecla de ditado para falar.
 A dica na caixa de mensagem diz qual é: “digite, ou pressione/segure o ⌥ direito para falar”.
 No Linux e no Windows, a tecla é o Ctrl direito.
-O que você diz vira texto no seu próprio computador, e você pode editá-lo antes de enviar.
+O que você diz vira texto no seu próprio computador.
+Pressione a tecla para começar e pressione de novo para parar: suas palavras esperam na caixa de mensagem, e você pode editá-las antes de enviar.
+Se, em vez disso, você segurar a tecla, sua mensagem é enviada quando você soltar.
 Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o Infinitary continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
 Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral](/pt-br/settings/#general).
 

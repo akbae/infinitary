@@ -9608,6 +9608,7 @@
     <string name="shellVoiceMicOffWindows">الوصول إلى الميكروفون متوقف لـ Infinitary. شغّله في إعدادات Windows، ضمن الخصوصية والأمان، الميكروفون.</string>
     <string name="shellVoiceMicUnavailable">الميكروفون غير متاح. لا يزال بإمكانك الكتابة.</string>
     <string name="shellVoiceModelSize">1.6 غ.ب</string>
+    <string name="shellVoiceNoSignal">لم يرسل الميكروفون أي صوت. تحقّق من جهاز الإدخال في إعدادات الصوت على حاسوبك.</string>
     <string name="shellVoiceNotNow">ليس الآن</string>
     <string name="shellVoiceOpenSettings">فتح إعدادات النظام</string>
     <string name="shellVoiceOpenWindowsSettings">فتح إعدادات Windows</string>

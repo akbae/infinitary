@@ -188,6 +188,7 @@
   "shellVoiceMicOffWindows": "L’accès au micro est désactivé pour Infinitary. Activez-le dans les Paramètres Windows, sous Confidentialité et sécurité, Microphone.",
   "shellVoiceMicUnavailable": "Le micro est indisponible. Vous pouvez toujours taper.",
   "shellVoiceModelSize": "1,6 Go",
+  "shellVoiceNoSignal": "Le micro n’a envoyé aucun son. Vérifiez l’entrée dans les réglages de son de votre ordinateur.",
   "shellVoiceNotNow": "Pas maintenant",
   "shellVoiceOpenSettings": "Ouvrir Réglages Système",
   "shellVoiceOpenWindowsSettings": "Ouvrir les Paramètres Windows"

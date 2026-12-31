@@ -8293,6 +8293,7 @@
     <string name="shellVoiceMicOffWindows">Infinitary 的麦克风权限已关闭。请在 Windows“设置”的“隐私和安全性”›“麦克风”中开启。</string>
     <string name="shellVoiceMicUnavailable">麦克风不可用。你仍然可以打字。</string>
     <string name="shellVoiceModelSize">1.6 GB</string>
+    <string name="shellVoiceNoSignal">麦克风没有传来任何声音。请在电脑的声音设置中检查输入设备。</string>
     <string name="shellVoiceNotNow">暂不</string>
     <string name="shellVoiceOpenSettings">打开系统设置</string>
     <string name="shellVoiceOpenWindowsSettings">打开 Windows 设置</string>

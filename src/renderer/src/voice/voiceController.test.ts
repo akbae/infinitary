@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({
   samples: new Float32Array(1600).fill(0.2), // 0.1 s, below the hold threshold
@@ -42,7 +42,12 @@ vi.mock("./liveVoiceLevel", () => ({
 
 import { voiceController } from "./voiceController";
 
-const listening = () => ({ onPiece: vi.fn(), onPieceFailed: vi.fn(), onLimit: vi.fn() });
+const listening = () => ({
+  onPiece: vi.fn(),
+  onPieceFailed: vi.fn(),
+  onLimit: vi.fn(),
+  onNoSignal: vi.fn(),
+});
 
 describe("voice capture duration", () => {
   beforeEach(() => {
@@ -94,6 +99,29 @@ describe("voice capture duration", () => {
     expect(await voiceController.finish(true)).toBeNull();
     expect(fixture.transcribe).not.toHaveBeenCalled();
   });
+
+  // The captain's "holding right option to talk does not seem to be working": a closed
+  // Mac's own microphone sends only zeros, which a quiet room never does.
+  it.each([
+    { from: "a microphone that sends only zeros", level: 0, said: 1 },
+    { from: "a quiet room", level: 0.001, said: 0 },
+  ])(
+    "drops a silent second from $from and says no signal $said time(s)",
+    async ({ level, said }) => {
+      fixture.preparing = Promise.resolve({
+        samples: new Float32Array(16000).fill(level),
+        silent: true,
+      });
+      onTestFinished(() => {
+        fixture.preparing = null;
+      });
+      const heard = listening();
+      await voiceController.start(heard);
+      expect(await voiceController.finish(true)).toBeNull();
+      expect(heard.onNoSignal).toHaveBeenCalledTimes(said);
+      expect(fixture.transcribe).not.toHaveBeenCalled();
+    },
+  );
 });
 
 // INF-12338's answer: a recording past two minutes hands its pieces out as it goes.
