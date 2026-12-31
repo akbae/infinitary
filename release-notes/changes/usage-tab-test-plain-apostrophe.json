@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "usage-tab-test-plain-apostrophe",
+      "reason": "Test-only: the Usage reporting-line tests read a plain apostrophe in rendered markup as the apostrophe the message holds."
+    }
+  ]
+}
