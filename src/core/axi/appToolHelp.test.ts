@@ -344,7 +344,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
    * flags first, and no field is left out (INF-11338).
    */
   it("gives back every field, requirement, allowed value and limit of all 29 tools, concise and full", async () => {
-    expect(VERBS).toHaveLength(28);
+    expect(VERBS).toHaveLength(29);
     let jsonFlags = 0;
     for (const { command, verb, spec } of VERBS) {
       for (const argv of [
