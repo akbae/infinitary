@@ -1267,6 +1267,18 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get alwaysProject() {
     return m.secretsApprovalAlwaysProject();
   },
+  /**
+   * The second card an enrolled device's Only this time raises, whose Always
+   * allow it signs as its own request (docs/secrets.md, "Remote decisions").
+   * `run` is the program's name or the service's label.
+   */
+  alwaysTitle: (secrets: string, run: string) => m.secretsAlwaysTitle({ secrets, run }),
+  /** What the device's confirmation sentence names as the recipient: it starts with Always allow. */
+  alwaysRecipient: (run: string) => m.secretsAlwaysRecipient({ run }),
+  /** The muted line of that card in place of the confirmation line: where the saved decision is removed. */
+  get alwaysRemove() {
+    return m.secretsAlwaysRemove();
+  },
   /** The muted line under the button lines: what still holds whichever yes it is. */
   keep: (many: boolean) => (many ? m.secretsApprovalKeepMany() : m.secretsApprovalKeepOne()),
   get never() {

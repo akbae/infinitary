@@ -126189,6 +126189,144 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Allow for this task`;
   }
+  function secretsAlwaysActivity(input2) {
+    const device = input2.device;
+    const run = input2.run;
+    const secret = input2.secret;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ ${device} «السماح دائمًا» لـ ${secret}: ${run}`;
+      case "de":
+        return `${device} hat „Immer erlauben“ für ${secret} gespeichert: ${run}`;
+      case "es":
+        return `${device} guardó Permitir siempre para ${secret}: ${run}`;
+      case "fr":
+        return `${device} a enregistré Toujours autoriser pour ${secret} : ${run}`;
+      case "ja":
+        return `${device} が ${secret} の「常に許可」を保存しました: ${run}`;
+      case "ko":
+        return `${device}이(가) ${secret}의 항상 허용을 저장했습니다: ${run}`;
+      case "pl":
+        return `${device} zapisało Zawsze zezwalaj dla ${secret}: ${run}`;
+      case "pt-BR":
+        return `${device} salvou Sempre permitir para ${secret}: ${run}`;
+      case "ru":
+        return `${device} сохранило «Разрешать всегда» для ${secret}: ${run}`;
+      case "vi":
+        return `${device} đã lưu Luôn cho phép cho ${secret}: ${run}`;
+      case "zh-Hans":
+        return `${device} 已为 ${secret} 保存“始终允许”：${run}`;
+      case "zh-Hant":
+        return `${device} 已為 ${secret} 儲存「一律允許」：${run}`;
+      case "en-XA":
+        return `[${device} šáṽéð Åļŵáýš áļļöŵ ƒöŕ ${secret}: ${run} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${device}‮ saved Always allow for ‬${secret}‮: ‬${run}`;
+    }
+    return `${device} saved Always allow for ${secret}: ${run}`;
+  }
+  function secretsAlwaysRecipient(input2) {
+    const run = input2.run;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح دائمًا: ${run}`;
+      case "de":
+        return `Immer erlauben: ${run}`;
+      case "es":
+        return `Permitir siempre: ${run}`;
+      case "fr":
+        return `Toujours autoriser : ${run}`;
+      case "ja":
+        return `常に許可: ${run}`;
+      case "ko":
+        return `항상 허용: ${run}`;
+      case "pl":
+        return `Zawsze zezwalaj: ${run}`;
+      case "pt-BR":
+        return `Sempre permitir: ${run}`;
+      case "ru":
+        return `Разрешать всегда: ${run}`;
+      case "vi":
+        return `Luôn cho phép: ${run}`;
+      case "zh-Hans":
+        return `始终允许：${run}`;
+      case "zh-Hant":
+        return `一律允許：${run}`;
+      case "en-XA":
+        return `[Åļŵáýš áļļöŵ: ${run} ~~~~~]`;
+      case "ar-XB":
+        return `‮Always allow: ‬${run}`;
+    }
+    return `Always allow: ${run}`;
+  }
+  function secretsAlwaysRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك إزالته في الإعدادات ضمن الأسرار والقرارات المحفوظة.`;
+      case "de":
+        return `Du entfernst sie in den Einstellungen unter Geheimnisse und Gespeicherte Entscheidungen.`;
+      case "es":
+        return `La quitas en Configuración, en Secretos y Decisiones guardadas.`;
+      case "fr":
+        return `Vous la retirez dans les Réglages, sous Secrets et Décisions enregistrées.`;
+      case "ja":
+        return `設定の「シークレット」にある保存済みの判断から削除できます。`;
+      case "ko":
+        return `설정의 비밀, 저장된 결정에서 제거할 수 있습니다.`;
+      case "pl":
+        return `Usuniesz to w Ustawieniach, w sekcji Sekrety i Zapisane decyzje.`;
+      case "pt-BR":
+        return `Você remove nos Ajustes, em Segredos e Decisões salvas.`;
+      case "ru":
+        return `Удалить разрешение можно в Настройках, в разделе «Секреты» и «Сохранённые решения».`;
+      case "vi":
+        return `Bạn gỡ bỏ trong Cài đặt, ở mục Bí mật và Quyết định đã lưu.`;
+      case "zh-Hans":
+        return `可在设置的“机密”和“已保存的决定”中移除。`;
+      case "zh-Hant":
+        return `可在設定的「機密」和「已儲存的決定」中移除。`;
+      case "en-XA":
+        return `[Ŕéɱöṽé îţ îñ Šéţţîñĝš, ûñðéŕ Šéçŕéţš áñð Šáṽéð ðéçîšîöñš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove it in Settings, under Secrets and Saved decisions.‬`;
+    }
+    return `Remove it in Settings, under Secrets and Saved decisions.`;
+  }
+  function secretsAlwaysTitle(input2) {
+    const run = input2.run;
+    const secrets = input2.secrets;
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تسمح دائمًا بـ ${secrets} لـ ${run}؟`;
+      case "de":
+        return `${secrets} für ${run} immer erlauben?`;
+      case "es":
+        return `¿Permitir siempre ${secrets} para ${run}?`;
+      case "fr":
+        return `Toujours autoriser ${secrets} pour ${run} ?`;
+      case "ja":
+        return `${secrets} を ${run} に常に許可しますか？`;
+      case "ko":
+        return `${secrets}을(를) ${run}에 항상 허용할까요?`;
+      case "pl":
+        return `Zawsze zezwalać na ${secrets} dla ${run}?`;
+      case "pt-BR":
+        return `Sempre permitir ${secrets} para ${run}?`;
+      case "ru":
+        return `Всегда разрешать ${secrets} для ${run}?`;
+      case "vi":
+        return `Luôn cho phép ${secrets} cho ${run}?`;
+      case "zh-Hans":
+        return `始终允许 ${secrets} 用于 ${run}？`;
+      case "zh-Hant":
+        return `一律允許 ${secrets} 用於 ${run}？`;
+      case "en-XA":
+        return `[Åļŵáýš áļļöŵ ${secrets} ƒöŕ ${run}? ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Always allow ‬${secrets}‮ for ‬${run}‮?‬`;
+    }
+    return `Always allow ${secrets} for ${run}?`;
+  }
   function secretsApprovalAllowed() {
     switch (currentLanguage()) {
       case "ar":
@@ -257666,6 +257804,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAllowOnce,
     secretsAllowShort,
     secretsAllowTask,
+    secretsAlwaysActivity,
+    secretsAlwaysRecipient,
+    secretsAlwaysRemove,
+    secretsAlwaysTitle,
     secretsApprovalAllowed,
     secretsApprovalAlways,
     secretsApprovalAlwaysOn,
@@ -264558,6 +264700,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAllowOnce": [],
     "secretsAllowShort": ["minutes"],
     "secretsAllowTask": [],
+    "secretsAlwaysActivity": ["device", "run", "secret"],
+    "secretsAlwaysRecipient": ["run"],
+    "secretsAlwaysRemove": [],
+    "secretsAlwaysTitle": ["run", "secrets"],
     "secretsApprovalAllowed": [],
     "secretsApprovalAlways": [],
     "secretsApprovalAlwaysOn": ["computer"],

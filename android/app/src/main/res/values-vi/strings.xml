@@ -5042,6 +5042,10 @@
         <item quantity="other">Cho phép trong %1$s phút</item>
     </plurals>
     <string name="secretsAllowTask">Cho phép trong tác vụ này</string>
+    <string name="secretsAlwaysActivity">%1$s đã lưu Luôn cho phép cho %3$s: %2$s</string>
+    <string name="secretsAlwaysRecipient">Luôn cho phép: %1$s</string>
+    <string name="secretsAlwaysRemove">Bạn gỡ bỏ trong Cài đặt, ở mục Bí mật và Quyết định đã lưu.</string>
+    <string name="secretsAlwaysTitle">Luôn cho phép %2$s cho %1$s?</string>
     <string name="secretsApprovalAllowed">Đã cho phép. Lần chạy chính xác này hiện là một quyết định đã lưu.</string>
     <string name="secretsApprovalAlways">Lần chạy chính xác này, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
     <string name="secretsApprovalAlwaysOn">Lần chạy chính xác này trên %1$s, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>

@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "各タスクで許可";
 "secretsAllowOnce" = "今回のみ";
 "secretsAllowTask" = "このタスクで許可";
+"secretsAlwaysActivity" = "%1$@ が %3$@ の「常に許可」を保存しました: %2$@";
+"secretsAlwaysRecipient" = "常に許可: %1$@";
+"secretsAlwaysRemove" = "設定の「シークレット」にある保存済みの判断から削除できます。";
+"secretsAlwaysTitle" = "%2$@ を %1$@ に常に許可しますか？";
 "secretsApprovalAllowed" = "許可しました。この実行は保存された判断になりました。";
 "secretsApprovalAlways" = "この実行そのもの。どのタスクからでも、設定で削除するまで";
 "secretsApprovalAlwaysOn" = "%1$@ でのこの実行そのもの。どのタスクからでも、設定で削除するまで";

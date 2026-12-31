@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "3dce8486fa6fc6a7"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -178,7 +178,9 @@ Puedes permitir un uso desde tu iPhone o iPad mientras estás lejos de tu comput
 
 A partir de entonces, la tarjeta de una petición en el teléfono ofrece **Solo esta vez** y **Ahora no**, y **Permitir para esta tarea** cuando la tarjeta lo ofrece.
 Cada permiso pide Face ID, Touch ID o el código del teléfono.
-Una decisión que siempre permite una ejecución, o que la permite durante 10 minutos, solo se toma en tu computadora.
+Después de permitir una ejecución de un programa o el relleno de una contraseña con **Solo esta vez**, el teléfono puede mostrar una segunda tarjeta, **Permitir siempre**, que guarda esa ejecución exacta cuando también la confirmas.
+No se ofrece para sudo, para una tarjeta con varias ejecuciones ni para una ejecución que configuraste para preguntar o denegar.
+Una decisión que permite una ejecución durante 10 minutos solo se toma en tu computadora.
 Una Mac que controla a tu primer oficial desde otro lugar también puede aprobar usos, configurada de la misma forma desde su fila.
 También puede hacerlo una PC con Windows, con Windows Hello en cada permiso.
 Si Windows Hello no está configurado en esa PC, su fila indica que primero lo configures allí; tu contraseña de Windows nunca aprueba en su lugar.

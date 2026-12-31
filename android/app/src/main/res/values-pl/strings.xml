@@ -5597,6 +5597,10 @@
         <item quantity="other">Zezwól na %1$s minuty</item>
     </plurals>
     <string name="secretsAllowTask">Zezwól dla tego zadania</string>
+    <string name="secretsAlwaysActivity">%1$s zapisało Zawsze zezwalaj dla %3$s: %2$s</string>
+    <string name="secretsAlwaysRecipient">Zawsze zezwalaj: %1$s</string>
+    <string name="secretsAlwaysRemove">Usuniesz to w Ustawieniach, w sekcji Sekrety i Zapisane decyzje.</string>
+    <string name="secretsAlwaysTitle">Zawsze zezwalać na %2$s dla %1$s?</string>
     <string name="secretsApprovalAllowed">Zezwolono. To dokładne uruchomienie jest teraz zapisaną decyzją.</string>
     <string name="secretsApprovalAlways">To dokładne uruchomienie, z dowolnego zadania, do czasu usunięcia w Ustawieniach</string>
     <string name="secretsApprovalAlwaysOn">To dokładne uruchomienie na komputerze %1$s, z dowolnego zadania, do czasu usunięcia w Ustawieniach</string>

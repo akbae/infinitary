@@ -5042,6 +5042,10 @@
         <item quantity="other">允许 %1$s 分钟</item>
     </plurals>
     <string name="secretsAllowTask">在此任务中允许</string>
+    <string name="secretsAlwaysActivity">%1$s 已为 %3$s 保存“始终允许”：%2$s</string>
+    <string name="secretsAlwaysRecipient">始终允许：%1$s</string>
+    <string name="secretsAlwaysRemove">可在设置的“机密”和“已保存的决定”中移除。</string>
+    <string name="secretsAlwaysTitle">始终允许 %2$s 用于 %1$s？</string>
     <string name="secretsApprovalAllowed">已允许。这次完全相同的运行现在是一个已保存的决定。</string>
     <string name="secretsApprovalAlways">完全相同的这次运行，来自任何任务，直到在设置中移除</string>
     <string name="secretsApprovalAlwaysOn">%1$s 上完全相同的这次运行，来自任何任务，直到在设置中移除</string>

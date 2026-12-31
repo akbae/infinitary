@@ -5227,6 +5227,10 @@
         <item quantity="other">%1$s Minuten lang erlauben</item>
     </plurals>
     <string name="secretsAllowTask">Für diese Aufgabe erlauben</string>
+    <string name="secretsAlwaysActivity">%1$s hat „Immer erlauben“ für %3$s gespeichert: %2$s</string>
+    <string name="secretsAlwaysRecipient">Immer erlauben: %1$s</string>
+    <string name="secretsAlwaysRemove">Du entfernst sie in den Einstellungen unter Geheimnisse und Gespeicherte Entscheidungen.</string>
+    <string name="secretsAlwaysTitle">%2$s für %1$s immer erlauben?</string>
     <string name="secretsApprovalAllowed">Erlaubt. Genau dieser Lauf ist jetzt eine gespeicherte Entscheidung.</string>
     <string name="secretsApprovalAlways">Genau dieser Lauf, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst</string>
     <string name="secretsApprovalAlwaysOn">Genau dieser Lauf auf %1$s, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst</string>

@@ -145,7 +145,9 @@ You can allow a use from your iPhone or iPad while you are away from your comput
 
 From then on, a request's card on the phone offers **Only this time** and **Not now**, and **Allow for this task** when the card offers it.
 Each Allow asks for Face ID, Touch ID or the phone's passcode.
-A decision that always allows a run, or allows it for 10 minutes, is made only on your computer.
+After you allow a program run or a password fill with **Only this time**, the phone can show a second card, **Always allow**, which saves that exact run when you confirm it too.
+It is not offered for sudo, for a card with several runs, or for a run you set to Ask or Never.
+A decision that allows a run for 10 minutes is made only on your computer.
 A Mac that controls your first mate from elsewhere can approve uses too, set up the same way from its row.
 So can a Windows PC, with Windows Hello for each Allow.
 If Windows Hello is not set up on that PC, its row says to set it up there first; your Windows password never approves in its place.

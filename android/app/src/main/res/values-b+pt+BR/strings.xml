@@ -5412,6 +5412,10 @@
         <item quantity="other">Permitir por %1$s minutos</item>
     </plurals>
     <string name="secretsAllowTask">Permitir nesta tarefa</string>
+    <string name="secretsAlwaysActivity">%1$s salvou Sempre permitir para %3$s: %2$s</string>
+    <string name="secretsAlwaysRecipient">Sempre permitir: %1$s</string>
+    <string name="secretsAlwaysRemove">Você remove nos Ajustes, em Segredos e Decisões salvas.</string>
+    <string name="secretsAlwaysTitle">Sempre permitir %2$s para %1$s?</string>
     <string name="secretsApprovalAllowed">Permitido. Esta execução exata agora é uma decisão salva.</string>
     <string name="secretsApprovalAlways">Esta execução exata, de qualquer tarefa, até você remover nos Ajustes</string>
     <string name="secretsApprovalAlwaysOn">Esta execução exata em %1$s, de qualquer tarefa, até você remover nos Ajustes</string>

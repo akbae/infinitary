@@ -5597,6 +5597,10 @@
         <item quantity="other">Разрешить на %1$s минуты</item>
     </plurals>
     <string name="secretsAllowTask">Разрешить для этой задачи</string>
+    <string name="secretsAlwaysActivity">%1$s сохранило «Разрешать всегда» для %3$s: %2$s</string>
+    <string name="secretsAlwaysRecipient">Разрешать всегда: %1$s</string>
+    <string name="secretsAlwaysRemove">Удалить разрешение можно в Настройках, в разделе «Секреты» и «Сохранённые решения».</string>
+    <string name="secretsAlwaysTitle">Всегда разрешать %2$s для %1$s?</string>
     <string name="secretsApprovalAllowed">Разрешено. Именно этот запуск теперь сохранён как решение.</string>
     <string name="secretsApprovalAlways">Именно этот запуск из любой задачи, пока вы не удалите разрешение в Настройках</string>
     <string name="secretsApprovalAlwaysOn">Именно этот запуск на компьютере %1$s из любой задачи, пока вы не удалите разрешение в Настройках</string>

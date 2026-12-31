@@ -4668,6 +4668,10 @@ secretsAllowEachTask
 secretsAllowOnce		
 secretsAllowShort	minutes	minutes
 secretsAllowTask		
+secretsAlwaysActivity	device,run,secret	
+secretsAlwaysRecipient	run	
+secretsAlwaysRemove		
+secretsAlwaysTitle	run,secrets	
 secretsApprovalAllowed		
 secretsApprovalAlways		
 secretsApprovalAlwaysOn	computer	

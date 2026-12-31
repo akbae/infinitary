@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "3dce8486fa6fc6a7"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -178,7 +178,9 @@ Você pode permitir um uso pelo seu iPhone ou iPad quando estiver longe do compu
 
 A partir daí, o cartão de um pedido no celular oferece **Só desta vez** e **Agora não**, e **Permitir nesta tarefa** quando o cartão oferece.
 Cada Permitir pede Face ID, Touch ID ou o código do celular.
-Uma decisão que sempre permite uma execução, ou que a permite por 10 minutos, só é tomada no seu computador.
+Depois que você permite a execução de um programa ou o preenchimento de uma senha com **Só desta vez**, o celular pode mostrar um segundo cartão, **Sempre permitir**, que salva essa execução exata quando você o confirma também.
+Ele não aparece para sudo, para um cartão com várias execuções nem para uma execução que você configurou para perguntar ou negar.
+Uma decisão que permite uma execução por 10 minutos só é tomada no seu computador.
 Um Mac que controla seu imediato de outro lugar também pode aprovar usos, configurado do mesmo jeito pela linha dele.
 Um PC com Windows também pode, com o Windows Hello a cada Permitir.
 Se o Windows Hello não estiver configurado nesse PC, a linha dele diz para configurá-lo lá primeiro; sua senha do Windows nunca aprova no lugar dele.

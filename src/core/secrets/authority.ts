@@ -231,6 +231,19 @@ export class ProtectedAuthority {
     return this.proposal(structuredClone(next));
   }
 
+  /**
+   * An Always allow an enrolled device signs (docs/secrets.md, "Remote
+   * decisions"): the next revision appends `added` Allow rules after every
+   * rule and device as they are, so this way never removes or changes one.
+   */
+  alwaysAllow(added: readonly Rule[]): { authority: Authority; digest: string } | undefined {
+    if (added.length === 0 || added.some((rule) => rule.effect !== "allow")) return undefined;
+    const proposal = this.proposal(
+      structuredClone({ rules: [...this.current.rules, ...added], devices: this.current.devices }),
+    );
+    return validAuthority(proposal.authority) ? proposal : undefined;
+  }
+
   /** Save a revision the caller has already checked fresh authentication for. */
   async save(authority: Authority): Promise<"stored" | "invalid" | "locked" | "unavailable"> {
     if (authority.home !== this.current.home || authority.revision !== this.current.revision + 1)

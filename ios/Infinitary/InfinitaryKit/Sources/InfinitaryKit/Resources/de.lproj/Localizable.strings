@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "Für jede Aufgabe erlauben";
 "secretsAllowOnce" = "Nur dieses Mal";
 "secretsAllowTask" = "Für diese Aufgabe erlauben";
+"secretsAlwaysActivity" = "%1$@ hat „Immer erlauben“ für %3$@ gespeichert: %2$@";
+"secretsAlwaysRecipient" = "Immer erlauben: %1$@";
+"secretsAlwaysRemove" = "Du entfernst sie in den Einstellungen unter Geheimnisse und Gespeicherte Entscheidungen.";
+"secretsAlwaysTitle" = "%2$@ für %1$@ immer erlauben?";
 "secretsApprovalAllowed" = "Erlaubt. Genau dieser Lauf ist jetzt eine gespeicherte Entscheidung.";
 "secretsApprovalAlways" = "Genau dieser Lauf, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst";
 "secretsApprovalAlwaysOn" = "Genau dieser Lauf auf %1$@, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst";

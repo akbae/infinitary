@@ -4674,6 +4674,10 @@ public enum PhoneMessages {
     public static func `secretsAllowOnce`() -> String { PhoneWords.format("secretsAllowOnce", []) }
     public static func `secretsAllowShort`(`minutes`: Int) -> String { PhoneWords.format("secretsAllowShort", [`minutes`]) }
     public static func `secretsAllowTask`() -> String { PhoneWords.format("secretsAllowTask", []) }
+    public static func `secretsAlwaysActivity`(`device`: String, `run`: String, `secret`: String) -> String { PhoneWords.format("secretsAlwaysActivity", [`device`, `run`, `secret`]) }
+    public static func `secretsAlwaysRecipient`(`run`: String) -> String { PhoneWords.format("secretsAlwaysRecipient", [`run`]) }
+    public static func `secretsAlwaysRemove`() -> String { PhoneWords.format("secretsAlwaysRemove", []) }
+    public static func `secretsAlwaysTitle`(`run`: String, `secrets`: String) -> String { PhoneWords.format("secretsAlwaysTitle", [`run`, `secrets`]) }
     public static func `secretsApprovalAllowed`() -> String { PhoneWords.format("secretsApprovalAllowed", []) }
     public static func `secretsApprovalAlways`() -> String { PhoneWords.format("secretsApprovalAlways", []) }
     public static func `secretsApprovalAlwaysOn`(`computer`: String) -> String { PhoneWords.format("secretsApprovalAlwaysOn", [`computer`]) }
@@ -12950,6 +12954,10 @@ extension PhoneWords {
         "secretsAllowOnce": [],
         "secretsAllowShort": ["minutes"],
         "secretsAllowTask": [],
+        "secretsAlwaysActivity": ["device", "run", "secret"],
+        "secretsAlwaysRecipient": ["run"],
+        "secretsAlwaysRemove": [],
+        "secretsAlwaysTitle": ["run", "secrets"],
         "secretsApprovalAllowed": [],
         "secretsApprovalAlways": [],
         "secretsApprovalAlwaysOn": ["computer"],

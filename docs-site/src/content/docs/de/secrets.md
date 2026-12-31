@@ -17,7 +17,7 @@ source:
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
-    "bc9823f685084f63"
+    "3dce8486fa6fc6a7"
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
@@ -178,7 +178,9 @@ Du kannst eine Nutzung von deinem iPhone oder iPad aus erlauben, während du nic
 
 Von da an bietet die Karte einer Anfrage auf dem Telefon **Nur dieses Mal** und **Nicht jetzt** an, und **Für diese Aufgabe erlauben**, wenn die Karte es anbietet.
 Jedes Erlauben fragt nach Face ID, Touch ID oder dem Code des Telefons.
-Eine Entscheidung, die einen Lauf immer oder für 10 Minuten erlaubt, triffst du nur auf deinem Computer.
+Nachdem du einen Programmlauf oder das Ausfüllen eines Passworts mit **Nur dieses Mal** erlaubt hast, kann das Telefon eine zweite Karte zeigen, **Immer erlauben**, die genau diesen Lauf speichert, wenn du auch sie bestätigst.
+Sie wird nicht angeboten für sudo, für eine Karte mit mehreren Läufen oder für einen Lauf, den du auf Fragen oder Verweigern gestellt hast.
+Eine Entscheidung, die einen Lauf für 10 Minuten erlaubt, triffst du nur auf deinem Computer.
 Ein Mac, der deinen ersten Offizier von woanders aus steuert, kann Nutzungen ebenfalls freigeben, auf dieselbe Weise eingerichtet in seiner Zeile.
 Ein Windows-PC kann das ebenfalls, mit Windows Hello für jedes Erlauben.
 Ist Windows Hello auf diesem PC nicht eingerichtet, sagt seine Zeile, dass du es dort zuerst einrichten sollst; dein Windows-Passwort gibt nie an seiner Stelle frei.

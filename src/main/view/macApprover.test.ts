@@ -19,6 +19,7 @@ import {
   SECRET_MAC_WORDS,
   SECRET_PC_WORDS,
   SECRET_ROWS_WORDS,
+  SECRET_USE_CARD,
   SECRETS_WORDS,
   type SecretApprovals,
   type SecretEntryInput,
@@ -354,6 +355,22 @@ describe("a Mac that approves Secrets uses for another computer", () => {
     });
     return { rows, card, boxes };
   };
+
+  it("adds no go-to-the-home line under the second Always allow card, which this Mac signs", async () => {
+    const w = world();
+    await w.settings.put(INPUT);
+    const mac = w.approver();
+    const { confirm } = await setUp(w, mac);
+    await confirm();
+    await w.ask();
+    await mac.refresh();
+    const use = w.cards.at(-1) as Card;
+
+    const [second] = mac.shown([{ ...use, id: `${SECRET_USE_CARD}always:7f2e` }]) as [Raised];
+
+    expect(second.actions.map((action) => action.label)).toContain(SECRETS_WORDS.once);
+    expect(second.body).not.toContain(SECRET_MAC_WORDS.saveOnHome("MacBook Pro"));
+  });
 
   it("signs a shared card's ticked rows in one list with one confirmation, and the home refuses the unticked one", async () => {
     const w = world();

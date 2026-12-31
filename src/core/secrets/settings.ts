@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
+import type { Said } from "@shared/i18n/said";
 import { secretName as nameOf } from "@shared/secretNames";
 import {
   type PairedCopyAnswer,
@@ -80,6 +81,7 @@ import {
   openWithKeyringPassword,
   unlockWithoutPrompt,
 } from "./keyringFromAWindow";
+import { PhoneAlways } from "./phoneAlways";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
 import { runsFromPrivateCopy } from "./recipient";
@@ -165,6 +167,8 @@ export type SecretsSettingsOptions = {
    * that computer (docs/secrets.md, "From a window on another computer").
    */
   changedElsewhere?: (change: SecretChangeElsewhere) => void;
+  /** An approving device saved an Always allow: its one feed line (docs/secrets.md, "Remote decisions"). */
+  alwaysSaved?: (line: Said) => void;
   /** This computer's name, which a refusal sent to another window names; absent, its role. */
   homeName?: () => string | undefined;
   approvingMac?: (paired: string) => boolean;
@@ -248,6 +252,7 @@ export class SecretsSettings {
   private readonly usesElsewhere: SecretUsesElsewhere;
   private readonly recovery: SecretsRecovery;
   private readonly remoteDecisions: SecretRemoteDecisions;
+  private readonly phoneAlways: PhoneAlways;
   private readonly authorityChanges: SecretAuthorityChanges;
 
   constructor(private readonly options: SecretsSettingsOptions) {
@@ -341,6 +346,25 @@ export class SecretsSettings {
       say,
       said: this.said,
     });
+    this.phoneAlways = new PhoneAlways({
+      now: () => this.now(),
+      useCards: this.useCards,
+      offers: (group, answer) =>
+        [...this.offers.values()].some(
+          (offer) => offer.group === group && offer.place === "card" && offer.kind === answer,
+        ),
+      ask: (owner, request) => this.ask(owner, request),
+      offer: (group, title, body, actions, taskId, card) =>
+        this.offer(group, title, body, actions, taskId, card),
+      withdraw: (card, reason) => {
+        const group = cardGroupOf(card);
+        for (const [id, offer] of this.offers) if (offer.group === group) this.offers.delete(id);
+        this.options.withdraw(card, reason);
+      },
+      say,
+      note: this.options.alwaysSaved,
+      changed: () => this.options.changed(),
+    });
     this.remoteDecisions = new SecretRemoteDecisions({
       options: this.options,
       ready: () => this.ready(),
@@ -355,6 +379,7 @@ export class SecretsSettings {
       },
       enrollments: this.enrollments,
       useCards: this.useCards,
+      always: this.phoneAlways,
       ask: (owner, request) => this.ask(owner, request),
       withdrawUseCard: (receipt) => this.withdrawUseCard(receipt),
       answerCard: (card, run) => this.answerCard(card, run),
@@ -1115,6 +1140,7 @@ export class SecretsSettings {
     );
     this.offers.clear();
     this.questions.clear();
+    this.phoneAlways.clear();
     this.owner = undefined;
     for (const group of groups) {
       if (group.startsWith("ask-")) continue;

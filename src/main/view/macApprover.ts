@@ -39,6 +39,7 @@ import {
   readApproverKey,
 } from "../../core/secrets/approverKey";
 import type { SecretCustody } from "../../core/secrets/custody";
+import { ALWAYS_REQUEST } from "../../core/secrets/phoneAlways";
 
 /**
  * A Mac's signer: its P-256 key read once from its custody, made and kept
@@ -371,7 +372,7 @@ export class MacApprover {
       else this.taskCards.delete(shown.id);
       return {
         ...shown,
-        body: `${shown.body}${this.noteUnderUse(task)}`,
+        body: `${shown.body}${this.noteUnderUse(task, shown.id.startsWith(SECRET_USE_CARD + ALWAYS_REQUEST))}`,
         actions: offered.map((action, i) =>
           i === 0
             ? { ...action, default: true, variant: "primary" }
@@ -386,14 +387,15 @@ export class MacApprover {
    * does not offer are left out (`task`: it offers Allow for this task), and
    * one line in the card's own fine print says where the rest is answered -
    * Always allow and Allow for 10 minutes on the home while this Mac
-   * approves, and otherwise where to set it up or where to answer.
+   * approves (the second card's own Always allow, which this Mac signs,
+   * says nothing), and otherwise where to set it up or where to answer.
    */
-  private noteUnderUse(task: boolean): string {
+  private noteUnderUse(task: boolean, lasting: boolean): string {
     const home = this.options.home();
     const hidden = secretAllowLinesHidden(this.approves ? (task ? "task" : "once") : "none");
     // A home that cannot confirm saves no decision, so an approving Mac has nothing to add.
     const words = this.approves
-      ? this.approvers
+      ? this.approvers || lasting
         ? ""
         : task
           ? this.words().saveOnHomeTask(home)

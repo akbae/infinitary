@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "각 작업에 허용";
 "secretsAllowOnce" = "이번만";
 "secretsAllowTask" = "이 작업에 허용";
+"secretsAlwaysActivity" = "%1$@이(가) %3$@의 항상 허용을 저장했습니다: %2$@";
+"secretsAlwaysRecipient" = "항상 허용: %1$@";
+"secretsAlwaysRemove" = "설정의 비밀, 저장된 결정에서 제거할 수 있습니다.";
+"secretsAlwaysTitle" = "%2$@을(를) %1$@에 항상 허용할까요?";
 "secretsApprovalAllowed" = "허용했어요. 정확히 이 실행이 이제 저장된 결정이에요.";
 "secretsApprovalAlways" = "이 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지";
 "secretsApprovalAlwaysOn" = "%1$@에서의 이 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지";

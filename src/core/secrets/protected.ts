@@ -11,7 +11,7 @@ import {
   type RemoteDecision,
   type RowsDecision,
 } from "./approvals";
-import { type Authority, type Evaluation, ProtectedAuthority } from "./authority";
+import { type Authority, type Evaluation, ProtectedAuthority, type Rule } from "./authority";
 import type { SourceOutput } from "./bringOutput";
 import { BrokeredUses, type BrokerUseDescription } from "./brokeredUses";
 import type { BrokeredUse, SecretBroker } from "./brokers";
@@ -202,6 +202,11 @@ export class ProtectedSecrets implements SecretsBackend {
    * in place, and a computer that runs work hears so with its values.
    */
   private readonly firstInPlace = new Set<string>();
+  /** Memory only, so a restart drops every offer an approving device may sign. */
+  private readonly alwaysOffers = new Map<
+    string,
+    { rules: Rule[]; digest: string; expires: number; writes: number[] }
+  >();
   private readonly now: () => number;
   private readonly brokered: BrokeredUses;
   private readonly readAccess: ReadAccess;
@@ -1206,6 +1211,103 @@ export class ProtectedSecrets implements SecretsBackend {
       proposal.authority,
       ({ authority }) => authority.authority.revision + 1 === revision,
     );
+  }
+
+  /**
+   * Offers an enrolled device an Always allow (docs/secrets.md, "Remote
+   * decisions"): its own request, challenge and digest of the exact next
+   * revision, which adds `rules` after every rule and device kept. Undefined
+   * where that is no revision this way may save, or storage is not open.
+   */
+  offerAlways(
+    rules: readonly Rule[],
+    expires: number,
+  ): { request: string; digest: string; expires: number } | undefined {
+    const ready = this.ready;
+    const proposal = this.alwaysRevision(rules);
+    if (!ready || !proposal) return undefined;
+    const request = `always:${randomUUID()}`;
+    const challenge = ready.remote.challenge(request, proposal.digest, expires);
+    if (!challenge) return undefined;
+    this.alwaysOffers.set(request, {
+      rules: structuredClone([...rules]),
+      digest: proposal.digest,
+      expires: challenge.expires,
+      writes: rules.map((rule) => this.secretWrites.get(rule.secret) ?? 0),
+    });
+    return { request, digest: proposal.digest, expires: challenge.expires };
+  }
+
+  private alwaysRevision = (rules: readonly Rule[]) => this.ready?.authority.alwaysAllow(rules);
+
+  /** Still the offered revision, over secrets no one has replaced or forgotten since. */
+  private alwaysCurrent(held: { rules: Rule[]; digest: string; writes: number[] }): boolean {
+    return (
+      this.alwaysRevision(held.rules)?.digest === held.digest &&
+      held.rules.every((rule, at) => (this.secretWrites.get(rule.secret) ?? 0) === held.writes[at])
+    );
+  }
+
+  /**
+   * What an enrolled device reads of an offer it can still sign: the revision
+   * as it would be written now, never an older one, and the challenge it
+   * signs; undefined once the offer is spent, expired or out of date.
+   */
+  alwaysChallenge(
+    request: string,
+  ): { digest: string; nonce: string; expires: number; home: string } | undefined {
+    const ready = this.ready;
+    const held = this.alwaysOffers.get(request);
+    if (!ready || !held || !this.alwaysCurrent(held)) return undefined;
+    const challenge = ready.remote.challenge(request, held.digest, held.expires);
+    return challenge
+      ? { ...challenge, digest: held.digest, home: ready.authority.authority.home }
+      : undefined;
+  }
+
+  /** For this computer's own confirmation (`saveAuthority`); undefined once out of date. */
+  alwaysProposal(request: string): { authority: Authority; digest: string } | undefined {
+    const held = this.alwaysOffers.get(request);
+    return held && this.alwaysCurrent(held) ? this.alwaysRevision(held.rules) : undefined;
+  }
+
+  forgetAlways(request: string): void {
+    this.alwaysOffers.delete(request);
+    this.ready?.remote.forget(request);
+  }
+
+  /**
+   * Saves an offered Always allow on one enrolled device's signature over its
+   * own request (never a use's), or on this computer's own confirmation of
+   * the same digest. The revision and the named credentials are checked again
+   * in the write queue, so a change that ran ahead saves nothing and spends
+   * no challenge. Answers the device that signed.
+   */
+  async saveAlways(
+    request: string,
+    proof: RemoteDecision | LocalProof,
+  ): Promise<{
+    saved: "stored" | "refused" | "invalid" | "locked" | "unavailable";
+    device?: string;
+  }> {
+    const held = this.alwaysOffers.get(request);
+    const proposal = held && this.alwaysCurrent(held) ? this.alwaysRevision(held.rules) : undefined;
+    if (!held || !proposal) return { saved: "refused" };
+    let device: string | undefined;
+    const saved = await this.writeAuthority(proposal.authority, ({ authority, remote, local }) => {
+      if (!this.alwaysCurrent(held)) return false;
+      if (proof.kind === "local") return local.consume(proof, "authority", held.digest);
+      const now = authority.authority;
+      device = remote.consume(proof, {
+        home: now.home,
+        request,
+        digest: held.digest,
+        devices: now.devices,
+      });
+      return device !== undefined;
+    });
+    if (saved === "stored") this.forgetAlways(request);
+    return { saved, ...(saved === "stored" && device ? { device } : {}) };
   }
 
   async saveAuthority(authority: Authority, proof: unknown) {

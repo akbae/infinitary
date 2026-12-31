@@ -11,6 +11,9 @@ export type BrokerInput =
   | { [key: string]: BrokerInput };
 
 /** References and checked facts, never values or a full request body. */
+/** The browser's password fill, whose uses an approving device may also save as Always allow. */
+export const FILL_BROKER = "browser-password-fill";
+
 export type BrokerFacts = {
   broker: string;
   label: string;

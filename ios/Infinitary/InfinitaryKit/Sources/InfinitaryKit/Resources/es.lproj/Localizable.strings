@@ -4484,6 +4484,10 @@
 "secretsAllowEachTask" = "Permitir para cada tarea";
 "secretsAllowOnce" = "Solo esta vez";
 "secretsAllowTask" = "Permitir para esta tarea";
+"secretsAlwaysActivity" = "%1$@ guardó Permitir siempre para %3$@: %2$@";
+"secretsAlwaysRecipient" = "Permitir siempre: %1$@";
+"secretsAlwaysRemove" = "La quitas en Configuración, en Secretos y Decisiones guardadas.";
+"secretsAlwaysTitle" = "¿Permitir siempre %2$@ para %1$@?";
 "secretsApprovalAllowed" = "Permitido. Esta ejecución exacta es ahora una decisión guardada.";
 "secretsApprovalAlways" = "Esta ejecución exacta, desde cualquier tarea, hasta que la quites en Configuración";
 "secretsApprovalAlwaysOn" = "Esta ejecución exacta en %1$@, desde cualquier tarea, hasta que la quites en Configuración";
