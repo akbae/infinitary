@@ -142,6 +142,8 @@ export class TerminalSteps {
       terminal.on.join("\n") !== press.on.join("\n")
     )
       return { refused: "changed" };
+    if (!this.host.mayPress())
+      return { refused: "words", words: m.cardRequiredActionTerminalWho() };
     const open = this.running.get(press.task) ?? action.opened;
     if (open)
       return {
@@ -152,7 +154,7 @@ export class TerminalSteps {
     if (!here)
       return {
         refused: "words",
-        words: m.cardRequiredActionTerminalWhere({
+        words: m.cardRequiredActionTerminalWhereAtOnce({
           computers: terminal.on.map((id) => this.name(id)).join(", "),
         }),
       };

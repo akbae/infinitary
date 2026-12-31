@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "4c890d5b1a7051f9"
+    "ae4c2d0717650a37"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartes et décisions
@@ -334,7 +334,10 @@ Quand vous reportez une étape jusqu'à ce que quelque chose arrive, comme une v
 
 Une étape qui demande des droits d’administrateur, comme reconstruire le système d’un Mac, affiche sa commande exacte en entier, avec **Copier**.
 Dans la fenêtre d’Infinitary sur un ordinateur que l’étape nomme, **Exécuter dans Terminal** ouvre la commande dans votre propre terminal sur place.
-Votre terminal affiche à nouveau la commande et ne l’exécute que lorsque vous appuyez sur Retour ; fermer la fenêtre n’exécute rien.
+Sur un Mac, elle s’ouvre dans Ghostty si vous l’avez, sinon dans votre terminal habituel.
+Votre terminal affiche la commande et l’exécute aussitôt, sans Retour de votre part ; l’appui sur **Exécuter dans Terminal** est votre dernier regard dessus.
+Quand la commande sort avec le statut 0, la fenêtre se ferme ; après tout autre résultat, elle reste ouverte jusqu’à ce que vous appuyiez sur Retour.
+Linux et Windows ouvrent leurs propres terminaux, qui ferment la fenêtre à leur façon.
 Son issue revient dans le fil de la carte avec la fin de sa sortie, et une étape terminée par la réussite de sa commande se termine d’elle-même.
 Dans une fenêtre sur un autre ordinateur, ou sur votre téléphone, **Exécuter sur** un ordinateur que l’étape nomme y lance la commande à votre appui, sans terminal et sans Retour de votre part ; l’étape se termine quand la commande sort avec le statut 0.
 L’entrée de terminal de l’exécution se ferme aussitôt, elle ne peut donc répondre à aucune invite, et une invite affichée sur l’écran de cet ordinateur reste hors d’atteinte.

@@ -39479,35 +39479,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardRequiredActionTerminalClosed() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يعمل شيء: أُغلقت الطرفية قبل أن تضغط Return.`;
+        return `لم يُشغَّل شيء: أُغلقت الطرفية قبل بدء الأمر.`;
       case "de":
-        return `Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.`;
+        return `Nichts lief: Das Terminal wurde geschlossen, bevor der Befehl startete.`;
       case "es":
-        return `No se ejecutó nada: la terminal se cerró antes de que pulsaras Return.`;
+        return `No se ejecutó nada: el terminal se cerró antes de que empezara el comando.`;
       case "fr":
-        return `Rien ne s’est exécuté : le terminal s’est fermé avant que vous appuyiez sur Retour.`;
+        return `Rien n'a été exécuté : le terminal s'est fermé avant le début de la commande.`;
       case "ja":
-        return `何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。`;
+        return `何も実行されませんでした。コマンドが始まる前にターミナルが閉じられました。`;
       case "ko":
-        return `아무것도 실행되지 않았어요. Return 키를 누르기 전에 터미널이 닫혔어요.`;
+        return `아무것도 실행되지 않았습니다. 명령이 시작되기 전에 터미널이 닫혔습니다.`;
       case "pl":
-        return `Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.`;
+        return `Nic nie uruchomiono: terminal zamknięto przed startem polecenia.`;
       case "pt-BR":
-        return `Nada foi executado: o terminal foi fechado antes de você pressionar Return.`;
+        return `Nada foi executado: o terminal fechou antes de o comando começar.`;
       case "ru":
-        return `Ничего не выполнено: терминал закрылся до того, как вы нажали Return.`;
+        return `Ничего не выполнено: терминал закрылся до начала команды.`;
       case "vi":
-        return `Không có gì chạy: terminal đã đóng trước khi bạn nhấn Return.`;
+        return `Chưa chạy gì: terminal đã đóng trước khi lệnh bắt đầu.`;
       case "zh-Hans":
-        return `什么都没有运行：在你按下 Return 键之前终端已关闭。`;
+        return `什么都没有运行：命令开始前终端已关闭。`;
       case "zh-Hant":
-        return `什麼都沒有執行：在你按下 Return 鍵之前終端機已關閉。`;
+        return `什麼都沒有執行：指令開始前終端機已關閉。`;
       case "en-XA":
-        return `[Ñöţĥîñĝ ŕáñ: ţĥé ţéŕɱîñáļ çļöšéð ƀéƒöŕé ýöû þŕéššéð Ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ ŕáñ: ţĥé ţéŕɱîñáļ çļöšéð ƀéƒöŕé ţĥé çöɱɱáñð šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Nothing ran: the terminal closed before you pressed Return.‬`;
+        return `‮Nothing ran: the terminal closed before the command started.‬`;
     }
-    return `Nothing ran: the terminal closed before you pressed Return.`;
+    return `Nothing ran: the terminal closed before the command started.`;
   }
   function cardRequiredActionTerminalCompletes() {
     switch (currentLanguage()) {
@@ -39545,35 +39545,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardRequiredActionTerminalDeclined() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يعمل شيء: كُتب شيء آخر غير Return أولًا.`;
+        return `لم يُشغَّل شيء: رأى إصدار أقدم من Infinitary على ذلك الحاسوب نصًا مكتوبًا قبل البدء.`;
       case "de":
-        return `Nichts lief: Vor Return wurde etwas anderes eingegeben.`;
+        return `Nichts lief: Ein älteres Infinitary auf diesem Computer sah zuerst eine Eingabe.`;
       case "es":
-        return `No se ejecutó nada: se escribió otra cosa antes de Return.`;
+        return `No se ejecutó nada: una versión anterior de Infinitary en ese equipo vio texto escrito antes.`;
       case "fr":
-        return `Rien ne s’est exécuté : autre chose que Retour a été tapé d’abord.`;
+        return `Rien n'a été exécuté : une version plus ancienne d'Infinitary sur cet ordinateur a vu du texte saisi avant.`;
       case "ja":
-        return `何も実行されませんでした。Return キーの前に別の文字が入力されました。`;
+        return `何も実行されませんでした。そのコンピューターの古い Infinitary が、先に入力された文字を検出しました。`;
       case "ko":
-        return `아무것도 실행되지 않았어요. Return 키 대신 다른 입력이 먼저 들어왔어요.`;
+        return `아무것도 실행되지 않았습니다. 그 컴퓨터의 이전 Infinitary가 먼저 입력된 글자를 감지했습니다.`;
       case "pl":
-        return `Nic nie uruchomiono: najpierw wpisano coś innego niż Return.`;
+        return `Nic nie uruchomiono: starsza wersja Infinitary na tym komputerze zobaczyła wcześniej wpisany tekst.`;
       case "pt-BR":
-        return `Nada foi executado: algo diferente de Return foi digitado antes.`;
+        return `Nada foi executado: uma versão mais antiga do Infinitary nesse computador viu algo digitado antes.`;
       case "ru":
-        return `Ничего не выполнено: сначала было введено что-то кроме Return.`;
+        return `Ничего не выполнено: более старая версия Infinitary на том компьютере увидела ранее введённый текст.`;
       case "vi":
-        return `Không có gì chạy: đã gõ thứ khác trước khi nhấn Return.`;
+        return `Chưa chạy gì: bản Infinitary cũ hơn trên máy đó thấy có chữ được gõ trước.`;
       case "zh-Hans":
-        return `什么都没有运行：先输入了 Return 键以外的内容。`;
+        return `什么都没有运行：那台电脑上较旧的 Infinitary 发现先输入了内容。`;
       case "zh-Hant":
-        return `什麼都沒有執行：先輸入了 Return 鍵以外的內容。`;
+        return `什麼都沒有執行：那台電腦上較舊的 Infinitary 發現先輸入了內容。`;
       case "en-XA":
-        return `[Ñöţĥîñĝ ŕáñ: šöɱéţĥîñĝ öţĥéŕ ţĥáñ Ŕéţûŕñ ŵáš ţýþéð ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ ŕáñ: áñ öļðéŕ Îñƒîñîţáŕý öñ ţĥáţ çöɱþûţéŕ šáŵ šöɱéţĥîñĝ ţýþéð ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Nothing ran: something other than Return was typed first.‬`;
+        return `‮Nothing ran: an older Infinitary on that computer saw something typed first.‬`;
     }
-    return `Nothing ran: something other than Return was typed first.`;
+    return `Nothing ran: an older Infinitary on that computer saw something typed first.`;
   }
   function cardRequiredActionTerminalFolder(input2) {
     const folder = input2.folder;
@@ -39848,35 +39848,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `فُتحت في الطرفية على ${computer}. لن يعمل شيء حتى تضغط Return هناك.`;
+        return `فُتحت في الطرفية على ${computer}. يعمل الأمر هناك فورًا.`;
       case "de":
-        return `In deinem Terminal auf ${computer} geöffnet. Nichts läuft, bevor du dort Return drückst.`;
+        return `Im Terminal auf ${computer} geöffnet. Der Befehl läuft dort sofort.`;
       case "es":
-        return `Abierto en tu terminal en ${computer}. No se ejecuta nada hasta que pulses Return allí.`;
+        return `Abierto en tu terminal en ${computer}. El comando se ejecuta allí de inmediato.`;
       case "fr":
-        return `Ouvert dans votre terminal sur ${computer}. Rien ne s’exécute avant que vous y appuyiez sur Retour.`;
+        return `Ouvert dans votre terminal sur ${computer}. La commande s'y exécute aussitôt.`;
       case "ja":
-        return `${computer} のターミナルで開きました。そこで Return キーを押すまで何も実行されません。`;
+        return `${computer} のターミナルで開きました。コマンドはそこですぐに実行されます。`;
       case "ko":
-        return `${computer}의 터미널에서 열었어요. 거기서 Return 키를 누르기 전에는 아무것도 실행되지 않아요.`;
+        return `${computer}의 터미널에서 열었습니다. 명령이 그곳에서 바로 실행됩니다.`;
       case "pl":
-        return `Otwarto w twoim terminalu na komputerze ${computer}. Nic się nie uruchomi, dopóki nie naciśniesz tam klawisza Return.`;
+        return `Otwarto w terminalu na ${computer}. Polecenie uruchamia się tam od razu.`;
       case "pt-BR":
-        return `Aberto no seu terminal em ${computer}. Nada é executado até você pressionar Return lá.`;
+        return `Aberto no seu terminal em ${computer}. O comando roda lá na hora.`;
       case "ru":
-        return `Открыто в вашем терминале на компьютере ${computer}. Ничего не выполнится, пока вы не нажмёте там Return.`;
+        return `Открыто в вашем терминале на ${computer}. Команда выполняется там сразу.`;
       case "vi":
-        return `Đã mở trong terminal của bạn trên ${computer}. Không có gì chạy cho đến khi bạn nhấn Return ở đó.`;
+        return `Đã mở trong terminal của bạn trên ${computer}. Lệnh chạy ở đó ngay.`;
       case "zh-Hans":
-        return `已在 ${computer} 上的终端中打开。在那里按下 Return 键之前，什么都不会运行。`;
+        return `已在 ${computer} 上的终端中打开。命令会在那里立即运行。`;
       case "zh-Hant":
-        return `已在 ${computer} 上的終端機中開啟。在那裡按下 Return 鍵之前，什麼都不會執行。`;
+        return `已在 ${computer} 上的終端機中開啟。指令會在那裡立即執行。`;
       case "en-XA":
-        return `[Öþéñéð îñ ýöûŕ ţéŕɱîñáļ öñ ${computer}. Ñöţĥîñĝ ŕûñš ûñţîļ ýöû þŕéšš Ŕéţûŕñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Öþéñéð îñ ýöûŕ ţéŕɱîñáļ öñ ${computer}. Ţĥé çöɱɱáñð ŕûñš ţĥéŕé áţ öñçé. ~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Opened in your terminal on ‬${computer}‮. Nothing runs until you press Return there.‬`;
+        return `‮Opened in your terminal on ‬${computer}‮. The command runs there at once.‬`;
     }
-    return `Opened in your terminal on ${computer}. Nothing runs until you press Return there.`;
+    return `Opened in your terminal on ${computer}. The command runs there at once.`;
   }
   function cardRequiredActionTerminalRan(input2) {
     const computer = input2.computer;
@@ -40018,35 +40018,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardRequiredActionTerminalRunHereNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية ودون أن تضغط Return. الأمر الذي يطلب إدخالًا يفشل فورًا. الاستثناء الوحيد هو sudo: بموافقتك تمنحه الأسرار كلمة مرور المسؤول لذلك التشغيل.`;
+        return `زر التشغيل المباشر يبدأ الأمر فورًا، دون طرفية. الأمر الذي يطلب إدخالًا يفشل فورًا. الاستثناء الوحيد هو sudo: بموافقتك تمنحه الأسرار كلمة مرور المسؤول لذلك التشغيل.`;
       case "de":
-        return `Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal und ohne dein Return. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl. Die einzige Ausnahme ist sudo: Mit deiner Freigabe gibt „Geheimnisse“ ihm dein Administratorpasswort für diesen Lauf.`;
+        return `Eine Schaltfläche „Ausführen auf“ startet den Befehl sofort, ohne Terminal. Ein Befehl, der eine Eingabe verlangt, schlägt sofort fehl. Die einzige Ausnahme ist sudo: Mit deiner Freigabe gibt „Geheimnisse“ ihm dein Administratorpasswort für diesen Lauf.`;
       case "es":
-        return `Un botón Ejecutar en inicia el comando al instante, sin terminal y sin que pulses Return. Un comando que pide datos falla al instante. La única excepción es sudo: con tu aprobación, Secretos le da tu contraseña de administrador para esa ejecución.`;
+        return `Un botón Ejecutar en inicia el comando al instante, sin terminal. Un comando que pide datos falla al instante. La única excepción es sudo: con tu aprobación, Secretos le da tu contraseña de administrador para esa ejecución.`;
       case "fr":
-        return `Un bouton Exécuter sur lance la commande aussitôt, sans terminal et sans votre Retour. Une commande qui demande une saisie échoue aussitôt. La seule exception est sudo : avec votre accord, Secrets lui donne votre mot de passe administrateur pour cette exécution.`;
+        return `Un bouton Exécuter sur lance la commande aussitôt, sans terminal. Une commande qui demande une saisie échoue aussitôt. La seule exception est sudo : avec votre accord, Secrets lui donne votre mot de passe administrateur pour cette exécution.`;
       case "ja":
-        return `「で実行」ボタンは、ターミナルなし、Return キーなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。 例外は sudo だけです。あなたが承認すると、シークレットがその実行に限って管理者パスワードを渡します。`;
+        return `「で実行」ボタンは、ターミナルなしでコマンドをすぐに開始します。入力を求めるコマンドはすぐに失敗します。 例外は sudo だけです。あなたが承認すると、シークレットがその実行に限って管理者パスワードを渡します。`;
       case "ko":
-        return `실행 버튼을 누르면 터미널도 Return도 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요. sudo만 예외예요. 승인하시면 비밀 정보가 그 실행에 한해 관리자 비밀번호를 줘요.`;
+        return `실행 버튼을 누르면 터미널 없이 명령을 바로 시작해요. 입력을 요구하는 명령은 바로 실패해요. sudo만 예외예요. 승인하시면 비밀 정보가 그 실행에 한해 관리자 비밀번호를 줘요.`;
       case "pl":
-        return `Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala i bez twojego Return. Polecenie, które prosi o dane, kończy się od razu błędem. Jedyny wyjątek to sudo: po twojej zgodzie Sekrety dają mu hasło administratora na to uruchomienie.`;
+        return `Przycisk „Uruchom na” od razu uruchamia polecenie, bez terminala. Polecenie, które prosi o dane, kończy się od razu błędem. Jedyny wyjątek to sudo: po twojej zgodzie Sekrety dają mu hasło administratora na to uruchomienie.`;
       case "pt-BR":
-        return `Um botão Executar em inicia o comando na hora, sem terminal e sem você pressionar Return. Um comando que pede dados falha na hora. A única exceção é o sudo: com a sua aprovação, Segredos entrega a ele a senha de administrador para essa execução.`;
+        return `Um botão Executar em inicia o comando na hora, sem terminal. Um comando que pede dados falha na hora. A única exceção é o sudo: com a sua aprovação, Segredos entrega a ele a senha de administrador para essa execução.`;
       case "ru":
-        return `Кнопка «Выполнить на» сразу запускает команду, без терминала и без вашего Return. Команда, которая просит ввод, сразу завершается ошибкой. Единственное исключение — sudo: с вашего одобрения «Секреты» дают ему пароль администратора на этот запуск.`;
+        return `Кнопка «Выполнить на» сразу запускает команду, без терминала. Команда, которая просит ввод, сразу завершается ошибкой. Единственное исключение — sudo: с вашего одобрения «Секреты» дают ему пароль администратора на этот запуск.`;
       case "vi":
-        return `Nút Chạy trên bắt đầu lệnh ngay, không có terminal và không cần bạn nhấn Return. Lệnh đòi nhập liệu sẽ thất bại ngay. Ngoại lệ duy nhất là sudo: khi bạn phê duyệt, Bí mật đưa cho nó mật khẩu quản trị viên cho lần chạy đó.`;
+        return `Nút Chạy trên bắt đầu lệnh ngay, không có terminal. Lệnh đòi nhập liệu sẽ thất bại ngay. Ngoại lệ duy nhất là sudo: khi bạn phê duyệt, Bí mật đưa cho nó mật khẩu quản trị viên cho lần chạy đó.`;
       case "zh-Hans":
-        return `“运行”按钮会立即启动命令，没有终端，也不需要你按 Return 键。需要输入的命令会立即失败。唯一的例外是 sudo：经你批准，“机密”会在那次运行中把管理员密码交给它。`;
+        return `“运行”按钮会立即启动命令，没有终端。需要输入的命令会立即失败。唯一的例外是 sudo：经你批准，“机密”会在那次运行中把管理员密码交给它。`;
       case "zh-Hant":
-        return `「執行」按鈕會立即啟動指令，沒有終端機，也不需要你按 Return 鍵。需要輸入的指令會立即失敗。唯一的例外是 sudo：經你核准，「機密」會在那次執行中把管理員密碼交給它。`;
+        return `「執行」按鈕會立即啟動指令，沒有終端機。需要輸入的指令會立即失敗。唯一的例外是 sudo：經你核准，「機密」會在那次執行中把管理員密碼交給它。`;
       case "en-XA":
-        return `[Ŵĥéŕé á Ŕûñ îţ ƀûţţöñ šĥöŵš, îñ á ṽîéŵ ñöţ îñ ƒŕöñţ öƒ ţĥé çöɱþûţéŕ, îţ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ áñð ñö Ŕéţûŕñ ƒŕöɱ ýöû. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. Ţĥé öñé éẋçéþţîöñ îš šûðö: ŵîţĥ ýöûŕ áþþŕöṽáļ, Šéçŕéţš ĝîṽéš îţ ýöûŕ áðɱîñîšţŕáţöŕ þáššŵöŕð ƒöŕ ţĥáţ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéŕé á Ŕûñ îţ ƀûţţöñ šĥöŵš, îñ á ṽîéŵ ñöţ îñ ƒŕöñţ öƒ ţĥé çöɱþûţéŕ, îţ šţáŕţš ţĥé çöɱɱáñð áţ öñçé, ŵîţĥ ñö ţéŕɱîñáļ. Îţš ţéŕɱîñáļ îñþûţ éñðš áţ öñçé, šö îţ çáññöţ áñšŵéŕ á þŕöɱþţ. Å þŕöɱþţ öñ ţĥé çöɱþûţéŕ'š öŵñ šçŕééñ šţáýš öûţ öƒ ŕéáçĥ. Ţĥé öñé éẋçéþţîöñ îš šûðö: ŵîţĥ ýöûŕ áþþŕöṽáļ, Šéçŕéţš ĝîṽéš îţ ýöûŕ áðɱîñîšţŕáţöŕ þáššŵöŕð ƒöŕ ţĥáţ ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.‬`;
+        return `‮Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.‬`;
     }
-    return `Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal and no Return from you. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.`;
+    return `Where a Run it button shows, in a view not in front of the computer, it starts the command at once, with no terminal. Its terminal input ends at once, so it cannot answer a prompt. A prompt on the computer's own screen stays out of reach. The one exception is sudo: with your approval, Secrets gives it your administrator password for that run.`;
   }
   function cardRequiredActionTerminalRunning(input2) {
     const computer = input2.computer;
@@ -40250,39 +40250,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `At version ${version2}, with nothing uncommitted`;
   }
-  function cardRequiredActionTerminalWhere(input2) {
+  function cardRequiredActionTerminalWhereAtOnce(input2) {
     const computers = input2.computers;
     switch (currentLanguage()) {
       case "ar":
-        return `اضغط ‏«تشغيل في الطرفية» في نافذة Infinitary على ${computers}. تعرض الطرفية هذا الأمر مرة أخرى ولا تشغّله إلا عندما تضغط Return.`;
+        return `اضغط «التشغيل في الطرفية» في نافذة Infinitary على ${computers}. تعرض الطرفية هذا الأمر وتشغّله فورًا.`;
       case "de":
-        return `Wähle „Im Terminal ausführen“ im Infinitary-Fenster auf ${computers}. Dein Terminal zeigt diesen Befehl noch einmal und führt ihn erst aus, wenn du Return drückst.`;
+        return `Drücke „Im Terminal ausführen“ im Infinitary-Fenster auf ${computers}. Dein Terminal zeigt diesen Befehl und führt ihn sofort aus.`;
       case "es":
-        return `Pulsa Ejecutar en Terminal en la ventana de Infinitary en ${computers}. Tu terminal vuelve a mostrar este comando y solo lo ejecuta cuando pulsas Return.`;
+        return `Pulsa Ejecutar en el terminal en la ventana de Infinitary en ${computers}. Tu terminal muestra este comando y lo ejecuta de inmediato.`;
       case "fr":
-        return `Choisissez Exécuter dans Terminal dans la fenêtre d’Infinitary sur ${computers}. Votre terminal affiche à nouveau cette commande et ne l’exécute que lorsque vous appuyez sur Retour.`;
+        return `Appuyez sur Exécuter dans le terminal dans la fenêtre d'Infinitary sur ${computers}. Votre terminal affiche cette commande et l'exécute aussitôt.`;
       case "ja":
-        return `${computers} の Infinitary のウインドウで「ターミナルで実行」を押してください。ターミナルにこのコマンドがもう一度表示され、Return キーを押したときだけ実行されます。`;
+        return `${computers} の Infinitary のウインドウで「ターミナルで実行」を押してください。ターミナルにこのコマンドが表示され、すぐに実行されます。`;
       case "ko":
-        return `${computers}의 Infinitary 창에서 터미널에서 실행을 누르세요. 터미널에 이 명령이 다시 표시되고, Return 키를 눌러야만 실행돼요.`;
+        return `${computers}의 Infinitary 창에서 터미널에서 실행을 누르세요. 터미널이 이 명령을 보여 주고 바로 실행합니다.`;
       case "pl":
-        return `Kliknij „Uruchom w Terminalu” w oknie Infinitary (${computers}). Twój terminal pokaże to polecenie jeszcze raz i uruchomi je dopiero, gdy naciśniesz Return.`;
+        return `Naciśnij Uruchom w terminalu w oknie Infinitary na ${computers}. Terminal pokaże to polecenie i od razu je uruchomi.`;
       case "pt-BR":
-        return `Toque em Executar no Terminal na janela do Infinitary em ${computers}. Seu terminal mostra este comando de novo e só o executa quando você pressiona Return.`;
+        return `Pressione Executar no terminal na janela do Infinitary em ${computers}. Seu terminal mostra este comando e o executa na hora.`;
       case "ru":
-        return `Нажмите «Выполнить в Терминале» в окне Infinitary на компьютере ${computers}. Терминал ещё раз покажет эту команду и выполнит её, только когда вы нажмёте Return.`;
+        return `Нажмите «Выполнить в терминале» в окне Infinitary на ${computers}. Терминал покажет эту команду и сразу выполнит её.`;
       case "vi":
-        return `Nhấn Chạy trong Terminal trong cửa sổ Infinitary trên ${computers}. Terminal sẽ hiện lại lệnh này và chỉ chạy khi bạn nhấn Return.`;
+        return `Nhấn Chạy trong terminal trong cửa sổ Infinitary trên ${computers}. Terminal hiện lệnh này và chạy ngay.`;
       case "zh-Hans":
-        return `在 ${computers} 上的 Infinitary 窗口中按“在终端中运行”。终端会再次显示这条命令，只有在你按下 Return 键后才会运行。`;
+        return `在 ${computers} 上的 Infinitary 窗口中按“在终端中运行”。终端会显示这条命令并立即运行。`;
       case "zh-Hant":
-        return `在 ${computers} 上的 Infinitary 視窗中按「在終端機中執行」。終端機會再次顯示這行指令，只有在你按下 Return 鍵後才會執行。`;
+        return `在 ${computers} 上的 Infinitary 視窗中按「在終端機中執行」。終端機會顯示這行指令並立即執行。`;
       case "en-XA":
-        return `[Þŕéšš Ŕûñ îñ Ţéŕɱîñáļ îñ Îñƒîñîţáŕý'š ŵîñðöŵ öñ ${computers}. Ýöûŕ ţéŕɱîñáļ šĥöŵš ţĥîš çöɱɱáñð áĝáîñ áñð ŕûñš îţ öñļý ŵĥéñ ýöû þŕéšš Ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš Ŕûñ îñ Ţéŕɱîñáļ îñ Îñƒîñîţáŕý'š ŵîñðöŵ öñ ${computers}. Ýöûŕ ţéŕɱîñáļ šĥöŵš ţĥîš çöɱɱáñð áñð ŕûñš îţ áţ öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Press Run in Terminal in Infinitary's window on ‬${computers}‮. Your terminal shows this command again and runs it only when you press Return.‬`;
+        return `‮Press Run in Terminal in Infinitary's window on ‬${computers}‮. Your terminal shows this command and runs it at once.‬`;
     }
-    return `Press Run in Terminal in Infinitary's window on ${computers}. Your terminal shows this command again and runs it only when you press Return.`;
+    return `Press Run in Terminal in Infinitary's window on ${computers}. Your terminal shows this command and runs it at once.`;
   }
   function cardRequiredActionTerminalWho() {
     switch (currentLanguage()) {
@@ -241841,35 +241841,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function terminalStepClose() {
     switch (currentLanguage()) {
       case "ar":
-        return `ذهبت النتيجة إلى بطاقة الخطوة. اضغط Return لإغلاق هذه النافذة.`;
+        return `اكتملت النتيجة وأُرسلت إلى بطاقة الخطوة. تبقى هذه النافذة مفتوحة حتى تضغط Return.`;
       case "de":
-        return `Das Ergebnis ging an die Karte des Schritts. Drücke Return, um dieses Fenster zu schließen.`;
+        return `Das Ergebnis ging an die Karte des Schritts. Dieses Fenster bleibt offen, bis du Return drückst.`;
       case "es":
-        return `Su resultado se envió a la tarjeta del paso. Pulsa Return para cerrar esta ventana.`;
+        return `El resultado llegó a la tarjeta del paso. Esta ventana sigue abierta hasta que pulses Return.`;
       case "fr":
-        return `Son résultat est allé sur la carte de l’étape. Appuyez sur Retour pour fermer cette fenêtre.`;
+        return `Le résultat est parti vers la carte de l'étape. Cette fenêtre reste ouverte jusqu'à ce que vous appuyiez sur Retour.`;
       case "ja":
-        return `結果はステップのカードに送られました。このウインドウを閉じるには Return キーを押してください。`;
+        return `結果はステップのカードに送られました。Return キーを押すまでこのウインドウは開いたままです。`;
       case "ko":
-        return `결과는 단계 카드로 보냈어요. 이 창을 닫으려면 Return 키를 누르세요.`;
+        return `결과가 단계 카드로 전달되었습니다. Return 키를 누를 때까지 이 창은 열려 있습니다.`;
       case "pl":
-        return `Wynik trafił na kartę tego kroku. Naciśnij Return, aby zamknąć to okno.`;
+        return `Wynik trafił na kartę kroku. To okno zostaje otwarte, dopóki nie naciśniesz Return.`;
       case "pt-BR":
-        return `O resultado foi para o cartão da etapa. Pressione Return para fechar esta janela.`;
+        return `O resultado foi para o cartão do passo. Esta janela fica aberta até você pressionar Return.`;
       case "ru":
-        return `Результат отправлен на карточку шага. Нажмите Return, чтобы закрыть это окно.`;
+        return `Результат отправлен на карточку шага. Это окно остаётся открытым, пока вы не нажмёте Return.`;
       case "vi":
-        return `Kết quả đã gửi tới thẻ của bước. Nhấn Return để đóng cửa sổ này.`;
+        return `Kết quả đã gửi tới thẻ của bước. Cửa sổ này mở cho đến khi bạn nhấn Return.`;
       case "zh-Hans":
-        return `结果已发送到步骤的卡片。按 Return 键关闭此窗口。`;
+        return `结果已发送到步骤的卡片。按 Return 键之前，此窗口保持打开。`;
       case "zh-Hant":
-        return `結果已傳送到步驟的卡片。按 Return 鍵關閉此視窗。`;
+        return `結果已傳送到步驟的卡片。按下 Return 鍵之前，此視窗保持開啟。`;
       case "en-XA":
-        return `[Îţš ŕéšûļţ ŵéñţ ţö ţĥé šţéþ'š çáŕð. Þŕéšš Ŕéţûŕñ ţö çļöšé ţĥîš ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţš ŕéšûļţ ŵéñţ ţö ţĥé šţéþ'š çáŕð. Ţĥîš ŵîñðöŵ šţáýš öþéñ ûñţîļ ýöû þŕéšš Ŕéţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Its result went to the step's card. Press Return to close this window.‬`;
+        return `‮Its result went to the step's card. This window stays open until you press Return.‬`;
     }
-    return `Its result went to the step's card. Press Return to close this window.`;
+    return `Its result went to the step's card. This window stays open until you press Return.`;
   }
   function terminalStepCommand() {
     switch (currentLanguage()) {
@@ -242103,72 +242103,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮From your step: ‬${title}`;
     }
     return `From your step: ${title}`;
-  }
-  function terminalStepNotRun() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `كتبت شيئًا قبل Return، لذا لم يعمل شيء.`;
-      case "de":
-        return `Du hast vor Return etwas eingegeben, also lief nichts.`;
-      case "es":
-        return `Escribiste algo antes de Return, así que no se ejecutó nada.`;
-      case "fr":
-        return `Vous avez tapé quelque chose avant Retour, donc rien ne s’est exécuté.`;
-      case "ja":
-        return `Return キーの前に何か入力されたため、何も実行されませんでした。`;
-      case "ko":
-        return `Return 키 전에 무언가를 입력해서 아무것도 실행되지 않았어요.`;
-      case "pl":
-        return `Przed naciśnięciem Return coś wpisano, więc niczego nie uruchomiono.`;
-      case "pt-BR":
-        return `Você digitou algo antes de Return, então nada foi executado.`;
-      case "ru":
-        return `Вы ввели что-то перед Return, поэтому ничего не выполнено.`;
-      case "vi":
-        return `Bạn đã gõ gì đó trước khi nhấn Return, nên không có gì chạy.`;
-      case "zh-Hans":
-        return `你在按 Return 键之前输入了内容，所以什么都没有运行。`;
-      case "zh-Hant":
-        return `你在按 Return 鍵之前輸入了內容，所以什麼都沒有執行。`;
-      case "en-XA":
-        return `[Ýöû ţýþéð šöɱéţĥîñĝ ƀéƒöŕé Ŕéţûŕñ, šö ñöţĥîñĝ ŕáñ. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮You typed something before Return, so nothing ran.‬`;
-    }
-    return `You typed something before Return, so nothing ran.`;
-  }
-  function terminalStepPress() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اضغط Return لتشغيله، أو أغلق هذه النافذة للإلغاء.`;
-      case "de":
-        return `Drücke Return, um ihn auszuführen, oder schließe dieses Fenster, um abzubrechen.`;
-      case "es":
-        return `Pulsa Return para ejecutarlo, o cierra esta ventana para cancelar.`;
-      case "fr":
-        return `Appuyez sur Retour pour l’exécuter, ou fermez cette fenêtre pour annuler.`;
-      case "ja":
-        return `実行するには Return キーを押してください。キャンセルするにはこのウインドウを閉じてください。`;
-      case "ko":
-        return `실행하려면 Return 키를 누르고, 취소하려면 이 창을 닫으세요.`;
-      case "pl":
-        return `Naciśnij Return, aby je uruchomić, albo zamknij to okno, aby anulować.`;
-      case "pt-BR":
-        return `Pressione Return para executar, ou feche esta janela para cancelar.`;
-      case "ru":
-        return `Нажмите Return, чтобы выполнить, или закройте это окно, чтобы отменить.`;
-      case "vi":
-        return `Nhấn Return để chạy, hoặc đóng cửa sổ này để hủy.`;
-      case "zh-Hans":
-        return `按 Return 键运行，或关闭此窗口以取消。`;
-      case "zh-Hant":
-        return `按 Return 鍵執行，或關閉此視窗以取消。`;
-      case "en-XA":
-        return `[Þŕéšš Ŕéţûŕñ ţö ŕûñ îţ, öŕ çļöšé ţĥîš ŵîñðöŵ ţö çáñçéļ. ~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Press Return to run it, or close this window to cancel.‬`;
-    }
-    return `Press Return to run it, or close this window to cancel.`;
   }
   function terminalStepVersion(input2) {
     const version2 = input2.version;
@@ -255390,7 +255324,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRequiredActionTerminalStopped,
     cardRequiredActionTerminalUnknown,
     cardRequiredActionTerminalVersion,
-    cardRequiredActionTerminalWhere,
+    cardRequiredActionTerminalWhereAtOnce,
     cardRequiredActionTerminalWho,
     cardRequiredActionWaits,
     cardRequiredActionsLead,
@@ -261032,8 +260966,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     terminalStepFolderMissing,
     terminalStepFolderVersion,
     terminalStepFrom,
-    terminalStepNotRun,
-    terminalStepPress,
     terminalStepVersion,
     trayOpen,
     trayQuit,
@@ -262285,7 +262217,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRequiredActionTerminalStopped": ["computer"],
     "cardRequiredActionTerminalUnknown": ["computer"],
     "cardRequiredActionTerminalVersion": ["version"],
-    "cardRequiredActionTerminalWhere": ["computers"],
+    "cardRequiredActionTerminalWhereAtOnce": ["computers"],
     "cardRequiredActionTerminalWho": [],
     "cardRequiredActionWaits": ["task"],
     "cardRequiredActionsLead": [],
@@ -267927,8 +267859,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "terminalStepFolderMissing": [],
     "terminalStepFolderVersion": [],
     "terminalStepFrom": ["title"],
-    "terminalStepNotRun": [],
-    "terminalStepPress": [],
     "terminalStepVersion": ["version"],
     "trayOpen": [],
     "trayQuit": [],
@@ -269673,7 +269603,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     waits_for: planEventSchema.optional(),
     /**
      * The exact command the step runs in the captain's own terminal, on their
-     * press and Return (docs/required-actions.md, "A step that runs in your terminal").
+     * press (docs/required-actions.md, "A step that runs in your terminal").
      */
     terminal: requiredActionTerminalSchema.optional(),
     /**

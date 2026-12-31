@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "run-in-terminal-ghostty",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Run in Terminal opens Ghostty on a Mac and runs the command at once",
+      "body": "On a Mac, Run in Terminal now opens the step in Ghostty when you have it, and in your usual terminal when you do not. The command runs as soon as the window opens, with no Return from you, and the press on Run in Terminal is your last look at it. When the command exits with status 0 the window closes by itself; after any other result it stays open so you can read what happened.",
+      "noPicture": "The change is which terminal window opens, how it starts and when it closes, in a window outside Infinitary; the step's card looks the same apart from two sentences.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

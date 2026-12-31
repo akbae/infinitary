@@ -1067,7 +1067,7 @@ cardRequiredActionTerminalStop
 cardRequiredActionTerminalStopped	computer	
 cardRequiredActionTerminalUnknown	computer	
 cardRequiredActionTerminalVersion	version	
-cardRequiredActionTerminalWhere	computers	
+cardRequiredActionTerminalWhereAtOnce	computers	
 cardRequiredActionTerminalWho		
 cardRequiredActionWaits	task	
 cardRequiredActionsLead		
@@ -7934,8 +7934,6 @@ terminalStepFolderEdits
 terminalStepFolderMissing		
 terminalStepFolderVersion		
 terminalStepFrom	title	
-terminalStepNotRun		
-terminalStepPress		
 terminalStepVersion	version	
 trayOpen		
 trayQuit		

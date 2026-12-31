@@ -1077,6 +1077,11 @@ export class CardService {
     // Another writer's answer reaches the stage when that writer's turn ends.
     if (answered && facts.contributor && card)
       this.stage.hold(card, { writer: authorKey(facts.contributor) });
+    if (
+      (who === "crewmate" && settles && !contributed) ||
+      (who === "host" && revision !== undefined)
+    )
+      this.releases.landed(cardId);
     this.host.broadcastThread?.(this.thread(cardId));
     // An author's answer is a row on the card's task too (FI3-1189's rule
     // 1); the captain's reply already is one, through its steer or its ask.

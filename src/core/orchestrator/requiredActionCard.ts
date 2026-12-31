@@ -292,7 +292,7 @@ function terminalBlock(
     // i18n-exempt: HTML attributes, not words
     saidMark(said("cardNoteCopy"), "button", 'type="button" data-inf-copy') +
     "</figure>" +
-    saidMark(said("cardRequiredActionTerminalWhere", { computers }), "p") +
+    saidMark(said("cardRequiredActionTerminalWhereAtOnce", { computers }), "p") +
     (terminal.folder
       ? saidMark(said("cardRequiredActionTerminalFolder", { folder: terminal.folder }), "p")
       : "") +

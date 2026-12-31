@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "4c890d5b1a7051f9"
+    "ae4c2d0717650a37"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Karten und Entscheidungen
@@ -334,7 +334,10 @@ Wenn du einen Schritt verschiebst, bis etwas passiert, etwa ein Release, hält d
 
 Ein Schritt, der Administratorrechte braucht, etwa das Neuerstellen des Systems eines Macs, zeigt seinen genauen Befehl vollständig, mit **Kopieren**.
 Im Infinitary-Fenster auf einem Computer, den der Schritt nennt, öffnet **Im Terminal ausführen** den Befehl dort in deinem eigenen Terminal.
-Dein Terminal zeigt den Befehl noch einmal und führt ihn erst aus, wenn du Return drückst; das Fenster zu schließen führt nichts aus.
+Auf einem Mac öffnet er sich in Ghostty, wenn du es hast, sonst in deinem üblichen Terminal.
+Dein Terminal zeigt den Befehl und führt ihn sofort aus, ohne Return von dir; der Druck auf **Im Terminal ausführen** ist dein letzter Blick darauf.
+Endet der Befehl mit Status 0, schließt sich das Fenster; nach jedem anderen Ergebnis bleibt es offen, bis du Return drückst.
+Linux und Windows öffnen ihre eigenen Terminals, die das Fenster auf ihre Weise schließen.
 Wie er endete, kommt mit dem Ende seiner Ausgabe in den Verlauf der Karte zurück, und ein Schritt, der mit dem Erfolg seines Befehls erledigt ist, wird von selbst erledigt.
 In einem Fenster auf einem anderen Computer oder auf dem Telefon führt **Auf … ausführen** den Befehl auf einem Computer, den der Schritt nennt, auf Ihren Druck aus, ohne Terminal und ohne Return von Ihnen; der Schritt ist abgeschlossen, wenn der Befehl mit Status 0 endet.
 Die Terminal-Eingabe des Laufs endet sofort, er kann also keine Abfrage beantworten, und eine Abfrage auf dem Bildschirm jenes Computers bleibt außer Reichweite.

@@ -58,6 +58,8 @@ type Case = {
   id: string;
   input: ReviewerChoiceInput;
   expected: Expected;
+  /** The time a case's allowance readings are aged against, in ms; absent, now. */
+  now?: number;
   accept?: Expected[];
   split?: string;
   scenario?: string;
@@ -269,7 +271,7 @@ async function main(): Promise<number> {
         const answers = choice.callsForAModel(each.input)
           ? await models.decide(
               { purpose: "reviewer-score", use: "reviewer", taskId: each.id },
-              choice.reviewerChoiceState(each.input),
+              choice.reviewerChoiceState(each.input, each.now),
               questions,
               AbortSignal.timeout(20_000),
             )

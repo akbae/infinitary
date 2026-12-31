@@ -240,6 +240,7 @@ export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, 
  * Contract v4.14 adds WHEN (the captain's "ship it" of 2026-09-27): the
  * answer is done at its author's close-out - since INF-926 a crewmate's
  * turn end, never a report while it works on, and the Firstmate's turn end
+ * (since v4.76 a crewmate's answer on a card on the stage redraws it at once)
  * - so the work comes first, the answer once, and an acknowledgement never.
  * A reply never moves the card (INF-770 direction A).
  */

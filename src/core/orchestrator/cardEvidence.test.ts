@@ -279,7 +279,7 @@ describe("CardService evidence", () => {
       text: "Capacity corrected.",
       answersMessage: change.id,
     });
-    expect(cards.get(id)?.awaiting).toBe("close-out");
+    expect(cards.get(id)?.awaiting).toBeUndefined();
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
     cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
     expect(cards.shown(id)?.awaiting).toBeUndefined();
@@ -827,7 +827,7 @@ describe("CardService current-update sightings", () => {
       { id, title: first.title, body: "<p>The findings now include the queue.</p>", actions: [] },
       "m",
     );
-    expect(head().currentUpdateId).toBe(answerId);
+    expect(head().currentUpdateId).not.toBe(answerId);
     cards.closeOut({ kind: "crewmate", taskId: "findings" }, "idle");
     expect(head().currentUpdateId).not.toBe(answerId);
     expect(head().currentUpdateSeen).toBe(false);

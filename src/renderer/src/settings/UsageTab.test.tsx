@@ -197,7 +197,7 @@ describe("Usage's cost per task", () => {
 describe("Usage's line on where usage is also reported", () => {
   const HOST = "otel.example.com:4318";
   const line = (reporting: Parameters<typeof ReportingLine>[0]["reporting"]) =>
-    renderToStaticMarkup(<ReportingLine reporting={reporting} />);
+    renderToStaticMarkup(<ReportingLine reporting={reporting} />).replaceAll("&#x27;", "'");
 
   it("names the collector the work is reported to", () => {
     const markup = line({ host: HOST });
@@ -260,7 +260,7 @@ describe("Usage's line on where usage is also reported", () => {
 describe("Usage's line on the person's reporting connection", () => {
   const HOST = "otlp.grafana.example.net";
   const line = (reporting: Parameters<typeof ConnectionLine>[0]["reporting"]) =>
-    renderToStaticMarkup(<ConnectionLine reporting={reporting} />);
+    renderToStaticMarkup(<ConnectionLine reporting={reporting} />).replaceAll("&#x27;", "'");
 
   it("names the connection's host while its sends get through", () => {
     const markup = line({ host: null, connection: HOST });

@@ -389,12 +389,11 @@ describe("ready decisions and saved answers are the waiting facts", () => {
         "route",
       );
       await h.flush();
-      h.assertWaiting("t", null);
-      // INF-926: a report mid-turn does not bring back a card the captain
-      // already had, on any reader; the crewmate's turn end does.
+      // The answer redraws the card at once, so every reader waits on it.
+      h.assertWaiting("t", id);
       h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "report");
       await h.flush();
-      h.assertWaiting("t", null);
+      h.assertWaiting("t", id);
       h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
@@ -613,8 +612,6 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.cards.shown(id)).toMatchObject({ minimized: true, awaiting: "answer" });
-      // The turn is now running; answering alone cannot make the decision
-      // ready before its author's turn ends.
       h.tasks.turns.setActivity("t", "running");
       h.cards.replyFromCrewmate("t", {
         cardId: id,
@@ -622,7 +619,7 @@ describe("ready decisions and saved answers are the waiting facts", () => {
         answersMessage: asked.id,
       });
       await h.flush();
-      h.assertWaiting("t", null);
+      h.assertWaiting("t", id);
       h.tasks.turns.setActivity("t", "idle");
       h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
       await h.flush();

@@ -16,8 +16,6 @@ export type WrapperWords = {
   folderVersion: string;
   folderEdits: string;
   command: string;
-  press: string;
-  notRun: string;
   /** Followed by the exit status. */
   exited: string;
   close: string;
@@ -70,12 +68,14 @@ export function shellQuote(text: string): string {
  * single-quoted word, so the shell reads the command as data and runs the
  * same variable it printed. The whole script is one function and its call
  * sits on the last line with `exit`, so the shell has read every line before
- * the first one runs and reads none after it. Only an empty line, the
- * person's Return, runs the command; end of input, other text or a closed
- * window runs nothing. The result goes to `status` in the private folder by
- * a rename, so the app never reads half of it. `pid` and `running` let the
- * app tell a terminal that ended with no word (killed, or its window gone
- * with no hang-up signal) before the command from one that ended while it ran.
+ * the first one runs and reads none after it. Every folder and version
+ * refusal comes first; then it prints the command and runs it with no read.
+ * The closing prompt follows any result but exit status 0, so a window that
+ * ran its command cleanly closes by itself. The result goes to `status` in
+ * the private folder by a rename, so the app never reads half of it. `pid`
+ * and `running` let the app tell a terminal that ended with no word (killed,
+ * or its window gone with no hang-up signal) before the command from one that
+ * ended while it ran.
  */
 export function posixWrapper(input: WrapperInput): string {
   refuseUnprintable(input);
@@ -98,8 +98,6 @@ export function posixWrapper(input: WrapperInput): string {
     line("w_folder_version", w.folderVersion),
     line("w_folder_edits", w.folderEdits),
     line("w_command", w.command),
-    line("w_press", w.press),
-    line("w_not_run", w.notRun),
     line("w_exited", w.exited),
     line("w_close", w.close),
     `  finish() { printf '%s\\n' "$1" > "$dir/status.tmp" && mv -f "$dir/status.tmp" "$dir/status"; }`,
@@ -120,9 +118,6 @@ export function posixWrapper(input: WrapperInput): string {
     "  fi",
     `  printf '\\n%s\\n\\n' "$w_command"`,
     `  printf '%s\\n' "$command"`,
-    `  printf '\\n%s ' "$w_press"`,
-    `  if ! IFS= read -r answer; then printf '\\n'; finish "not-run closed"; return; fi`,
-    `  if [ -n "$answer" ]; then printf '%s\\n' "$w_not_run"; finish "not-run declined"; close_prompt; return; fi`,
     // A window closed while the command runs leaves its outcome unknown, never a guess.
     `  trap 'finish unknown; exit 129' HUP`,
     `  : > "$dir/running"`,
@@ -131,7 +126,7 @@ export function posixWrapper(input: WrapperInput): string {
     `  code=$(cat "$dir/exit" 2>/dev/null) || code=""`,
     `  if [ -z "$code" ]; then finish unknown; else finish "ran $code"; fi`,
     `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
-    "  close_prompt",
+    `  if [ "$code" != 0 ]; then close_prompt; fi`,
     "}",
     "infinitary_step; exit 0",
     "",
@@ -178,8 +173,6 @@ export function powershellWrapper(input: WrapperInput): string {
     line("wFolderVersion", w.folderVersion),
     line("wFolderEdits", w.folderEdits),
     line("wCommand", w.command),
-    line("wPress", w.press),
-    line("wNotRun", w.notRun),
     line("wExited", w.exited),
     line("wClose", w.close),
     "  function Finish($text) {",
@@ -207,10 +200,6 @@ export function powershellWrapper(input: WrapperInput): string {
     "  Write-Host ''",
     "  Write-Host $command",
     "  Write-Host ''",
-    '  Write-Host -NoNewline "$wPress "',
-    "  $answer = [Console]::ReadLine()",
-    "  if ($null -eq $answer) { Finish 'not-run closed'; return }",
-    "  if ($answer -ne '') { Write-Host $wNotRun; Finish 'not-run declined'; Close-Prompt; return }",
     "  $output = Join-Path $dir 'output'",
     "  [IO.File]::WriteAllText((Join-Path $dir 'running'), '')",
     "  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))",
@@ -220,7 +209,7 @@ export function powershellWrapper(input: WrapperInput): string {
     '  Finish "ran $code"',
     "  Write-Host ''",
     "  Write-Host $wExited $code",
-    "  Close-Prompt",
+    "  if ($code -ne 0) { Close-Prompt }",
     "}",
     "Invoke-InfinitaryStep; exit 0",
     "",
@@ -240,7 +229,7 @@ export function readStatus(
   const ran = /^ran (-?\d+)$/.exec(line);
   if (ran) return { status: "ran", exit: Number(ran[1]) };
   const notRun =
-    /^not-run (declined|closed|folder-missing|folder-edits|folder-version)(?: ([0-9a-f]{0,64}))?$/.exec(
+    /^not-run (closed|folder-missing|folder-edits|folder-version)(?: ([0-9a-f]{0,64}))?$/.exec(
       line,
     );
   if (notRun)

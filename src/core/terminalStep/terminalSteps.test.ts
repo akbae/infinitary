@@ -118,7 +118,7 @@ describe("Run in Terminal", () => {
     expect(f.steps.check(f.press, "task-1")).toEqual({
       refused: "words",
       words:
-        "Press Run in Terminal in Infinitary's window on Build box. Your terminal shows this command again and runs it only when you press Return.",
+        "Press Run in Terminal in Infinitary's window on Build box. Your terminal shows this command and runs it at once.",
     });
   });
 
@@ -164,7 +164,7 @@ describe("Run in Terminal", () => {
     });
     expect(f.opened[0]?.run.runId).toMatch(/^[0-9a-f-]{36}$/);
     expect(f.said).toEqual([
-      "Opened in your terminal on Build box. Nothing runs until you press Return there.",
+      "Opened in your terminal on Build box. The command runs there at once.",
       "It ran in your terminal on Build box and exited with status 0.\n\nswitched",
     ]);
     expect(f.completed).toEqual([
@@ -206,7 +206,7 @@ describe("Run in Terminal", () => {
     });
     f.steps.check(f.press, "task-1");
     await f.steps.start(f.press);
-    expect(f.said.at(-1)).toBe("Nothing ran: the terminal closed before you pressed Return.");
+    expect(f.said.at(-1)).toBe("Nothing ran: the terminal closed before the command started.");
     expect(f.offered).toEqual(["task-1"]);
     expect(f.told).toEqual([]);
   });
@@ -333,6 +333,15 @@ describe("Run it on a computer", () => {
     expect(f.steps.checkHere(f.here, "task-1")).toEqual({
       refused: "words",
       words: "This step is already open in your terminal on Build box.",
+    });
+  });
+
+  // The captain's "auto-run, rather than requiring me to press Return": a press now runs the worker-written command at once.
+  it("refuses Run in Terminal from a caller that is not the app's window or a paired view", () => {
+    const f = setup({ on: ["dev-1"], front: ["dev-1"], mayPress: false });
+    expect(f.steps.check(f.press, "task-1")).toEqual({
+      refused: "words",
+      words: "Only Infinitary's own window or one of your paired windows can do this.",
     });
   });
 

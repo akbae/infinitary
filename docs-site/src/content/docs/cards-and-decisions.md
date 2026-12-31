@@ -293,9 +293,12 @@ When you put a step off until something happens, such as a release, your first m
 
 A step that needs an administrator, such as rebuilding a Mac's system, shows its exact command whole, with **Copy**.
 In Infinitary's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
-Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
+On a Mac it opens in Ghostty when you have it, and in your usual terminal when you do not.
+Your terminal shows the command and runs it at once, with no Return from you; the press on **Run in Terminal** is your last look at it.
+When the command exits with status 0 the window closes, and after any other result it stays open until you press Return.
+Linux and Windows open their own terminals, which close the window their own way.
 How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
-In a window on another computer, or on your phone, **Run it on** a computer the step names runs the command there at your press, with no terminal and no Return from you, and the step completes when it exits with status 0.
+In a window on another computer, or on your phone, **Run it on** a computer the step names runs the command there at your press, with no terminal, and the step completes when it exits with status 0.
 The run's terminal input ends at once, so it cannot answer a prompt, and a prompt shown on that computer's own screen stays out of reach.
 The one prompt it can answer is `sudo` on the computer that holds your Infinitary home: the first time `sudo` asks, Infinitary asks once for your administrator password and keeps it in Secrets, then shows the exact command on a Secrets card, and your approval gives `sudo` the password for that one run only.
 While a run is out, **Stop** ends it; a second **Run it on** waits until it ends.

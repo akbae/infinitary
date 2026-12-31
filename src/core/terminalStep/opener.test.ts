@@ -11,11 +11,26 @@ const found =
     programs.includes(name) ? `/usr/bin/${name}` : undefined;
 
 describe("the terminal a step opens in", () => {
-  it("hands a Mac's .command file to the system opener", () => {
-    expect(openCommand(FILE, "darwin", {}, found())).toEqual({
+  it("opens a Mac's step in a new Ghostty in front, then falls back to the system opener", () => {
+    expect(openCommand(FILE, "darwin", { HOME: "/Users/sam" }, found())).toEqual({
       program: "/usr/bin/open",
-      args: [FILE],
+      args: [
+        "-n",
+        "-b",
+        "com.mitchellh.ghostty",
+        "--args",
+        "--working-directory=/Users/sam",
+        "--window-save-state=never",
+        "--abnormal-command-exit-runtime=0",
+        "-e",
+        FILE,
+      ],
+      fallback: { program: "/usr/bin/open", args: [FILE] },
     });
+  });
+
+  it("never launches Ghostty in the background", () => {
+    expect(openCommand(FILE, "darwin", { HOME: "/Users/sam" }, found())?.args).not.toContain("-g");
   });
 
   it("starts Linux's own $TERMINAL first, then the first terminal it finds", () => {

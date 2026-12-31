@@ -825,8 +825,7 @@ describe("CardService", () => {
     expect(restored.snapshot().find((card) => card.id === id)?.minimized).toBe(true);
     restored.showOpenCard(id);
     expect(restored.get(id)?.minimized).toBeUndefined();
-    // INF-926: the author's answer brings the card back when its turn ends,
-    // not at a report while it still works.
+    // The author's answer brings the card back when it lands.
     const aside = (service: CardService) =>
       service.snapshot().find((card) => card.id === id)?.minimized;
     restored.setMinimized(id, true);
@@ -835,10 +834,6 @@ describe("CardService", () => {
       text: "Friday keeps the review beside the launch.",
     });
     expect(restored.get(id)?.minimized).toBeUndefined();
-    expect(aside(restored)).toBe(true);
-    restored.closeOut({ kind: "crewmate", taskId: "launch" }, "report");
-    expect(aside(restored)).toBe(true);
-    restored.closeOut({ kind: "crewmate", taskId: "launch" }, "idle");
     expect(aside(restored)).toBeUndefined();
     // So does a revision; the captain's own restore needs no turn end.
     restored.setMinimized(id, true);
@@ -847,8 +842,7 @@ describe("CardService", () => {
       { ...decision, id, body: "<p>Keep Friday for the review.</p>" },
       "m",
     );
-    restored.closeOut({ kind: "crewmate", taskId: "launch" }, "report");
-    expect(aside(restored)).toBe(true);
+    expect(aside(restored)).toBeUndefined();
     restored.setMinimized(id, false);
     expect(aside(restored)).toBeUndefined();
     restored.setMinimized(id, true);
@@ -862,10 +856,9 @@ describe("CardService", () => {
       body: "<p>Keep Friday for the launch review.</p>",
     });
     expect(aside(restored)).toBeUndefined();
-    // A restart closes every author out: an answer written before it brings the card back.
     restored.setMinimized(id, true);
     restored.replyFromCrewmate("launch", { cardId: id, text: "The launch review stays." });
-    expect(aside(restored)).toBe(true);
+    expect(aside(restored)).toBeUndefined();
     expect(aside(make())).toBeUndefined();
     db.close();
   });
@@ -896,13 +889,12 @@ describe("CardService", () => {
     expect(shown()).toMatchObject({ body: "<p>Keep Friday for the review.</p>" });
     expect(shown()?.minimized).toBeUndefined();
     const why = cards.addMessage(id, "captain", "Why Friday?");
+    cards.setMinimized(id, true);
     cards.replyFromCrewmate("launch", {
       cardId: id,
       text: "Friday keeps the review beside it.",
       answersMessage: why.id,
     });
-    cards.setMinimized(id, true);
-    cards.closeOut({ kind: "crewmate", taskId: "launch" }, "idle");
     expect(shown()?.minimized).toBeUndefined();
     // Put aside with nothing new written, it stays aside at the turn end.
     cards.setMinimized(id, true);
@@ -1010,15 +1002,13 @@ describe("CardService", () => {
         .map((event) => event.data),
     ).toEqual([expect.objectContaining({ closeOut: "restart" })]);
 
-    // The held card comes back when its author answers and its turn ends.
+    // The held card comes back when its author answers.
     after.replyFromCrewmate("t1", {
       cardId: asked,
       text: "Left races the queue.",
       answersMessage: question.id,
     });
-    expect(after.get(asked)?.awaiting).toBe("close-out");
-    after.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    expect(after.snapshot().find((card) => card.id === asked)?.awaiting).toBe("close-out");
+    expect(after.snapshot().find((card) => card.id === asked)?.awaiting).toBeUndefined();
     after.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
     expect(after.snapshot().find((card) => card.id === asked)?.awaiting).toBeUndefined();
   });
@@ -1305,7 +1295,7 @@ describe("CardService", () => {
     expect(restored.get(asked)?.awaiting).toBe("answer");
 
     // A revision during the wait leaves the version on the stage in its
-    // place until its author's turn ends (INF-926).
+    // place until its author's answer lands.
     restored.emitCrewmateCard(
       "t1",
       { ...decision, id: asked, body: "<p>Revised.</p>", reply: "Revised.", interim: true },
@@ -1314,17 +1304,12 @@ describe("CardService", () => {
     expect(restored.get(asked)?.body).toBe("<p>Revised.</p>");
     expect(restored.snapshot().find((card) => card.id === asked)?.body).toBe(decision.body);
 
-    // The author answers: its report leaves the card in its place, waiting
-    // on its turn end, which redraws the newest version there.
+    // The author answers: the card redraws in its place with the newest version.
     restored.replyFromCrewmate("t1", {
       cardId: asked,
       text: "Left races the queue.",
       answersMessage: question.id,
     });
-    restored.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    expect(restored.snapshot().find((card) => card.id === asked)?.awaiting).toBe("close-out");
-    expect(restored.snapshot().map((card) => card.id)).toEqual([asked, other, later]);
-    restored.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
     const answered = restored.snapshot().find((card) => card.id === asked);
     expect(answered?.body).toBe("<p>Revised.</p>");
     expect(answered?.awaiting).toBeUndefined();

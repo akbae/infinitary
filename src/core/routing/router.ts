@@ -364,11 +364,12 @@ export class Router {
     prompt: string,
     shape: WorkShape,
     options: PreparedRouteOptions,
-  ): { usual: RoutePreview; models: { ref: PiModelRef; slots: Slot[]; miss?: string }[] } {
+  ): { usual: RoutePreview; models: ReviewerModel[] } {
     const { input } = this.inputFor(prompt, shape, options);
     const models = placedModels(input).map(({ ref, slots }) => {
       const miss = preferenceMiss(input, ref);
-      return { ref, slots, ...(miss ? { miss } : {}) };
+      const allowance = allowanceOf(input.catalog, ref);
+      return { ref, slots, ...(miss ? { miss } : {}), ...(allowance ? { allowance } : {}) };
     });
     return { usual: this.evaluate(prompt, shape, options), models };
   }
@@ -987,6 +988,40 @@ export function servedSlots(
 }
 
 /** Each model placed at a level, once, with every level it is placed at, in the slot record's order. */
+/** A placed model's allowance windows for the reviewer question: as read, and after the work already placed on them. */
+export type ReviewerModel = {
+  ref: PiModelRef;
+  slots: Slot[];
+  miss?: string;
+  allowance?: {
+    windows: { id: string; percentRead?: number; percentAfterPlaced?: number }[];
+    measuredAt?: number;
+  };
+};
+
+function allowanceOf(
+  catalog: RoutingInput["catalog"],
+  ref: PiModelRef,
+): ReviewerModel["allowance"] {
+  const row = catalog.find((model) => servedModelKey(model) === servedModelKey(ref)) as
+    | RankedModel
+    | undefined;
+  if (!row?.charge?.windows.length) return undefined;
+  const measuredAt = row.measuredAt ?? row.charge.measuredAt;
+  return {
+    windows: row.charge.windows.map((window) => ({
+      id: window.id,
+      ...(window.percentRemaining !== undefined
+        ? {
+            percentRead: window.percentRemaining,
+            percentAfterPlaced: Math.max(0, window.percentRemaining - window.points),
+          }
+        : {}),
+    })),
+    ...(measuredAt !== undefined ? { measuredAt } : {}),
+  };
+}
+
 function placedModels(input: RoutingInput): { ref: PiModelRef; slots: Slot[] }[] {
   const models = new Map<string, { ref: PiModelRef; slots: Slot[] }>();
   for (const placed of input.slotted ?? []) {
