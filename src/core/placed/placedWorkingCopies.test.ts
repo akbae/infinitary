@@ -196,7 +196,7 @@ describe("a task that runs on a computer that runs work", () => {
     const handle = await home.supervisor.intake.commission({
       title: "Review",
       intent: { goal: "Review the footer.", userWords: "make the footer blue" },
-      shape: { review_of: "t-rebuilt" },
+      shape: { review_of: "t-rebuilt", review_depth: "session" },
     });
     await handle.started;
     const review = home.tasks.get(handle.taskId);
@@ -238,7 +238,7 @@ describe("a task that runs on a computer that runs work", () => {
     const handle = await home.supervisor.intake.commission({
       title: "Review",
       intent: { goal: "Review the footer.", userWords: "make the footer blue" },
-      shape: { review_of: "t-dev" },
+      shape: { review_of: "t-dev", review_depth: "session" },
     });
     await handle.started;
     expect(home.tasks.get(handle.taskId)?.delivery?.headSha).toBe(tip);

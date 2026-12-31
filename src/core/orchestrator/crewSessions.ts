@@ -6,9 +6,10 @@ import { NO_POLICY } from "@shared/managedPolicy";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
 import type { InterruptEventData } from "@shared/provenance";
 import { catalogEntry, isComingSoonProvider, isProviderOff } from "@shared/providers";
+import { opensWithoutConversation } from "@shared/reviewDepth";
 import { isFolderRepair } from "@shared/routingPolicy";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
-import { renderKeptAppToolMentions } from "../axi/appToolWords";
+import { briefAfterPrompt } from "../axi/appToolWords";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { capWithOverflow } from "../overflow";
 import { crewmateSessionsDir } from "../paths";
@@ -24,6 +25,7 @@ import {
   keepsClient,
 } from "../session/conversationRules";
 import { OpenReads } from "../session/openReads";
+import { personalResources } from "../session/personalResources";
 import {
   LOCAL_MACHINE_ID,
   type ModelSession,
@@ -62,6 +64,7 @@ import { keptOn, reopenedOn } from "./reopenedOn";
 import { noteOpenedAt, openOnLane } from "./repairConversations";
 import { foldStandingWords, restartStanding, rowsWithStanding } from "./restartStanding";
 import { restBuilder } from "./restingBuilder";
+import { ReviewPasses } from "./reviewPasses";
 import { describeStatus } from "./settleService";
 import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./taskMoves";
 import { conversationRestartWake } from "./turnWakes";
@@ -190,6 +193,18 @@ export class CrewSessions {
     movedTo: string | undefined,
     beforeOpen: ((model: SessionSpec["model"]) => void) | undefined,
   ): Promise<ModelSession> {
+    const reviewRecord = this.core.options.tasks.get(task.id);
+    if (reviewRecord && opensWithoutConversation(reviewRecord)) {
+      task.backend = binding.backend;
+      beforeOpen?.(crewmate.model);
+      // The person's instruction file alone: a fenced session reads no skill outside its working copy.
+      const personal =
+        !(this.core.options.policyOf?.(task.id) ?? NO_POLICY).disablePersonalResources &&
+        this.core.options.personalResourcesEnabled?.() === true
+          ? personalResources().instructions
+          : undefined;
+      return new ReviewPasses(this.core).open(task, crewmate, binding, factory, personal);
+    }
     // Provision before the prompt is served, so a new folder is the app's.
     // A temp directory that already holds files is left on the old policy.
     if (crewmate.machineId === LOCAL_MACHINE_ID) {
@@ -444,14 +459,12 @@ export class CrewSessions {
     // reviewer reads each once.
     // Its kept prompt was served in the words of the conversation it opened
     // in, which a restart can record before this one's runtime holds them.
-    const prompt =
+    const rest =
       record && this.core.reviewBuilderOf(record)
-        ? (["tools", "commands"] as const)
-            .map((words) => renderKeptAppToolMentions(record.prompt, words))
-            .find((rendered) => served?.startsWith(rendered))
+        ? briefAfterPrompt(record.prompt, served)
         : undefined;
-    const review = prompt !== undefined;
-    const brief = prompt !== undefined ? served?.slice(prompt.length).trimStart() : served;
+    const review = rest !== undefined;
+    const brief = review ? rest : served;
     const earlier = this.savedConversation(taskId, machine, restart.from);
     this.core.options.inbox.enqueueWake(
       taskId,
@@ -766,7 +779,7 @@ export class CrewSessions {
               : {}),
           }
         : undefined);
-    if (!record.sessionFile) {
+    if (!record.sessionFile && !opensWithoutConversation(record)) {
       throw new Error(`Task ${taskId} has no session to resume. Spawn a follow-up instead.`);
     }
     // A context or refusal restart is kept on its lane before anything can
@@ -963,7 +976,7 @@ export class CrewSessions {
           taskId: record.id,
           machineId: machine,
           cwd,
-          ...(fresh || move?.fresh ? {} : { resumeToken: record.sessionFile }),
+          ...(fresh || move?.fresh ? {} : { resumeToken: record.sessionFile ?? undefined }),
           ...(restarting || move?.fresh ? { fresh: true } : {}),
           ...(reattaching ? { reattach: true } : {}),
           ...asked,

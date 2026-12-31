@@ -1576,7 +1576,7 @@ async function openCoding(
   const customTools: ToolDefinition[] = [
     ...piToolsOf(spec.tools),
     ...ownTools,
-    ...(spec.fenced ? fencedPiReadTools(spec.cwd) : []),
+    ...(spec.fenced ? fencedPiReadTools(spec.cwd, spec.readRoots) : []),
     ...(runBash && !spec.fenced
       ? [
           createEventBashTool(async (input, callId) => {

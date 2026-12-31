@@ -39,6 +39,7 @@ const SET: { [K in keyof SessionSpec]?: Partial<HeldSpec> } = {
   thinking: { thinking: { level: "high", quick: true } },
   instructions: { instructions: { base: "Fix the footer and its test." } },
   fenced: { fenced: true },
+  readRoots: { readRoots: ["/evidence"] },
   providerSearch: { providerSearch: false },
   personalResources: { personalResources: true },
   noClaudePluginSkills: { noClaudePluginSkills: true },
@@ -57,7 +58,7 @@ const SET: { [K in keyof SessionSpec]?: Partial<HeldSpec> } = {
   shape: {
     shape: { turns: "rolling", record: { dir: "/sessions", reattach: true, fresh: true } },
   } as Partial<HeldSpec>,
-  bounds: { bounds: { request: { retries: 3 } } },
+  bounds: { bounds: { request: { retries: 3, maxModelTurns: 12 } } },
   compaction: { compaction: { maxContextTokens: 200_000 } },
   approval: { approval: () => ({ mode: "ask" }) },
   hooks: {
@@ -137,5 +138,24 @@ it("sends a reader's fence to a computer that lists fenced-reader, and refuses a
   };
   expect(() => askedSpec("pi", fenced, older)).toThrow(
     expect.objectContaining({ name: "ComputerBehindError", change: "fenced-reader" }),
+  );
+});
+
+it("sends a review pass's read roots and request cap to a computer that lists review-pass, and refuses any other", () => {
+  const pass = {
+    ...BASE,
+    readRoots: ["/evidence"],
+    bounds: { request: { retries: 1, maxModelTurns: 12 } },
+  } as HeldSpec;
+  expect(askedSpec("pi", pass, THERE)).toMatchObject({
+    readRoots: ["/evidence"],
+    maxModelTurns: 12,
+  });
+  const older = {
+    ...THERE,
+    takes: { ...TAKES_ALL, listsChange: (_: string, change: string) => change !== "review-pass" },
+  };
+  expect(() => askedSpec("pi", pass, older)).toThrow(
+    expect.objectContaining({ name: "ComputerBehindError", change: "review-pass" }),
   );
 });

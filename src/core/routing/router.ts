@@ -420,7 +420,8 @@ export class Router {
       asked && forTask
         ? (model: { provider: string; id: string }) => asked(model) && forTask(model)
         : (asked ?? forTask);
-    const reader = shape.unsafe_data_reader === true;
+    // A review pass is a fenced session too, which only some providers can open.
+    const reader = shape.unsafe_data_reader === true || shape.review_depth === "pass";
     const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
         (model) =>

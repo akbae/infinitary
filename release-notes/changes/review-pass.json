@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "review-pass",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Reviews of your changes finish faster and spend less of your allowance",
+      "body": "An independent review now reads the change once, with a limit on how much it reads and how hard it thinks, instead of running as a full worker session. It still ends in a verdict with its findings, though it may report fewer of them. A review reads the diff and the files around it, so it can miss what only running the change would show. A full session is still there when you ask for one, and a review of a change you already approved needs no new choice from you.",
+      "noPicture": "No screen changes: a review's task, findings and verdict look the same.",
+      "noDocsSite": "No docs site page describes how a review runs; its task, findings and verdict read the same.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

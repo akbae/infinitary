@@ -149,6 +149,7 @@ export class Reviews {
     let lines: RoundLines | null | undefined;
     let sinceRead: SinceRead | undefined;
     let evidenceDir: string;
+    let diffBasis: ReviewBriefFacts["diffBasis"];
     // The approved version the builder started on, named only where the read used it.
     let builtOn = this.options.tasks.graph.startedOn(builder);
     let builtOnHead: string | undefined;
@@ -205,6 +206,10 @@ export class Reviews {
               ...(ownBase ? [ownBase] : []),
             )
           : undefined;
+      diffBasis = {
+        ...(builtOnHead ? { builtOn: builtOnHead } : {}),
+        ...(ownBase ? { defaultBranch: ownBase } : {}),
+      };
       changedFiles = headSha
         ? await this.options.workspace.reviewChangedFiles(
             builder.repoDir,
@@ -293,6 +298,7 @@ export class Reviews {
       branch: builder.branch,
       headSha,
       ...(base ? { base } : {}),
+      ...(diffBasis ? { diffBasis } : {}),
       ...(builtOnHead && builtOn
         ? { builtOn: { task: builtOn.task.key || builtOn.task.id, head: builtOn.head } }
         : {}),
@@ -1076,22 +1082,39 @@ export class Reviews {
     // The card opens by reminding the captain what the builder set out to do,
     // and the brief carries its goal only when no words of the user's stand.
     const goal = builder.goal?.trim();
-    if (asks.length > 0)
-      await this.deliverTo(builder, task.id, {
-        facts: {
-          kind: "review-handoff",
-          from: builder.key || builder.id,
-          head: sha,
-          stage: "card",
-          ...(lines ? { lines } : {}),
-          // i18n-exempt: served to the reviewer crewmate in its card handoff, stays English
-          excerpt: `Your review of "${builder.title}" holds ${asks.length === 1 ? "a finding" : `${asks.length} findings`} for the captain.${goal ? ` The builder's goal: ${JSON.stringify(goal)}` : ""}`,
-          findings: asks,
-          history,
-          round: this.roundsOf(builder),
-        },
-        once: `review-card:${task.id}:${sha}:${typed.revision}`,
-      });
+    if (asks.length > 0) {
+      // A pass has no card tool: its findings for the captain go to the builder, who asks.
+      const pass = review?.shape?.review_depth === "pass";
+      const facts = {
+        kind: "review-handoff" as const,
+        from: pass ? task.key : builder.key || builder.id,
+        head: sha,
+        stage: pass ? ("ask" as const) : ("card" as const),
+        ...(lines ? { lines } : {}),
+        // i18n-exempt: served to the reviewer crewmate in its card handoff, stays English
+        excerpt: pass
+          ? `Your review ${task.key} holds ${asks.length === 1 ? "a finding" : `${asks.length} findings`} for the captain.`
+          : `Your review of "${builder.title}" holds ${asks.length === 1 ? "a finding" : `${asks.length} findings`} for the captain.${goal ? ` The builder's goal: ${JSON.stringify(goal)}` : ""}`,
+        findings: asks,
+        history,
+        round: this.roundsOf(builder),
+      };
+      // A question the captain already heard is not handed again at a new version, and one
+      // raised after the captain's answer is a new question.
+      const once = pass
+        ? `review-card:${task.id}:${(typed.findings ?? [])
+            .filter((finding) => finding.action === "ask-user")
+            .map((finding) => finding.id)
+            .join(
+              ",",
+            )}:${this.options.tasks.timeline(builder.id).findLast(isCaptainAnswer)?.id ?? ""}`
+        : `review-card:${task.id}:${sha}:${typed.revision}`;
+      if (pass) {
+        // The steer records its once name but enqueues regardless, so the guard is here.
+        if (!this.options.inbox.woken(builder.id, once))
+          await this.deliverToBuilder(builder, { facts, once });
+      } else await this.deliverTo(builder, task.id, { facts, once });
+    }
     // The first mate makes decisions, not routine deliveries. The complete
     // verdict and its summary remain on the builder's record for its next read.
     if (
@@ -1232,7 +1255,11 @@ export class Reviews {
     const verdict = delivery?.liveValidation?.reviews.findLast(
       (entry) => entry.reviewer === review.id,
     );
-    if (verdict?.findings?.some((finding) => finding.action === "ask-user")) return true;
+    if (
+      verdict?.findings?.some((finding) => finding.action === "ask-user") &&
+      !this.captainAnswer(review, builder)
+    )
+      return true;
     if (this.reviewCardOpen(review.id) || this.host.cards.openMergeAction(builder.id) !== undefined)
       return true;
     // The captain already decided once their merge click came after the
@@ -1248,6 +1275,19 @@ export class Reviews {
       merge.at > since &&
       (merge.status === "standing" || merge.status === "consumed")
     );
+  }
+
+  /**
+   * The captain's newest answer since the verdict, on a worker reviewer's own cards or, for a
+   * pass, which has no card tool, on any card of the builder's.
+   */
+  private captainAnswer(review: TaskRecord, builder: TaskRecord) {
+    const owner = review.shape?.review_depth === "pass" ? builder.id : review.id;
+    return this.options.tasks
+      .timeline(owner)
+      .findLast(
+        (event) => isCaptainAnswer(event) && event.at > (builder.delivery?.reviewedAt ?? 0),
+      );
   }
 
   private openReviewOf(builderId: string): TaskRecord | undefined {
@@ -1286,11 +1326,7 @@ export class Reviews {
     // new to the reviewer too, even when the builder changed nothing (an
     // As built answer): the reviewer reads it at the same version.
     const read = this.lastRead(review, builder);
-    const answered = this.options.tasks
-      .timeline(review.id)
-      .findLast(
-        (event) => isCaptainAnswer(event) && event.at > (builder.delivery?.reviewedAt ?? 0),
-      );
+    const answered = this.captainAnswer(review, builder);
     // What the last verdict read: a card or reply turn takes the builder's
     // newest commit and evidence as its assignment without reading them.
     const unchanged =

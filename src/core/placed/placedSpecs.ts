@@ -40,6 +40,8 @@ export function servesTool(takes: OpenTakes, deviceId: string, name: string): bo
 const BROWSER_POLICY = contractChange("task-browser-policy");
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
 export const FENCED_READER = contractChange("fenced-reader");
+/** A computer that bounds a turn's model requests and reads a fence's extra folders (`review-pass.md`). */
+export const REVIEW_PASS = contractChange("review-pass");
 /** A computer that opens a crewmate under the crew's approval mode (`crew-approval.md`). */
 export const CREW_APPROVAL = contractChange("crew-approval");
 /** A computer that asks the home's action gate before a crewmate's calls (`action-gate.md`). */
@@ -220,6 +222,17 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       deviceId,
       FENCED_READER,
     );
+  // Sent without them, a pass would run unbounded or be refused its evidence folder.
+  const maxModelTurns = spec.bounds?.request?.maxModelTurns;
+  if (
+    (spec.readRoots?.length || maxModelTurns !== undefined) &&
+    !takes.listsChange(deviceId, REVIEW_PASS)
+  )
+    throw new ComputerBehindError(
+      "The computer must be updated before it can hold a review pass.",
+      deviceId,
+      REVIEW_PASS,
+    );
   return placedSpecSchema.parse({
     binding: {
       backend,
@@ -257,6 +270,8 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     ...(taskKey ? { taskKey } : {}),
     // Only to a computer that builds the fence, refused above for any other.
     ...(spec.fenced ? { fenced: true } : {}),
+    ...(spec.readRoots?.length ? { readRoots: [...spec.readRoots] } : {}),
+    ...(maxModelTurns !== undefined ? { maxModelTurns } : {}),
     // Served commands, it binds the bridged tools there too, for its shell alone.
     tools: [...spec.tools, ...(spec.appCommands ?? [])]
       .map((tool) => tool.name)

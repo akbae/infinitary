@@ -51,6 +51,7 @@ export const ROUTING_FIELDS = [
   "override_model_id",
   "level_ask",
   "review_model",
+  "review_depth",
   "override_speed",
   "override_reasoning",
   "escalation",

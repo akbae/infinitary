@@ -4,6 +4,7 @@ import { softHoldWords } from "@shared/holds";
 import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import type { RepoDelivery } from "@shared/repos";
+import { type ReviewDepth, reviewDepthSchema } from "@shared/reviewDepth";
 import type { Rigor } from "@shared/rigor";
 import { CLASSIFIABLE_KINDS, type WorkKind, type WorkShapeAsk } from "@shared/routingPolicy";
 import { Type } from "typebox";
@@ -458,6 +459,8 @@ const SHAPE_FIELD_RULES = {
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
   review_of:
     "Task whose committed work an independent reviewer checks read-only; its fields: the delivery guide. On a planning task it critiques the ready plan card instead.",
+  review_depth:
+    "With review_of only, and only when the captain asked for a full worker session: session. Omit it otherwise; the host reads the change in one bounded pass.",
   repairs_batch:
     "True only on the one task you start to repair a project's held batch, as its wake says.",
 } as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
@@ -502,6 +505,7 @@ const SHAPE_FIELDS = {
   in_folder: "boolean",
   skipped_plan_because: "string",
   review_of: "string",
+  review_depth: "string",
   repairs_batch: "boolean",
 } as const;
 
@@ -746,6 +750,7 @@ export function createCrewTools(delegate: CrewDelegate) {
             in_folder: Type.Optional(Type.Boolean()),
             skipped_plan_because: Type.Optional(Type.String()),
             review_of: Type.Optional(Type.String()),
+            review_depth: Type.Optional(stringEnum(reviewDepthSchema.options)),
             repairs_batch: Type.Optional(Type.Boolean()),
           },
           { description: SHAPE_GROUP_DESCRIPTION },
@@ -1207,6 +1212,7 @@ function shapeAskFrom(params: {
   unsafe_data_reader?: boolean;
   in_folder?: boolean;
   review_of?: string;
+  review_depth?: ReviewDepth;
   skipped_plan_because?: string;
   result_schema?: Record<string, unknown>;
   branch_from?: string;
@@ -1245,6 +1251,7 @@ function shapeAskFrom(params: {
     ...(params.unsafe_data_reader ? { unsafe_data_reader: true } : {}),
     ...(params.in_folder ? { in_folder: true } : {}),
     ...(reviewOf ? { review_of: reviewOf } : {}),
+    ...(reviewOf && params.review_depth ? { review_depth: params.review_depth } : {}),
     ...(params.skipped_plan_because?.trim()
       ? { skipped_plan_because: params.skipped_plan_because.trim() }
       : {}),

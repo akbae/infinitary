@@ -48,3 +48,5 @@ A computer on an older build is not asked, and the handoff names the git command
 `settleOwners.keptMergeRepairs.test.ts` holds that a repair assessment's basis keeps the builder's report.
 `workspaceService.test.ts` and `workingCopies.test.ts` hold the commits and paths since a read, here and on another computer.
 `workingBranchPrepare.test.ts` holds that only a computer that lists the change is sent the read version.
+
+A review pass (`docs/review-pass.md`) opens a new conversation every turn, so its later turns are served this handoff beside the earlier findings, as a new pass's assignment.

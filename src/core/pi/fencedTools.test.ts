@@ -1,4 +1,4 @@
-import { copyFileSync, readFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { describe, expect, it } from "vitest";
@@ -30,5 +30,36 @@ describe("an unsafe data reader's fenced read", () => {
       { type: "text", text: `Read image file [${mimeType}]` },
       { type: "image", mimeType, data: readFileSync(join(VIEWABLE, file)).toString("base64") },
     ]);
+  });
+});
+
+// The captain's words: "a full worker session probably isn't necessary". A review pass reads the
+// builder's evidence folder through the same fence (docs/review-pass.md).
+describe("a review pass's fenced read with a read root", () => {
+  it("reads a file in the root and refuses one outside the working copy and the root", async () => {
+    const cwd = scratchDir("fm-fenced-cwd-");
+    const root = scratchDir("fm-fenced-root-");
+    const outside = scratchDir("fm-fenced-outside-");
+    writeFileSync(join(root, "evidence.txt"), "kept proof");
+    writeFileSync(join(outside, "secret.txt"), "not for the pass");
+    const read = fencedPiReadTools(cwd, [root]).find(
+      (tool) => tool.name === "read",
+    ) as ToolDefinition;
+    const run = (path: string) =>
+      read.execute("call-1", { path }, undefined, undefined, undefined as never);
+
+    const inside = await run(join(root, "evidence.txt"));
+    expect(inside.content).toEqual([{ type: "text", text: "kept proof" }]);
+    await expect(run(join(outside, "secret.txt"))).rejects.toThrow();
+    const bare = fencedPiReadTools(cwd).find((tool) => tool.name === "read") as ToolDefinition;
+    await expect(
+      bare.execute(
+        "call-2",
+        { path: join(root, "evidence.txt") },
+        undefined,
+        undefined,
+        undefined as never,
+      ),
+    ).rejects.toThrow();
   });
 });

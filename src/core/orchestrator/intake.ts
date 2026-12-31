@@ -310,6 +310,7 @@ export class TaskIntake {
           ...input,
           behind: true,
           passAnswers: true,
+          ...(input.shape.review_depth ? { depth: input.shape.review_depth } : {}),
           ...(input.shape.override_model_id?.trim()
             ? { named: input.shape.override_model_id.trim() }
             : {}),

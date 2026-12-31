@@ -957,6 +957,7 @@ export class SessionHost {
         builtins: "coding",
         // The fence this computer's own factories build, as the home's (`fenced-reader.md`).
         ...(spec.fenced ? { fenced: true as const } : {}),
+        ...(spec.readRoots?.length ? { readRoots: spec.readRoots } : {}),
         tools,
         ...(hosted.providerSearch !== undefined ? { providerSearch: hosted.providerSearch } : {}),
         ...(commitName
@@ -974,7 +975,12 @@ export class SessionHost {
             stamp: crewmateContractStamp(instructions, tools, build),
           },
         },
-        bounds: { request: { retries: spec.retries ?? CREWMATE_RETRIES } },
+        bounds: {
+          request: {
+            retries: spec.retries ?? CREWMATE_RETRIES,
+            ...(spec.maxModelTurns !== undefined ? { maxModelTurns: spec.maxModelTurns } : {}),
+          },
+        },
         compaction: () => held.compaction ?? SESSION_COMPACTION,
         approval: () => sessionPolicy({ approval: held.approval }, ownPolicy()).approval,
         ...homeCrewHooks(

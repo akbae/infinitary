@@ -289651,6 +289651,7 @@ ${startersHtml()}`;
     }),
     object({ ok: literal(false), text: string().min(1) })
   ]);
+  const reviewDepthSchema = _enum(["pass", "session"]);
   const taskPolicyEditsSchema = object({
     delivery: repoDeliverySchema.nullable().optional(),
     autonomy: boolean().nullable().optional(),
@@ -289735,6 +289736,8 @@ ${startersHtml()}`;
      * why; nothing ever waits for it.
      */
     review_model: string().optional(),
+    /** How deep a review reads, set at its commission (`review_of`; docs/review-pass.md). */
+    review_depth: reviewDepthSchema.optional(),
     /** Only the captain requests a faster speed; absent inherits the model default. */
     override_speed: crewSpeedSchema.optional(),
     /**
@@ -290126,6 +290129,8 @@ ${startersHtml()}`;
      * carries a builder pointer beyond `basis`.
      */
     review_of: string().optional(),
+    /** With `review_of`: `session` asks a full worker session for this review instead of one pass. */
+    review_depth: reviewDepthSchema.optional(),
     /**
      * The first mate's declaration that this task works in its project's
      * own folder, not a working copy (INF-567): the host stamps

@@ -50,6 +50,7 @@ import {
 } from "./localLand";
 import { type FolderStartReading, ManagedCheckout } from "./managedCheckout";
 import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
+import { type ReviewDiffFile, readReviewDiff } from "./reviewDiff";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
@@ -441,6 +442,30 @@ export class WorkspaceService {
       { trim: false },
     );
     return out.split("\0").filter(Boolean);
+  }
+
+  /**
+   * The diff a review pass reads (`readReviewDiff`) at a named head, measured
+   * from the same base as `reviewChangedFiles` unless `since` names a version
+   * already read, in which case it is what changed after that version. Null
+   * when the commit is not in this checkout.
+   */
+  async reviewDiff(
+    repoDir: string,
+    headSha: string,
+    paths: readonly string[],
+    limits: { total: number; file: number },
+    builtOn?: string,
+    defaultBranch?: string,
+    since?: string,
+  ): Promise<ReviewDiffFile[] | null> {
+    if (!(await resolveCommit(repoDir, headSha))) return null;
+    if (since && (await resolveCommit(repoDir, since)))
+      return readReviewDiff(repoDir, [since, headSha], paths, limits);
+    const base =
+      (await this.builtOnAt(repoDir, builtOn, headSha, defaultBranch)) ??
+      (await reviewDiffBase(repoDir, defaultBranch, this.options.workingBranch?.(repoDir)));
+    return readReviewDiff(repoDir, [`${base}...${headSha}`], paths, limits);
   }
 
   /**

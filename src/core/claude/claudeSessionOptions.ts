@@ -526,7 +526,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       ...sessionHooks(
         spec.tools,
         attachment.toolGate,
-        fenced ? claudeFenceHook(spec.cwd) : undefined,
+        fenced ? claudeFenceHook(spec.cwd, spec.readRoots) : undefined,
         attachment.shellFolder,
         staged && !hooksOff ? claudeSkillHooksGate(skillPlugins) : undefined,
         coding && !fenced && typeof spec.providerSearch === "function"

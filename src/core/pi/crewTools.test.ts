@@ -970,6 +970,7 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
       "in_folder",
       "skipped_plan_because",
       "review_of",
+      "review_depth",
       "repairs_batch",
     ]);
     expect(Object.keys(properties.start_after?.properties ?? {})).toEqual([

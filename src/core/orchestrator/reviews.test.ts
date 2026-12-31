@@ -910,6 +910,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(review?.shape).toEqual({
         kind: "review",
         kind_source: "host:review",
+        review_depth: "session",
         basis: builderId,
       });
       expect(review?.intent?.goal).toBe(

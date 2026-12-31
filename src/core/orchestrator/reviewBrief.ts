@@ -94,6 +94,15 @@ export type ReviewBriefFacts = {
   /** Committed paths at the assigned head, or null when that commit is not local. */
   changedFiles: string[] | null;
   /**
+   * What the checklist was read from, when it was read here: the approved
+   * version a part started on and the branch read in place of `origin`'s
+   * default. A review pass reads its diff from the same base; absent for a
+   * change read on a computer that runs work.
+   */
+  diffBasis?: { builtOn?: string; defaultBranch?: string };
+  /** The brief is a review pass's assignment: it has no git or shell to read a diff with. */
+  forPass?: true;
+  /**
    * The commits and paths between the version a reviewer conversation last
    * read and the assigned head, read where the working copy lives; absent
    * when no read was asked for or a computer could not answer it.
@@ -175,6 +184,14 @@ function captainCardLines(card: CaptainCardFacts): string[] {
   ];
 }
 
+/**
+ * What a review's findings and verdict mean: the vocabulary of severity,
+ * action and risk. Served to a worker reviewer in its brief and to a review
+ * pass in its assignment (`reviewPassAssignment.ts`), so both judge by one text.
+ */
+// i18n-exempt: served to the reviewer in its brief, stays English
+export const REVIEW_VERDICT_RULES = `code: clear when nothing needs a fix, findings when at least one finding blocks, blocked when you could not review. findings: one entry per finding - id, severity (error: should absolutely not get merged; warning: worth addressing but can be done in a follow up; info: nice to have), file and line, one sentence of text, and an action. Before choosing the action of a finding a person using the project would notice, list its ways forward, what the code does now among them, and weigh them under the few headings where they differ, each a whole-product quality as the card rules' tradeoff table says; the detail of this change goes in the few words for each way under it. auto-fix: a non-user-visible issue (correctness, error handling, security, performance, mechanical code quality) safely fixable without discussing the author's intent; a noticeable finding whose fix is small and wins or ties under every heading against what the code does now, the small fix's own work not counted against it; or one a project rule, the approved plan or the user's words already answer for this very case, whatever the fix's size and even against a choice the builder gave a reason for, since a builder's easier, cleaner or shorter way never reopens the plan - not one you answer by reading a general goal or plan onto a case it did not name; behavior the approved plan did not ask to change stays as it is on the default branch, so restoring it is such a fix. ask-user: a finding where every way gives something up under some heading; one whose only winning fix is medium or larger, since that work is a cost the captain weighs before it is spent; one whose fix would undo a choice the user made, even if it looks wrong; one that changes what gets built beyond this change, such as starting, adding or dropping other work; one only the captain can approve - legal words, the captain's own accounts, money, outside services or real data - asked as one yes or no; one where the approved plan cannot be built as written, would break a project rule or a standing direction, would lose saved data or weaken security, contradicts another part of itself, or rests on a fact that changed since its approval; and whenever you are in doubt. A project rule makes a finding ask-user only when its sentence, read on the page that owns it, names this very case; quote that sentence in the finding. An ask-user finding on work built from an approved plan quotes the plan's nearest sentence and says why it does not settle this case, or which fact means the plan must change. no-op: an informational note, or a noticeable finding that is minor either way, such as wording a person understands either way, at severity info. An auto-fix or no-op finding a person would notice is settled without asking: its text begins Settled without asking, then says what you found, what the fix is or that it stays a note, and why the captain was not asked - the way that wins under every heading, or the rule, plan or words that answer it, named. A settled fix the builder must make carries warning or error, since an info finding is never sent to the builder; info is only for a settled note. An ask-user finding's text may run past one sentence: it says what the code does now, lists every way forward with a rough size in your own words (what the code does now is sized as no further change), gives each way's level under each heading where the ways differ, and names the way you recommend with one reason and what it gives up, or says you recommend none; an approval names only its yes and its no. risk: level low|medium|high with one sentence why - low: well-bounded, mostly cosmetic, or straightforward with little ambiguity; medium: room to improve but safe to merge first with concerns addressed as follow-ups; high: should not be merged without explicit human approval. A clean change is code clear with no findings. An error, a warning or an ask-user finding blocks; info findings never block, so they ride a clear review: the record refuses clear code beside a finding that blocks, and code findings none of which block. The report text says in plain words what you found, and names each finding settled without asking, with why, so the builder can list it for the captain.`;
+
 /** How the review instruction opens; a scripted stand-in recognizes the reviewer by it. */
 export const REVIEW_BRIEF_OPENING = "You are reviewing, not building";
 
@@ -215,9 +232,9 @@ export type RepairAssessmentFacts = {
  * scope only, and judging "outgrown" stays with the reviewer. A function, so
  * the tasks tool is named in the served mode, never the one at import.
  */
-export const outgrownPlanRules = () =>
+export const outgrownPlanRules = (forPass = false) =>
   // i18n-exempt: served to the reviewer crewmate in its brief, stays English
-  `Before listing findings, weigh the whole change against what was approved: the approved plan this work is built from, any size estimate in that plan or the builder's brief, and the captain's choices since. Read that plan with ${appTool("tasks")}: the builder's task record, this review's parent, names the task it is built from as its basis. "Whatever the size of the diff" is about judging code quality; for scope, the change's size and what it builds are evidence. Read the change's lines at each reviewed version - the review history below names them round by round, and the host's count under the changed-file checklist names them now - and what each round added. A change has clearly outgrown its plan when it is well past the plan's estimate, or, where the plan gives none, when review rounds have kept adding machinery the plan never named - new records, fields, states, recovery paths or subsystems - to answer findings, so that it is now several times its first reviewed size and the next fixes would extend that same machinery. Machinery that serves a guarantee the plan's goal implies still counts when the plan did not name that machinery: whether the guarantee is worth that size is the captain's call, not yours. Growth that only finishes what the plan named is not outgrowing it, and neither is growth a captain's answer already accepted, such as a choice to fix a problem now with more review rounds, until the change outgrows what that answer accepted. When the change has clearly outgrown its plan, record one ask-user finding with id scope-outgrown-plan: say how far it has grown (its lines at the first reviewed version and now, and what it builds that the plan did not name), quote the plan's nearest sentence, and offer three ways, each with a rough size: a smaller usable step (what it reuses, which guarantees it defers, what stays off meanwhile), a simpler design that keeps every guarantee, or going on as built; name the way you recommend. That round, send no auto-fix that extends the design: any finding whose fix would add to or widen that machinery - another field, state, check, rule or code path for it - becomes ask-user and names the scope finding, while an auto-fix that only restores default-branch behavior, rewords text or corrects a comment still goes. That is the pause: the builder makes no fix that extends the design until the captain answers. When the change has not outgrown its plan, record no scope finding.`;
+  `Before listing findings, weigh the whole change against what was approved: the approved plan this work is built from, any size estimate in that plan or the builder's brief, and the captain's choices since. ${forPass ? "Read that plan from the saved card file named in the plan section when one is named." : `Read that plan with ${appTool("tasks")}: the builder's task record, this review's parent, names the task it is built from as its basis.`} "Whatever the size of the diff" is about judging code quality; for scope, the change's size and what it builds are evidence. Read the change's lines at each reviewed version - the review history below names them round by round, and the host's count under the changed-file checklist names them now - and what each round added. A change has clearly outgrown its plan when it is well past the plan's estimate, or, where the plan gives none, when review rounds have kept adding machinery the plan never named - new records, fields, states, recovery paths or subsystems - to answer findings, so that it is now several times its first reviewed size and the next fixes would extend that same machinery. Machinery that serves a guarantee the plan's goal implies still counts when the plan did not name that machinery: whether the guarantee is worth that size is the captain's call, not yours. Growth that only finishes what the plan named is not outgrowing it, and neither is growth a captain's answer already accepted, such as a choice to fix a problem now with more review rounds, until the change outgrows what that answer accepted. When the change has clearly outgrown its plan, record one ask-user finding with id scope-outgrown-plan: say how far it has grown (its lines at the first reviewed version and now, and what it builds that the plan did not name), quote the plan's nearest sentence, and offer three ways, each with a rough size: a smaller usable step (what it reuses, which guarantees it defers, what stays off meanwhile), a simpler design that keeps every guarantee, or going on as built; name the way you recommend. That round, send no auto-fix that extends the design: any finding whose fix would add to or widen that machinery - another field, state, check, rule or code path for it - becomes ask-user and names the scope finding, while an auto-fix that only restores default-branch behavior, rewords text or corrects a comment still goes. That is the pause: the builder makes no fix that extends the design until the captain answers. When the change has not outgrown its plan, record no scope finding.`;
 
 export const REPAIR_ASSESSMENT_BRIEF_OPENING = "You are assessing a repair, not building";
 
@@ -317,7 +334,7 @@ function repairAccount(facts: RepairAssessmentFacts): string[] {
  * carries the scenario as it was asked, so a check reworded under the same
  * id is still judged without the earlier plans.
  */
-function assignedValidationLines(validation: LiveValidation | undefined): string[] {
+function assignedValidationLines(validation: LiveValidation | undefined, forPass?: true): string[] {
   // i18n-exempt: served to the reviewer crewmate in its brief, stays English
   if (!validation) return ["Assigned live-validation record: null"];
   const served = servedValidation(validation);
@@ -327,7 +344,7 @@ function assignedValidationLines(validation: LiveValidation | undefined): string
     `Assigned live-validation record: ${JSON.stringify(served)}`,
     ...(left.length
       ? [
-          `The builder's task record, this review's parent, also holds ${left.join(" and ")}, left out here; read them with ${appTool("tasks")} only when a finding turns on them.`,
+          `The builder's task record, this review's parent, also holds ${left.join(" and ")}, left out here${forPass ? "." : `; read them with ${appTool("tasks")} only when a finding turns on them.`}`,
         ]
       : []),
   ];
@@ -462,9 +479,13 @@ export function reviewBriefParts(
   const against = facts.base
     ? `${facts.base}, the branch work goes into where the project lives now`
     : "the default branch";
-  const assigned = facts.builtOn
-    ? `Review branch ${facts.branch} at head ${facts.headSha} - this repository's worktrees share refs, so read the diff of the assigned commit yourself. It started on ${facts.builtOn.head}, the version of ${facts.builtOn.task} whose merge the captain approved on its own, so the change under review is only its difference against that version (git diff ${facts.builtOn.head}...${facts.headSha}); a path only ${facts.builtOn.task} changed is out of scope`
-    : `Review branch ${facts.branch} at head ${facts.headSha} - this repository's worktrees share refs, so read the diff of the assigned commit against ${against} yourself (git diff ${from}...${facts.headSha})`;
+  // A review pass is handed the diff the host read, and has no git to read it with.
+  // i18n-exempt: served to the reviewer in its brief, stays English
+  const assigned = facts.forPass
+    ? `Review branch ${facts.branch} at head ${facts.headSha}; ${facts.diffBasis ? `the host read its diff against ${facts.builtOn ? facts.builtOn.head : against} and carries it below, so read the files around it only where a finding turns on them` : "the host holds no diff of it, so read each changed path below"}`
+    : facts.builtOn
+      ? `Review branch ${facts.branch} at head ${facts.headSha} - this repository's worktrees share refs, so read the diff of the assigned commit yourself. It started on ${facts.builtOn.head}, the version of ${facts.builtOn.task} whose merge the captain approved on its own, so the change under review is only its difference against that version (git diff ${facts.builtOn.head}...${facts.headSha}); a path only ${facts.builtOn.task} changed is out of scope`
+      : `Review branch ${facts.branch} at head ${facts.headSha} - this repository's worktrees share refs, so read the diff of the assigned commit against ${against} yourself (git diff ${from}...${facts.headSha})`;
   const target = facts.prUrl
     ? `${assigned}. A pull request is already open at ${facts.prUrl}; review the assigned commit, not that pull request's recorded head.`
     : assigned;
@@ -523,7 +544,7 @@ export function reviewBriefParts(
       lines:
         proofRead || passed || !grownFrom(facts.history, facts.changeLines)
           ? []
-          : ["", outgrownPlanRules()],
+          : ["", outgrownPlanRules(facts.forPass)],
     },
     {
       key: "coverage",
@@ -552,7 +573,8 @@ export function reviewBriefParts(
     {
       key: "verdict",
       lines: [
-        `Your verdict is the typed review record on ${appTool("report")}.validation with kind review, head ${facts.headSha} and revision ${validationRevision(facts.validation)}, never a line of the report text. code: clear when nothing needs a fix, findings when at least one finding blocks, blocked when you could not review. findings: one entry per finding - id, severity (error: should absolutely not get merged; warning: worth addressing but can be done in a follow up; info: nice to have), file and line, one sentence of text, and an action. Before choosing the action of a finding a person using the project would notice, list its ways forward, what the code does now among them, and weigh them under the few headings where they differ, each a whole-product quality as the card rules' tradeoff table says; the detail of this change goes in the few words for each way under it. auto-fix: a non-user-visible issue (correctness, error handling, security, performance, mechanical code quality) safely fixable without discussing the author's intent; a noticeable finding whose fix is small and wins or ties under every heading against what the code does now, the small fix's own work not counted against it; or one a project rule, the approved plan or the user's words already answer for this very case, whatever the fix's size and even against a choice the builder gave a reason for, since a builder's easier, cleaner or shorter way never reopens the plan - not one you answer by reading a general goal or plan onto a case it did not name; behavior the approved plan did not ask to change stays as it is on the default branch, so restoring it is such a fix. ask-user: a finding where every way gives something up under some heading; one whose only winning fix is medium or larger, since that work is a cost the captain weighs before it is spent; one whose fix would undo a choice the user made, even if it looks wrong; one that changes what gets built beyond this change, such as starting, adding or dropping other work; one only the captain can approve - legal words, the captain's own accounts, money, outside services or real data - asked as one yes or no; one where the approved plan cannot be built as written, would break a project rule or a standing direction, would lose saved data or weaken security, contradicts another part of itself, or rests on a fact that changed since its approval; and whenever you are in doubt. A project rule makes a finding ask-user only when its sentence, read on the page that owns it, names this very case; quote that sentence in the finding. An ask-user finding on work built from an approved plan quotes the plan's nearest sentence and says why it does not settle this case, or which fact means the plan must change. no-op: an informational note, or a noticeable finding that is minor either way, such as wording a person understands either way, at severity info. An auto-fix or no-op finding a person would notice is settled without asking: its text begins Settled without asking, then says what you found, what the fix is or that it stays a note, and why the captain was not asked - the way that wins under every heading, or the rule, plan or words that answer it, named. A settled fix the builder must make carries warning or error, since an info finding is never sent to the builder; info is only for a settled note. An ask-user finding's text may run past one sentence: it says what the code does now, lists every way forward with a rough size in your own words (what the code does now is sized as no further change), gives each way's level under each heading where the ways differ, and names the way you recommend with one reason and what it gives up, or says you recommend none; an approval names only its yes and its no. risk: level low|medium|high with one sentence why - low: well-bounded, mostly cosmetic, or straightforward with little ambiguity; medium: room to improve but safe to merge first with concerns addressed as follow-ups; high: should not be merged without explicit human approval. A clean change is code clear with no findings. An error, a warning or an ask-user finding blocks; info findings never block, so they ride a clear review: the record refuses clear code beside a finding that blocks, and code findings none of which block. The report text says in plain words what you found, and names each finding settled without asking, with why, so the builder can list it for the captain.`,
+        // i18n-exempt: served to the reviewer in its brief, stays English
+        `Your verdict is the typed review record on ${appTool("report")}.validation with kind review, head ${facts.headSha} and revision ${validationRevision(facts.validation)}, never a line of the report text. ${REVIEW_VERDICT_RULES}`,
         "",
       ],
     },
@@ -590,7 +612,7 @@ export function reviewBriefParts(
       ],
     },
     { key: "pushCondition", lines: [pushConditionLine(facts.validation)] },
-    { key: "validation", lines: assignedValidationLines(facts.validation) },
+    { key: "validation", lines: assignedValidationLines(facts.validation, facts.forPass) },
     {
       key: "proofFiles",
       lines: [

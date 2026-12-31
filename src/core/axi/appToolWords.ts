@@ -206,3 +206,14 @@ export function renderKeptAppToolMentions(
     isBridgedAppTool(name) ? appTool(name as BridgedAppToolName, mode) : match,
   );
 }
+
+/**
+ * What a minted brief holds after the task's own prompt, which names the prompt in either
+ * mode's words; nothing when the brief does not open with it.
+ */
+export function briefAfterPrompt(prompt: string, served: string | undefined): string | undefined {
+  const rendered = (["tools", "commands"] as const)
+    .map((words) => renderKeptAppToolMentions(prompt, words))
+    .find((text) => served?.startsWith(text));
+  return rendered === undefined ? undefined : served?.slice(rendered.length).trimStart();
+}
