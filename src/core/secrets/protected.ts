@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { PairedCopyAnswer, PairedCopyInput } from "@shared/secrets";
+import { AlwaysOffers } from "./alwaysOffers";
 import { secretAllowsWhere } from "./approvalCard";
 import {
   type FreshAuthentication,
@@ -11,13 +12,19 @@ import {
   type RemoteDecision,
   type RowsDecision,
 } from "./approvals";
-import { type Authority, type Evaluation, ProtectedAuthority, type Rule } from "./authority";
+import {
+  type Authority,
+  type AuthorityChange,
+  type Evaluation,
+  ProtectedAuthority,
+} from "./authority";
 import type { SourceOutput } from "./bringOutput";
 import { BrokeredUses, type BrokerUseDescription } from "./brokeredUses";
 import type { BrokeredUse, SecretBroker } from "./brokers";
 import { type MoveSeal, type StandbyFiles, takeoverStart } from "./carriedApprovers";
 import { type CustodyRefusal, canonical, RootKeys, type SecretCustody, sha256 } from "./custody";
 import { type HistoryItem, type JournalEntry, UseJournal } from "./journal";
+import { administratorPassword } from "./keptEntry";
 import { ReadAccess, type ReadPermission, SHORT_READ_SECONDS, SHORT_READ_USES } from "./readAccess";
 import {
   copiedSlots,
@@ -107,6 +114,13 @@ export type ProtectedSecretsOptions = {
    */
   approves?: (paired: string) => boolean;
   /**
+   * Whether a secret set to Always allowed is allowed by that setting
+   * (docs/secrets.md, "Always allowed"): false while the administrator's
+   * policy turns it off (`disableSecretsWithoutAsking`), and then every saved
+   * one applies to nothing. Absent, it applies.
+   */
+  standing?: () => boolean;
+  /**
    * Create the root key when nothing was ever sealed here. Only the trusted
    * controller's first Add sets it; an ordinary start never creates custody.
    */
@@ -116,7 +130,7 @@ export type ProtectedSecretsOptions = {
 /** What a trusted approval screen shows: checked facts, and the requester's words beside them. */
 export type UseDescription = {
   request: string;
-  /** The operation key a saved Allow names (`recipient.ts`), so a card can save this exact run. */
+  /** The operation key a saved Allow names (`recipient.ts`); decisions saved before Always allowed name this run by it. */
   operation: string;
   /** Every key a saved decision may name for this run (`PreparedRecipient.operations`). */
   operations: string[];
@@ -202,12 +216,9 @@ export class ProtectedSecrets implements SecretsBackend {
    * in place, and a computer that runs work hears so with its values.
    */
   private readonly firstInPlace = new Set<string>();
-  /** Memory only, so a restart drops every offer an approving device may sign. */
-  private readonly alwaysOffers = new Map<
-    string,
-    { rules: Rule[]; digest: string; expires: number; writes: number[] }
-  >();
   private readonly now: () => number;
+  /** The Always allow offers an approving device may sign (`AlwaysOffers`). */
+  readonly always: AlwaysOffers;
   private readonly brokered: BrokeredUses;
   private readonly readAccess: ReadAccess;
   private readonly copies: SecretCopies;
@@ -236,6 +247,10 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       change: (work) => this.change(work),
     });
+    this.always = new AlwaysOffers(ready, {
+      write: (authority, authorize) => this.writeAuthority(authority, authorize),
+      writes: (ref) => this.secretWrites.get(ref) ?? 0,
+    });
     this.taskUses = new TaskUses(this.now);
     this.brokered = new BrokeredUses(ready, {
       now: this.now,
@@ -246,6 +261,7 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       authorizationCurrent: (materialEpoch, authorityRevision) =>
         this.authorizationCurrent(materialEpoch, authorityRevision),
+      standing: () => this.standing(),
     });
     this.sealing = new RecoverySealing(ready, {
       now: this.now,
@@ -320,6 +336,43 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.ready?.journal.cutOff() ?? [];
   }
 
+  /** Whether Always allowed applies now (`ProtectedSecretsOptions.standing`). */
+  standing(): boolean {
+    try {
+      return this.options.standing?.() !== false;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Whether every one of these secrets is set to Always allowed, while the policy lets it apply. */
+  private setForEvery(ready: Pick<Ready, "authority">, entries: readonly VaultEntry[]): boolean {
+    const allowed = ready.authority.authority.alwaysAllowed ?? [];
+    return (
+      entries.length > 0 &&
+      this.standingFor(entries) &&
+      entries.every((entry) => allowed.includes(entry.ref))
+    );
+  }
+
+  /** Whether Always allowed applies to a run naming these secrets: never with the administrator password, even where a record lists it. */
+  private standingFor(entries: readonly VaultEntry[]): boolean {
+    return this.standing() && !administratorPassword(entries);
+  }
+
+  /** The saved decisions a use meets, with Always allowed only while the policy lets it apply. */
+  private evaluate(
+    ready: Pick<Ready, "authority">,
+    entries: readonly VaultEntry[],
+    operations: string | readonly string[],
+  ): Evaluation {
+    return ready.authority.evaluate(
+      entries.map((entry) => entry.ref),
+      operations,
+      this.standingFor(entries),
+    );
+  }
+
   /** Live owner facts, rechecked synchronously at delivery after all awaited validation. */
   private authorizationCurrent(materialEpoch: number, authorityRevision: number): boolean {
     return (
@@ -388,10 +441,21 @@ export class ProtectedSecrets implements SecretsBackend {
         asker.task,
         entries.map((entry) => entry.ref),
       );
-    let recipient = await recipientFor(holds);
+    // A run whose every secret is set to Always allowed starts where it is too,
+    // as its facts and keys are the exact run's (docs/secrets.md, "Always
+    // allowed"); one a saved Never refuses is prepared again as an exact run.
+    const always = !capture && this.setForEvery(ready, entries);
+    let recipient = await recipientFor(holds || always);
     let allowance: TaskUse | undefined;
-    if (holds && recipient && !("refused" in recipient)) {
-      allowance = this.allowanceFor(ready, asker, entries, recipient, undefined);
+    const bySetting =
+      always &&
+      !!recipient &&
+      !("refused" in recipient) &&
+      this.evaluate(ready, entries, recipient.operations).allowedBy === "setting";
+    if ((holds || always) && !bySetting && recipient && !("refused" in recipient)) {
+      allowance = holds
+        ? this.allowanceFor(ready, asker, entries, recipient, undefined)
+        : undefined;
       if (!allowance) {
         await recipient.dispose().catch(() => undefined);
         recipient = await recipientFor(false);
@@ -430,10 +494,7 @@ export class ProtectedSecrets implements SecretsBackend {
     computer: string | undefined,
   ): TaskUse | undefined {
     if (!asker) return undefined;
-    const saved = ready.authority.evaluate(
-      entries.map((entry) => entry.ref),
-      recipient.operations,
-    );
+    const saved = this.evaluate(ready, entries, recipient.operations);
     if (saved.effect !== "ask" || saved.matched.length > 0) return undefined;
     const program = recipient.facts.interpreter ?? recipient.facts.executable;
     return this.taskUses.find(
@@ -561,7 +622,7 @@ export class ProtectedSecrets implements SecretsBackend {
   ): Promise<Prepared> {
     const refs = entries.map((entry) => entry.ref);
     const authority = ready.authority.authority;
-    const saved = ready.authority.evaluate(refs, recipient.operations);
+    const saved = this.evaluate(ready, entries, recipient.operations);
     // Only a run that no saved decision covers can be allowed for its task:
     // here, or on a computer that binds a covered run again in place. One
     // without that change keeps today's card, since it would run the next
@@ -609,6 +670,7 @@ export class ProtectedSecrets implements SecretsBackend {
         rule: evaluation.effect,
         ...(computer ? { computer: computer.label } : {}),
         ...(covered ? { forTask: true as const } : {}),
+        ...(evaluation.allowedBy === "setting" ? { bySetting: true as const } : {}),
       });
       if (evaluation.effect === "allow" && !covered)
         await ready.journal.append({ kind: "approved", request, method: "rule" });
@@ -657,7 +719,7 @@ export class ProtectedSecrets implements SecretsBackend {
       !this.retired &&
       this.ready === ready &&
       writes() === written &&
-      canonical(ready.authority.evaluate(refs, recipient.operations)) === decided &&
+      canonical(this.evaluate(ready, entries, recipient.operations)) === decided &&
       (!covered || this.taskUses.has(covered.id));
     // The run that starts: the card's, or the same run bound again in place
     // once its task's allowance was granted on that card.
@@ -680,6 +742,7 @@ export class ProtectedSecrets implements SecretsBackend {
     return {
       digest,
       rule: evaluation.effect,
+      ...(evaluation.allowedBy === "setting" ? { allowedBy: "setting" as const } : {}),
       current,
       execute: async (began) => {
         try {
@@ -1165,9 +1228,7 @@ export class ProtectedSecrets implements SecretsBackend {
   }
 
   /** The next revision and the digest the captain approves before it is saved. */
-  proposeAuthority(
-    next: Pick<Authority, "rules" | "devices">,
-  ): { authority: Authority; digest: string } | undefined {
+  proposeAuthority(next: AuthorityChange): { authority: Authority; digest: string } | undefined {
     return this.ready?.authority.proposal(next);
   }
 
@@ -1179,11 +1240,7 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.ready?.local.confirm("authority", digest, expires, reason);
   }
 
-  proposeAuthorityRemoval(
-    next: Pick<Authority, "rules" | "devices">,
-    paired: string,
-    expires: number,
-  ) {
+  proposeAuthorityRemoval(next: AuthorityChange, paired: string, expires: number) {
     const removal = this.ready?.authority.removal(next, paired, expires, this.now);
     if (!removal) return undefined;
     return {
@@ -1211,103 +1268,6 @@ export class ProtectedSecrets implements SecretsBackend {
       proposal.authority,
       ({ authority }) => authority.authority.revision + 1 === revision,
     );
-  }
-
-  /**
-   * Offers an enrolled device an Always allow (docs/secrets.md, "Remote
-   * decisions"): its own request, challenge and digest of the exact next
-   * revision, which adds `rules` after every rule and device kept. Undefined
-   * where that is no revision this way may save, or storage is not open.
-   */
-  offerAlways(
-    rules: readonly Rule[],
-    expires: number,
-  ): { request: string; digest: string; expires: number } | undefined {
-    const ready = this.ready;
-    const proposal = this.alwaysRevision(rules);
-    if (!ready || !proposal) return undefined;
-    const request = `always:${randomUUID()}`;
-    const challenge = ready.remote.challenge(request, proposal.digest, expires);
-    if (!challenge) return undefined;
-    this.alwaysOffers.set(request, {
-      rules: structuredClone([...rules]),
-      digest: proposal.digest,
-      expires: challenge.expires,
-      writes: rules.map((rule) => this.secretWrites.get(rule.secret) ?? 0),
-    });
-    return { request, digest: proposal.digest, expires: challenge.expires };
-  }
-
-  private alwaysRevision = (rules: readonly Rule[]) => this.ready?.authority.alwaysAllow(rules);
-
-  /** Still the offered revision, over secrets no one has replaced or forgotten since. */
-  private alwaysCurrent(held: { rules: Rule[]; digest: string; writes: number[] }): boolean {
-    return (
-      this.alwaysRevision(held.rules)?.digest === held.digest &&
-      held.rules.every((rule, at) => (this.secretWrites.get(rule.secret) ?? 0) === held.writes[at])
-    );
-  }
-
-  /**
-   * What an enrolled device reads of an offer it can still sign: the revision
-   * as it would be written now, never an older one, and the challenge it
-   * signs; undefined once the offer is spent, expired or out of date.
-   */
-  alwaysChallenge(
-    request: string,
-  ): { digest: string; nonce: string; expires: number; home: string } | undefined {
-    const ready = this.ready;
-    const held = this.alwaysOffers.get(request);
-    if (!ready || !held || !this.alwaysCurrent(held)) return undefined;
-    const challenge = ready.remote.challenge(request, held.digest, held.expires);
-    return challenge
-      ? { ...challenge, digest: held.digest, home: ready.authority.authority.home }
-      : undefined;
-  }
-
-  /** For this computer's own confirmation (`saveAuthority`); undefined once out of date. */
-  alwaysProposal(request: string): { authority: Authority; digest: string } | undefined {
-    const held = this.alwaysOffers.get(request);
-    return held && this.alwaysCurrent(held) ? this.alwaysRevision(held.rules) : undefined;
-  }
-
-  forgetAlways(request: string): void {
-    this.alwaysOffers.delete(request);
-    this.ready?.remote.forget(request);
-  }
-
-  /**
-   * Saves an offered Always allow on one enrolled device's signature over its
-   * own request (never a use's), or on this computer's own confirmation of
-   * the same digest. The revision and the named credentials are checked again
-   * in the write queue, so a change that ran ahead saves nothing and spends
-   * no challenge. Answers the device that signed.
-   */
-  async saveAlways(
-    request: string,
-    proof: RemoteDecision | LocalProof,
-  ): Promise<{
-    saved: "stored" | "refused" | "invalid" | "locked" | "unavailable";
-    device?: string;
-  }> {
-    const held = this.alwaysOffers.get(request);
-    const proposal = held && this.alwaysCurrent(held) ? this.alwaysRevision(held.rules) : undefined;
-    if (!held || !proposal) return { saved: "refused" };
-    let device: string | undefined;
-    const saved = await this.writeAuthority(proposal.authority, ({ authority, remote, local }) => {
-      if (!this.alwaysCurrent(held)) return false;
-      if (proof.kind === "local") return local.consume(proof, "authority", held.digest);
-      const now = authority.authority;
-      device = remote.consume(proof, {
-        home: now.home,
-        request,
-        digest: held.digest,
-        devices: now.devices,
-      });
-      return device !== undefined;
-    });
-    if (saved === "stored") this.forgetAlways(request);
-    return { saved, ...(saved === "stored" && device ? { device } : {}) };
   }
 
   async saveAuthority(authority: Authority, proof: unknown) {
@@ -1372,8 +1332,7 @@ export class ProtectedSecrets implements SecretsBackend {
       if (!recipient) return { problem: "unavailable" };
       if ("refused" in recipient) return { problem: recipient.refused };
       const { facts } = recipient;
-      const refs = entries.map((entry) => entry.ref);
-      const evaluated = ready.authority.evaluate(refs, recipient.operations);
+      const evaluated = this.evaluate(ready, entries, recipient.operations);
       const saved = evaluated.effect;
       // A run the asking task's allowance covers answers allow, as its use runs with no card.
       const covered =
@@ -1382,16 +1341,20 @@ export class ProtectedSecrets implements SecretsBackend {
       const decision = covered ? "allow" : saved;
       if (decision === "ask" && (await secretAllowsWhere(this)) === "nowhere")
         return { problem: "confirmation" };
-      const copies = covered ? [] : copiedSlots(facts);
+      // A run the setting allows starts where it is, as a covered one does.
+      const bySetting = evaluated.allowedBy === "setting";
+      const inPlace = covered || bySetting;
+      const copies = inPlace ? [] : copiedSlots(facts);
       // Run in place, only a script and file arguments leave their copies.
       const leavesCopies = copies.some((slot) => slot === "script" || slot === "files");
       return {
         decision,
+        ...(bySetting ? { allowedBy: "setting" as const } : {}),
         program: facts.executable.path,
         ...(facts.interpreter ? { interpreter: facts.interpreter.path } : {}),
         files: facts.inputs.map((file) => file.path),
         folder: facts.cwd,
-        ...(!covered && runsFromPrivateCopy(facts) ? { privateCopy: true as const } : {}),
+        ...(!inPlace && runsFromPrivateCopy(facts) ? { privateCopy: true as const } : {}),
         ...(copies.length > 0 ? { copies } : {}),
         // Allow for this task on its card starts this run where it is.
         ...(decision === "ask" && evaluated.matched.length === 0 && asker && leavesCopies
@@ -1437,8 +1400,15 @@ export class ProtectedSecrets implements SecretsBackend {
     }
     const place = asker ? this.options.placedCopy?.(asker.task, computer.id) : undefined;
     const { operations } = elsewhereOperations(computer.id, facts, place, checkedAgain);
-    const evaluated = ready.authority.evaluate(refs, operations);
+    const evaluated = this.evaluate(ready, entries, operations);
     const decision = evaluated.effect;
+    // A run the setting allows runs in place there, where that computer binds one so.
+    if (evaluated.allowedBy === "setting")
+      return {
+        decision,
+        allowedBy: "setting",
+        ...(computer.inPlace ? { inPlace: true as const } : {}),
+      };
     if (
       decision === "ask" &&
       computer.inPlace &&
@@ -1457,9 +1427,15 @@ export class ProtectedSecrets implements SecretsBackend {
    * running anything. No surface calls it since the crew's pre-check (`check`)
    * took its place; the request goes with the contract's next major.
    */
-  async rehearse(
-    input: UseCheckInput,
-  ): Promise<{ evaluation: Evaluation; operation: string; facts: RecipientFacts } | undefined> {
+  async rehearse(input: UseCheckInput): Promise<
+    | {
+        effect: Evaluation["effect"];
+        matched: string[];
+        operation: string;
+        facts: RecipientFacts;
+      }
+    | undefined
+  > {
     const ready = this.ready;
     if (
       !ready ||
@@ -1476,8 +1452,14 @@ export class ProtectedSecrets implements SecretsBackend {
       ).catch(() => undefined);
       if (!recipient || "refused" in recipient) return undefined;
       const refs = [...new Set(Object.values(input.env))].sort();
+      const entries = (await Promise.all(refs.map((ref) => ready.vault.entry(ref)))).filter(
+        (entry): entry is VaultEntry => entry !== undefined,
+      );
+      const { effect, matched } = this.evaluate(ready, entries, recipient.operations);
+      // A reference with no kept entry cannot be allowed, so the run still asks.
       return {
-        evaluation: ready.authority.evaluate(refs, recipient.operations),
+        effect: entries.length < refs.length && effect === "allow" ? "ask" : effect,
+        matched,
         operation: recipient.operation,
         facts: recipient.facts,
       };

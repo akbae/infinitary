@@ -47,7 +47,7 @@ import { askingView, askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery } from "../host";
 import { hostPlatform } from "../platform";
 import { answersForRows } from "./answersForRows";
-import { answersForUse, withoutKept } from "./answersForUse";
+import { allowedKept, answersForUse, withoutKept } from "./answersForUse";
 import {
   checkedFacts,
   type SecretAsk,
@@ -61,6 +61,7 @@ import { approvalCode, type ChallengeNonce, type RemoteDecision } from "./approv
 import { type HiddenEntryInput, SecretAppServices } from "./appServices";
 import type { SecretAskAnswer, SecretAskEnded, SecretAskInput, SecretAskStatus } from "./asks";
 import { SecretAsks } from "./askToKeep";
+import { namedSecrets } from "./authority";
 import { SecretAuthorityChanges } from "./authorityChanges";
 import type { BrokeredUse, SecretBroker } from "./brokers";
 import { copyView, type SecretClipboard } from "./clipboard";
@@ -76,6 +77,7 @@ import {
   SIGNED_SECRET_REMOVALS,
 } from "./fromAWindow";
 import { type HistoryItem, lastUseOf } from "./journal";
+import { administratorPassword } from "./keptEntry";
 import {
   keyringPasswordHere,
   openWithKeyringPassword,
@@ -131,6 +133,12 @@ export type SecretsSettingsOptions = {
   clipboard?: SecretClipboard;
   /** How this app was installed, which Settings names as the way out when it cannot confirm the person. */
   install?: SecretsInstall;
+  /**
+   * Whether the administrator's policy turns Always allowed off
+   * (`disableSecretsWithoutAsking`, docs/managed-policy.md): no secret can be
+   * set to it, the card offers no Always allow, and a saved one applies to nothing.
+   */
+  alwaysOff?: () => boolean;
   raise: (card: Omit<Card, "author" | "priority" | "status" | "createdAt">) => void;
   openCard?: (id: string) => Pick<Card, "actions"> | undefined;
   withdraw: (id: string, reason: string) => void;
@@ -636,6 +644,7 @@ export class SecretsSettings {
           revision,
           updatedAt,
           environment: environment ?? "",
+          ...(ref === administratorPassword(metadata)?.ref ? { administrator: true as const } : {}),
           ...this.lastUse(lastUseOf(history, ref)),
           ...(discoverable
             ? {}
@@ -653,6 +662,8 @@ export class SecretsSettings {
         .receipts()
         .map((receipt) => receiptView(owner, receipt, historyByRequest)),
       rules: withoutKept(authority?.rules ?? [], metadata),
+      alwaysAllowed: allowedKept(authority?.alwaysAllowed ?? [], metadata),
+      ...(this.options.alwaysOff?.() ? { alwaysOff: true as const } : {}),
       history,
       historyBytes: await owner.protected.storageUse(),
       reads: owner.protected.readPermissions(),
@@ -815,7 +826,7 @@ export class SecretsSettings {
             ? undefined
             : newReference(input.label, [
                 ...metadata.map((entry) => entry.ref),
-                ...(owner.protected.authority()?.rules.map((rule) => rule.secret) ?? []),
+                ...namedSecrets(owner.protected.authority()),
                 ...owner.protected.history().flatMap((item) => item.secrets),
               ]));
         const written =
@@ -830,6 +841,14 @@ export class SecretsSettings {
         if (written) {
           this.message = SECRETS_WORDS.saved;
           saved = { ref: written.ref, version: written.version };
+          // Set as it was added, under its own confirmation; only this computer's window offers it.
+          if (
+            input.alwaysAllowed &&
+            !replacing &&
+            !elsewhere &&
+            !(await this.alwaysOn(owner, written.ref))
+          )
+            this.message = m.settingsSecretsSavedStillAsks();
           // Named among the list read before the write, with this write's own name and place.
           await this.changedHere(replacing ? "replaced" : "added", () =>
             nameOf(
@@ -869,7 +888,10 @@ export class SecretsSettings {
       return this.view();
     }
     const remote = askingView();
-    const removal = action.kind === "save-rules" || action.kind === "forget-device";
+    const removal =
+      action.kind === "save-rules" ||
+      action.kind === "forget-device" ||
+      action.kind === "always-off";
     // A computer that controls this one turns a device's switch while this one cannot confirm you.
     const setUp =
       (action.kind === "ask-phone" || action.kind === "cancel-phone") &&
@@ -1085,6 +1107,19 @@ export class SecretsSettings {
           },
         );
         break;
+      case "always-on":
+        await this.alwaysOn(owner, action.ref);
+        break;
+      case "always-off": {
+        const entries = await owner.protected.metadata();
+        if (entries.some((entry) => entry.ref === action.ref && entry.discoverable))
+          await this.authorityChanges.offerAlwaysOff(
+            owner,
+            action.ref,
+            nameOf(identitiesOf(entries), action.ref),
+          );
+        break;
+      }
       case "save-rules": {
         const authority = owner.protected.authority();
         if (!authority) break;
@@ -1120,6 +1155,13 @@ export class SecretsSettings {
     replaceOwn = false,
   ): Promise<RecoveryRestore | "kept-own"> {
     return this.recovery.adoptStandby(files, replaceOwn);
+  }
+
+  /** Sets a secret to Always allowed (`SecretAuthorityChanges.setAlways`), saying how it went. */
+  private async alwaysOn(owner: Owner, ref: string): Promise<boolean> {
+    const done = await this.authorityChanges.setAlways(owner, ref, !!this.options.alwaysOff?.());
+    if (done?.message) this.message = done.message;
+    return done?.stored === true;
   }
 
   /** What another window hears of an act only this computer's own window does. */
@@ -1179,9 +1221,7 @@ export class SecretsSettings {
   async rehearse(input: SecretRehearsalInput): Promise<SecretRehearsal> {
     const owner = await this.ready();
     const result = await owner?.protected.rehearse(input);
-    return result
-      ? { ...result.evaluation, operation: result.operation, facts: checkedFacts(result.facts, []) }
-      : null;
+    return result ? { ...result, facts: checkedFacts(result.facts, []) } : null;
   }
 
   async exportHistory(): Promise<string | undefined> {
@@ -1271,6 +1311,8 @@ export class SecretsSettings {
     };
     const tasks = new Set(rows.map((one) => this.requesters.first(one)));
     const taskId = tasks.size === 1 ? [...tasks][0] : undefined;
+    // A use of the administrator password keeps saving its exact run (`answersForUse`), so no Always allow beside it.
+    const administrator = administratorPassword(await owner.protected.metadata())?.ref;
     if (rows.length > 1) {
       const drawn = rows.map((one) => ({
         use: receiptView(owner, { request: one, state: "waiting" }),
@@ -1285,7 +1327,14 @@ export class SecretsSettings {
       const offers = {
         where,
         forTask: rows.every((one) => owner.protected.describe(one)?.forTask !== undefined),
-        always: drawn.every(({ ask, use }) => ask.run.kind === "program" && !use.shortReadEligible),
+        always:
+          !this.options.alwaysOff?.() &&
+          drawn.every(
+            ({ ask, use }) =>
+              ask.run.kind === "program" &&
+              !use.shortReadEligible &&
+              !use.secrets.some((secret) => secret.ref === administrator),
+          ),
       };
       const actions = answersForRows({
         owner,
@@ -1327,6 +1376,7 @@ export class SecretsSettings {
     // use as eligible: a task's ask, here or on a computer that runs a covered
     // run in place, under no saved rule.
     const forTask = owner.protected.describe(request)?.forTask !== undefined;
+    const exact = use.secrets.some((secret) => secret.ref === administrator);
     const actions = answersForUse({
       owner,
       request,
@@ -1336,7 +1386,13 @@ export class SecretsSettings {
       now: this.now,
       say,
       reoffer: (message) => this.drawCard(owner, card, message),
-      offers: { where, short: use.shortReadEligible, forTask },
+      offers: {
+        where,
+        short: use.shortReadEligible,
+        forTask,
+        always: !this.options.alwaysOff?.(),
+        exact,
+      },
     });
     this.offer(
       group,
@@ -1352,6 +1408,9 @@ export class SecretsSettings {
         where,
         secretApprovers(owner.protected),
         noPassword,
+        false,
+        !this.options.alwaysOff?.(),
+        exact,
       ),
       actions,
       this.requesters.first(request),
@@ -1612,9 +1671,11 @@ export class SecretsSettings {
           );
         // Described only until the use ends; its receipt then counts what was removed.
         const use = owner.protected.describe(receipt.request);
-        return use && use.allowance === undefined && runsFromPrivateCopy(use.facts)
-          ? { ...receipt, privateCopy: true as const }
-          : receipt;
+        const allowedBy = owner.requests.allowedBy(receipt.request);
+        const answer = allowedBy ? { ...receipt, allowedBy } : receipt;
+        return use && use.allowance === undefined && !allowedBy && runsFromPrivateCopy(use.facts)
+          ? { ...answer, privateCopy: true as const }
+          : answer;
       },
       status: async (request: string) => (await this.ready())?.requests.status(request),
       ask: (input: SecretAskInput) => this.askToKeep(context.task, input),

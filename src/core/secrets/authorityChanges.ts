@@ -2,11 +2,12 @@ import * as m from "@shared/i18n/messages.generated";
 import { secretName as nameOf } from "@shared/secretNames";
 import { SAVED_DECISION_WORDS, type SecretsView } from "@shared/secrets";
 import { askingView } from "../askedFromAView";
-import { withoutKept } from "./answersForUse";
+import { allowedKept, withoutKept } from "./answersForUse";
 import type { RemoteDecision } from "./approvals";
-import type { ApprovalDevice, Authority, Rule } from "./authority";
+import type { ApprovalDevice, Authority, AuthorityChange, Rule } from "./authority";
+import { administratorPassword } from "./keptEntry";
 import type { ProtectedSecrets } from "./protected";
-import { type RemovalQuestion, removeRule, withoutRemoval } from "./removalQuestion";
+import { alwaysOff, type RemovalQuestion, removeRule, withoutRemoval } from "./removalQuestion";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
 import { identitiesOf } from "./settingsUseView";
 
@@ -72,8 +73,73 @@ export class SecretAuthorityChanges {
   }
 
   /**
+   * Sets one of the captain's own secrets to Always allowed (docs/secrets.md,
+   * "Always allowed") under this computer's fresh confirmation: its Ask rules
+   * go, since the setting outranks them, and its Never rules stay and still
+   * refuse. The caller has checked the window, the policy and the secret.
+   */
+  async alwaysOn(owner: Owner, ref: string, name: string): Promise<boolean> {
+    const authority = owner.protected.authority();
+    if (!authority) return false;
+    return this.saveAuthority(
+      owner,
+      authority.rules.filter((rule) => !(rule.effect === "ask" && rule.secret === ref)),
+      authority.devices,
+      m.settingsSecretsAlwaysConfirm({ name }),
+      authority.revision,
+      [...new Set([...(authority.alwaysAllowed ?? []), ref])],
+    );
+  }
+
+  /**
+   * Sets one of the captain's own secrets to Always allowed from its row or
+   * from Add secret: never while the administrator's policy turns the setting
+   * off, never the administrator password, and only for a secret the crew can
+   * use. The caller has checked the window. Absent when the secret is not one.
+   */
+  async setAlways(
+    owner: Owner,
+    ref: string,
+    policyOff: boolean,
+  ): Promise<{ stored: boolean; message?: string } | undefined> {
+    if (policyOff) return { stored: false, message: m.settingsSecretsAlwaysPolicyOff() };
+    const entries = await owner.protected.metadata();
+    if (!entries.some((entry) => entry.ref === ref && entry.discoverable)) return undefined;
+    if (administratorPassword(entries)?.ref === ref)
+      return { stored: false, message: m.settingsSecretsAlwaysAdministrator() };
+    const name = nameOf(identitiesOf(entries), ref);
+    const stored = await this.alwaysOn(owner, ref, name);
+    return {
+      stored,
+      message: stored ? m.settingsSecretsAlwaysOnSaved({ name }) : SAVED_DECISION_WORDS.unchanged,
+    };
+  }
+
+  /**
+   * Asks on the secret's row before it asks you again, then saves under this
+   * computer's fresh confirmation, or an approving Mac's signed removal where
+   * this computer cannot confirm the person, as Remove does.
+   */
+  async offerAlwaysOff(owner: Owner, ref: string, name: string): Promise<void> {
+    const authority = owner.protected.authority();
+    if (!authority?.alwaysAllowed?.includes(ref)) return;
+    await this.offerRemoval(owner, authority, alwaysOff(ref, name), () =>
+      this.saveAuthority(
+        owner,
+        authority.rules,
+        authority.devices,
+        m.settingsSecretsAlwaysOffConfirm({ name }),
+        authority.revision,
+        (authority.alwaysAllowed ?? []).filter((one) => one !== ref),
+      ),
+    );
+  }
+
+  /**
    * The next saved decisions and approval devices, under fresh local
    * confirmation. A card shown against an older revision saves nothing.
+   * `alwaysAllowed` absent keeps the secrets set to Always allowed; a hidden
+   * entry's or a forgotten secret's is left out either way.
    */
   private async saveAuthority(
     owner: Owner,
@@ -81,12 +147,15 @@ export class SecretAuthorityChanges {
     devices: ApprovalDevice[],
     reason: string,
     revision?: number,
+    alwaysAllowed?: string[],
   ): Promise<boolean> {
     const current = owner.protected.authority();
     if (!current || (revision !== undefined && current.revision !== revision)) return false;
+    const metadata = await owner.protected.metadata();
     const proposal = owner.protected.proposeAuthority({
-      rules: withoutKept(rules, await owner.protected.metadata()),
+      rules: withoutKept(rules, metadata),
       devices,
+      alwaysAllowed: allowedKept(alwaysAllowed ?? current.alwaysAllowed ?? [], metadata),
     });
     if (!proposal) return false;
     const proof = await owner.protected.confirmAuthority(
@@ -144,7 +213,7 @@ export class SecretAuthorityChanges {
         ? undefined
         : this.removalMac(authority.devices);
     const next = withoutRemoval(authority, about);
-    const signed = remote ? this.signedRemoval(owner, next.rules, next.devices, remote) : undefined;
+    const signed = remote ? this.signedRemoval(owner, next, remote) : undefined;
     if (remote && !signed) return;
     this.host.askInPlace(
       group,
@@ -190,7 +259,7 @@ export class SecretAuthorityChanges {
     const signed =
       reachable &&
       owner.protected.authority()?.revision === authority.revision &&
-      this.signedRemoval(owner, next.rules, next.devices, target.paired);
+      this.signedRemoval(owner, next, target.paired);
     if (!signed) {
       this.host.say(unchanged);
       return;
@@ -219,9 +288,9 @@ export class SecretAuthorityChanges {
     );
   }
 
-  private signedRemoval(owner: Owner, rules: Rule[], devices: ApprovalDevice[], paired: string) {
+  private signedRemoval(owner: Owner, next: AuthorityChange, paired: string) {
     return owner.protected.proposeAuthorityRemoval(
-      { rules, devices },
+      next,
       paired,
       this.host.now() + SECRET_REQUEST_LIFETIME_MS,
     );

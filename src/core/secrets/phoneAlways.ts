@@ -93,7 +93,7 @@ export type PhoneAlwaysHost = {
  * second card for five minutes offers Always allow as its own request, whose
  * digest is the next authority revision adding that run's Allow rules. A
  * signature on the use's own request never saves anything. The protected
- * owner keeps and checks the offer (`ProtectedSecrets.offerAlways`).
+ * owner keeps and checks the offer (`AlwaysOffers.offer`).
  */
 export class PhoneAlways {
   private readonly held = new Map<string, Held>();
@@ -148,7 +148,7 @@ export class PhoneAlways {
 
   /** The second card, after the device's Only this time started the use. */
   async raise(owner: Owner, plan: AlwaysPlan): Promise<void> {
-    const offered = owner.protected.offerAlways(
+    const offered = owner.protected.always.offer(
       plan.rules,
       this.host.now() + SECRET_REQUEST_LIFETIME_MS,
     );
@@ -173,7 +173,7 @@ export class PhoneAlways {
   /** What an enrolled device reads of the offers it can still sign, in its own `waiting` shape. */
   listed(owner: Owner, enrolled: boolean) {
     return [...this.held].flatMap(([request, held]) => {
-      const challenge = owner.protected.alwaysChallenge(request);
+      const challenge = owner.protected.always.challenge(request);
       if (!challenge) {
         this.end(owner, request, SECRET_APPROVAL_CARD_WORDS.gone);
         return [];
@@ -222,12 +222,12 @@ export class PhoneAlways {
       signature: input.signature,
     };
     held.settling = true;
-    let result: Awaited<ReturnType<ProtectedSecrets["saveAlways"]>>;
+    let result: Awaited<ReturnType<ProtectedSecrets["always"]["save"]>>;
     try {
-      result = await owner.protected.saveAlways(input.request, decision);
+      result = await owner.protected.always.save(input.request, decision);
     } catch {
       // The write's outcome is unknown: the offer closes and no device retries it.
-      const unconfirmed = SECRET_APPROVAL_CARD_WORDS.notKept("unconfirmed");
+      const unconfirmed = SECRET_APPROVAL_CARD_WORDS.notKeptRun("unconfirmed");
       this.host.say(unconfirmed);
       this.end(owner, input.request, unconfirmed);
       return { state: "unavailable" };
@@ -237,7 +237,7 @@ export class PhoneAlways {
     const { saved, device } = result;
     if (saved !== "stored") {
       // An offer that cannot save any more comes down, so no device keeps pressing it.
-      if (!owner.protected.alwaysChallenge(input.request))
+      if (!owner.protected.always.challenge(input.request))
         this.end(owner, input.request, SECRET_APPROVAL_CARD_WORDS.gone);
       return { state: saved === "unavailable" ? "unavailable" : "waiting" };
     }
@@ -252,7 +252,7 @@ export class PhoneAlways {
         }),
       );
     }
-    this.end(owner, input.request, SECRET_APPROVAL_CARD_WORDS.allowed);
+    this.end(owner, input.request, SECRET_APPROVAL_CARD_WORDS.allowedRun);
     return { state: "completed" };
   }
 
@@ -267,7 +267,7 @@ export class PhoneAlways {
     if (!held) return;
     clearTimeout(held.timer);
     this.held.delete(request);
-    owner?.protected.forgetAlways(request);
+    owner?.protected.always.forget(request);
     this.host.withdraw(held.card, reason);
     this.host.changed();
   }
@@ -316,7 +316,7 @@ export class PhoneAlways {
   private async press(owner: Owner, request: string): Promise<void> {
     const held = this.held.get(request);
     if (held?.settling) return;
-    const proposal = owner.protected.alwaysProposal(request);
+    const proposal = owner.protected.always.proposal(request);
     if (!held || !proposal) {
       this.end(owner, request, SECRET_APPROVAL_CARD_WORDS.gone);
       return;
@@ -325,7 +325,7 @@ export class PhoneAlways {
     const proof = await owner.protected.confirmAuthority(
       proposal.digest,
       held.expires,
-      SECRET_APPROVAL_CARD_WORDS.confirmAlways,
+      SECRET_APPROVAL_CARD_WORDS.confirmAlwaysRun,
     );
     if (!this.held.has(request)) return;
     if (!proof) {
@@ -335,9 +335,10 @@ export class PhoneAlways {
       return;
     }
     const result = await saveDecision(
-      { saveAuthority: async () => (await owner.protected.saveAlways(request, proof)).saved },
+      { saveAuthority: async () => (await owner.protected.always.save(request, proof)).saved },
       proposal.authority,
       proof,
+      true,
     );
     this.host.say(result);
     this.end(owner, request, result);

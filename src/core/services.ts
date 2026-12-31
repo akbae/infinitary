@@ -1092,11 +1092,11 @@ export async function createServices(
     workDevices,
     devices,
     broadcastEvent,
+    alwaysOff: () => policy.current().effective.disableSecretsWithoutAsking === true,
   });
   lateSecrets.bind(secrets);
-  // A Google sign-in an earlier version kept in its own file, the keys an
-  // earlier version kept on an MCP server's line, and a decision model's key
-  // an earlier version kept in its own file move into Secrets now.
+  // A Google sign-in, the keys an MCP server's line held and a decision model's key that
+  // earlier versions kept in their own files move into Secrets now.
   void moveIntegrationKeys();
   void moveDecisionKeys();
   taskFacts.workPosture = (record) => supervisor.postures.workPosture(record);

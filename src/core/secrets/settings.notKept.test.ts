@@ -12,7 +12,8 @@ import { saveDecision } from "./answersForUse";
 import type { Authority } from "./authority";
 import type { ProtectedSecrets } from "./protected";
 
-// Intent: Always allow starts its run before it saves the decision. When the
+// Intent: Always allow starts its run before it saves the decision (since
+// INF-15946's plan, part 1, the secrets set to Always allowed). When the
 // save then failed, Settings blamed the person ("your decisions changed while
 // it ran") for a store that answered locked, and said "No access was granted"
 // for a write that threw, though the program had already run with the secret.
@@ -89,6 +90,7 @@ describe("Always allow whose decision could not be saved", () => {
       expect(view.message).not.toBe(SECRET_APPROVAL_CARD_WORDS.notKept("changed"));
       expect(view.message).not.toBe(SECRETS_WORDS.unavailable);
       expect(view.rules).toEqual([]);
+      expect(view.alwaysAllowed ?? []).toEqual([]);
     },
   );
 
@@ -142,6 +144,7 @@ describe("Always allow whose decision could not be saved", () => {
       const view = await h.f.settings.view();
       expect(view.message).toBe(SECRET_APPROVAL_CARD_WORDS.notKept(SAID[how]));
       expect(view.rules).toEqual([]);
+      expect(view.alwaysAllowed ?? []).toEqual([]);
     },
   );
 });
@@ -162,6 +165,25 @@ describe("what Always allow says once its run has begun", () => {
   it.each(answers)("a save that answers %s says so", async (answer, words) => {
     expect(await said(async () => answer)).toBe(words);
   });
+
+  it.each(answers)(
+    "an exact-run save that answers %s says so in the exact run's words",
+    async (answer, words) => {
+      const exact =
+        answer === "stored"
+          ? SECRET_APPROVAL_CARD_WORDS.allowedRun
+          : SECRET_APPROVAL_CARD_WORDS.notKeptRun(
+              { invalid: "changed", locked: "locked", unavailable: "unavailable", refused: "late" }[
+                answer
+              ] as "changed" | "locked" | "unavailable" | "late",
+            );
+      expect(await saveDecision({ saveAuthority: async () => answer }, authority, {}, true)).toBe(
+        exact,
+      );
+      expect(exact).not.toBe(words);
+      expect(exact).not.toContain("Always allowed");
+    },
+  );
 
   it("a save that throws says Secrets could not confirm it, never that no access was granted", async () => {
     expect(

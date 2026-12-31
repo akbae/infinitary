@@ -4671,13 +4671,21 @@ secretsAllowOnce
 secretsAllowShort	minutes	minutes
 secretsAllowTask		
 secretsAlwaysActivity	device,run,secret	
+secretsAlwaysAllowedRun		
 secretsAlwaysRecipient	run	
 secretsAlwaysRemove		
+secretsAlwaysRun		
+secretsAlwaysRunNotKept		
+secretsAlwaysRunNotKeptLate		
+secretsAlwaysRunNotKeptLocked		
+secretsAlwaysRunNotKeptUnavailable		
+secretsAlwaysRunNotKeptUnconfirmed		
+secretsAlwaysRunOn	computer	
+secretsAlwaysRunProject		
 secretsAlwaysTitle	run,secrets	
 secretsApprovalAllowed		
 secretsApprovalAlways		
-secretsApprovalAlwaysOn	computer	
-secretsApprovalAlwaysProject		
+secretsApprovalAlwaysCap		
 secretsApprovalAskedApp		
 secretsApprovalCannotConfirm		
 secretsApprovalCannotConfirmNoPassword		
@@ -4686,6 +4694,7 @@ secretsApprovalChecked
 secretsApprovalComputer		
 secretsApprovalConfirm		
 secretsApprovalConfirmAlways		
+secretsApprovalConfirmAlwaysRun		
 secretsApprovalConfirmElsewhere	devices	
 secretsApprovalConfirmOnce		
 secretsApprovalConfirmRead	minutes,uses	uses
@@ -6398,6 +6407,8 @@ settingsPolicyRunbooks
 settingsPolicyRunbooksMissing	items	
 settingsPolicyRunbooksOff	items	
 settingsPolicyRunbooksOn	items	
+settingsPolicySecretsWithoutAsking		
+settingsPolicySecretsWithoutAskingOff		
 settingsPolicySourceProfile		
 settingsPolicySourceProfileUser		
 settingsPolicySourceWindowsMachine		
@@ -6742,10 +6753,25 @@ settingsSaveReloadFailed	hint,message
 settingsScreenSections		
 settingsSecretsAdd		
 settingsSecretsAddedWithProgram		
+settingsSecretsAllowedBySetting		
 settingsSecretsAllowedForItsTask		
 settingsSecretsAllowedForItsTaskOn	computer	
 settingsSecretsAllowedForTaskRow	program,task	
 settingsSecretsAllowedForTaskRowOn	computer,program,task	
+settingsSecretsAlwaysAdministrator		
+settingsSecretsAlwaysConfirm	name	
+settingsSecretsAlwaysLabel		
+settingsSecretsAlwaysNote		
+settingsSecretsAlwaysOffAnswer		
+settingsSecretsAlwaysOffBody		
+settingsSecretsAlwaysOffConfirm	name	
+settingsSecretsAlwaysOffKeep		
+settingsSecretsAlwaysOffSaved	name	
+settingsSecretsAlwaysOffTitle	name	
+settingsSecretsAlwaysOnSaved	name	
+settingsSecretsAlwaysOnlyThere	mac	
+settingsSecretsAlwaysPolicyOff		
+settingsSecretsAlwaysStatus	status	
 settingsSecretsBackupNote		
 settingsSecretsBroughtFrom	tool	
 settingsSecretsCancel		
@@ -6854,6 +6880,7 @@ settingsSecretsRestartToUseThere	mac
 settingsSecretsRestoreNote		
 settingsSecretsRowOfferSays	seconds	
 settingsSecretsRowOfferTitle	secret	
+settingsSecretsSavedStillAsks		
 settingsSecretsSaving		
 settingsSecretsSignedInSites		
 settingsSecretsStorageLocked		

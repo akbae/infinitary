@@ -199,6 +199,26 @@ describe("Always allow from an approving device", () => {
     expect(other.state).toBe("waiting");
   });
 
+  // Intent: INFI-118's plan: the phone's second card keeps saving one exact-run
+  // Allow and leaves every secret's Always allowed setting as it was.
+  it("saves one exact-run rule and leaves the secrets set to Always allowed as they were", async () => {
+    const f = fixture();
+    const key = await enrolledPhone(f);
+    await f.settings.put({ ...INPUT, ref: "other-key", label: "Other key", environment: "" });
+    await f.settings.action({ kind: "always-on", ref: "other-key" });
+    const w = await scriptFolder();
+    const { operation, row } = await offered(f, key, w);
+
+    await f.settings.decideRemotely(allow(row, await signature(f, key, row)));
+
+    const authority = (await f.owner()).authority();
+    expect(authority?.rules).toEqual([
+      expect.objectContaining({ effect: "allow", secret: INPUT.ref, operation }),
+    ]);
+    expect(authority?.alwaysAllowed).toEqual(["other-key"]);
+    expect((await f.settings.view()).alwaysAllowed).toEqual(["other-key"]);
+  });
+
   it("saves one rule for each secret of a run", async () => {
     const f = fixture();
     const key = await enrolledPhone(f);
@@ -271,6 +291,8 @@ describe("Always allow from an approving device", () => {
     await f.click(SECRETS_WORDS.always, alwaysCards(f)[0]);
 
     expect(f.confirms()).toBe(confirms + 1);
+    expect(f.confirmReasons().at(-1)).toBe(SECRET_APPROVAL_CARD_WORDS.confirmAlwaysRun);
+    expect((await f.settings.view()).message).toBe(SECRET_APPROVAL_CARD_WORDS.allowedRun);
     expect(await rulesOf(f)).toEqual([expect.objectContaining({ secret: INPUT.ref, operation })]);
     expect(alwaysCards(f)).toEqual([]);
     expect(f.said).toEqual([]);
@@ -677,7 +699,7 @@ describe("Always allow from an approving device", () => {
     const key = await enrolledPhone(f);
     const { row } = await offered(f, key, await scriptFolder());
     const owner = await f.owner();
-    const save = vi.spyOn(owner, "saveAlways").mockRejectedValue(new Error("native head moved"));
+    const save = vi.spyOn(owner.always, "save").mockRejectedValue(new Error("native head moved"));
 
     const answer = await f.settings.decideRemotely(allow(row, await signature(f, key, row)));
     save.mockRestore();
@@ -697,15 +719,15 @@ describe("Always allow from an approving device", () => {
     const owner = await f.owner();
     const confirm = vi.fn(async () => true);
     f.confirmation(confirm);
-    const save = owner.saveAlways.bind(owner);
+    const save = owner.always.save.bind(owner.always);
     let release: () => void = () => {};
-    vi.spyOn(owner, "saveAlways").mockImplementationOnce(async (...args) => {
+    vi.spyOn(owner.always, "save").mockImplementationOnce(async (...args) => {
       await new Promise<void>((resolve) => (release = resolve));
       return save(...args);
     });
 
     const signed = f.settings.decideRemotely(allow(row, await signature(f, key, row)));
-    await vi.waitFor(() => expect(owner.saveAlways).toHaveBeenCalled());
+    await vi.waitFor(() => expect(owner.always.save).toHaveBeenCalled());
     const pressed = f.click(SECRETS_WORDS.always, alwaysCards(f)[0]);
     release();
     await pressed;
@@ -765,8 +787,8 @@ describe("Always allow from an approving device", () => {
 
     await f.click(SECRETS_WORDS.always, card);
 
-    expect((await f.settings.view()).message).toBe(SECRET_APPROVAL_CARD_WORDS.notKept("late"));
-    expect(f.withdrawnWhy.get(card?.id ?? "")).toBe(SECRET_APPROVAL_CARD_WORDS.notKept("late"));
+    expect((await f.settings.view()).message).toBe(SECRET_APPROVAL_CARD_WORDS.notKeptRun("late"));
+    expect(f.withdrawnWhy.get(card?.id ?? "")).toBe(SECRET_APPROVAL_CARD_WORDS.notKeptRun("late"));
     expect(await rulesOf(f)).toEqual([]);
     expect(alwaysCards(f)).toEqual([]);
   });

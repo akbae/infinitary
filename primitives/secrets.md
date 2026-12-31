@@ -58,8 +58,9 @@ The journal makes each use durable: after a restart a consumed use with no recor
 
 ## Authority
 
-Protected rules apply conjunctively to all required secrets and operation facts; Never precedes Ask, then Allow, and no match asks.
-Rules live in a record checked by a custody key, with its head in custody, and are saved only with fresh local authentication of that exact revision, or, for one Allow rule per secret of a program run or password fill, an enrolled approving device's signature over it ("Always allow from a phone" in `docs/secrets.md`); an Allow rule always names one operation.
+Protected rules apply conjunctively to all required secrets and operation facts; Never precedes a secret set to Always allowed, then Ask, then Allow, and no match asks (`docs/secrets.md`, "Always allowed").
+Always allowed is a per-secret setting in the protected authority record, never an Allow rule without an operation, and the administrator's `disableSecretsWithoutAsking` policy stops it from applying; the administrator password never takes it.
+Rules live in a record checked by a custody key, with its head in custody, and are saved only with fresh local authentication of that exact revision, or, for one exact-run Allow rule per secret of a program run or password fill, an enrolled approving device's signature over it ("Always allow from a phone" in `docs/secrets.md`); an Allow rule always names one operation.
 New operations begin at Ask and human Allow requires fresh system authentication, except an app sign-in's own brokered use ("App sign-ins").
 A task's ask waits for the captain until it is answered, withdrawn, a bound fact changes or its task closes; any other use, such as an app service's, ends after 300 seconds.
 Each confirmation, local or a phone's, binds a fresh 300-second window from when it is asked, and the click still re-checks every bound fact.
