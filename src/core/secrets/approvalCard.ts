@@ -36,8 +36,8 @@ type ProgramRun = {
   computer?: string;
   /**
    * Its saved decision follows the project: the run lies inside the asking
-   * task's working copy, here or on a computer that runs work, so Always
-   * allow covers the same run from any task of that project on any computer
+   * task's working copy, so the second card's exact-run Always allow covers
+   * the same run from any task of that project on any computer
    * (docs/secrets.md, "A decision that follows the project").
    */
   follows?: true;
@@ -270,7 +270,8 @@ export function secretAllowLinesHidden(offers: "task" | "once" | "none"): string
  * The controller still owns the exact offer and every approval. Where only an
  * enrolled phone, Mac or Windows PC can allow, the line names each by its `approvers`
  * label, since this computer cannot. `forTask` adds Allow for this task's
- * line, which this computer's window and an approving device offer.
+ * line, which this computer's window and an approving device offer; `always`
+ * false leaves out Always allow, which the administrator's policy turned off.
  */
 export function secretApprovalBody(
   use: Use,
@@ -282,6 +283,8 @@ export function secretApprovalBody(
   approvers: readonly string[] = [],
   noPassword = false,
   alwaysOnly = false,
+  always = true,
+  exactRun = false,
 ): string {
   const text = escapeCardText;
   const words = SECRET_APPROVAL_CARD_WORDS;
@@ -325,6 +328,8 @@ export function secretApprovalBody(
   ].join("");
   const runner = run.kind === "program" ? secretProgramName(ask.runner ?? run.program) : "";
   const lasting = confirms === "here";
+  const exact = alwaysOnly || exactRun;
+  const offersAlways = lasting && !use.shortReadEligible && (always || exactRun);
   const choices = [
     alwaysOnly ? "" : choice(SECRETS_WORDS.once, words.once, "once"),
     !alwaysOnly && forTask && run.kind === "program"
@@ -338,18 +343,22 @@ export function secretApprovalBody(
       ? ""
       : use.shortReadEligible && !alwaysOnly
         ? choice(SECRETS_WORDS.short, words.read, "lasting")
-        : choice(
-            SECRETS_WORDS.always,
-            run.kind !== "program"
-              ? words.always
-              : run.follows
-                ? words.alwaysProject
-                : run.computer
-                  ? words.alwaysOn(run.computer)
-                  : words.always,
-            // A device signs this card's one answer, so no window hides its line.
-            alwaysOnly ? "once" : "lasting",
-          ),
+        : exact
+          ? choice(
+              SECRETS_WORDS.always,
+              run.kind !== "program"
+                ? words.alwaysRun
+                : run.follows
+                  ? words.alwaysRunProject
+                  : run.computer
+                    ? words.alwaysRunOn(run.computer)
+                    : words.alwaysRun,
+              // A device signs the second card's one answer, so no window hides its line.
+              alwaysOnly ? "once" : "lasting",
+            )
+          : offersAlways
+            ? choice(SECRETS_WORDS.always, words.always, "lasting")
+            : "",
   ].join("");
   return `<style>
     .secret-request { max-width:44rem; color:var(--fg-2); }
@@ -399,7 +408,7 @@ export function secretApprovalBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(words.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(words.listAllows)}">${choices}</dl>
-    <p class="inf-muted">${text(`${words.keep(many)} ${alwaysOnly ? words.alwaysRemove : confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${words.keep(many)} ${alwaysOnly ? words.alwaysRemove : `${offersAlways && !exactRun ? `${words.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`}`)}</p>`
     }
   </div>`;
 }
@@ -546,7 +555,7 @@ export function secretRowsBody(
       confirms === "nowhere"
         ? `<p class="secret-request-none">${text(card.cannotConfirm(noPassword))}</p>`
         : `<dl class="inf-asks-buttons" aria-label="${text(card.listAllows)}">${legend}</dl>
-    <p class="inf-muted">${text(`${card.keep(many)} ${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
+    <p class="inf-muted">${text(`${card.keep(many)} ${lasting && buttons.always ? `${card.alwaysCap} ` : ""}${confirms === "here" ? words.confirm : words.confirmElsewhere(approvers)}`)}</p>`
     }
   </div>`;
 }

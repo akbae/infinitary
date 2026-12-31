@@ -40,7 +40,10 @@ export function fixture() {
   const ended: { task: string; receipt: EndedUseReceipt }[] = [];
   let confirmation: () => boolean | Promise<boolean> = () => true;
   let confirms = 0;
+  const reasons: string[] = [];
   let canConfirm = true;
+  /** The administrator's `disableSecretsWithoutAsking`, as the home's policy reads it. */
+  let alwaysOff = false;
   let now = 1000;
   const sent: string[] = [];
   const said: Said[] = [];
@@ -75,10 +78,12 @@ export function fixture() {
       initialize,
       environment: () => ({}),
       now: () => now,
+      standing: () => !alwaysOff,
       authentication: {
         available: async () => canConfirm,
-        confirm: async () => {
+        confirm: async (reason: string) => {
           confirms += 1;
+          reasons.push(reason);
           return confirmation();
         },
       },
@@ -109,6 +114,7 @@ export function fixture() {
       alwaysSaved: (line) => {
         said.push(line);
       },
+      alwaysOff: () => alwaysOff,
     });
     if (register) controller.registerBroker(broker);
     return controller;
@@ -170,6 +176,8 @@ export function fixture() {
       return protectedOwner;
     },
     confirms: () => confirms,
+    /** The words each system confirmation showed, in order. */
+    confirmReasons: () => [...reasons],
     /** Whether the system can confirm the person at all, as `FreshAuthentication.available` answers. */
     canConfirm: (value: boolean) => {
       canConfirm = value;
@@ -179,6 +187,9 @@ export function fixture() {
     },
     advance: (ms: number) => {
       now += ms;
+    },
+    policy: (off: boolean) => {
+      alwaysOff = off;
     },
   };
 }

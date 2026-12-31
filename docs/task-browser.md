@@ -379,10 +379,11 @@ It is the one way a crewmate signs in with a password the captain keeps in Secre
   The field sits in the page's own document or in a frame from the same site (`sameSignInSite`); a frame from another site, a plain text field, a field in a human check and a ref the page no longer holds are refused in words.
 - `<secret>` names a secret the crewmate may list with `infinitary-secrets-axi`; a hidden entry an app service keeps is refused.
 - The use is bound to this computer, the field's site origin, the field kind and the secret, and to nothing else: not the task, the page's ref, the path or the reason.
-  An Always allow from the captain's card therefore covers later tasks at the same site.
+  An exact-run Allow saved before, or by an approving device's second card, therefore covers later tasks at the same site.
+  A login set to Always allowed in Settings covers every site and every task, with no card at all (docs/secrets.md, "Always allowed"), so set only the shared test login that way.
   On a page this computer serves (a loopback address) the bound facts also hold the task, and the card says the task's program can read the value.
 - The captain's card is the Secrets approval card of an exact use: "Sends to" names the site and "Request for" says it fills its password field.
-  Only this time, Always allow and Not now are the choices; the phone signs Only this time, then a second Always allow card that saves the decision (docs/secrets.md, "Always allow from a phone").
+  Only this time, Always allow and Not now are the choices; Always allow sets the login to Always allowed, and the phone signs Only this time, then a second Always allow card that saves this exact fill (docs/secrets.md, "Always allow from a phone").
 - Under a saved decision the fill happens within the command and the answer says the field was filled.
   Otherwise the command answers waiting and fills nothing; when the captain answers, the task's inbox hears how the use ended (`secrets-use-ended`).
   The browser does not stop for idleness while a fill waits (`Browser.fills`).
