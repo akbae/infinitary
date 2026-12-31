@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-redraws-at-answer",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A card you replied under redraws when the worker's answer lands",
+      "body": "When you reply under a worker's card and the worker revises it, the card now shows the new version as soon as the answer appears in its thread. Before, the thread said what changed while the card kept its old version until the worker's turn ended, which could take over two minutes. A reworked merge card still waits for its checks.",
+      "noPicture": "No new screen: the card redraws sooner, in the same place.",
+      "noDocsSite": "The docs site does not describe when a revised card redraws.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
