@@ -331,6 +331,7 @@ export class CrewToolHooks {
         ? {
             onTeamRecruit: (input) => this.teams.recruit(task, input),
             onTeamRetire: (input) => this.teams.retire(task, input),
+            onTeamWake: (input) => this.teams.wake(task, input),
           }
         : {}),
       ...(reader

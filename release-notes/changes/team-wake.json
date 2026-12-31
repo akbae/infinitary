@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "team-wake",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "Workers message their peers",
+      "body": "A worker can send a message to a peer on its team, which the peer reads in its own lane even when idle. A retired peer refuses it. A worker that waits ends its turn with a wait or a check-back, so it makes no model calls while it waits.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "The tool changes nothing on screen; a peer's message appears in its own task record.",
+      "noDocsSite": "The docs site does not describe worker tools; the primitive page covers the team."
+    }
+  ],
+  "exclusions": []
+}

@@ -30,11 +30,17 @@ const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
 /** A computer that serves the routed `web_search` and takes `providerSearch` (`web-search-list.md`). */
 const WEB_SEARCH_LIST = contractChange("web-search-list");
 const TEAM_RECRUIT_RETIRE = contractChange("team-recruit-retire");
-const TEAM_TOOLS = new Set(["team_recruit", "team_retire"]);
+const TEAM_WAKE = contractChange("team-wake");
+const TEAM_TOOLS = new Map([
+  ["team_recruit", TEAM_RECRUIT_RETIRE],
+  ["team_retire", TEAM_RECRUIT_RETIRE],
+  ["team_wake", TEAM_WAKE],
+]);
 
 /** Whether a computer is asked to serve a tool: the team tools only where its hello lists their change. */
 export function servesTool(takes: OpenTakes, deviceId: string, name: string): boolean {
-  return !TEAM_TOOLS.has(name) || takes.listsChange(deviceId, TEAM_RECRUIT_RETIRE);
+  const change = TEAM_TOOLS.get(name);
+  return change === undefined || takes.listsChange(deviceId, change);
 }
 
 const BROWSER_POLICY = contractChange("task-browser-policy");

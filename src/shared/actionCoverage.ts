@@ -518,6 +518,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:board-delete": WORK_REQUEST,
   "inf:work:team-recruit": WORK_REQUEST,
   "inf:work:team-retire": WORK_REQUEST,
+  "inf:work:team-wake": WORK_REQUEST,
   "inf:work:action-gate": WORK_REQUEST,
   "inf:work:github-write": WORK_REQUEST,
   "inf:work:prepare-change": WORK_REQUEST,

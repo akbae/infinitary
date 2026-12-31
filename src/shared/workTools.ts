@@ -263,6 +263,14 @@ export const WORK_TOOL_REQUESTS = {
     request: asked({ input: z.object({ member: z.string().optional() }) }),
     response: toolTextSchema,
   },
+  "inf:work:team-wake": {
+    tool: "team_wake",
+    slot: "onTeamWake",
+    carries: ["input"],
+    effect: "change",
+    request: asked({ input: z.object({ member: z.string(), message: z.string() }) }),
+    response: toolTextSchema,
+  },
   /** Read one card before revising or answering it (major 15); an older home lacks it. */
   "inf:work:read-card": {
     tool: "tasks",

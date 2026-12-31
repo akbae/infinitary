@@ -797,6 +797,26 @@ export const TEAM_RETIRE_TOOL = crewmateTool({
     })),
 });
 
+export const TEAM_WAKE_TOOL = crewmateTool({
+  name: "team_wake",
+  label: "Wake peer",
+  description:
+    "Send a message to a peer of your team, which wakes it: it reads the message in its own lane, even when it is idle or waiting. Refused for a retired peer. To wait yourself, end your turn with report's waits_on or check_back; a waiting worker makes no model calls.",
+  parameters: Type.Object({
+    member: Type.String({ description: "The peer's task key" }),
+    message: Type.String(),
+  }),
+  bind: ({ onTeamWake }) =>
+    onTeamWake &&
+    (async (params, signal) => ({
+      text: await callWithSignal(
+        onTeamWake,
+        [{ member: params.member, message: params.message }],
+        signal,
+      ),
+    })),
+});
+
 /**
  * Every tool a crewmate can hold, in the order both runtimes serve them:
  * the card pair, the record pair, the report, the thread answer, the
@@ -828,6 +848,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     BOARD_DELETE_TOOL,
     TEAM_RECRUIT_TOOL,
     TEAM_RETIRE_TOOL,
+    TEAM_WAKE_TOOL,
     TASKS_QUERY_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
