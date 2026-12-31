@@ -1430,6 +1430,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">تعمل على</string>
     <string name="cardRecordSpend">الإنفاق</string>
+    <string name="cardRecordSpendOwn">%1$s خاص · %2$s</string>
     <string name="cardRecordStillStarting">لا تزال قيد البدء. يمكنك متابعة العمل.</string>
     <string name="cardRecordVerdict">نائب القبطان: %1$s</string>
     <string name="cardRecordWaitsOn">تنتظر</string>
@@ -3984,6 +3985,7 @@
         <item quantity="other">%1$s جديد</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">لا يقبل عملًا جديدًا</string>
+    <string name="nowPanelRowOwnSpend">إنفاق خاص %1$s</string>
     <string name="nowPanelRowPutOff">مؤجَّلة</string>
     <string name="nowPanelRowRestarting">قيد إعادة التشغيل</string>
     <string name="nowPanelRowStart">بدء</string>

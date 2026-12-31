@@ -152,6 +152,15 @@ export function backlogOrder(a: PanelTaskRow, b: PanelTaskRow): number {
   );
 }
 
+/** A team member's own spend, shown dim beside its title. */
+export function ownSpendOf(task: PanelTaskRow): string | undefined {
+  if (task.ownSpend === undefined) return undefined;
+  const language = (typeof document === "undefined" ? "" : document.documentElement.lang) || "en";
+  return new Intl.NumberFormat(language, { style: "currency", currency: "USD" }).format(
+    task.ownSpend,
+  );
+}
+
 /**
  * The one dim word a row may carry. A crew filing reads "found on X"; work
  * waiting on its checks reads "checks", or "batch" for a pending batch status;

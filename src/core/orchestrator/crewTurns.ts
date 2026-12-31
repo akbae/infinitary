@@ -56,6 +56,7 @@ import { closingWords } from "./readerData";
 import { implausibleReport } from "./reportPlausibility";
 import { sortReport } from "./reportSort";
 import { ReportSorting, relayRecovery } from "./reportSorting";
+import { retireMember } from "./teamRecruits";
 import { approvalLeftOut, boundLeftOut, endTurnLeftOut, releaseLeftOut } from "./useOnHold";
 import {
   batchWakeKind,
@@ -1356,6 +1357,13 @@ export class CrewTurns {
 
   /** Every idle boundary hands off its deferred work through this one exit. */
   private afterTurn(task: TaskRuntime, recoverContext = false): void {
+    if (task.retireAfterTurn) {
+      delete task.retireAfterTurn;
+      void retireMember(this.core, task.id).catch((caught: unknown) =>
+        console.warn("[team] a retired member did not close:", caught),
+      );
+      return;
+    }
     // A captured settle owns this idle boundary: the one waiting goes on now,
     // and no other queued guidance turn starts before its close/CI gates run.
     const settleWaited = this.core.settling.locks.turnEnded(task.id);

@@ -58,6 +58,7 @@ import {
   programPartCounts,
   rankRow,
   statuses,
+  teamMemberCounts,
   treeCounts,
 } from "./taskTreeQueries";
 
@@ -1429,6 +1430,10 @@ export class TaskStore {
 
   programPartCounts(programId: string): { parts: number; open: number } {
     return programPartCounts(this.db, this.shapes.exists(), programId);
+  }
+
+  teamMemberCounts(teamId: string): { recruits: number; open: number } {
+    return teamMemberCounts(this.db, this.shapes.exists(), teamId);
   }
 
   /**

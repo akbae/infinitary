@@ -91,6 +91,8 @@ export const taskCostViewSchema = z.object({
   unpriced: z.number().int().nonnegative(),
   limit: costLimitSchema,
   source: z.enum(["task", "project", "app"]),
+  /** A team member's own spend, apart from the recruits under it that `usd` includes. */
+  own: z.number().nonnegative().optional(),
 });
 export type TaskCostView = z.infer<typeof taskCostViewSchema>;
 

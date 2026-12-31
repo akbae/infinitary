@@ -178,6 +178,7 @@
     "other": "{count} nowego"
   },
   "nowPanelRowNoNewWork": "nie przyjmuje nowej pracy",
+  "nowPanelRowOwnSpend": "własne wydatki {amount}",
   "nowPanelRowPutOff": "odroczone",
   "nowPanelRowRestarting": "ponowne uruchamianie",
   "nowPanelRowStart": "Uruchom",

@@ -538,6 +538,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "S’exécute sur",
   "cardRecordSpend": "Dépense",
+  "cardRecordSpendOwn": "{own} en propre · {total}",
   "cardRecordStillStarting": "Démarrage en cours. Vous pouvez continuer à travailler.",
   "cardRecordVerdict": "Second : {verdict}",
   "cardRecordWaitsOn": "Attend",

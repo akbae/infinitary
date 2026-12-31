@@ -40,3 +40,11 @@ it("keeps the served-beside tools a conversation opened with and takes the rest 
   }
   expect(cases).toBe(32 + 32 * 32);
 });
+
+// The team tools follow the computer's advertised capability on a reopen as on the first open.
+it("leaves a tool out of a reopen when its computer is not asked to serve it", () => {
+  const spec = { tools: ["report"], instructions: "Fix it." } as unknown as PlacedSpec;
+  const now = ["report", "team_recruit", "team_retire"];
+  expect(withToolsNow(spec, now, (name) => !name.startsWith("team_")).tools).toEqual(["report"]);
+  expect(withToolsNow(spec, now).tools).toEqual(now);
+});

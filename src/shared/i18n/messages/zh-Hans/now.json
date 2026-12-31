@@ -157,6 +157,7 @@
     "other": "{count} 个新的"
   },
   "nowPanelRowNoNewWork": "不接新工作",
+  "nowPanelRowOwnSpend": "自身支出 {amount}",
   "nowPanelRowPutOff": "已推迟",
   "nowPanelRowRestarting": "正在重启",
   "nowPanelRowStart": "开始",

@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "تعمل على";
 "cardRecordSpend" = "الإنفاق";
+"cardRecordSpendOwn" = "%1$@ خاص · %2$@";
 "cardRecordStillStarting" = "لا تزال قيد البدء. يمكنك متابعة العمل.";
 "cardRecordVerdict" = "نائب القبطان: %1$@";
 "cardRecordWaitsOn" = "تنتظر";
@@ -3053,6 +3054,7 @@
 "nowPanelRowHeld" = "معلّقة";
 "nowPanelRowMaintainers" = "المشرفون";
 "nowPanelRowNoNewWork" = "لا يقبل عملًا جديدًا";
+"nowPanelRowOwnSpend" = "إنفاق خاص %1$@";
 "nowPanelRowPutOff" = "مؤجَّلة";
 "nowPanelRowRestarting" = "قيد إعادة التشغيل";
 "nowPanelRowStart" = "بدء";

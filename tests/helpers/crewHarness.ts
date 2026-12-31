@@ -260,6 +260,8 @@ type RecordUsageInput = {
 };
 
 export type SetupExtras = {
+  /** A saved home to start on, as a relaunch reads it; absent, an empty one. */
+  db?: AppDatabase;
   /** The integrations a task reaches (docs/integrations.md); absent, none. */
   integrations?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["integrations"];
   realRouter?: (
@@ -578,7 +580,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     }
     return crewmate;
   });
-  const db = openInMemoryDatabase();
+  const db = extras.db ?? openInMemoryDatabase();
   const clock = extras.now ? { now: extras.now } : {};
   const repos = new RepoRegistry(db, paths.fleetDir);
   const tasks = new TaskService({ db, repos, strict: true, ...clock });

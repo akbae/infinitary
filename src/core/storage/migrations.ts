@@ -1730,4 +1730,10 @@ export const MIGRATIONS: readonly Migration[] = [
   addCardLinks,
   // The task board (primitives/task-board.md): `BoardNotes` is the only writer; no published view reads it. Dropping the table reverses it.
   BOARD_TABLES,
+  // A note whose latest version a retired worker wrote is stale (primitives/task-board.md); dropping the column reverses it.
+  (db) => addColumn(db, "board_notes", "stale", "INTEGER NOT NULL DEFAULT 0"),
+  // A retire finds a worker's notes by author, and a team's count finds its recruits by the team fact (primitives/team.md); dropping both indexes reverses it.
+  // i18n-exempt: SQL, never shown to a person
+  `CREATE INDEX IF NOT EXISTS board_notes_author ON board_notes (author);
+   CREATE INDEX IF NOT EXISTS task_programs_team ON task_programs (json_extract(value_json, '$.team_member.team'));`,
 ];

@@ -95,6 +95,25 @@ export function programPartCounts(
   return { parts: row.parts, open: row.open };
 }
 
+/**
+ * How many recruits a team has ever made, retired ones included, and how many are open or active.
+ * A recruit is a child of its recruiter, so the team is found by the fact it carries, not by parent.
+ */
+export function teamMemberCounts(
+  db: AppDatabase,
+  shapesExist: boolean,
+  teamId: string,
+): { recruits: number; open: number } {
+  // i18n-exempt: SQL, never shown to a person
+  const sql = shapesExist
+    ? `SELECT COUNT(*) AS recruits, COALESCE(SUM(t.status IN ('open', 'active')), 0) AS open
+       FROM tasks t JOIN task_programs p ON p.task_id = t.id
+       WHERE json_extract(p.value_json, '$.team_member.team') = ?`
+    : `SELECT COUNT(*) AS recruits, COALESCE(SUM(status IN ('open', 'active')), 0) AS open
+       FROM tasks WHERE json_extract(shape_json, '$.team_member.team') = ?`;
+  return prepared(db, sql).get(teamId) as { recruits: number; open: number };
+}
+
 /** Earliest child creation or start after a request, without composing child records. */
 export function firstChildActivityAfter(
   db: AppDatabase,

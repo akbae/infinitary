@@ -486,6 +486,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "執行於",
   "cardRecordSpend": "花費",
+  "cardRecordSpendOwn": "自身 {own} · {total}",
   "cardRecordStillStarting": "仍在啟動中。你可以繼續工作。",
   "cardRecordVerdict": "大副：{verdict}",
   "cardRecordWaitsOn": "等待",

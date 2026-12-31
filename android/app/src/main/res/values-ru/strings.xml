@@ -1318,6 +1318,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Работает на</string>
     <string name="cardRecordSpend">Расходы</string>
+    <string name="cardRecordSpendOwn">свои %1$s · %2$s</string>
     <string name="cardRecordStillStarting">Всё ещё запускается. Можно продолжать работу.</string>
     <string name="cardRecordVerdict">Старпом: %1$s</string>
     <string name="cardRecordWaitsOn">Ждёт</string>
@@ -3752,6 +3753,7 @@
         <item quantity="other">%1$s новые</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">не берёт новую работу</string>
+    <string name="nowPanelRowOwnSpend">свои расходы %1$s</string>
     <string name="nowPanelRowPutOff">отложено</string>
     <string name="nowPanelRowRestarting">перезапускается</string>
     <string name="nowPanelRowStart">Запустить</string>

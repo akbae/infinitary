@@ -3,6 +3,7 @@ import { cutText } from "@shared/textCut";
 import { type JobExit, jobExitWake } from "./jobs/jobManager";
 import type { CostLimits } from "./orchestrator/costLimits";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
+import type { CrewToolHooks } from "./orchestrator/crewToolHooks";
 import type { CrewTurns } from "./orchestrator/crewTurns";
 import type { CrewWatch } from "./orchestrator/crewWatch";
 import type { TypedWake } from "./orchestrator/wakes";
@@ -75,6 +76,7 @@ export function recoverAtBoot(options: {
     costLimits: Pick<CostLimits, "clearClosed">;
     watch: Pick<CrewWatch, "announceCarryOn" | "sweepInbox" | "reconcileIdle">;
     turns: Pick<CrewTurns, "tellCrashHolds">;
+    toolHooks: Pick<CrewToolHooks, "resumeHeldRecruits">;
   };
   inbox: Pick<InboxStore, "allFor" | "reassign">;
   now: () => number;
@@ -101,6 +103,8 @@ export function recoverAtBoot(options: {
   // first mate hears it, once per hold (docs/inbox.md, "A turn the app
   // stops under twice").
   supervisor.turns.tellCrashHolds();
+  // A recruit request saved with room for it files now; a paused launch never reaches this.
+  supervisor.toolHooks.resumeHeldRecruits();
   void supervisor.watch.sweepInbox(now());
   // The idle reconciler's boot sweep (docs/report-sort.md): a record the
   // ladder should already have acted on while the app was closed acts now,

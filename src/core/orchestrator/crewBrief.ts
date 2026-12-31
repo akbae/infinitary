@@ -63,6 +63,7 @@ import {
   renderResultShapeSection,
   renderReviewedPlanSection,
   renderRigorSection,
+  renderTeamMemberSection,
   UNSAFE_DATA_READER_WORDS,
   withApprovalWords,
   withoutOriginReadLine,
@@ -520,6 +521,18 @@ export class CrewBrief {
     if (program)
       sections.push([
         renderProgramPartSection({ key: program.key || program.id, title: program.title }),
+      ]);
+    const member = record?.shape?.team_member;
+    const recruiter = member ? this.options.tasks.get(member.recruiter) : undefined;
+    if (member && recruiter)
+      sections.push([
+        renderTeamMemberSection(
+          { key: recruiter.key || recruiter.id, title: recruiter.title },
+          member.handoff,
+          member.context === "inherit" && recruiter.intent
+            ? { userWords: recruiter.intent.userWords, constraints: recruiter.intent.constraints }
+            : undefined,
+        ),
       ]);
     const withheld =
       record && !program && record.shape?.kind !== "review" && !record.shape?.unsafe_data_reader

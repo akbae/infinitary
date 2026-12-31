@@ -15,6 +15,8 @@ export const CONTRACT_FIELDS = [
 export const PROGRAM_FIELDS = [
   "program",
   "program_part",
+  "team",
+  "team_member",
   "merge_from",
 ] as const satisfies readonly (keyof WorkShape)[];
 export const WORKSPACE_FIELDS = [

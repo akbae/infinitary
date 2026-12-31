@@ -1034,6 +1034,7 @@ cardRecordParts
 cardRecordProjectRepository	project,repository	
 cardRecordRunsOn		
 cardRecordSpend		
+cardRecordSpendOwn	own,total	
 cardRecordStillStarting		
 cardRecordVerdict	verdict	
 cardRecordWaitsOn		
@@ -3168,6 +3169,7 @@ nowPanelRowHeld
 nowPanelRowMaintainers		
 nowPanelRowNewCount	count	count
 nowPanelRowNoNewWork		
+nowPanelRowOwnSpend	amount	
 nowPanelRowPutOff		
 nowPanelRowRestarting		
 nowPanelRowStart		

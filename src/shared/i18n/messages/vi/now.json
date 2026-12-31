@@ -157,6 +157,7 @@
     "other": "{count} mới"
   },
   "nowPanelRowNoNewWork": "không nhận việc mới",
+  "nowPanelRowOwnSpend": "chi tiêu riêng {amount}",
   "nowPanelRowPutOff": "đã hoãn",
   "nowPanelRowRestarting": "đang khởi chạy lại",
   "nowPanelRowStart": "Bắt đầu",

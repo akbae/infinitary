@@ -111,6 +111,8 @@ export type TaskProtocolOptions = {
   time?: (record: TaskRecord, events: readonly TaskEvent[]) => TaskTime | undefined;
   /** Live family spend through the cost-limit owner. */
   cost?: (record: TaskRecord) => TaskCostView | undefined;
+  /** What a team member's own session spent, never its family's total. */
+  ownSpend?: (record: TaskRecord) => number | undefined;
   /** Where a task runs (`TaskDetail.runsOn`); absent when no other computer could run it. */
   runsOn?: (record: TaskRecord) => TaskRunsOn | undefined;
   /**

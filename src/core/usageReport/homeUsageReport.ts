@@ -6,6 +6,7 @@ import type { ProcessGone } from "../host";
 import type { AppPaths } from "../paths";
 import type { AppDatabase } from "../storage/db";
 import { type HomeUsageFacts, homeUsage } from "../storage/homeUsage";
+import type { TaskRecord } from "../storage/taskRecordTypes";
 import { FIRSTMATE_USAGE_TASK_ID } from "../storage/usageStore";
 import { createOrgTelemetry } from "./createOrgTelemetry";
 import { usageReportRoutes } from "./usageConnection";
@@ -24,7 +25,10 @@ export function homeOrgTelemetry<Task extends { key: string; accountId: string |
   };
   policy: { current(): ManagedPolicy; subscribe(heard: () => void): () => void };
   runNote: { endedUnexpectedly: boolean };
-  tasks: { get(taskId: string): Task | undefined };
+  tasks: {
+    get(taskId: string): (Task & Pick<TaskRecord, "shape">) | undefined;
+    refreshPresentation(ids: string[]): void;
+  };
   standIns: { managedClaudeSettings?: string };
   /** The harness an account is served through (`AccountVault.backendIdOf`). */
   backendOf?: (accountId: string) => BackendId | undefined;
@@ -76,6 +80,7 @@ export function homeOrgTelemetry<Task extends { key: string; accountId: string |
       );
       const usage = homeUsage(db, {
         ...facts,
+        usageRecorded: (id) => tasks.get(id)?.shape?.team_member && tasks.refreshPresentation([id]),
         isTask: (taskId) => tasks.get(taskId) !== undefined,
         hearEvents: (hear) =>
           events.attachUsageReport((event) => {

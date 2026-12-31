@@ -1150,6 +1150,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">运行于</string>
     <string name="cardRecordSpend">花费</string>
+    <string name="cardRecordSpendOwn">自身 %1$s · %2$s</string>
     <string name="cardRecordStillStarting">仍在启动。你可以继续工作。</string>
     <string name="cardRecordVerdict">大副：%1$s</string>
     <string name="cardRecordWaitsOn">等待</string>
@@ -3404,6 +3405,7 @@
         <item quantity="other">%1$s 个新的</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">不接新工作</string>
+    <string name="nowPanelRowOwnSpend">自身支出 %1$s</string>
     <string name="nowPanelRowPutOff">已推迟</string>
     <string name="nowPanelRowRestarting">正在重启</string>
     <string name="nowPanelRowStart">开始</string>

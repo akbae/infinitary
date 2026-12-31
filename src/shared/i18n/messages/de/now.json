@@ -164,6 +164,7 @@
     "other": "{count} neu"
   },
   "nowPanelRowNoNewWork": "nimmt keine neue Arbeit an",
+  "nowPanelRowOwnSpend": "{amount} eigene Ausgaben",
   "nowPanelRowPutOff": "verschoben",
   "nowPanelRowRestarting": "wird neu gestartet",
   "nowPanelRowStart": "Starten",

@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Работает на";
 "cardRecordSpend" = "Расходы";
+"cardRecordSpendOwn" = "свои %1$@ · %2$@";
 "cardRecordStillStarting" = "Всё ещё запускается. Можно продолжать работу.";
 "cardRecordVerdict" = "Старпом: %1$@";
 "cardRecordWaitsOn" = "Ждёт";
@@ -3053,6 +3054,7 @@
 "nowPanelRowHeld" = "задержана";
 "nowPanelRowMaintainers" = "сопровождающие";
 "nowPanelRowNoNewWork" = "не берёт новую работу";
+"nowPanelRowOwnSpend" = "свои расходы %1$@";
 "nowPanelRowPutOff" = "отложено";
 "nowPanelRowRestarting" = "перезапускается";
 "nowPanelRowStart" = "Запустить";

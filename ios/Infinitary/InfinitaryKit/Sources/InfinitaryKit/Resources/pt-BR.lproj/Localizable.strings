@@ -979,6 +979,7 @@
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Roda em";
 "cardRecordSpend" = "Gasto";
+"cardRecordSpendOwn" = "%1$@ próprios · %2$@";
 "cardRecordStillStarting" = "Ainda começando. Você pode continuar trabalhando.";
 "cardRecordVerdict" = "Imediato: %1$@";
 "cardRecordWaitsOn" = "Aguarda";
@@ -3053,6 +3054,7 @@
 "nowPanelRowHeld" = "retida";
 "nowPanelRowMaintainers" = "mantenedores";
 "nowPanelRowNoNewWork" = "não recebe trabalho novo";
+"nowPanelRowOwnSpend" = "%1$@ de gasto próprio";
 "nowPanelRowPutOff" = "adiado";
 "nowPanelRowRestarting" = "reiniciando";
 "nowPanelRowStart" = "Iniciar";

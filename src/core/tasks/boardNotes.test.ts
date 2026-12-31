@@ -72,6 +72,32 @@ describe("task board", () => {
     expect(board.search("p1-b", "").notes[0]?.body).toBe("program took it over");
   });
 
+  // INFI-93 part b1: retiring a worker marks its open claims stale on the board.
+  it("marks stale the notes a retired worker wrote last, and a later edit by anyone else makes them fresh", () => {
+    const board = world();
+    const say = (note: Parameters<typeof boardNoteLine>[0]) => boardNoteLine(note, "INF-7");
+    const claim = board.post("p1-a", "Claimed src/x.ts");
+    const taken = board.post("p1-b", "Claimed src/y.ts");
+    board.edit("p1-a", taken.id, "p1-a now holds src/y.ts");
+    const gone = board.post("p1-a", "Claimed and released src/z.ts");
+    board.delete("p1-b", gone.id);
+    const other = board.post("p2-a", "Another tree's claim");
+
+    expect(board.markStale("p1-a")).toBe(2);
+    expect(board.markStale("p1-a")).toBe(0);
+    expect(board.search("p1-b", "").notes.map((n) => [n.id, n.stale])).toEqual([
+      [taken.id, true],
+      [claim.id, true],
+    ]);
+    expect(boardSearchText(board.search("p1-b", "x.ts"), say)).toBe(
+      `${claim.id} v1 by INF-7 (stale: its author is retired): Claimed src/x.ts`,
+    );
+    expect(board.search("p2-a", "").notes.map((n) => [n.id, n.stale])).toEqual([[other.id, false]]);
+
+    board.edit("p1-b", claim.id, "src/x.ts is free");
+    expect(board.search("p1-b", "free").notes.map((n) => n.stale)).toEqual([false]);
+  });
+
   it("refuses an empty or oversized body and caps one search's results", () => {
     const board = world();
     expect(() => board.post("p1-a", "  ")).toThrow(/needs a body/);

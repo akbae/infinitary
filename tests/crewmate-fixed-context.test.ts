@@ -463,7 +463,9 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // to 900, since its screening round measured help reads per trial falling from 0.33 to 0.19 on
     // Claude and from 0.52 to 0.40 on Codex with no case passing less often. The shared task board's
     // four verbs add four command lines (INFI-93's approved plan, part `a1-board-store-tools`), and
-    // the captain raised the cap from 900 to 940 to keep them as commands.
+    // the captain raised the cap from 900 to 940 to keep them as commands. The two team verbs
+    // (INFI-93's approved plan, part `b1-team-recruit-retire`) add two more lines, and the captain
+    // raised the cap from 940 to 960 to keep them.
     const verbs = APP_TOOL_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
     const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
     const described = verbs
@@ -475,7 +477,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     });
     const describedTokens = Math.ceil([...described, ...rules].join("\n    ").length / 4);
     expect(rules).toHaveLength(2);
-    expect(lineTokens).toBeLessThan(940 + describedTokens);
+    expect(lineTokens).toBeLessThan(960 + describedTokens);
 
     const rows = RUNTIMES.flatMap((runtime) =>
       KINDS.map((kind) => {

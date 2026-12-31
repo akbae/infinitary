@@ -21933,7 +21933,9 @@ ${events}` : prompt;
     usd: number().nonnegative(),
     unpriced: number().int().nonnegative(),
     limit: costLimitSchema,
-    source: _enum(["task", "project", "app"])
+    source: _enum(["task", "project", "app"]),
+    /** A team member's own spend, apart from the recruits under it that `usd` includes. */
+    own: number().nonnegative().optional()
   });
   const SPEND_PERIODS = ["day", "week", "month"];
   const accountBudgetSchema = object({

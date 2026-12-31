@@ -71,6 +71,7 @@ export function taskProtocolFixture(
     nextTurn?: (run: () => void) => () => void;
     /** How many rows a board pushed from nothing reads or views on one turn. */
     boardPage?: number;
+    ownSpend?: ConstructorParameters<typeof TaskProtocol>[0]["ownSpend"];
   } = {},
 ): TaskProtocolFixture {
   const db = openInMemoryDatabase();
@@ -100,6 +101,7 @@ export function taskProtocolFixture(
     tasks,
     workPosture: options.workPosture,
     ...(options.place ? { place: options.place } : {}),
+    ...(options.ownSpend ? { ownSpend: options.ownSpend } : {}),
     repos: {
       get: (id: string) =>
         id === "r1"

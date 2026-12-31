@@ -74,6 +74,7 @@ function boot(options: { enteredSafeMode: boolean }) {
             reconcileIdle: (now) => void happened.push(`idle sweep at ${now}`),
           },
           turns: { tellCrashHolds: () => void happened.push("crash holds") },
+          toolHooks: { resumeHeldRecruits: () => void happened.push("held recruits") },
         },
         inbox,
         now: () => 5_000,
@@ -97,6 +98,7 @@ describe("recoverAtBoot", () => {
       "cut-offs",
       "carry-on",
       "crash holds",
+      "held recruits",
       "inbox sweep at 5000",
       "idle sweep at 5000",
     ]);
@@ -112,6 +114,7 @@ describe("recoverAtBoot", () => {
       "cut-offs",
       "carry-on",
       "crash holds",
+      "held recruits",
       "inbox sweep at 5000",
       "idle sweep at 5000",
     ]);

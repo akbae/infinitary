@@ -1262,6 +1262,7 @@
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">S’exécute sur</string>
     <string name="cardRecordSpend">Dépense</string>
+    <string name="cardRecordSpendOwn">%1$s en propre · %2$s</string>
     <string name="cardRecordStillStarting">Démarrage en cours. Vous pouvez continuer à travailler.</string>
     <string name="cardRecordVerdict">Second : %1$s</string>
     <string name="cardRecordWaitsOn">Attend</string>
@@ -3636,6 +3637,7 @@
         <item quantity="other">%1$s nouvelles</item>
     </plurals>
     <string name="nowPanelRowNoNewWork">n’accepte rien de nouveau</string>
+    <string name="nowPanelRowOwnSpend">%1$s de dépense propre</string>
     <string name="nowPanelRowPutOff">reporté</string>
     <string name="nowPanelRowRestarting">en cours de redémarrage</string>
     <string name="nowPanelRowStart">Démarrer</string>

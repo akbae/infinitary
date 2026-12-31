@@ -512,6 +512,7 @@
   "cardRecordProjectRepository": "{project} · {repository}",
   "cardRecordRunsOn": "Runs on",
   "cardRecordSpend": "Spend",
+  "cardRecordSpendOwn": "{own} own · {total}",
   "cardRecordStillStarting": "Still starting. You can keep working.",
   "cardRecordVerdict": "First mate: {verdict}",
   "cardRecordWaitsOn": "Waits on",

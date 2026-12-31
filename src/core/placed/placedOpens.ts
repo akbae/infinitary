@@ -49,6 +49,7 @@ import {
   reopenedSpec,
   requireGrantRefresh,
   sameModel,
+  servesTool,
   takesSpeed,
   withReplacementBrowser,
   withToolsNow,
@@ -328,7 +329,10 @@ export class PlacedOpens {
       return false;
     };
     const previous =
-      placed.spec && withToolsNow(placed.spec, this.reach.host()?.toolsNow?.(placed.task));
+      placed.spec &&
+      withToolsNow(placed.spec, this.reach.host()?.toolsNow?.(placed.task), (name) =>
+        servesTool(this.reach.takes, deviceId, name),
+      );
     if (refresh)
       requireGrantRefresh(
         deviceId,

@@ -192,6 +192,7 @@
     "other": "{count} جديد"
   },
   "nowPanelRowNoNewWork": "لا يقبل عملًا جديدًا",
+  "nowPanelRowOwnSpend": "إنفاق خاص {amount}",
   "nowPanelRowPutOff": "مؤجَّلة",
   "nowPanelRowRestarting": "قيد إعادة التشغيل",
   "nowPanelRowStart": "بدء",
