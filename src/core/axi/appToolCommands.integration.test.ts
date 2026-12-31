@@ -144,10 +144,10 @@ async function runCli(
 
 describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   it("maps all 29 bridged crewmate tools across the 6 commands and excludes the 3 reader tools", () => {
-    expect(BRIDGED_SPECS).toHaveLength(28);
+    expect(BRIDGED_SPECS).toHaveLength(29);
     expect(APP_TOOL_COMMANDS).toHaveLength(6);
     const totalVerbs = APP_TOOL_COMMANDS.reduce((sum, cmd) => sum + cmd.verbs.length, 0);
-    expect(totalVerbs).toBe(28);
+    expect(totalVerbs).toBe(29);
     for (const reader of ["web_read", "integrations", "use_integration"]) {
       expect(isBridgedAppTool(reader)).toBe(false);
     }
