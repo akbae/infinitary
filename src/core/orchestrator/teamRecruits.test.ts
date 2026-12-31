@@ -386,9 +386,14 @@ describe("team_wake", () => {
     expect(
       await h.spec?.onTeamWake?.({ member: recruit?.key ?? "", message: "Gauge is ready" }),
     ).toContain("Sent to");
-    h.fakes[1]?.finishPrompt();
     await vi.waitFor(
-      () => expect(h.fakes[1]?.promptCalls.join("\n")).toContain("Gauge is ready"),
+      () =>
+        expect(
+          [
+            ...(h.fakes[1]?.promptCalls ?? []),
+            ...(h.fakes[1]?.steers.map((s) => s.text) ?? []),
+          ].join("\n"),
+        ).toContain("Gauge is ready"),
       WAIT,
     );
     // The recruit answers its lead through the same lane.

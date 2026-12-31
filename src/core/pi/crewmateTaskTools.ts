@@ -801,7 +801,7 @@ export const TEAM_WAKE_TOOL = crewmateTool({
   name: "team_wake",
   label: "Wake peer",
   description:
-    "Send a message to a peer of your team, which wakes it: it reads the message in its own lane, even when it is idle or waiting. Refused for a retired peer. To wait yourself, end your turn with report's waits_on or check_back; a waiting worker makes no model calls.",
+    "Message a peer of your team; it reads it in its own lane, even idle or waiting. Refused for a retired peer. To wait, end your turn with waits_on or check_back set.",
   parameters: Type.Object({
     member: Type.String({ description: "The peer's task key" }),
     message: Type.String(),
