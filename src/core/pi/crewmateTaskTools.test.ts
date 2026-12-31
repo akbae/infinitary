@@ -147,6 +147,7 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     callback: "onTeamRecruit",
   },
   team_retire: { params: { member: "INFI-97" }, callback: "onTeamRetire" },
+  team_wake: { params: { member: "INFI-97", message: "Ready" }, callback: "onTeamWake" },
   tasks: { params: { status: "live", limit: 5 }, callback: "onQueryTasks" },
   knowledge: { params: { action: "search", query: "wake queue" }, callback: "knowledge.read" },
   record_knowledge: {

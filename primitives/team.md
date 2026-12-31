@@ -41,6 +41,11 @@ A program's script is the better fit when the slices need nothing from each othe
 - A computer that runs work serves the two tools only when its hello lists `team-recruit-retire`, on a reopen as on the first open (`servesTool`); an older one never asks for them, and a recruit's brief says its report is enough when it has no `team_retire`.
 - A member's row spend refreshes on each usage write through `TaskService.refreshPresentation`, closed members included, and reads only that member's own subtotal.
 
+- `team_wake` steers a peer of the same team (`TeamRecruits.wake`) through `CrewSteer.steerCrewmate`, so the message is a durable row on the peer's lane (`docs/inbox.md`) that an idle, waiting or running peer reads as any steer.
+  It is refused for a retired peer, the caller itself and a worker outside the team.
+  A computer that runs work serves it only when its hello lists `team-wake` (`servesTool`).
+- Waiting reuses `waits_on` and `check_back` on `report`: a waiting member ends its turn and makes no model calls until its wait ends or a peer wakes it.
+
 ## Not here
 
-- Waking a peer and the contract text that tells workers when to recruit belong to later parts of the plan.
+- Nothing else: a team has no shared turn or scheduler beyond the verbs above.

@@ -375,3 +375,39 @@ describe("team_retire", () => {
     expect(brief).toContain(RECRUIT.handoff);
   });
 });
+
+describe("team_wake", () => {
+  it("delivers a peer's message through the recruit's lane, and refuses a retired peer, a stranger and the caller", async () => {
+    const h = await lead();
+    await h.spec?.onTeamRecruit?.({ ...RECRUIT, bound: 3 });
+    const [recruit] = h.recruits();
+    const mine = await h.member(0);
+
+    expect(
+      await h.spec?.onTeamWake?.({ member: recruit?.key ?? "", message: "Gauge is ready" }),
+    ).toContain("Sent to");
+    await vi.waitFor(
+      () =>
+        expect(
+          [
+            ...(h.fakes[1]?.promptCalls ?? []),
+            ...(h.fakes[1]?.steers.map((s) => s.text) ?? []),
+          ].join("\n"),
+        ).toContain("Gauge is ready"),
+      WAIT,
+    );
+    // The recruit answers its lead through the same lane.
+    expect(
+      await mine?.onTeamWake?.({ member: h.tasks.get(h.taskId)?.key ?? "", message: "Done" }),
+    ).toContain("Sent to");
+    expect(
+      await h.spec?.onTeamWake?.({ member: h.tasks.get(h.taskId)?.key ?? "", message: "Me" }),
+    ).toContain("no peer");
+    expect(await h.spec?.onTeamWake?.({ member: "no-such", message: "Hi" })).toContain("no peer");
+
+    await h.spec?.onTeamRetire?.({ member: recruit?.key });
+    expect(await h.spec?.onTeamWake?.({ member: recruit?.key ?? "", message: "Again" })).toBe(
+      `Nothing was sent. ${recruit?.key} is retired.`,
+    );
+  });
+});

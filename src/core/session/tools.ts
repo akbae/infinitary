@@ -545,6 +545,10 @@ export type CrewmateToolDelegate = {
   /** Peer recruiting (primitives/team.md); each returns the tool text, refusals included. */
   onTeamRecruit?: (input: TeamRecruitInput, signal?: AbortSignal) => Awaitable<string>;
   onTeamRetire?: (input: { member?: string }, signal?: AbortSignal) => Awaitable<string>;
+  onTeamWake?: (
+    input: { member: string; message: string },
+    signal?: AbortSignal,
+  ) => Awaitable<string>;
   /**
    * One card as it stands, to read before revising or answering it
    * (docs/card-threads.md, "Shared cards"): its words, revision, lifecycle,

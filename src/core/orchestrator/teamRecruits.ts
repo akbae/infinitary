@@ -139,6 +139,42 @@ export class TeamRecruits {
         `Held, not filed: ${counts.open} recruits are open, the most this computer keeps at once. This request is kept and files itself when one retires; retire one with ${appTool("team_retire")}.`;
   }
 
+  /** A steer to a peer's lane through the durable inbox; a retired peer or another team's worker is refused. */
+  async wake(task: TaskRuntime, input: { member: string; message: string }): Promise<string> {
+    const tasks = this.core.options.tasks;
+    const origin = tasks.get(task.id);
+    const target = tasks.resolve(input.member.trim());
+    const message = input.message.trim();
+    // i18n-exempt: served to the worker's tool, never shown to a person
+    if (!message) return "Nothing was sent. Give the message to send.";
+    if (
+      !origin ||
+      !target ||
+      target.id === origin.id ||
+      tasks.teams.teamOf(target.id) !== tasks.teams.teamOf(origin.id)
+    )
+      // i18n-exempt: served to the worker's tool, never shown to a person
+      return `Nothing was sent. "${input.member}" is no peer of your team.`;
+    // i18n-exempt: served to the worker's tool, never shown to a person
+    if (TaskService.isClosed(target)) return `Nothing was sent. ${keyOf(target)} is retired.`;
+    try {
+      // i18n-exempt: served to the peer's worker, never shown to a person
+      await this.core.steer.steerCrewmate(
+        target.id,
+        `${keyOf(origin)}, a peer of your team, says: ${message}`,
+        "firstmate",
+        {
+          via: "tool",
+        },
+      );
+    } catch (caught) {
+      // i18n-exempt: served to the worker's tool, never shown to a person
+      return `Nothing was sent. ${caught instanceof Error ? caught.message : String(caught)}`;
+    }
+    // i18n-exempt: served to the worker's tool, never shown to a person
+    return `Sent to ${keyOf(target)}; it reads the message in its own lane.`;
+  }
+
   async retire(task: TaskRuntime, input: { member?: string }): Promise<string> {
     const tasks = this.core.options.tasks;
     const target = input.member?.trim() ? tasks.resolve(input.member.trim()) : tasks.get(task.id);
