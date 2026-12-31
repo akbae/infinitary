@@ -184,6 +184,7 @@
   "shellVoiceMicOffWindows": "Quyền dùng micro cho Infinitary đang tắt. Hãy bật trong Cài đặt Windows, mục Quyền riêng tư & bảo mật, Micro.",
   "shellVoiceMicUnavailable": "Micro không khả dụng. Bạn vẫn có thể gõ.",
   "shellVoiceModelSize": "1,6 GB",
+  "shellVoiceNoSignal": "Micro không gửi âm thanh nào. Hãy kiểm tra đầu vào trong cài đặt âm thanh của máy tính.",
   "shellVoiceNotNow": "Để sau",
   "shellVoiceOpenSettings": "Mở Cài đặt hệ thống",
   "shellVoiceOpenWindowsSettings": "Mở Cài đặt Windows"

@@ -7773,6 +7773,7 @@ object PhoneMessages {
     fun `shellVoiceMicOffWindows`(): String = PhoneWords.format("shellVoiceMicOffWindows", listOf())
     fun `shellVoiceMicUnavailable`(): String = PhoneWords.format("shellVoiceMicUnavailable", listOf())
     fun `shellVoiceModelSize`(): String = PhoneWords.format("shellVoiceModelSize", listOf())
+    fun `shellVoiceNoSignal`(): String = PhoneWords.format("shellVoiceNoSignal", listOf())
     fun `shellVoiceNotNow`(): String = PhoneWords.format("shellVoiceNotNow", listOf())
     fun `shellVoiceOpenSettings`(): String = PhoneWords.format("shellVoiceOpenSettings", listOf())
     fun `shellVoiceOpenWindowsSettings`(): String = PhoneWords.format("shellVoiceOpenWindowsSettings", listOf())

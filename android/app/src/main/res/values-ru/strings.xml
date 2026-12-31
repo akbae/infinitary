@@ -9086,6 +9086,7 @@
     <string name="shellVoiceMicOffWindows">Доступ к микрофону для Infinitary выключен. Включите его в Параметрах Windows › Конфиденциальность и защита › Микрофон.</string>
     <string name="shellVoiceMicUnavailable">Микрофон недоступен. Вы по-прежнему можете печатать.</string>
     <string name="shellVoiceModelSize">1,6 ГБ</string>
+    <string name="shellVoiceNoSignal">Микрофон не передал звука. Проверьте устройство ввода в настройках звука вашего компьютера.</string>
     <string name="shellVoiceNotNow">Не сейчас</string>
     <string name="shellVoiceOpenSettings">Открыть Системные настройки</string>
     <string name="shellVoiceOpenWindowsSettings">Открыть Параметры Windows</string>

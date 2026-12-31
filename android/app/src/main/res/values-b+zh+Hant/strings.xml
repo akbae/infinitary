@@ -8297,6 +8297,7 @@
     <string name="shellVoiceMicOffWindows">Infinitary 的麥克風取用權限已關閉。請到 Windows「設定」的「隱私權與安全性」›「麥克風」開啟。</string>
     <string name="shellVoiceMicUnavailable">無法使用麥克風。你仍然可以用打字的。</string>
     <string name="shellVoiceModelSize">1.6 GB</string>
+    <string name="shellVoiceNoSignal">麥克風沒有傳來任何聲音。請在電腦的聲音設定中檢查輸入裝置。</string>
     <string name="shellVoiceNotNow">暫時不要</string>
     <string name="shellVoiceOpenSettings">開啟系統設定</string>
     <string name="shellVoiceOpenWindowsSettings">開啟 Windows 設定</string>

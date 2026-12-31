@@ -194,6 +194,7 @@
   "shellVoiceMicOffWindows": "الوصول إلى الميكروفون متوقف لـ Infinitary. شغّله في إعدادات Windows، ضمن الخصوصية والأمان، الميكروفون.",
   "shellVoiceMicUnavailable": "الميكروفون غير متاح. لا يزال بإمكانك الكتابة.",
   "shellVoiceModelSize": "1.6 غ.ب",
+  "shellVoiceNoSignal": "لم يرسل الميكروفون أي صوت. تحقّق من جهاز الإدخال في إعدادات الصوت على حاسوبك.",
   "shellVoiceNotNow": "ليس الآن",
   "shellVoiceOpenSettings": "فتح إعدادات النظام",
   "shellVoiceOpenWindowsSettings": "فتح إعدادات Windows"

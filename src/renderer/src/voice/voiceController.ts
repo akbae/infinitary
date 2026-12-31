@@ -13,6 +13,8 @@ export type Listening = {
   onPiece: (text: string) => void;
   /** A piece could not be transcribed; listening goes on. */
   onPieceFailed: () => void;
+  /** Every sample of the finished recording was zero, as a muted or disconnected microphone sends. */
+  onNoSignal: () => void;
   /** The recording guard ended capture; finish it like a release. */
   onLimit: () => void;
 };
@@ -32,12 +34,14 @@ class VoiceController {
   private recordingToken = 0;
   /** The recording's pieces, transcribed one after another so their words keep their order; null before the first. */
   private pieces: Promise<void> | null = null;
+  private listening: Listening | null = null;
 
   /** Opens the mic and begins capturing; writes live RMS to liveVoiceLevel. */
   async start(listening: Listening): Promise<void> {
     const token = ++this.sessionToken;
     const recording = ++this.recordingToken;
     this.pieces = null;
+    this.listening = listening;
     const recorder = new MicRecorder();
     recorder.onLimitReached = listening.onLimit;
     recorder.onPiece = (clip) => {
@@ -87,7 +91,10 @@ class VoiceController {
     const { samples, silent } = await clip;
     if (token !== this.sessionToken) return null;
     if (held && samples.length < VOICE_SAMPLE_RATE * MIN_CLIP_SECONDS) return null;
-    if (silent) return null;
+    if (silent) {
+      if (samples.every((sample) => sample === 0)) this.listening?.onNoSignal();
+      return null;
+    }
     const text = await transcribeAudio(samples);
     if (token !== this.sessionToken || !text || isLikelyHallucination(text)) return null;
     return text;

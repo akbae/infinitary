@@ -236348,6 +236348,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `1.6 GB`;
   }
+  function shellVoiceNoSignal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يرسل الميكروفون أي صوت. تحقّق من جهاز الإدخال في إعدادات الصوت على حاسوبك.`;
+      case "de":
+        return `Das Mikrofon hat keinen Ton gesendet. Prüfe den Eingang in den Toneinstellungen deines Computers.`;
+      case "es":
+        return `El micrófono no envió ningún sonido. Revisa la entrada en la configuración de sonido de tu computadora.`;
+      case "fr":
+        return `Le micro n’a envoyé aucun son. Vérifiez l’entrée dans les réglages de son de votre ordinateur.`;
+      case "ja":
+        return `マイクから音が届きませんでした。コンピューターのサウンド設定で入力を確認してください。`;
+      case "ko":
+        return `마이크에서 소리가 들어오지 않았어요. 컴퓨터의 사운드 설정에서 입력을 확인하세요.`;
+      case "pl":
+        return `Mikrofon nie przesłał żadnego dźwięku. Sprawdź wejście w ustawieniach dźwięku swojego komputera.`;
+      case "pt-BR":
+        return `O microfone não enviou nenhum som. Verifique a entrada nos ajustes de som do seu computador.`;
+      case "ru":
+        return `Микрофон не передал звука. Проверьте устройство ввода в настройках звука вашего компьютера.`;
+      case "vi":
+        return `Micro không gửi âm thanh nào. Hãy kiểm tra đầu vào trong cài đặt âm thanh của máy tính.`;
+      case "zh-Hans":
+        return `麦克风没有传来任何声音。请在电脑的声音设置中检查输入设备。`;
+      case "zh-Hant":
+        return `麥克風沒有傳來任何聲音。請在電腦的聲音設定中檢查輸入裝置。`;
+      case "en-XA":
+        return `[Ţĥé ɱîçŕöþĥöñé šéñţ ñö šöûñð. Çĥéçķ ţĥé îñþûţ îñ ýöûŕ çöɱþûţéŕ'š šöûñð šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The microphone sent no sound. Check the input in your computer's sound settings.‬`;
+    }
+    return `The microphone sent no sound. Check the input in your computer's sound settings.`;
+  }
   function shellVoiceNotNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -260903,6 +260936,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellVoiceMicOffWindows,
     shellVoiceMicUnavailable,
     shellVoiceModelSize,
+    shellVoiceNoSignal,
     shellVoiceNotNow,
     shellVoiceOpenSettings,
     shellVoiceOpenWindowsSettings,
@@ -267799,6 +267833,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellVoiceMicOffWindows": [],
     "shellVoiceMicUnavailable": [],
     "shellVoiceModelSize": [],
+    "shellVoiceNoSignal": [],
     "shellVoiceNotNow": [],
     "shellVoiceOpenSettings": [],
     "shellVoiceOpenWindowsSettings": [],

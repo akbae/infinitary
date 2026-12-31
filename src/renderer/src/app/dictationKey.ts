@@ -42,8 +42,9 @@ export function dictationKeyTakenByPointer(): void {
 /**
  * The saved dictation key works as a tap toggle or a hold, only while the
  * window's page has focus (D-10; docs/composer.md, "Voice"). A release
- * after a long hold accepts; a release after a tap leaves capture on; a new
- * press during a tapped recording stops it, and its release opens nothing.
+ * after a long hold sends what it said; a release after a tap leaves capture
+ * on; a new press during a tapped recording stops it, and its release opens
+ * nothing.
  * After the recording guard ended a tapped recording, the next press is
  * that stop too; a press held across the guard ends at its release.
  *
@@ -53,8 +54,9 @@ export function dictationKeyTakenByPointer(): void {
  * makes the press that key's shortcut, which runs with nothing recording.
  * Another key after a hold began drops what it recorded, except Escape,
  * which drops it itself (App.tsx). A key the window takes before the page
- * (`onTaken`) is another key too, and so is the window losing focus: the
- * page hears neither, nor the dictation key coming up after them.
+ * (`onTaken`) and the window losing focus end a press of any key and drop
+ * what its hold recorded: the page hears neither, nor the dictation key
+ * coming up after them, so nothing is left to send.
  *
  * During a call the key is the call's (../call/callKey): a press begun on
  * the call never starts a recording, even one the call ends under.
@@ -68,8 +70,8 @@ export function followDictationKey(): () => void {
     if (press) useShellStore.getState().endVoiceLimitStop();
     press = null;
   };
-  const withAnotherKey = (dropsRecording: boolean) => {
-    if (!press?.holdsShortcuts) return;
+  const endPress = (dropsRecording: boolean) => {
+    if (!press) return;
     const { untilHold, stoppingToggle } = press;
     forget();
     // Committed now, so the key itself meets the main message as it is
@@ -114,7 +116,7 @@ export function followDictationKey(): () => void {
   const another = (event: KeyboardEvent) => {
     if (event.code === useShellStore.getState().dictation?.key) return;
     callKey.drop();
-    if (press) withAnotherKey(event.key !== "Escape");
+    if (press?.holdsShortcuts) endPress(event.key !== "Escape");
   };
   const up = (event: KeyboardEvent) => {
     const store = useShellStore.getState();
@@ -141,15 +143,9 @@ export function followDictationKey(): () => void {
   };
   const elsewhere = () => {
     callKey.drop();
-    withAnotherKey(true);
+    endPress(true);
   };
-  takenByPointer = () => {
-    callKey.drop();
-    if (!press) return;
-    const { untilHold, stoppingToggle } = press;
-    forget();
-    if (!untilHold && !stoppingToggle) useShellStore.getState().abandonRecording();
-  };
+  takenByPointer = elsewhere;
   window.addEventListener("keydown", down);
   window.addEventListener("keydown", another, true);
   window.addEventListener("keyup", up);
